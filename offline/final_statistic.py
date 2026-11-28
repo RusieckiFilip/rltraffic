@@ -1358,11 +1358,10 @@ def _terms_text(quantity: Quantity, store: Any) -> str:
         return f"({name(reference)} − {name(arm)}) / ({name(reference)} − {name(dt)})"
     if quantity.kind == "rho":
         return f"ρ per cell: {name(quantity.terms[0][1])}"
-    parts = []
-    for coefficient, ref in quantity.terms:
-        prefix = {1: "", -1: "− "}.get(coefficient, f"{_format_number(coefficient, 0)}·")
-        parts.append(f"{prefix}{name(ref)}")
-    return " ".join(parts)
+    if quantity.kind == "contrast":
+        return " ".join(f"{_format_number(coefficient, 0)}·{name(ref)}" for coefficient, ref in quantity.terms)
+    (_, left), (_, right) = quantity.terms
+    return f"{name(left)} − {name(right)}"
 
 
 def _shape_text(quantity: Quantity, store: Any) -> str:
@@ -1374,6 +1373,14 @@ def _shape_text(quantity: Quantity, store: Any) -> str:
     return "; ".join(shapes)
 
 
+def _reading_text(reading: Mapping[str, Any]) -> str:
+    if not reading:
+        return "—"
+    if "rho" in reading:
+        return "; ".join(f"ρ {name[4:]}: {'yes' if value else 'no'}" for name, value in reading["rho"].items())
+    return "; ".join(f"{name}: {value}" for name, value in reading.items())
+
+
 def plan_table(store: Any, quantities: Sequence[Quantity] | None = None) -> str:
     """The plan's section 4.6: one markdown row per quantity, with its working value and working reading."""
     chosen = tuple(quantities) if quantities is not None else declared_quantities()
@@ -1381,8 +1388,7 @@ def plan_table(store: Any, quantities: Sequence[Quantity] | None = None) -> str:
              "Working reading |", "|---|---|---|---|---|---|"]
     for quantity in chosen:
         working = working_value(quantity, store)
-        reading = working.get("reading") or {}
-        reading_text = "; ".join(f"{k}: {v}" for k, v in reading.items()) if reading else "—"
+        reading_text = _reading_text(working.get("reading") or {})
         lines.append(f"| `{quantity.qid}` | {_terms_text(quantity, store)} | {quantity.clock} | "
                      f"{_shape_text(quantity, store)} | {_working_text(quantity, working)} | {reading_text} |")
     return "\n".join(lines) + "\n"
