@@ -34,7 +34,11 @@ def make_repo(root: Path) -> Path:
 
 def test_compute_refuses_without_the_plan_tag(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
-    with pytest.raises(ValueError, match="tag p8.1-plan does not exist"):
+    assert fs.PLAN_TAG == "p8.1-plan-a1"
+    with pytest.raises(ValueError, match=f"tag {fs.PLAN_TAG} does not exist"):
+        fs.require_plan_tag(repo)
+    git(repo, "tag", "-a", "p8.1-plan", "-m", "the first plan, before its amendment")
+    with pytest.raises(ValueError, match=f"tag {fs.PLAN_TAG} does not exist"):
         fs.require_plan_tag(repo)
 
 
@@ -44,12 +48,31 @@ def test_compute_refuses_when_head_does_not_contain_the_tagged_plan(tmp_path: Pa
     (repo / "b.txt").write_text("b\n", encoding="utf-8")
     git(repo, "add", "b.txt")
     git(repo, "commit", "-q", "--no-verify", "-m", "two")
-    git(repo, "tag", "-a", "p8.1-plan", "-m", "plan")
+    git(repo, "tag", "-a", fs.PLAN_TAG, "-m", "plan")
     git(repo, "checkout", "-q", "trunk")
     with pytest.raises(ValueError, match="does not contain"):
         fs.require_plan_tag(repo)
     git(repo, "merge", "-q", "--no-edit", "side")
-    assert fs.require_plan_tag(repo) == git(repo, "rev-parse", "p8.1-plan^{commit}")
+    assert fs.require_plan_tag(repo) == git(repo, "rev-parse", f"{fs.PLAN_TAG}^{{commit}}")
+
+
+def test_compute_refuses_a_tree_with_uncommitted_changes_and_reports_what_changed_since_the_tag(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    fs.require_clean_tree(repo)
+    tagged = git(repo, "rev-parse", "HEAD")
+    (repo / "a.txt").write_text("changed\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="uncommitted changes"):
+        fs.require_clean_tree(repo)
+    git(repo, "commit", "-q", "--no-verify", "-am", "two")
+    fs.require_clean_tree(repo)
+    (repo / "b.txt").write_text("b\n", encoding="utf-8")
+    fs.require_clean_tree(repo)
+    assert fs.changed_since(repo, tagged, ["a.txt", "b.txt"]) == {"a.txt": True, "b.txt": False}
+
+
+def test_compute_takes_no_seed_or_replicate_option() -> None:
+    with pytest.raises(SystemExit, match="2"):
+        fs.main(["compute", "--out", "x.json", "--seed", "1"])
 
 
 def test_the_working_command_writes_every_working_value(tmp_path: Path) -> None:

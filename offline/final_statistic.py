@@ -63,6 +63,8 @@ import numpy as np
 
 from offline.offline_baselines import (
     DELTA_ATT,
+    DELTA_ATT_DERIVATION,
+    DELTA_PROXIMITY_TOLERANCE,
     VERDICT_BASELINE_BETTER,
     VERDICT_DT_BETTER,
     VERDICT_INCONCLUSIVE,
@@ -108,6 +110,7 @@ __all__ = [
     "percentage",
     "percentile_interval",
     "replicate_grids",
+    "require_clean_tree",
     "require_plan_tag",
     "rho_reading",
     "row8_cells_payload",
@@ -125,7 +128,8 @@ ROW8_FORMAT_VERSION = "p8.1-context-sweep-cells/1.0"
 ARTIFACT_NAME = "p8_1_final_statistic.json"
 ROW8_FILE_NAME = "p8_1_context_sweep_cells.json"
 PLAN_PATH = "docs/plans/p8.1.md"
-PLAN_TAG = "p8.1-plan"
+#: The tag of the plan the computation follows: the first plan (``p8.1-plan``) as amended by A1, before any number.
+PLAN_TAG = "p8.1-plan-a1"
 LABEL = (
     "written after all results and before the final numbers; neither pre-registered nor confirmatory "
     "(docs/plans/p8.1.md); PREREGISTRATION.md A27(a) and A27(j) hand this statistic to the paper track"
@@ -204,6 +208,7 @@ DETERMINISTIC_ARMS: frozenset[tuple[str, str]] = frozenset({
 PAIRED_GROUPS: dict[str, frozenset[tuple[str, str]]] = {
     "hz1x1_best_tier_dt": frozenset({
         ("p9_1", "p4_4:madt"),
+        ("p9_1", "p4_4:bc"),
         ("p4_3", "dt_g0"),
         ("p4_3", "dt_g5"),
         ("p7_3a", "mappo1000/b_mean_k100"),
@@ -213,6 +218,10 @@ PAIRED_GROUPS: dict[str, frozenset[tuple[str, str]]] = {
         ("row8", "mappo1000_k10_b64"),
         ("row8", "mappo1000_k20_b64"),
         ("p5_3b", "dt_nortg@mappo1000"),
+    }),
+    "hz1x1_best_tier_100k": frozenset({
+        ("p9_1", "p9_1:hz1x1:dt_100k@mappo1000"),
+        ("p9_1", "p9_1:hz1x1:bc_100k@mappo1000"),
     }),
     "grid4x4_best_tier_onehead_dt": frozenset({
         ("p9_1", "p5_1:dt_nomix@grid4x4_mappo1000"),
@@ -366,6 +375,8 @@ def arm_grid(
             raise ValueError(f"{label}: seed {hold_seed} is not stored (stored: {list(stored_seeds)})")
         stored_seeds = (hold_seed,)
     stored = np.array([[values[(seed, draw)] for draw in DRAWS] for seed in stored_seeds], dtype=np.float64)
+    if stored.shape[0] == 1 and group is not None:
+        raise ValueError(f"{label}: a run per draw has nothing to resample, so its group must be None, not {group!r}")
     if deterministic and stored.shape[0] > 1:
         if not all((stored[j] == stored[0]).all() for j in range(1, stored.shape[0])):
             raise ValueError(f"{label}: a deterministic arm's stored seeds are not identical on every draw")
@@ -585,17 +596,40 @@ def rho_reading(low: float, high: float) -> dict[str, bool]:
     return {"rho > 0": float(low) > 0.0, "rho < 1": float(high) < 1.0}
 
 
-def _reading(rule: str, low: float, high: float) -> dict[str, Any]:
+def a6_reading(low: float, high: float, *, neutral: bool = False) -> dict[str, Any]:
+    """A6's verdict under the registered guards (``offline_baselines.baselines_artifact`` and the P4.5 artifact).
+
+    The verdict at ``DELTA_ATT`` and at ``DELTA_ATT_DERIVATION``, and the distance of the interval's ends from
+    ``+/- DELTA_ATT``.  Where the two verdicts differ, or an end lies within ``DELTA_PROXIMITY_TOLERANCE`` of the margin,
+    the registered code refuses to emit a verdict ("report the CI and the distance instead"); here the verdict is
+    WITHHELD (``None``) with the reason, so one such interval does not stop the other 128 values.
+    """
+    lo, hi = float(low), float(high)
+    verdict = a6_interval_verdict(lo, hi, neutral=neutral)
+    alternative = a6_interval_verdict(lo, hi, neutral=neutral, delta=DELTA_ATT_DERIVATION)
+    distance = min(abs(lo + DELTA_ATT), abs(lo - DELTA_ATT), abs(hi + DELTA_ATT), abs(hi - DELTA_ATT))
+    reasons = []
+    if verdict != alternative:
+        reasons.append(f"the verdict depends on delta's rounding ({verdict} at {DELTA_ATT}, {alternative} at "
+                       f"{DELTA_ATT_DERIVATION})")
+    if distance <= DELTA_PROXIMITY_TOLERANCE:
+        reasons.append(f"an interval end lies {distance:.3e} from the margin, within {DELTA_PROXIMITY_TOLERANCE}")
+    return {"verdict": None if reasons else verdict, "verdict_at_registered_delta": verdict,
+            "verdict_at_full_precision_delta": alternative, "distance_from_interval_ends_to_delta": distance,
+            "withheld": "; ".join(reasons) if reasons else None}
+
+
+def _reading(rule: str, low: float, high: float) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The reading of an interval and, for A6's rule, its guard record."""
     if rule == READING_SIDE_OF_ZERO:
-        return {"side_of_zero": side_of_zero(low, high)}
-    if rule == READING_A6:
-        return {"a6": a6_interval_verdict(low, high)}
-    if rule == READING_A6_NEUTRAL:
-        return {"a6_neutral": a6_interval_verdict(low, high, neutral=True)}
+        return {"side_of_zero": side_of_zero(low, high)}, None
+    if rule in (READING_A6, READING_A6_NEUTRAL):
+        guard = a6_reading(low, high, neutral=rule == READING_A6_NEUTRAL)
+        return {rule: guard["verdict"]}, guard
     if rule == READING_RHO:
-        return {"rho": rho_reading(low, high)}
+        return {"rho": rho_reading(low, high)}, None
     if rule == READING_NONE:
-        return {}
+        return {}, None
     raise ValueError(f"no reading rule {rule!r}")
 
 
@@ -850,7 +884,8 @@ def declared_quantities() -> tuple[Quantity, ...]:
                            "dt_g0 chosen after the fact on the same draws; the same five networks (paired)"))
     for m, key in (("bc", "p4_4:bc"), ("bc_top10", "p4_4:bc_top10"), ("iql", "p4_4:iql")):
         out.append(_difference(f"p2.check_prompt.dt_minus_{m}.entry", 2, "2-3", "entry", best_prompt,
-                               p91(key, "entry"), READING_A6))
+                               p91(key, "entry"), READING_A6,
+                               "at dt_g0, the best of the nine declared prompts, chosen after the fact on the same draws"))
 
     # Part 3, beside row 31.
     for tier, (_, controller) in hz_tiers.items():
@@ -907,7 +942,8 @@ def declared_quantities() -> tuple[Quantity, ...]:
     for tier, other in fastest.items():
         out.append(_difference(f"p5.row1.hz1x1.{tier}.creation", 5, "1", "creation", p91(dts[tier], "creation"),
                                p91(other, "creation"), READING_SIDE_OF_ZERO,
-                               "the learner fastest in the working numbers, held fixed"))
+                               "the learner fastest in the working numbers: its identity held fixed, its five "
+                               "seeds resampled like any learner's"))
     for tier in ("mappo1000", "maxpressure", "fixedtime", "random_fresh"):
         for clock in ("creation", "entry"):
             out.append(_difference(f"p5.row23.hz4x4.{tier}.{clock}", 5, "23", clock,
@@ -920,16 +956,21 @@ def declared_quantities() -> tuple[Quantity, ...]:
 
 
 def declared_list_digest(quantities: Sequence[Quantity] | None = None) -> str:
-    """The sha256 of the declared list in canonical JSON: every id, part, row, kind, clock, term, controller and
-    reading.  The plan records it, so a change to the list after the author's approval shows."""
+    """The sha256 of the declared design in canonical JSON: every id, part, row, kind, clock, term, controller and
+    reading, the paired seed groups and the arms that are not resampled.  The plan records it, so a change to the
+    list or to the pairing after the author's approval shows."""
     chosen = tuple(quantities) if quantities is not None else declared_quantities()
 
     def arm(ref: ArmRef | None) -> list[Any] | None:
         return None if ref is None else [ref.source, ref.key, ref.clock, ref.seed]
 
-    canonical = [[q.qid, q.part, q.row, q.kind, q.clock, [[c, arm(ref)] for c, ref in q.terms], arm(q.controller),
-                  q.reading] for q in chosen]
-    return hashlib.sha256(json.dumps(canonical, separators=(",", ":")).encode("utf-8")).hexdigest()
+    canonical = {
+        "quantities": [[q.qid, q.part, q.row, q.kind, q.clock, [[c, arm(ref)] for c, ref in q.terms], arm(q.controller),
+                        q.reading] for q in chosen],
+        "paired_groups": {name: sorted(list(member) for member in members) for name, members in sorted(PAIRED_GROUPS.items())},
+        "deterministic_arms": sorted(list(member) for member in DETERMINISTIC_ARMS),
+    }
+    return hashlib.sha256(json.dumps(canonical, separators=(",", ":"), sort_keys=True).encode("utf-8")).hexdigest()
 
 
 # ======================================================================================================================
@@ -991,7 +1032,9 @@ def working_value(quantity: Quantity, store: Any) -> dict[str, Any]:
         working["controller_level"] = level
         working["pct"] = {"point": (100.0 * working["mean"]) / level, "ci95_low": (100.0 * working["ci95_low"]) / level,
                           "ci95_high": (100.0 * working["ci95_high"]) / level}
-    working["reading"] = _reading(quantity.reading, working["ci95_low"], working["ci95_high"])
+    working["reading"], guard = _reading(quantity.reading, working["ci95_low"], working["ci95_high"])
+    if guard is not None:
+        working["a6_guard"] = guard
     return working
 
 
@@ -1043,7 +1086,9 @@ def evaluate_quantity(quantity: Quantity, store: Any, indices: ReplicateIndices)
                          "ci95": list(percentile_interval(percentage(values, c_means)))}
         result["iqm_pct"] = {"point": float(percentage(np.array([iqm_point]), grid_iqms(c_point))[0]),
                              "ci95": list(percentile_interval(percentage(iqm_values, c_iqms)))}
-    result["reading"] = _reading(quantity.reading, low, high)
+    result["reading"], guard = _reading(quantity.reading, low, high)
+    if guard is not None:
+        result["a6_guard"] = guard
     return result
 
 
@@ -1054,6 +1099,19 @@ def _interval_pairs(first: Mapping[str, Any], second: Mapping[str, Any]) -> Iter
     for key in ("iqm", "pct", "iqm_pct"):
         if key in first and first[key].get("ci95") is not None and second[key].get("ci95") is not None:
             yield f"{key}.ci95", first[key]["ci95"], second[key]["ci95"]
+
+
+#: The Monte Carlo check's families: one largest difference per unit and estimator, so seconds, percentages, rho and
+#: the fraction are never compared with one another.
+MONTE_CARLO_UNITS: dict[str, str] = {"gap": "seconds", "difference": "seconds", "contrast": "seconds", "rho": "rho",
+                                     "fraction": "fraction"}
+
+
+def monte_carlo_family(kind: str, path: str) -> str:
+    """``<unit>/<estimator>`` of one interval: ``seconds/mean``, ``percent/iqm``, ``rho/mean``, ``fraction/iqm``..."""
+    unit = "percent" if path.startswith(("pct", "iqm_pct")) else MONTE_CARLO_UNITS[kind]
+    estimator = "iqm" if path.startswith("iqm") else "mean"
+    return f"{unit}/{estimator}"
 
 
 def field_of(ref: ArmRef) -> str:
@@ -1085,15 +1143,20 @@ def build_artifact(
     primary = ReplicateIndices(seed, n_replicates)
     check = ReplicateIndices(check_seed, n_replicates)
     entries = []
-    largest, where = 0.0, None
+    families: dict[str, dict[str, Any]] = {}
     for quantity in chosen:
         final = evaluate_quantity(quantity, store, primary)
         second = evaluate_quantity(quantity, store, check)
         for path, a, b in _interval_pairs(final, second):
+            family = families.setdefault(monte_carlo_family(quantity.kind, path),
+                                         {"largest_abs_difference_between_interval_ends": 0.0, "at": None,
+                                          "n_intervals": 0})
+            family["n_intervals"] += 1
             for end in (0, 1):
                 gap = abs(float(a[end]) - float(b[end]))
-                if gap > largest:
-                    largest, where = gap, [quantity.qid, path, end]
+                if gap > family["largest_abs_difference_between_interval_ends"]:
+                    family["largest_abs_difference_between_interval_ends"] = gap
+                    family["at"] = [quantity.qid, path, end]
         entries.append({
             "qid": quantity.qid, "part": quantity.part, "row": quantity.row, "kind": quantity.kind,
             "clock": quantity.clock, "reading_rule": quantity.reading, "note": quantity.note,
@@ -1126,8 +1189,7 @@ def build_artifact(
         "groups": {name: sorted(members) for name, members in sorted(groups.items())},
         "inputs": store.inputs(),
         "quantities": entries,
-        "monte_carlo": {"check_seed": check.seed, "largest_abs_difference_between_interval_ends": largest,
-                        "at": where},
+        "monte_carlo": {"check_seed": check.seed, "by_unit_and_estimator": dict(sorted(families.items()))},
         "registered_verdicts": registered,
         "notes": [
             "Registered verdicts stay as their registered rules gave them (A27(a)); no new multiplicity correction.",
@@ -1312,17 +1374,34 @@ def _git(repo_root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=repo_root, capture_output=True, text=True)
 
 
-def require_plan_tag(repo_root: str | Path) -> str:
-    """The commit of the tag ``p8.1-plan``, refusing unless it exists and HEAD contains it."""
+def require_plan_tag(repo_root: str | Path, tag: str = PLAN_TAG) -> str:
+    """The commit of the plan's tag (:data:`PLAN_TAG`), refusing unless it exists and HEAD contains it."""
     root = Path(repo_root)
-    tag = _git(root, "rev-parse", "--verify", "--quiet", f"refs/tags/{PLAN_TAG}^{{commit}}")
-    commit = tag.stdout.strip()
-    if tag.returncode != 0 or not commit:
-        raise ValueError(f"the tag {PLAN_TAG} does not exist in {root}: no replicate is computed before the plan is "
+    found = _git(root, "rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}")
+    commit = found.stdout.strip()
+    if found.returncode != 0 or not commit:
+        raise ValueError(f"the tag {tag} does not exist in {root}: no replicate is computed before the plan is "
                          f"tagged ({PLAN_PATH})")
     if _git(root, "merge-base", "--is-ancestor", commit, "HEAD").returncode != 0:
-        raise ValueError(f"HEAD in {root} does not contain the tagged plan {PLAN_TAG} at {commit}")
+        raise ValueError(f"HEAD in {root} does not contain the tagged plan {tag} at {commit}")
     return commit
+
+
+def require_clean_tree(repo_root: str | Path) -> None:
+    """Refuse a tree whose tracked files differ from HEAD: the artifact names one commit and must be that commit."""
+    root = Path(repo_root)
+    status = _git(root, "status", "--porcelain", "--untracked-files=no")
+    if status.returncode != 0:
+        raise ValueError(f"git status failed in {root}: {status.stderr.strip()}")
+    if status.stdout.strip():
+        raise ValueError(f"the tree in {root} has uncommitted changes to tracked files; the computation runs from a "
+                         f"clean tree only:\n{status.stdout.strip()}")
+
+
+def changed_since(repo_root: str | Path, commit: str, paths: Sequence[str]) -> dict[str, bool]:
+    """For each path, whether it differs between *commit* and HEAD."""
+    root = Path(repo_root)
+    return {path: _git(root, "diff", "--quiet", commit, "HEAD", "--", path).returncode != 0 for path in paths}
 
 
 def _format_number(value: float, decimals: int, *, sign: bool = True) -> str:
@@ -1414,12 +1493,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     working.add_argument("--out")
     plan = commands.add_parser("plan", help="print the plan's table of quantities with their working values")
     plan.add_argument("--data-dir", default="docs/data")
-    compute = commands.add_parser("compute", help="the final statistic (only after the tag p8.1-plan)")
+    compute = commands.add_parser("compute", help=f"the final statistic, at the plan's seeds and replicates, from a "
+                                                  f"clean tree that contains the tag {PLAN_TAG}")
     compute.add_argument("--data-dir", default="docs/data")
     compute.add_argument("--out", required=True)
-    compute.add_argument("--seed", type=int, default=PRIMARY_SEED)
-    compute.add_argument("--check-seed", type=int, default=CHECK_SEED)
-    compute.add_argument("--replicates", type=int, default=N_REPLICATES)
     args = parser.parse_args(argv)
 
     if args.command == "row8-cells":
@@ -1444,10 +1521,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "compute":
         repo_root = Path(__file__).resolve().parents[1]
         plan_commit = require_plan_tag(repo_root)
+        require_clean_tree(repo_root)
         provenance = _head(repo_root)
-        artifact = build_artifact(RecordStore(args.data_dir), seed=args.seed, check_seed=args.check_seed,
-                                  n_replicates=args.replicates)
-        artifact["provenance"] = {**provenance, "plan_tag_commit": plan_commit}
+        artifact = build_artifact(RecordStore(args.data_dir), seed=PRIMARY_SEED, check_seed=CHECK_SEED,
+                                  n_replicates=N_REPLICATES)
+        artifact["provenance"] = {
+            **provenance, "plan_tag": PLAN_TAG, "plan_tag_commit": plan_commit,
+            "changed_since_the_plan_tag": changed_since(repo_root, plan_commit,
+                                                        ["offline/final_statistic.py", PLAN_PATH, "docs/data"]),
+            "declared_design_digest": declared_list_digest(),
+        }
         print(f"wrote {write_once(artifact, args.out)}")
         return 0
     raise ValueError(f"no command {args.command!r}")

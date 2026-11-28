@@ -81,9 +81,9 @@ def test_the_declared_list_has_the_plan_s_129_values_with_unique_ids() -> None:
 
 
 def test_the_declared_list_is_the_one_the_plan_records() -> None:
-    """``docs/plans/p8.1.md`` records this digest: a change to any id, term, clock, controller or reading after the
-    author's approval fails here."""
-    assert fs.declared_list_digest() == "b76c2d84df5dbb4cd76d351a087fefcc1886f7048709562ab322991652c5a2b4"
+    """``docs/plans/p8.1.md`` records this digest (Amendment A1): a change to any id, term, clock, controller, reading,
+    paired seed group or unresampled arm after the author's approval fails here."""
+    assert fs.declared_list_digest() == "c5e8eff55b1c26605be091fd0e0e0c1630dc6eb4efe4828be401169322835f53"
 
 
 def test_part_one_is_thirteen_tiers_by_four_learners_and_hangzhou_s_entry_clock() -> None:
@@ -122,7 +122,14 @@ def test_the_quantities_whose_arms_share_a_seed_group_are_exactly_the_planned_pa
             assert len(shared) == 1
             paired[q.qid] = shared.pop()
     assert paired == {
+        "p2.row2.dt_minus_bc.creation": "hz1x1_best_tier_dt",
+        "p2.row2.dt_minus_bc.entry": "hz1x1_best_tier_dt",
+        "p2.row2.recovered_fraction.creation": "hz1x1_best_tier_dt",
+        "p2.row2.recovered_fraction.entry": "hz1x1_best_tier_dt",
+        "p2.check_100k.dt_minus_bc.creation": "hz1x1_best_tier_100k",
+        "p2.check_100k.dt_minus_bc.entry": "hz1x1_best_tier_100k",
         "p2.check_prompt.best_minus_registered.entry": "hz1x1_best_tier_dt",
+        "p2.check_prompt.dt_minus_bc.entry": "hz1x1_best_tier_dt",
         "p4.row8.trend.creation": "hz1x1_best_tier_dt",
         "p4.row8.k1_minus_k20.creation": "hz1x1_best_tier_dt",
         "p4.row16.dt_spatial_minus_dt.creation": "grid4x4_best_tier_onehead_dt",
@@ -133,7 +140,12 @@ def test_the_quantities_whose_arms_share_a_seed_group_are_exactly_the_planned_pa
 def test_seed_groups_of_single_arms() -> None:
     assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:madt", "creation")) == "hz1x1_best_tier_dt"
     assert fs.seed_group(fs.ArmRef("p7_3a", "mappo1000/b_mean_k100", "rho")) == "hz1x1_best_tier_dt"
-    assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:bc", "entry")) == "p9_1:p4_4:bc"
+    assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:bc", "entry")) == "hz1x1_best_tier_dt"
+    assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:bc_top10", "entry")) == "p9_1:p4_4:bc_top10"
+    assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:iql", "creation")) == "p9_1:p4_4:iql"
+    assert fs.seed_group(fs.ArmRef("p9_1", "p9_1:hz1x1:bc_100k@mappo1000", "creation")) == "hz1x1_best_tier_100k"
+    assert fs.seed_group(fs.ArmRef("p9_1", "p9_1:hz1x1:iql_100k@mappo1000", "creation")) == (
+        "p9_1:p9_1:hz1x1:iql_100k@mappo1000")
     assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:mappo1000", "creation")) == "p9_1:p4_4:mappo1000"
     assert fs.seed_group(fs.ArmRef("p9_1", "p4_4:mappo1000", "creation", seed=202)) is None
     assert fs.seed_group(fs.ArmRef("p9_1", "p4_6:behaviour@fixedtime", "creation")) is None

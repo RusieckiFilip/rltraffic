@@ -115,6 +115,11 @@ def test_a_run_per_draw_is_broadcast_to_five_identical_rows() -> None:
         assert (grid.values[j] == grid.stored[0]).all()
 
 
+def test_a_run_per_draw_marked_as_resampled_is_refused() -> None:
+    with pytest.raises(ValueError, match="nothing to resample"):
+        fs.arm_grid(synthetic_rows(300.0, 2.0, 2, seeds=[None]), field="att_engine", label="ft", group="g")
+
+
 def test_a_held_seed_is_that_seed_s_run_broadcast_and_never_resampled() -> None:
     rows = synthetic_rows(99.0, 1.0, 3)
     grid = fs.arm_grid(rows, field="att_engine", label="best", group=None, hold_seed=202)
@@ -330,6 +335,29 @@ def test_the_a6_interval_verdict_agrees_with_both_registered_functions_on_symmet
     assert fs.a6_interval_verdict(0.7, 2.0, neutral=True) == "right_genuinely_better"
 
 
+def test_the_a6_reading_withholds_a_verdict_the_margin_s_rounding_or_proximity_would_decide() -> None:
+    """The registered guards (``offline_baselines.baselines_artifact`` and the P4.5 artifact): a verdict that differs
+    between DELTA_ATT and DELTA_ATT_DERIVATION, or an end within DELTA_PROXIMITY_TOLERANCE of the margin, is withheld."""
+    from offline.offline_baselines import DELTA_ATT_DERIVATION, DELTA_PROXIMITY_TOLERANCE
+
+    clear = fs.a6_reading(-0.46, 0.07)
+    assert clear["verdict"] == clear["verdict_at_registered_delta"] == "matches" and clear["withheld"] is None
+    assert clear["distance_from_interval_ends_to_delta"] == min(abs(-0.46 + DELTA_ATT), abs(-0.46 - DELTA_ATT),
+                                                                abs(0.07 + DELTA_ATT), abs(0.07 - DELTA_ATT))
+    near = fs.a6_reading(-0.2, DELTA_ATT - DELTA_PROXIMITY_TOLERANCE / 2)
+    assert near["verdict"] is None and near["verdict_at_registered_delta"] == "matches"
+    assert "within" in near["withheld"]
+    between = (DELTA_ATT + DELTA_ATT_DERIVATION) / 2
+    rounding = fs.a6_reading(-0.2, between)
+    assert rounding["verdict_at_registered_delta"] == "matches"
+    assert rounding["verdict_at_full_precision_delta"] == "inconclusive_at_this_power"
+    assert rounding["verdict"] is None and "rounding" in rounding["withheld"]
+    neutral = fs.a6_reading(DELTA_ATT + 0.0004, 2.0, neutral=True)
+    assert neutral["verdict"] is None and neutral["verdict_at_registered_delta"] == "right_genuinely_better"
+    edge = fs.a6_reading(0.0, DELTA_ATT - DELTA_PROXIMITY_TOLERANCE * 1.5)
+    assert edge["verdict"] == "matches" and edge["withheld"] is None
+
+
 def test_the_a6_interval_verdict_reads_an_asymmetric_interval_by_its_two_ends() -> None:
     assert fs.a6_interval_verdict(-0.62, 0.10) == "matches"
     assert fs.a6_interval_verdict(-0.64, 0.10) == "inconclusive_at_this_power"
@@ -444,6 +472,18 @@ def test_a_fraction_s_working_ends_hold_the_dt_s_margin_at_its_point() -> None:
     assert working["point"] == recovered_fraction(*levels)
 
 
+def test_an_a6_difference_carries_its_verdict_and_its_guard() -> None:
+    store = synthetic_store()
+    quantity = fs.Quantity("syn.diff", 2, "2", "difference", "creation", ((1, LEARNER), (-1, OTHER)), None,
+                           fs.READING_A6)
+    result = fs.evaluate_quantity(quantity, store, fs.ReplicateIndices(34, 60))
+    guard = fs.a6_reading(*result["ci95"])
+    assert result["a6_guard"] == guard and result["reading"] == {"a6": guard["verdict"]}
+    working = fs.working_value(quantity, store)
+    assert working["a6_guard"] == fs.a6_reading(working["ci95_low"], working["ci95_high"])
+    assert working["reading"] == {"a6": working["a6_guard"]["verdict"]}
+
+
 def test_an_exact_replay_gives_exactly_zero_in_every_replicate_and_reads_level() -> None:
     store = synthetic_store()
     quantity = fs.Quantity("syn.replay", 1, "31", "gap", "creation", ((1, REPLAY), (-1, FIXED)), FIXED,
@@ -491,29 +531,48 @@ def test_the_artifact_carries_every_quantity_and_the_monte_carlo_difference() ->
     artifact = fs.build_artifact(store, seed=41, check_seed=42, n_replicates=50, quantities=quantities)
     assert artifact["format_version"] == fs.FORMAT_VERSION
     assert [entry["qid"] for entry in artifact["quantities"]] == ["syn.gap", "syn.diff"]
-    largest = 0.0
+    largest: dict[str, float] = {}
     for q in quantities:
         first = fs.evaluate_quantity(q, store, fs.ReplicateIndices(41, 50))
         second = fs.evaluate_quantity(q, store, fs.ReplicateIndices(42, 50))
-        for key in ("ci95",):
+        for key, family in (("ci95", "seconds/mean"), ("iqm", "seconds/iqm"), ("pct", "percent/mean"),
+                            ("iqm_pct", "percent/iqm")):
+            if key not in first:
+                continue
+            a = first[key] if key == "ci95" else first[key]["ci95"]
+            b = second[key] if key == "ci95" else second[key]["ci95"]
             for end in range(2):
-                largest = max(largest, abs(first[key][end] - second[key][end]))
-        for key in ("iqm", "pct", "iqm_pct"):
-            if key in first:
-                for end in range(2):
-                    largest = max(largest, abs(first[key]["ci95"][end] - second[key]["ci95"][end]))
+                largest[family] = max(largest.get(family, 0.0), abs(a[end] - b[end]))
     assert artifact["monte_carlo"]["check_seed"] == 42
-    assert artifact["monte_carlo"]["largest_abs_difference_between_interval_ends"] == largest
+    by_family = artifact["monte_carlo"]["by_unit_and_estimator"]
+    assert sorted(by_family) == sorted(largest)
+    assert {f: v["largest_abs_difference_between_interval_ends"] for f, v in by_family.items()} == largest
+    assert by_family["percent/mean"]["n_intervals"] == 1 and by_family["seconds/mean"]["n_intervals"] == 2
     assert artifact["method"]["n_replicates"] == 50 and artifact["method"]["seed"] == 41
 
 
-def test_build_artifact_is_deterministic() -> None:
-    store = synthetic_store()
+_DETERMINISM_SCRIPT = (
+    "import hashlib, offline.final_statistic as fs, tests.test_p8_1_final_statistic as t\n"
+    "q = (fs.Quantity('syn.gap', 1, '31', 'gap', 'creation', ((1, t.LEARNER), (-1, t.CONTROLLER)), t.CONTROLLER,\n"
+    "                 fs.READING_SIDE_OF_ZERO),)\n"
+    "a = fs.build_artifact(t.synthetic_store(), seed=5, check_seed=6, n_replicates=30, quantities=q)\n"
+    "print(hashlib.sha256(fs.serialise(a)).hexdigest())\n"
+)
+
+
+def test_build_artifact_gives_the_same_bytes_in_separate_processes() -> None:
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    digests = [subprocess.run([sys.executable, "-c", _DETERMINISM_SCRIPT], cwd=root, capture_output=True, text=True,
+                              check=True).stdout.strip() for _ in range(2)]
     quantities = (fs.Quantity("syn.gap", 1, "31", "gap", "creation", ((1, LEARNER), (-1, CONTROLLER)), CONTROLLER,
                               fs.READING_SIDE_OF_ZERO),)
-    one = fs.build_artifact(store, seed=5, check_seed=6, n_replicates=30, quantities=quantities)
-    two = fs.build_artifact(store, seed=5, check_seed=6, n_replicates=30, quantities=quantities)
-    assert one == two
+    here = hashlib.sha256(fs.serialise(fs.build_artifact(synthetic_store(), seed=5, check_seed=6, n_replicates=30,
+                                                         quantities=quantities))).hexdigest()
+    assert digests[0] == digests[1] == here and len(here) == 64
 
 
 def test_write_once_writes_atomically_refuses_other_bytes_and_creates_no_directory(tmp_path: Any) -> None:
