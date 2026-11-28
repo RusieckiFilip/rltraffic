@@ -71,7 +71,7 @@ def test_the_declared_list_has_the_plan_s_129_values_with_unique_ids() -> None:
     assert len(quantities) == 129
     assert len({q.qid for q in quantities}) == 129
     assert Counter(q.part for q in quantities) == {1: 68, 2: 22, 3: 13, 4: 12, 5: 14}
-    assert Counter(q.kind for q in quantities) == {"gap": 81, "difference": 38, "contrast": 1, "rho": 3,
+    assert Counter(q.kind for q in quantities) == {"gap": 81, "difference": 42, "contrast": 1, "rho": 3,
                                                    "fraction": 2}
     for q in quantities:
         assert q.kind in fs.KINDS
