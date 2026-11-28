@@ -412,6 +412,38 @@ def test_a_gap_end_to_end_equals_the_plain_python_route() -> None:
     assert result["n_replicates"] == 60
 
 
+def test_a_gap_s_working_value_is_the_register_s_estimator_with_the_controller_s_level() -> None:
+    from offline.dt_gate import mean_ci95
+
+    store = synthetic_store()
+    quantity = fs.Quantity("syn.gap", 1, "31", "gap", "creation", ((1, LEARNER), (-1, CONTROLLER)), CONTROLLER,
+                           fs.READING_SIDE_OF_ZERO)
+    a, c = store.arm(LEARNER).stored, store.arm(CONTROLLER).stored
+    per_draw_a = [float(np.mean(np.array(a[:, k], dtype=np.float64))) for k in range(100)]
+    per_draw_c = [float(np.mean(np.array(c[:, k], dtype=np.float64))) for k in range(100)]
+    cell = mean_ci95([x - y for x, y in zip(per_draw_a, per_draw_c)])
+    level = float(np.mean(np.asarray(per_draw_c, dtype=np.float64)))
+    working = fs.working_value(quantity, store)
+    assert (working["mean"], working["ci95_low"], working["ci95_high"]) == (cell.mean, cell.mean - cell.ci95,
+                                                                           cell.mean + cell.ci95)
+    assert working["pct"] == {"point": (100.0 * cell.mean) / level, "ci95_low": (100.0 * (cell.mean - cell.ci95)) / level,
+                              "ci95_high": (100.0 * (cell.mean + cell.ci95)) / level}
+
+
+def test_a_fraction_s_working_ends_hold_the_dt_s_margin_at_its_point() -> None:
+    store = synthetic_store()
+    quantity = fs.Quantity("syn.fraction", 2, "2", "fraction", "creation",
+                           ((0, CONTROLLER), (0, OTHER), (0, LEARNER)), None, fs.READING_NONE)
+    working = fs.working_value(quantity, store)
+    margin = fs.working_combination([(1, store.arm(LEARNER)), (-1, store.arm(CONTROLLER))])["mean"]
+    difference = fs.working_combination([(1, store.arm(LEARNER)), (-1, store.arm(OTHER))])
+    assert working["at_ends_of_dt_minus_bc_interval"] == sorted(
+        [(margin - difference["ci95_low"]) / margin, (margin - difference["ci95_high"]) / margin])
+    levels = [float(np.mean(np.asarray([float(np.mean(np.array(store.arm(r).stored[:, k], dtype=np.float64)))
+                                         for k in range(100)], dtype=np.float64))) for r in (CONTROLLER, OTHER, LEARNER)]
+    assert working["point"] == recovered_fraction(*levels)
+
+
 def test_an_exact_replay_gives_exactly_zero_in_every_replicate_and_reads_level() -> None:
     store = synthetic_store()
     quantity = fs.Quantity("syn.replay", 1, "31", "gap", "creation", ((1, REPLAY), (-1, FIXED)), FIXED,
