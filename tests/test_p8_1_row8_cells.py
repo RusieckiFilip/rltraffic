@@ -211,6 +211,26 @@ def test_the_builder_refuses_before_anything_is_returned(tree: tuple[Path, dict[
         fs.row8_cells_payload(broken, train_runs=runs, sweep_artifact=artifact, inputs=INPUTS)
 
 
+def test_the_builder_refuses_a_run_whose_chunks_all_name_a_checkpoint_the_pinned_record_does_not(
+    tree: tuple[Path, dict[str, Any], dict[str, Any]],
+) -> None:
+    cells_dir, runs, artifact = tree
+    pinned = {name: dict(entry) for name, entry in runs.items()}
+    pinned["mappo1000_k2_b64_seed404"]["checkpoint_sha256"] = "9" * 64
+    with pytest.raises(ValueError, match="pinned training record"):
+        fs.row8_cells_payload(cells_dir, train_runs=pinned, sweep_artifact=artifact, inputs=INPUTS)
+
+
+def test_the_builder_refuses_cells_that_reproduce_the_per_draw_means_but_not_a_per_seed_contrast(
+    tree: tuple[Path, dict[str, Any], dict[str, Any]],
+) -> None:
+    cells_dir, runs, artifact = tree
+    changed = json.loads(json.dumps(artifact))
+    changed["per_seed"]["mappo1000"]["att_ours"]["seeds"]["303"] += 1e-9
+    with pytest.raises(ValueError, match="per_seed"):
+        fs.row8_cells_payload(cells_dir, train_runs=runs, sweep_artifact=changed, inputs=INPUTS)
+
+
 def test_the_builder_s_output_is_deterministic_bytes(tree: tuple[Path, dict[str, Any], dict[str, Any]]) -> None:
     cells_dir, runs, artifact = tree
     one = fs.serialise(fs.row8_cells_payload(cells_dir, train_runs=runs, sweep_artifact=artifact, inputs=INPUTS))

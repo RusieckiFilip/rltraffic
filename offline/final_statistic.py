@@ -93,8 +93,10 @@ __all__ = [
     "a6_interval_verdict",
     "arm_grid",
     "build_artifact",
+    "bounded",
     "build_row8_cells",
     "combine",
+    "declared_list_digest",
     "declared_quantities",
     "draw_indices",
     "evaluate_quantity",
@@ -525,6 +527,12 @@ def fraction_values(reference: np.ndarray, arm: np.ndarray, dt: np.ndarray) -> t
     return values, nonpositive, zero
 
 
+def bounded(nonpositive: int, count: int) -> bool:
+    """A fraction's interval is bounded when fewer than 2.5 % of its replicates have a denominator <= 0, i.e. when
+    the denominator's own percentile interval stays above zero (``docs/plans/p8.1.md``, choice C3)."""
+    return int(nonpositive) * 1000 < CI_LOWER_PER_MILLE * int(count)
+
+
 def percentile_interval(values: np.ndarray) -> tuple[float, float]:
     """The 95 % percentile interval: the ceil(0.025 B)-th and ceil(0.975 B)-th of the sorted values."""
     array = np.asarray(values, dtype=np.float64).ravel()
@@ -911,6 +919,19 @@ def declared_quantities() -> tuple[Quantity, ...]:
     return tuple(out)
 
 
+def declared_list_digest(quantities: Sequence[Quantity] | None = None) -> str:
+    """The sha256 of the declared list in canonical JSON: every id, part, row, kind, clock, term, controller and
+    reading.  The plan records it, so a change to the list after the author's approval shows."""
+    chosen = tuple(quantities) if quantities is not None else declared_quantities()
+
+    def arm(ref: ArmRef | None) -> list[Any] | None:
+        return None if ref is None else [ref.source, ref.key, ref.clock, ref.seed]
+
+    canonical = [[q.qid, q.part, q.row, q.kind, q.clock, [[c, arm(ref)] for c, ref in q.terms], arm(q.controller),
+                  q.reading] for q in chosen]
+    return hashlib.sha256(json.dumps(canonical, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 # ======================================================================================================================
 # Working values (the register's estimator)
 # ======================================================================================================================
@@ -998,11 +1019,11 @@ def evaluate_quantity(quantity: Quantity, store: Any, indices: ReplicateIndices)
         result["ci95"] = list(percentile_interval(values)) if zero == 0 else None
         result["nonpositive_denominators"] = nonpositive
         result["zero_denominators"] = zero
-        result["bounded"] = nonpositive * 1000 < CI_LOWER_PER_MILLE * count
+        result["bounded"] = bounded(nonpositive, count)
         result["iqm"] = {"point": recovered_fraction(pq_ref, pq_arm, pq_dt),
                          "ci95": list(percentile_interval(iqm_values)) if iqm_zero == 0 else None,
                          "nonpositive_denominators": iqm_nonpositive, "zero_denominators": iqm_zero,
-                         "bounded": iqm_nonpositive * 1000 < CI_LOWER_PER_MILLE * count}
+                         "bounded": bounded(iqm_nonpositive, count)}
         result["reading"] = {}
         return result
     values = combine([(c, m) for c, m, _, _, _ in terms])

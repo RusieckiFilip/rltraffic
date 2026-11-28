@@ -278,6 +278,14 @@ def test_the_fraction_is_the_registered_function_in_each_replicate_and_counts_it
             assert values[b] == recovered_fraction(float(reference[b]), float(arm[b]), float(dt[b]))
 
 
+@pytest.mark.parametrize(("nonpositive", "count", "expected"),
+                         [(9, 400, True), (10, 400, False), (0, 10_000, True), (249, 10_000, True), (250, 10_000, False)])
+def test_a_fraction_is_bounded_while_fewer_than_2_5_percent_of_its_denominators_are_not_positive(
+    nonpositive: int, count: int, expected: bool,
+) -> None:
+    assert fs.bounded(nonpositive, count) is expected
+
+
 def test_the_percentile_interval_is_the_two_order_statistics() -> None:
     rng = np.random.default_rng(18)
     values = rng.normal(0.0, 1.0, size=10_000)
@@ -336,6 +344,20 @@ def test_the_a6_interval_verdict_reads_an_asymmetric_interval_by_its_two_ends() 
 def test_rho_reading_is_h3_s_two_inequalities_on_the_interval(low: float, high: float, above_zero: bool,
                                                              below_one: bool) -> None:
     assert fs.rho_reading(low, high) == {"rho > 0": above_zero, "rho < 1": below_one}
+
+
+def test_a_working_value_averages_the_stored_seeds_not_the_broadcast_rows() -> None:
+    """The register's estimator: one value per draw for a run per draw.  For this value numpy's mean of five copies
+    is not the value itself, so averaging the broadcast rows would change the working number."""
+    from offline.dt_gate import mean_ci95
+
+    value = 238.58357738604312
+    assert float(np.mean(np.array([value] * 5, dtype=np.float64))) != value
+    run = fs.arm_grid([{"seed": None, "draw_id": d, "att_engine": value} for d in DRAWS], field="att_engine",
+                      label="run", group=None)
+    expected = mean_ci95([value] * 100)
+    working = fs.working_combination([(1, run)])
+    assert (working["mean"], working["std"]) == (expected.mean, expected.std)
 
 
 # ----------------------------------------------------------------------------------------------------------------------

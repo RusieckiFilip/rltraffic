@@ -80,6 +80,12 @@ def test_the_declared_list_has_the_plan_s_129_values_with_unique_ids() -> None:
             assert q.terms[-1] == (-1, q.controller)
 
 
+def test_the_declared_list_is_the_one_the_plan_records() -> None:
+    """``docs/plans/p8.1.md`` records this digest: a change to any id, term, clock, controller or reading after the
+    author's approval fails here."""
+    assert fs.declared_list_digest() == "b76c2d84df5dbb4cd76d351a087fefcc1886f7048709562ab322991652c5a2b4"
+
+
 def test_part_one_is_thirteen_tiers_by_four_learners_and_hangzhou_s_entry_clock() -> None:
     part1 = [q for q in fs.declared_quantities() if q.part == 1]
     by_network = Counter((q.qid.split(".")[1], q.clock) for q in part1)
@@ -235,8 +241,8 @@ def test_rho_s_working_values_are_the_transfer_artifacts_numbers(store: fs.Recor
     for qid, block in (("p4.row9.best_tier.rho.sumo", best), ("p4.row10.grid4x4.rho.sumo", grid),
                        ("p4.row9.mix50_fresh.rho.sumo", mixture)):
         working = working_of(store, qid)
-        assert (working["mean"], working["ci95_low"], working["ci95_high"]) == (
-            block["mean"], block["ci95_low"], block["ci95_high"])
+        assert (working["mean"], working["std"], working["ci95_low"], working["ci95_high"]) == (
+            block["mean"], block["std"], block["ci95_low"], block["ci95_high"])
 
 
 def test_the_sumo_seconds_working_values_are_the_transfer_artifacts_numbers(store: fs.RecordStore) -> None:
