@@ -214,6 +214,9 @@ ONE_SIDED_PAIRS: list[tuple[str, str]] = [
     ("p5_3c_context_sweep.json.exploratory_mix50.family.tests.T1", "less"),
     ("p5_3c_context_sweep.json.exploratory_mix50.family.tests.T2", "greater"),
     ("p5_3c_context_sweep.json.exploratory_mix50.family.tests.T3", "greater"),
+    ("p8_1_final_statistic.json.registered_verdicts.p4.row8.tests.T1", "less"),
+    ("p8_1_final_statistic.json.registered_verdicts.p4.row8.tests.T2", "greater"),
+    ("p8_1_final_statistic.json.registered_verdicts.p4.row8.tests.T3", "greater"),
 ]
 
 
@@ -271,7 +274,7 @@ def test_it_returns_the_correctly_rounded_value_where_two_libms_disagree() -> No
 
 
 def test_the_committed_p_values_all_still_reproduce_exactly() -> None:
-    """THE LOAD-BEARING TEST: 779 published p-values (322 -> 330 -> 339 -> 351 -> 487 -> 771 -> 779), none of which may move.
+    """THE LOAD-BEARING TEST: 782 published p-values (322 -> 330 -> 339 -> 351 -> 487 -> 771 -> 779 -> 782), none of which may move.
 
     Recomputed from each artifact's own recorded ``z`` through the replacement routine and
     compared with ``==``.  A tolerance here would defeat the purpose: the question is
@@ -404,22 +407,31 @@ def test_the_committed_p_values_all_still_reproduce_exactly() -> None:
     # Besides the literal, this paragraph, the message and the docstring's first line, nothing in this test
     # changes: the walk, ONE_SIDED_PAIRS, _expected_p_value and the `moved == []` assertion are untouched, so
     # all 779 are still recomputed and compared under == (L.3).
-    assert len(pairs) == 779, (
-        f"expected the 779 committed (z, p_value) pairs -- 322 measured on 2026-08-17, plus the 8 "
+    #
+    # 779 -> 782 on 2026-11-29, AUTHORISED IN WRITING (P8.1 step 3), quoted verbatim:
+    # "test_erfc_determinism 779 -> 782 AUTHORISED (P8.1 step 3, 2026-11-29). The 3 are P8.1's verbatim copies of
+    # P5.3c's confirmatory one-sided tests: p8_1_final_statistic.json.registered_verdicts.p4.row8.tests.T1 (less), T2,
+    # T3 (greater). ONE_SIDED_PAIRS gains these three; all 782 reproduce under ==; the copy is tied to its source by
+    # tests/test_p8_1_final_artifact.py."
+    assert len(pairs) == 782, (
+        f"expected the 782 committed (z, p_value) pairs -- 322 measured on 2026-08-17, plus the 8 "
         f"P5.3a copies out of p4_6_grid.json / p4_7_grid.json (BRIEF_29 section 1 B), plus the 9 "
         f"P5.3b wilcoxon blocks in p5_3b_nortg.json (authorised 2026-09-10), plus the 12 P5.3c one-sided "
         f"tests in p5_3c_context_sweep.json (BRIEF_42 Amendment E.1, authorised 2026-10-02), plus the 136 "
         f"P5.2c Wilcoxon blocks in p5_2_statements.json (BRIEF_45 Amendment B.2, authorised 2026-10-13), plus the 284 "
         f"P9.1 two-sided Wilcoxon blocks in docs/data/p9_1_*.json (BRIEF_46 Amendment T, T.3, authorised 2026-11-06), "
         f"plus the 8 P9.3 two-sided Wilcoxon blocks in docs/data/p9_3_hz4x4.json (BRIEF_48 Amendment L, L.3, "
-        f"authorised 2026-11-09) -- found {len(pairs)}; if artifacts were added, re-measure and update this count "
-        f"deliberately"
+        f"authorised 2026-11-09), plus the 3 P8.1 verbatim copies of P5.3c's confirmatory one-sided tests in "
+        f"docs/data/p8_1_final_statistic.json (P8.1 step 3, authorised 2026-11-29) -- found {len(pairs)}; if "
+        f"artifacts were added, re-measure and update this count deliberately"
     )
 
     # E.1.2(4): path AND alternative compared, so a key added to an existing two-sided pair, or a test relabelled,
     # fails the guard even when the count does not move.
     one_sided = sorted((path, alternative) for path, _z, _committed, alternative in pairs if alternative is not None)
-    assert one_sided == ONE_SIDED_PAIRS, f"the pairs carrying an alternative are not exactly P5.3c's twelve: {one_sided}"
+    assert one_sided == ONE_SIDED_PAIRS, (
+        f"the pairs carrying an alternative are not exactly P5.3c's twelve and P8.1's three copies: {one_sided}"
+    )
 
     moved = [
         (path, z, committed, _expected_p_value(z, alternative))
