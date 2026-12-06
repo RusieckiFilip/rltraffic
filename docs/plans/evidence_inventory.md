@@ -11,6 +11,20 @@ command run in this session (2026-12-06); the commands are the survey scripts na
 **Label.** Written after every result. It registers nothing, scores nothing and recomputes nothing: every status below is
 copied from a registered verdict or an amendment, with its source.
 
+**Corrections, 2026-12-06** (the second commit on this branch; `7465012` is pushed and is not amended). The advisor's
+review of `7465012` found two places whose numbers contradicted the plan's own counts. In both, the wrong numbers came
+from the first draft, written before the scripted counts, and survived when those counts were spliced in nearby:
+
+- **Section 6, the scope note:** "29 of the 94 files are cited directly … The other 65" is now **30** and **64**. 30 is
+  right by three routes (`recount_fixes.py`, section 10): the starting set of the input closure (`closure_fixed.json`),
+  table F's non-empty "register rows" or "H rows" cells, and the union of the files cited in tables R and H. 26 are
+  cited by register rows, and 4 only by H rows.
+- **Section 9, D4:** "`register_check.py`, cited by 23 rows" is now **24**, as section 6's R5 says. 21 rows cite the
+  script (1–7, 9–14, 16, 20, 21, 23–26, 29) and 3 cite only its JSON (17, 18, 31). This holds by two routes: the Evidence
+  column of `LOGIC_M2.md` 2.21 (sha256 checked again) and table R of this plan.
+
+Apart from this note and the recount script's row in section 10, nothing else changed.
+
 ## 0. The inputs, pinned
 
 | input | version | sha256 | how it was read |
@@ -696,7 +710,7 @@ started from a run worktree. Options:
 - (a) name the writer from the packet;
 - (c) mark the file "provenance by packet only".
 
-**Scope note.** Only **29 of the 94 files** are cited directly by a register row or an H row. The other 65 are inputs,
+**Scope note.** Only **30 of the 94 files** are cited directly by a register row or an H row. The other 64 are inputs,
 declarations, audits or superseded results. Task 1.4 reaches them only through the inputs of the cited files. The
 generator therefore computes that input closure from each file's `inputs`, `source` and `*_record` fields, and applies
 1.4 to the closure. At `d5a489d`, 30 files are cited directly: 26 by register rows, and 4 more only by H rows (`p4_k20_att_engine_rows`, `p5_3c_train`, `p7_0_gate`, `p8_1_context_sweep_cells`). Following every reference from one `docs/data` file to another, their input closure holds **63 files**. **31 files lie outside it:** `p0_baselines/results`, `p0_baselines/summary.csv`, `p0_baselines_horizon/PROVENANCE.md`, `p0_baselines_horizon/results`, `p0_baselines_horizon/summary.csv`, `p4_3_p4_gate_effect_sizes`, `p4_6_selection_diagnostics`, `p4_7_selection_diagnostics`, `p4_dt_config`, `p4_secondary_training_draws`, `p5_2_declaration`, `p7_1_canonical_order`, `p7_1_conversion_audit`, `p7_1_metric_freeze`, `p7_1_paired_scenarios`, `p7_3a_zero_shot_stage1`, `p7_3d_cap_e`, `p8_4a_admission`, `p8_4b_rederivation_preflight`, `p9_2_demand_shift_audit`, `p9_2_stage2_iql_t_pins`, `p9_3_corpus_verify`, `p9_3_corpus_verify_fixedtime`, `p9_3_corpus_verify_random_fresh`, `p9_3_d5_definition_check`, `p9_3_fixed_time_ruling`, `p9_3_fixed_time_sweep`, `p9_3_old_cells`, `p9_3_preflight`, `p9_3_teachers`, `p9_4_training`. For those, 1.4 is vacuous unless a ruling says otherwise. The closure was computed by a name match (`closure.json`); the generator will follow declared input fields instead.
@@ -847,7 +861,7 @@ records the master's rulings, before any generator code exists. The message carr
     commit?
 - **D4 (author, then master): section 6's items, one by one.** For each R1–R8 item, choose (a), (b) or (c). (b) stays
   closed until P2.3 and P10.0. The heaviest items:
-  - R5: `register_check.py`, cited by 23 rows;
+  - R5: `register_check.py` and its JSON, cited by 24 rows (21 cite the script, 3 only its JSON: section 6, R5);
   - R3: `p8_4b_rederivation.json`, behind rows 2, 3 and 13;
   - R6: the P9.1 commits read from `output/`.
 - **D5 (master): Q13.** Do the external literature numbers (DTLight's, and problems 11, 30, 31 and 32) fall under 1.4?
@@ -864,7 +878,8 @@ records the master's rulings, before any generator code exists. The message carr
 
 ## 10. The survey scripts (scratchpad, not committed)
 
-All are in `/tmp/claude-1000/s/495875670845/scratchpad/`. All are read only, and all ran at `d5a489d` on 2026-12-06.
+All are in `/tmp/claude-1000/s/495875670845/scratchpad/`. All are read only, and all ran on 2026-12-06: at `d5a489d`,
+except `recount_fixes.py`, which ran at `7465012` for the corrections in the header.
 
 | script | output | what it does |
 |---|---|---|
@@ -880,6 +895,7 @@ All are in `/tmp/claude-1000/s/495875670845/scratchpad/`. All are read only, and
 | `build_tables.py` | `table_files.md`, `table_register.md`, `counts.json` | renders sections 5.3 and 5.4 |
 | inline | `closure.json`, `closure_fixed.json` | the input closure of the cited files (`closure_fixed.json` after the citation rule was corrected) |
 | inline | `recompute_map.json` | parses the test survey's report (below) into one entry per file |
+| `recount_fixes.py` | (stdout) | the corrections above: the files cited directly (three routes) and the register rows citing `register_check` (two routes), read from `7465012`'s plan and from `LOGIC_M2.md` |
 
 A test survey by a read-only subagent (its report kept with the session's tool results, not in the repository) mapped every test that reads a `docs/data` file, and recorded whether it rebuilds
 the file byte for byte or checks values, and its gate. Its result is folded into section 5.4's recompute column.

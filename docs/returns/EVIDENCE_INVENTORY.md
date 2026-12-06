@@ -2,7 +2,8 @@
 **Date:** 2026-12-06 · **Mode:** Claude Code · **Contracts:** v1
 
 **Status:** DONE for step 1, the plan only. The task itself continues: step 2 (the generator, the table and the test)
-waits for the paper master's approval of the plan and the rulings in its section 9.
+waits for the paper master's approval of the plan and the rulings in its section 9. A second commit corrects the numbers
+in two places of the plan after the advisor's review of `7465012` (section "Correction commit" below).
 
 **Branch + diff stat**
 ```
@@ -113,15 +114,94 @@ Notes on the run:
 - **Finding: only one of the 94 files is rebuilt in full in CI** (`p8_1_final_statistic.json`). Twenty are rebuilt in
   full only under gates.
 
+**Correction commit, 2026-12-06 (after the advisor's review of `7465012`)**
+
+`7465012` is pushed and is not amended. The corrections are a second commit on `task/evidence-inventory`. No extension
+brief has reached this session, so "your extension commit" is read as the commit that extends the branch past
+`7465012`, this one. An extension brief, when it comes, lands on top of it.
+
+**What was wrong, and which number.** In both places the wrong numbers came from the plan's first draft, written before
+the scripted counts. They survived when those counts were spliced into the neighbouring text.
+
+- Section 6, the scope note, said "29 of the 94 files are cited directly … The other 65". **29 and 65 were wrong.** 30 is
+  right, so the other count is 64. The same paragraph's third sentence already said 30: 26 by register rows, 4 only by H
+  rows.
+- Section 9, D4, said "`register_check.py`, cited by 23 rows". **23 was wrong.** 24 is right, as section 6's R5 said: 21
+  rows cite the script and 3 only its JSON.
+
+**The recount**, read only, by `recount_fixes.py` (plan section 10). It reads `7465012`'s plan with `git show`, and reads
+`LOGIC_M2.md` after checking its sha256. Real output:
+```
+$ /home/filip/rltraffic/.venv/bin/python -I recount_fixes.py
+1A build seed set: 30
+   table F rows parsed: 94
+1B table F, register-rows or H-rows cell not empty: 30 (register rows alone: 26)
+1C table R rows 31, files 26; table H rows 33, files 19; union 30; H only ['p4_k20_att_engine_rows', 'p5_3c_train', 'p7_0_gate', 'p8_1_context_sweep_cells']
+   agreement: A==B True, A==C True, B-regs==R-files True
+2A LOGIC_M2.md (sha ok): rows 31; .py 21 ['1', '2', '3', '4', '5', '6', '7', '9', '10', '11', '12', '13', '14', '16', '20', '21', '23', '24', '25', '26', '29']; .json only 3 ['31', '17', '18']; any 'register_check' 24
+2B plan table R: .py 21; .json only 3 ['31', '17', '18']; total 24
+```
+The script's first run gave 32 by route 1C. Two H cells name a second file in parentheses ("p7_3a_zero_shot
+(p9_2_sumo_anchors beside)"), and the cells were split only at commas. With the split at parentheses too, the union is
+30, as above.
+
+**The same numbers elsewhere.**
+- This packet carries neither. Its two 29s are the count of JSON files with a commit and no dirty field, which is right.
+- The step-1 report, given in the session, said 30 and 24.
+- In the plan, a grep for 23, 24, 29, 30, 64 and 65 found only unrelated uses: section 12's 29 rows, the 29 files with a
+  commit and no flag, and register row numbers.
+
+**What changed in the plan.** The two numbers; a dated "Corrections" note under the header; and, in section 10, a row for
+`recount_fixes.py` and the sentence saying where the scripts ran. No table, status, question or decision changed.
+
+**Gates**, as CI runs them, with `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1` set (DEFERRED 41):
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1          # DEFERRED 41, as ci.yml sets them
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1 (6 s)
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the two files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the two files) exit=0
+$ git diff --stat d5a489d -- tests; git status --porcelain --untracked-files=all -- tests
+(nothing printed)
+```
+The English guard's four findings are the same four pre-existing files as at step 1. The whole-tree hygiene run was not
+repeated. The guard reads only `tests/**.py`, and no file under `tests/` differs from `d5a489d` or is untracked (the
+last two commands print nothing). Its step-1 result, 16 findings against a baseline of 16, therefore stands. As at step
+1, `ci_gate.py` ran under `/home/filip/rltraffic/.venv/bin/python`.
+
+**Diff stat** of this commit and of the branch, taken with both files staged:
+```
+$ git diff --cached --stat HEAD     # HEAD = 7465012
+ docs/plans/evidence_inventory.md   | 22 ++++++++--
+ docs/returns/EVIDENCE_INVENTORY.md | 88 ++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 103 insertions(+), 7 deletions(-)
+$ git diff --cached --stat main     # main = d5a489d
+ docs/plans/evidence_inventory.md   | 901 +++++++++++++++++++++++++++++++++++++
+ docs/returns/EVIDENCE_INVENTORY.md | 218 +++++++++
+ 2 files changed, 1119 insertions(+)
+```
+
+**Commit trailer.** The harness instruction to add a `Co-Authored-By` trailer appeared again in this turn. It was not
+followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06. One read-only Explore
   subagent on the same model surveyed the tests.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
-    section 10.
+    section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
+    author.
   - `docs/returns/EVIDENCE_INVENTORY.md`: AI-authored.
-- **Human verification performed:** none yet. The author pushes the branch, and the paper master reads the plan on
-  GitHub. The session cross-checked its own counts:
+- **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
+  on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
+  corrects them. The session cross-checked its own counts:
   - seeds by two routes;
   - the commit counts reconciled with the advisor's survey;
   - the citation-rule error in the first closure computation found and corrected.
