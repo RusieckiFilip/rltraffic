@@ -1,5 +1,10 @@
-# RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan only)
-**Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
+# RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
+**Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
+
+**Status of step 2 (2026-12-08): IN PROGRESS, stopped after B** (section "Step 2" below). The author tagged
+`evidence-inventory-plan` on `a7bf4fb`. Step 2's first commit, the thread pin (`6c0e1c7`), is in. Its two read-only
+reports, R3 on the P8.4b cells and D9 on the demand-shift audit's flag, change the plan's reading of files, so the
+build stops before the generator and reports to the author.
 
 **Status:** DONE for step 1, the plan only. The paper master read the plan at `3285c43` and accepted it with the
 rulings of 2026-12-08, which a fourth commit writes in (section "Rulings commit" below). The task itself continues:
@@ -659,12 +664,414 @@ $ git diff --cached --stat main     # main = d5a489d
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
 this session. It was not followed (`CLAUDE.md` §4b).
 
+## Step 2 (2026-12-08): the build, stopped after B
+
+**Status of step 2:** IN PROGRESS, stopped after B. The brief of 2026-12-08 orders the work A to H. A is committed
+(`6c0e1c7`). B's two read-only reports are below, and each changes what the plan says about a file. D9 finds a cause
+the plan says was not found. R3 finds that the P8.4b cells' values reach more register rows and more files than the
+plan's reading of `p8_4b_rederivation.json` covers. Each may also change a class. The brief's rule ("If either finding
+changes a class, a status, a register row's evidence or the plan's reading of a file, stop and report before you build
+on it") therefore stops the build here, before C, with a report to the author. C, D, E, F, G and H, and the two
+whole-suite runs, are NOT RUN.
+
+**Where this brief and the tagged plan differ.** Nowhere in A or B.
+
+### A. The thread pin: commit `6c0e1c7`
+
+DEFERRED 41; plan section 14; ruling I, D14 (`setdefault`).
+
+- `tests/conftest.py` (new): sets `OMP_NUM_THREADS` and `MKL_NUM_THREADS` to `1` with `os.environ.setdefault` when
+  pytest imports it, which is before any test module.
+- `tests/test_thread_pin.py` (new), three tests:
+  1. the suite's own process is pinned: both variables, and `torch.get_num_threads()`;
+  2. a child pytest run of test 1, started with neither variable, passes;
+  3. the same child run with `--noconftest` fails on test 1: the positive control.
+- `docs/notes/DEFERRED.md`: row 41's Item cell opens with a CLOSED note in the file's own style. The row keeps its
+  seven cells.
+
+Tests first. The state before the commit, reproduced for this packet in a scratch copy that holds only
+`pyproject.toml` and the test file at `6c0e1c7` (the first red run, "1 failed, 2 passed in 6.48s", was seen in this
+session before the conftest was written, but its output was not kept):
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+$ python -m pytest tests/test_thread_pin.py -q -p no:cacheprovider    # no tests/conftest.py
+.F.                                                                      [100%]
+...
+E         E         Differing items:
+E         E         {'OMP_NUM_THREADS': None} != {'OMP_NUM_THREADS': '1'}
+E         E         {'MKL_NUM_THREADS': None} != {'MKL_NUM_THREADS': '1'}
+...
+FAILED tests/test_thread_pin.py::test_conftest_pins_a_run_started_without_the_pin
+1 failed, 2 passed in 3.43s
+```
+With the conftest, first in a pinned shell, then in a shell with both variables unset (that record keeps only the
+output):
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+$ python -m pytest tests/test_thread_pin.py -q -p no:cacheprovider    # with tests/conftest.py
+...                                                                      [100%]
+3 passed in 5.60s
+
+...                                                                      [100%]
+3 passed in 4.38s
+```
+Section 14's mutations were applied to `tests/conftest.py` before the commit and reverted. The committed file equals
+the original kept before them (sha256 `86945d56…` both):
+```
+$ diff <original> tests/conftest.py    # mutation M1: the two setdefault lines deleted
+...
+FAILED tests/test_thread_pin.py::test_conftest_pins_a_run_started_without_the_pin
+1 failed, 2 passed in 4.29s
+$ diff <original> tests/conftest.py    # mutation M2: torch imported before the two setdefault lines
+...
+E         E        +  where 16 = <built-in function get_num_threads>()
+...
+FAILED tests/test_thread_pin.py::test_conftest_pins_a_run_started_without_the_pin
+1 failed, 2 passed in 4.09s
+```
+Test 2 kills both mutants. M2 shows why the pin must come before the first import of torch: the child's torch read
+the unset variables and took 16 threads.
+
+Gates, with `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1` and `LC_ALL=C.UTF-8`:
+```
+$ bash scripts/check_english.sh tests/conftest.py tests/test_thread_pin.py docs/notes/DEFERRED.md
+exit=0
+$ bash scripts/check_test_hygiene.sh tests/conftest.py tests/test_thread_pin.py
+exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+exit=0
+$ git show --stat --format= 6c0e1c7
+ docs/notes/DEFERRED.md   |  2 +-
+ tests/conftest.py        | 24 +++++++++++++++++++
+ tests/test_thread_pin.py | 62 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 87 insertions(+), 1 deletion(-)
+```
+
+### B.1, R3: the P8.4b campaign's cells
+
+Ruling D, R3, for `p8_4b_rederivation.json`: "step 2 first reports, read only, which numbers of the paper rest on the
+P8.4b campaign's cells, and whether the cells have a recorded check that they reproduce the committed `att_ours`
+under `==`". A read-only subagent started on this was stopped at a usage limit before it reported. Nothing of it is
+used. Every fact below comes from a command run in this session, read only. The one script that is more than a
+command, `step2/perturb_register_check.py`, is in the scratchpad.
+
+**The campaign on disk** (`/home/filip/rltraffic/output/p8_4b_rederivation/`):
+- 38,500 `cell_*.json` files over 12 (scenario, tier) pairs: 22,800 on hz1x1 and 15,700 on grid4x4.
+- `campaign_manifest.json`: `n_cells` 38,500, file sha256 `9a618ec2…`.
+- `CAMPAIGN_COMPLETE`: carries the manifest's `declared_cells_sha256`, `1f29b469…`.
+- Every cell has the same 24 keys. None records a commit, a tree flag or a command, and neither do the manifest and
+  the completion marker.
+- The cells were written on 2026-08-31 between 01:38:08 and 20:34:43 (file times). Eight commits changed the runner,
+  `offline/att_rederivation.py`, from just before the first cell to the last change inside the window, all ancestors
+  of `main`: `b0507a6` (01:30:20), `40beb68`, `c4d8e87`, `ff8fc80`, `c574a5d`, `2be2324`, `fd3c4c1` and `64b434d`
+  (17:16:00). The record does not say which of them each worker ran. The handover packet's command runs the workers
+  from the worktree `/home/filip/rltraffic-p84b-g0` (`docs/returns/P8.4b-campaign-handover.md`, "What to run").
+
+**The second question first: is there a recorded check under `==`? Yes, in four places.**
+1. **The runner refuses before it writes.** `assert_reproduces_committed` raises unless the re-derived `att_ours`
+   equals the committed value under `==`; its docstring says "`==` and not `isclose`". The runner writes a cell only
+   after the call returns, with `committed_att_ours` and `reproduces_committed: true`. Each of the eight runner
+   commits has the call, the `==` test and then the write (at `b0507a6`, lines 1113 and 1121; at `64b434d`, 1261 and
+   1293). The guard was there for every cell: `b0507a6` at 01:30:20, the first cell at 01:38:08.
+2. **The cells.** All 38,500 carry `reproduces_committed: true` and an `att_ours` equal to their `committed_att_ours`
+   under `==` (counted in this session).
+3. **The record.**
+   - The P8.4b packet, `docs/returns/P8.4b.md`. Section 4b: "38,500 of 38,500 cells, 0 refused, every one
+     reproducing its committed `att_ours` exactly". Section 5: "verified independently by the author against the files
+     on disk".
+   - The review, `docs/reviews/P8.4b.md` (`6339bd1`): "every cell carries `reproduces_committed: true`". It
+     re-derived the verdicts from the cells by a route that imports nothing from the module.
+4. **Every later reader refuses a cell without it.**
+   - `corrective_report._joined_row` builds P9.1's records. It requires `reproduces_committed is True` and an
+     `att_ours` equal under `==` to the committed artifact's.
+   - `iql_correction._p8_4b_rows` serves P5.2c's pinned loader and P9.3, with the same requirements.
+   - `iql_correction.assert_p8_4b_campaign` recomputes the campaign's digest from the manifest. It compares it with
+     `CAMPAIGN_COMPLETE`'s and with the pin.
+
+**What the check does not establish.** It checks `att_ours`, the number each cell reproduces. It shows that each
+cell loaded the policy and rolled the episode that produced the committed number. It does not check `att_engine`, the
+number the campaign added, which had no committed value to match. The per-second observer measured it in the same
+rollout, on code whose commit no cell records, and the artifact records `code_dirty: true`.
+
+**`att_engine` re-measured on committed code: 500 of the 38,500 cells.** Gate G-A26c compared `att_engine` and
+`att_ours` of 500 new evaluations of P4's five K = 20 checkpoints on the 100 held-out draws with
+`p4_k20_att_engine_rows.json`, under `==`: 500 compared, 0 differing, `passed: true`.
+- The gate's record is `output/p5_3c/reference_gate.json`, sha256 `8e31278d…`, the value
+  `p5_3c_context_sweep.json#/reference_gate` pins.
+- The gate pins the K = 20 file's sha256, `b36b8c77…`, which is the committed file's.
+- The evaluations ran at `9c4603ca` (`p5_3c_context_sweep.json#/provenance`). The runner there refuses a chunk whose
+  `code_dirty` is not false (`offline/context_sweep.py` at `9c4603ca`, lines 2249–2250).
+- The file's 500 rows are copies of the P8.4b cells `cell_hz1x1_dt_at_mappo1000_seed*_draw*.json`. Each row names its
+  cell and the cell's sha256; all 500 cell files have that sha256 and the row's values today. The manifest's sha256
+  equals the one the file records.
+
+No other re-measurement of the cells' `att_engine` was found.
+
+**The artifact's two versions.**
+- `p8_4b_rederivation.json` was added by `5986f4b` (2026-08-31 22:40), whose provenance records `b1cb0886…` with both
+  flags true.
+- It was rewritten by `2873c11` (2026-09-01 11:47, "BL-2 EXECUTED"), whose provenance records `3f8d0490…` with both
+  flags true.
+- The review (`6339bd1`, 2026-09-01 01:10) regenerated the first version's `contrasts` block byte for byte.
+- The second version adds `pooling` and `pooling_applies` to each of the eight contrasts and changes nothing else in
+  the block (compared in this session).
+
+So every verdict value in the version on `main` is one the review regenerated. The eight pooling blocks were not part
+of that regeneration. Pooling applies only to V3 (`n_pooling_applicable` 1), and its verdict does not depend on it
+(`n_pooling_dependent` 0).
+
+**The first question: which numbers rest on the cells.** Every creation-clock number (`att_engine`, the primary
+definition on hz1x1 and grid4x4 under Rule R) of a cell from before P9.1: P4.4–P4.7's on hz1x1, P5.1–P5.2's on
+grid4x4. Numbers that do not rest on the cells:
+- the entry-clock numbers (`att_ours`) of the same cells: they come from the committed artifacts, and the cells
+  reproduce them;
+- the numbers of P9.1's new cells, of the context sweep's own cells, of SUMO, of the demand shift and of the compute
+  measurement.
+
+The committed files that carry the cells' values:
+
+| file | what it takes from the cells | how the copy is tied to the cells | plan class |
+|---|---|---|---|
+| `p8_4b_rederivation.json` | V1–V5 under both definitions | the review's regeneration (first version) | S, R3 |
+| the five `p9_1_*` files | `att_engine` and A11(b)'s companions of 69 record sets, 33,700 records: 38 re-rolled hz1x1 sets of P4.4–P4.7, 28 grid4x4 sets of P5.1–P5.2 read through P5.2c's loader, 3 constructed mixture references | each of the 33,700 records equals a cell on (seed, draw, `att_ours`, `att_engine`) under `==` (this session) | S, R6; rebuild P(g) |
+| `p4_k20_att_engine_rows.json` | 500 rows: hz1x1, `dt@mappo1000`, K = 20 | each row's cell sha256; G-A26c | S, R3 (ruled: the G-A26c record) |
+| `p9_2_sumo_anchors.json` | grid4x4 behaviour at MaxPressure and fixed time, per draw, both definitions; the CityFlow side of its H3 readings | each draw's cell sha256 | P(g) |
+| `p5_2_statements.json`, `p9_3_old_cells.json`, `p5_2b_iql_correction.json` (its original cell), `p5_3b_decomposition.json` | values read from `output/p8_4b_rederivation/` when each file was built | P5.2c's and P9.3's loaders refuse a row without the reproduction; the decomposition was not checked here | P(a) |
+| `p8_1_final_statistic.json` | values computed from the `p9_1_*` records | its recompute test, from the committed records | P(d) |
+
+A 70th record set, `p5_2b:iql@random`, names "P8.4b's rows" in its source. Its `att_engine` comes from P5.2b's own
+run of the same runner (`output/p5_2b/rederivation/`), not from the campaign, and none of its 500 records matches a
+campaign cell. `p5_3b_nortg.json` names `output/p8_4b_rederivation/` as the place its reused `dt@random` rows live;
+that link was not traced further here.
+
+**In the register** (`LOGIC_M2.md` 2.21), three mechanical routes:
+1. **Rows citing `p8_4b_rederivation.json`:** 2, 3, 13.
+2. **Quantities of `p8_1_final_statistic.json` with an arm on a campaign set's creation clock**, grouped by the
+   quantity's own `row` field: rows 1, 2, 3, 5, 12, 16, 27 and 31. Row 1 has 4 such quantities of its 6, row 2 has 2
+   of 4, row 3 has 4 of 8, row 31 has 39 of 80, and rows 5, 12, 16 and 27 have all of theirs (1, 2, 1 and 1). Rows 8,
+   9, 10 and 23 have none, and neither does the group labelled "2-3".
+3. **The `register_check` names a row's Evidence cell cites, by perturbation.** The script is
+   `step2/perturb_register_check.py` in the scratchpad. In a scratch copy of `docs/data`, every record of the 69
+   campaign sets, and the grid4x4 CityFlow anchors, had its `att_engine` moved by an offset specific to its set and its
+   draw. That was done in two independent draws, so no difference, ratio, ordering or equality between two moved sets
+   survives by chance. The port ran on the original and on each copy. A cited name counts when any value under it
+   moved. Values under the cited names moved in rows 1, 2, 3, 4, 5, 6, 7, 12, 16, 17, 20, 21, 25, 26 and 31. They did
+   not move in rows 9, 10, 11 and 14 (`transfer_sumo_seconds`), 18 (the hz4x4 keys), 23 (the hz4x4 keys; in
+   `fixed_time_replay`, only the hz1x1 and grid4x4 DT counts moved, not hz4x4's), 24 or 29 (`demand_shift`). Every
+   `att_ours` twin of a moved key stayed put.
+
+The result per row:
+- **At least one number traced to the cells: 17 rows.** 1, 2, 3, 4, 5, 6, 7, 12, 13, 16, 17, 20, 21, 25, 26, 27, 31.
+  Row 13's only route is `p8_4b_rederivation.json`, and rows 2 and 3 have it besides the other two. The other 14 rows
+  are reached only through other files: the `p9_1_*` records, the final statistic and `register_check`. In row 20
+  the values that moved are the ones it cites "for the scope"; its own fresh-random-tier keys did not move.
+- **Not resolved by these routes: 9 rows.** 9, 10, 14, 15, 18, 19, 22, 23, 30. Each cites a file that holds cell values
+  (`p9_2_sumo_anchors.json`, a `p9_1_*` file's own summary keys, `p9_3_old_cells.json` or a `p5_3b_*` file), and the
+  routes above do not reach the row's own numbers.
+- **No route: 5 rows.**
+  - 8: its numbers are the sweep's own cells; its gate's reference is the 500 cells above.
+  - 11: its only key, `transfer_sumo_seconds`, did not move.
+  - 24 and 29: only `demand_shift` keys, which did not move.
+  - 28: it cites no file.
+
+The row-level result rests on the final statistic's own `row` labels and on the scratch port. The port's output equals
+the paper track's `register_check.json` on all 37 of its keys (D, below). A value that did not move under two
+independent perturbations very probably does not depend on the cells; that is not a proof. The paper track owns the
+register and can check the result.
+
+**What this changes** (nothing is decided here):
+1. **The plan's reading of `p8_4b_rederivation.json`** (section 6, R3) says the review "regenerated the contrasts
+   block byte for byte". The review regenerated the first version's block, and the version on `main` adds only the
+   pooling fields. The reading also does not say that the guard on `att_ours` predates every cell, or that no record
+   says which of eight commits rolled each cell, though all eight are on `main`.
+2. **Register rows' evidence.** Ruling D (R3) limits the tree note to rows 2, 3 and 13 until this report. The cells'
+   `att_engine` reaches at least 17 rows, and 14 of them only through other files: the `p9_1_*` records, the final
+   statistic and `register_check`.
+3. **Classes.** The plan classes a file by its own writer. Two files carry the campaign's flag and are held at S under
+   R3. The files that copy or compute from the same cells are P(a), P(g) or P(d) (table above). Whether R3 on the
+   campaign reaches them is a question for the master.
+
+**Options for the master** (options only; they are not exclusive):
+- (r1) Close R3 for the campaign on the record above. The reproduction of `att_ours` is proven per cell; `att_engine`
+  stands as support, re-measured on committed code for 500 cells (G-A26c). The inventory notes, on each file that
+  copies the cells, which of its numbers are old cells' creation-clock numbers. No class changes.
+- (r2) Carry R3 to every file that copies or computes from the cells. `p8_1_final_statistic.json`,
+  `p9_2_sumo_anchors.json`, `p5_2_statements.json`, `p5_2b_iql_correction.json`, `p5_3b_decomposition.json` and
+  `p9_3_old_cells.json` move to S until the gap closes. One of R1.1's two summary files (ruling H) would then not be
+  P(d).
+- (r3) Re-measure a declared sample of the cells on committed code, under `==` on both definitions, as G-A26c did for
+  500. This is a run; its size and cost are not estimated here.
+- (r4) Re-run the whole campaign on committed code. This is a run; the P8.4b packet's own wall-time estimate was
+  withdrawn (`docs/returns/P8.4b.md` section 5).
+
+Ruling D's (c) for rows 2, 3 and 13 stands until the master rules.
+
+### B.2, D9: the cause of `p9_2_demand_shift_audit.json`'s `git_dirty` flag
+
+Ruling I, D9; ruling D, R3: "the cause of the flag is found in step 2, read only (D9), and `p9_2_demand_shift.json`
+follows the outcome". A read-only subagent surveyed it. Every claim below that carries the finding was re-checked in
+this session, and one of the subagent's attributions is corrected: the packet passage it cited concerns the gate
+record, not the audit.
+
+The evidence:
+
+- **The file.** Its top level records `git_commit` `bdf07ac5527670c74e127e89ce063a8e0138e934`, `git_dirty: true` and
+  `passed: true`. Nothing else about the tree is recorded: no dirty paths, no time, no command, no machine. Its
+  `files/*/config` paths name the P9.2 worktree, `/home/filip/rltraffic-p92`.
+- **The writer at `bdf07ac5`.** `offline/demand_shift.py` builds the record with `**tc._git_provenance()` (line 353).
+  `offline/transfer_curve._git_provenance` (line 894) runs `git -C <code root> status --porcelain` (lines 880 and
+  902; `_REPO_ROOT`, line 541, is the repository root above `offline/`). Its docstring says "untracked files included"
+  (line 898). It reads the code root, not the process's working directory.
+- **The commit that added the file**, `cd8031f` (2026-10-15 22:58:25), came 72 s after `bdf07ac5` (22:57:13) and adds
+  only this file. Its message ends: "git_dirty true is the sandbox's eleven dotfile bind mounts (packet)".
+- **The P9.2 plan, written before the audit** (`docs/plans/p9.2.md` at `f1614b4`, 2026-10-15 21:35:43): "Inside the
+  sandbox `git status` lists eleven dotfile paths (`.bashrc` …, character devices bound to `/dev/null` by the
+  sandbox); they do not exist outside it, so in-session `_git_provenance()` reads `git_dirty: true`".
+- **The packets.** `docs/returns/P9.2-preflight.md` (lines 43–44) and `docs/returns/P9.2-code.md` (line 430) give the
+  same cause for the same session's **gate record**, which the same helper wrote; neither names the audit's flag. The
+  preflight packet's section 2 records the audit's command, `python -m offline.demand_shift audit --scratch
+  $TMPDIR/pf_audit`, whose scratch directory lies outside the tree.
+- **File times** in `/home/filip/rltraffic-p92` (`stat`, read only). The audit was born at 22:58:04.888. The two
+  packets were born at 23:24:51 and 23:25:37, after it, so neither was an untracked file when the flag was read.
+- **The audit's code.** `run_audit`, `audit_file`, `_draw_check`, `_route_check`, `_scenario_dir` and
+  `source_flow_sha256` are byte-identical in `offline/demand_shift.py` at `bdf07ac5` and at `dafa3eb`, the commit of
+  the campaign's clean run (`ast` source segments compared). `bdf07ac5` is an ancestor of `dafa3eb`.
+- **The same mechanism in this session.** This worktree's root holds eleven character devices bound to `/dev/null`
+  (`.bash_profile` … `.zshrc`), which `git status --porcelain` lists as untracked; the step-1 report noted them.
+- **`p9_2_demand_shift.json`.** Its own `git_commit` is `dafa3ebcc120bf88539fa8ad00f3d848a908d693` with
+  `git_dirty: false`, and all 18,600 cells record that pair. Its `audit/sha256` equals the committed audit's sha256
+  (`202b7357…`), and `audit/record` copies the audit, flag included. It reads no P8.4b cell.
+
+The subagent also read two things that were not re-checked here:
+- the P9.2 worktree's reflog: HEAD did not move between `bdf07ac5` and `cd8031f`, and no stash entry exists;
+- the modification times of the 1,375 files tracked at `bdf07ac5`: 1,348 unchanged since before the commit and equal
+  to its blobs. `offline/demand_shift.py` is among the 27 rewritten later.
+
+**The finding.** The cause was recorded at the time: the commit that added the audit attributes its flag to the
+sandbox's eleven placeholder dotfiles, which the writer counts as untracked files. It is not proven:
+- no `git status` output from that session was saved, so another untracked path cannot be excluded;
+- no record excludes a change to tracked code at the moment of the audit, though nothing points to one.
+
+A re-run of `demand_shift audit` at `bdf07ac5` from a clean worktree outside the sandbox, compared field by field,
+would settle it: only `git_dirty` and the absolute `files/*/config` paths should differ. That is a run, and it is not
+done here.
+
+**What it changes** (nothing is decided here):
+- **The plan's reading of `p9_2_demand_shift_audit.json`** (section 6, R3) says: "The cause was not found in this
+  survey." The cause is now found, in the add commit's message. Section 6's option (c), "read the flag as
+  untracked-only, which needs evidence that has not been found", now has that evidence, at the strength above.
+- **Its class** stays S under section 2.2 ("A flag that says `true` is never proof, whatever else exists"), unless the
+  master rules otherwise, as ruling D did for `p8_4a_admission_escalated.json` ((c), as its writer defines the flag).
+- **`p9_2_demand_shift.json` follows the outcome.** If the found cause resolves R3 for it, it takes its strongest
+  class, section 5.2's P(g) rebuild (`P9.2.md` P3.6, at `9364a1f`): S → P(g), and the counts become P(g) 2, S 39. If
+  not, it stays at S (R3). R3's option (r2) above would move `p9_2_sumo_anchors.json` the other way; the two
+  combine.
+
+### Addition 6: CI run #599's `junit.xml`
+
+The master's addition 6 asks whether #599's `junit.xml` is in `output/p8_1_scratchpad` or
+`output/ci_runs/p8_1_ceiling`, and whether it records `tests/test_p8_1_recompute.py`. It is in both, and it does:
+
+| leg | path under `/home/filip/rltraffic/` | sha256 |
+|---|---|---|
+| ubuntu-22.04 | `output/ci_runs/p8_1_ceiling/46488944336/ci-artifacts-ubuntu-22.04/junit.xml` | `9c9938220701e1575cbe4278bc8365ad4613dacb2fbeb28ead75ee145e8eb55c` |
+| ubuntu-24.04 | `output/ci_runs/p8_1_ceiling/46488944336/ci-artifacts-ubuntu-24.04/junit.xml` | `18e63cb64e76c29129885f5c4fc172e20d8da847b31a0928de1cfc0780e0f69a` |
+
+- `output/p8_1_scratchpad/7049d70c-3cf1-4430-8590-40cade369f4f/scratchpad/ci_runs/46488944336/` holds two `junit.xml`
+  files with the same two sha256.
+- Each leg's suite records 4,854 tests, 0 failures, 0 errors and 501 skipped.
+- Both test cases of `tests/test_p8_1_recompute.py` carry no failure, error or skip element, so they passed:
+  `test_the_plan_s_generator_seeds_and_replicate_count` and
+  `test_the_committed_final_statistic_is_recomputed_byte_for_byte`.
+
+C's declaration cites both legs by path and sha256 as the record that CI ran the test. #600 stays support. Not
+written yet: C is not built.
+
+### D, prepared and not committed: `register_check`
+
+- **The paper track's script.** `register_check.py` under `RLTRAFFIC_PAPER_DIR` has the sha256 the brief names,
+  `e42e93d4…`. Run on this worktree's `docs/data`, it reproduces the paper track's `register_check.json`
+  (`/home/filip/rltraffic/paper/register_check.json`, sha256 `4738222a…`) byte for byte.
+- **The port.** It is in the scratchpad, at `step2/register_check_port.py`, not in the repository. Run on `docs/data`,
+  its output equals that `register_check.json` value for value on all 37 of its keys. The same 37 keys, serialised as
+  the paper track serialises them, equal its bytes.
+- **What the port adds.** `format_version`, `ported_from` and `inputs`, and two keys computed from `docs/data` only:
+  - **Problem 22 (rows 9 and 10).** `offline.dt_gate.wilcoxon_signed_rank` on P7.3d's per-draw e_sumo, the
+    registered arm minus fixed time. Every difference has one sign. The two p values reproduce both the register's
+    print (4.0 × 10⁻¹⁸ and 8.5 × 10⁻¹⁸) and the paper track's recomputation (3.96 × 10⁻¹⁸ and 8.46 × 10⁻¹⁸):
+    - 100 draws: p = 3.9559116088995575e-18;
+    - 98 draws, without draws 1020 and 1042: p = 8.459913539251515e-18.
+  - **Problem 24 (row 11).** P7.3a's calibrated prompt minus the source-domain prompt, e_sumo, per draw over the five
+    seeds, both at the register's printed digits:
+    - mappo1000: +0.45 [−0.88, +1.78] s;
+    - mix50: +4.29 [+0.29, +8.29] s.
+- **Before D is committed:** the port's `printed_in_the_register` field for problem 22 quotes only the rows' print. It
+  will quote the recomputed print beside it.
+
+### Not done in this step
+
+- C, D, E, F, G and H, and the two whole-suite runs: NOT RUN.
+- Once the gated tests land, CI should observe 505 skips: shallow_checkout 9, paper_register 4, campaign_output 128.
+  That is the brief's count; nothing has observed it.
+
+### This commit
+
+```
+$ git diff --cached --stat HEAD     # HEAD = 6c0e1c7
+ docs/returns/EVIDENCE_INVENTORY.md | 424 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 422 insertions(+), 2 deletions(-)
+```
+
+Gates, run by `gates_step2b.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`,
+`MKL_NUM_THREADS=1` and `LC_ALL=C.UTF-8`. The whole-tree hygiene gate ran again because `tests/` changed in A; it took
+about 21 minutes. The English gate then ran a second time on the committed bytes of the packet, whole tree and packet
+alone, with the same output.
+```
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+$ bash scripts/check_english.sh docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the packet) exit=0
+$ bash scripts/check_test_hygiene.sh docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the packet) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the packet changed? Y: the stat above.
+- Zero modifications to frozen files, and zero new dependencies? Y.
+- Nothing written under `output/` or `paper/`? Y: no file under `output/` changed in the 26 hours before this commit,
+  and `paper/` was read only through `RLTRAFFIC_PAPER_DIR`.
+- Every number produced by a command run in this session? Y: read-only commands and the scratchpad scripts named
+  above, run on 2026-12-08.
+- Tests executed? Y for A: the outputs above. N for this commit: it adds no code and no test, and the whole suite
+  was NOT RUN.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during step 2. It was not followed (`CLAUDE.md` §4b), in `6c0e1c7` or in this commit.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
   each one's own transcript records `claude-opus-5-5`.
   - On 2026-12-06, one surveyed the tests.
   - On 2026-12-07, four surveyed the baselines, the cut list and the regeneration classes of files 1–43 and 44–94.
+  - For step 2, on 2026-12-08, the same model, with two read-only subagents on it (each one's output records
+    `claude-opus-5-5`). One surveyed D9, and the session re-checked its findings and corrected one attribution. The
+    other started on R3 and was stopped at a usage limit before it reported; nothing of it is used, and R3 was done
+    in the main session. Neither wrote a file. The worktree's only untracked entries are the eleven placeholder
+    dotfiles, no file under `output/` changed in the 26 hours before this commit, and the scratchpad holds only the
+    session's own files.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -673,6 +1080,10 @@ this session. It was not followed (`CLAUDE.md` §4b).
     the rulings written in, ruling C's reclassification, the counts and the twelve corrections. The rulings' content
     is the paper master's and the author's.
   - `docs/returns/EVIDENCE_INVENTORY.md`: AI-authored.
+  - Step 2: `tests/conftest.py` and `tests/test_thread_pin.py` are AI-authored. In `docs/notes/DEFERRED.md`, row 41
+    is AI-edited: a CLOSED note opens its existing Item cell, and its other text is unchanged. B's two reports are
+    AI-authored, from read-only commands. The `register_check` port in the scratchpad is AI-edited from the paper
+    track's script, and it is not in the repository.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -705,5 +1116,14 @@ this session. It was not followed (`CLAUDE.md` §4b).
     decisions, all of 2026-12-08, relayed in the brief of that date. The fifth status, `inconclusive`, is the
     master's (A1). The session made no decision. Its readings are marked in the plan as its own, for the master to
     correct: ruling C's five elements and the class order (B1–B3), and G read as Q15's option (a).
+  - Step 2: the scope and the order A to H are the paper master's brief of 2026-12-08, with the master's six
+    additions. Where the fix goes and `setdefault` are the author's decisions (2026-12-06; ruling I, D14). The stop
+    after B is the brief's own rule. The session made no decision. B's readings and options, and D9's reading of the
+    flag, are proposals for the author and the master.
+- **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
+  mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
+  - every P8.4b cell, for its reproduction fields;
+  - the 33,700 committed `p9_1_*` records, against the cells under `==`;
+  - the 500 K = 20 rows, against their cells' sha256 and values.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
