@@ -1,11 +1,13 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan only)
-**Date:** 2026-12-06; the addendum 2026-12-07 · **Mode:** Claude Code · **Contracts:** v1
+**Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
-**Status:** DONE for step 1, the plan only. The task itself continues: step 2 (the generator, the table and the test)
-waits for the paper master's approval of the plan and the rulings in its section 9. A second commit corrects the numbers
-in two places of the plan after the advisor's review of `7465012` (section "Correction commit" below). A third commit
-adds the paper master's addendum of 2026-12-06 (section "Addendum commit" below). It covers tasks 1.3 and 1.5, the gate
-of module 1, and where the DEFERRED 41 fix goes. That fix is step 2's first commit.
+**Status:** DONE for step 1, the plan only. The paper master read the plan at `3285c43` and accepted it with the
+rulings of 2026-12-08, which a fourth commit writes in (section "Rulings commit" below). The task itself continues:
+the author tags `evidence-inventory-plan` on that commit, after the master's check, and step 2 (the thread pin first,
+then the generator, the table and the test) starts after the tag. A second commit corrects the numbers in two places
+of the plan after the advisor's review of `7465012` (section "Correction commit" below). A third commit adds the paper
+master's addendum of 2026-12-06 (section "Addendum commit" below). It covers tasks 1.3 and 1.5, the gate of module
+1, and where the DEFERRED 41 fix goes. That fix is step 2's first commit.
 
 **Branch + diff stat**
 ```
@@ -107,17 +109,17 @@ Notes on the run:
 
 **Open questions / risks for the Master chat**
 - **The decisions D1–D9 and the questions Q1–Q13 are in plan sections 9 and 4.3.** Q1–Q9 decide the status of 12 of the
-  33 H rows. Step 2 cannot build while one is open.
+  33 H rows. Step 2 cannot build while one is open. **All ruled on 2026-12-08** (section "Rulings commit").
 - **The addendum adds Q14–Q17 and D10–D15** (plan sections 11–14, and 9). They are listed in the section "Addendum
-  commit" below.
-- **Risk: the P(a) class (36 files) is provisional.** The R7 check, whether a commit was read from a run worktree's
-  working directory rather than the code root, has not run (plan section 6, R7).
+  commit" below. **All ruled on 2026-12-08.**
+- **Risk: the P(a) class (36 files; 35 after ruling C) is provisional.** The R7 check, whether a commit was read from a
+  run worktree's working directory rather than the code root, has not run (plan section 6, R7).
 - **Risk: the input closure (63 files) was computed by a name match.** The generator will follow declared input fields
   instead.
 - **Risk: one dirty flag has no known cause.** The cause of `p9_2_demand_shift_audit.json`'s `git_dirty: true` at
-  `bdf07ac5` was not found (D9).
+  `bdf07ac5` was not found (D9). Ruled (I, 2026-12-08): step 2 finds it, read only.
 - **Finding: only one of the 94 files is rebuilt in full in CI** (`p8_1_final_statistic.json`). Twenty are rebuilt in
-  full only under gates.
+  full only under gates; under ruling C, 7 of those rebuilds are proof, P(g).
 
 **Correction commit, 2026-12-06 (after the advisor's review of `7465012`)**
 
@@ -372,6 +374,8 @@ exit=0; output lines 1, the first two: grep: character code point value in \x{} 
 - **D14** (section 14): `setdefault` or overwrite in the conftest, and whether step 2 may edit DEFERRED 41's row.
 - **D15** (section 14): where the English gate's locale is set: `ci.yml`, a patch to the guard, or nowhere.
 
+All six were ruled on 2026-12-08 (section "Rulings commit" below).
+
 **Diff stat** of this commit and of the branch, taken with both files staged:
 ```
 $ git diff --cached --stat HEAD     # HEAD = 140884d
@@ -387,17 +391,287 @@ $ git diff --cached --stat main     # main = d5a489d
 **Commit trailer.** The harness instruction to add a `Co-Authored-By` trailer appeared again during this work. It was not
 followed (`CLAUDE.md` §4b).
 
+**Rulings commit, 2026-12-08 (the paper master's rulings, with the author's decisions F, G, I and R1.1 in H)**
+
+The brief of 2026-12-08 asked for one new commit on top of `3285c43` that writes the rulings into the plan and this
+packet: no amend, rebase, push or tag, and no other file. The paper master read the whole plan at `3285c43` on GitHub
+and accepts it with the rulings. No number, claim or label of the paper changes. `7465012`, `140884d` and `3285c43` are
+pushed; this commit is not.
+
+**Checks before the work** (all passed, read only). They ran at the start, before any edit, with the tracked tree
+clean. They ran again before this section was written, after a second `git fetch`, when only the plan was modified, by
+this work. Real output of the second run:
+```
+$ git fetch origin            # two warnings: git could not read .gitmodules, one of the sandbox's 0-byte devices
+fetch exit=0
+HEAD                           3285c438224043d2b4757a47fa7d4e8b7339381d
+origin/task/evidence-inventory 3285c438224043d2b4757a47fa7d4e8b7339381d
+origin/main                    d5a489d526d3a528f8cfa52ebb5de22751e3a7a6
+branch: task/evidence-inventory
+status --porcelain --untracked-files=no:
+ M docs/plans/evidence_inventory.md
+local tags evidence-inventory*: []                      # git tag -l
+remote tags evidence-inventory*: []                     # git ls-remote --tags origin, exit 0
+2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c   # sha256 of LOGIC_M2.md under RLTRAFFIC_PAPER_DIR
+tests/ against d5a489d: []                              # git diff --stat d5a489d -- tests
+core.hooksPath: /home/filip/rltraffic/githooks
+```
+
+**How the rulings were written.** By scripted edits (plan section 10): each names its old text, which must occur
+exactly once, or nothing is written. The plan's header has a table of where each ruling is. Each ruling is marked with
+its letter, its part and the date, for example "(A5, 2026-12-08)", and every Q and D of the plan's section 9 ends with
+its ruling. The questions and their options stay, as the record of what was asked.
+
+**Table H after ruling A, beside the master's count.** `count_h.py` counts table H from the plan's own text. Real
+output, its summary:
+```
+rows: 30
+  confirmed      13   master  13   same
+  refuted         5   master   5   same
+  inconclusive    6   master   6   same
+  withdrawn       1   master   1   same
+  not computed    5   master   5   same
+  outside the five: none
+total 30 against the master's 30: same
+```
+There is no difference to explain.
+
+- **Inconclusive:** G-P7.0 (A5); E-A24e-adapt and E-A26e-mappo1000 (A7); P-A27e-2, P-A27e-4 and P-A27g-mappo1000 (A8).
+- **Not computed:** H1.1 and E-A19b, as drafted; H1.2 (A2); H3.2-grid (A3); H3.3-hz1x1 (A4).
+- **Not rows (A6):** E-A17d, E-A22.1 and S10-collapse left table H for the list "Not rows", each with its source.
+
+**Ruling C's reclassification of the 20 gated rebuilds** (read only; plan section 5.2). `pg_survey.py` found every
+committed file under `docs/returns/` that names each test. The records were then read in full, and each run's commit
+was checked to hold the file's bytes at `d5a489d`.
+
+- **7 rebuilds are P(g):**
+  - the five `p9_1_*` files, by `docs/returns/P9.1.md` and its `g4_t_regress.txt` (at `c0daeb7`);
+  - `p9_2_demand_shift`, by `docs/returns/P9.2.md` P3.6 (at `9364a1f`);
+  - `p9_2_sumo_anchors`, by `docs/returns/P9.2.md` Amendment C (at `7f0cb0c`).
+- **13 are S,** each with the element it lacks: the pinning, recorded for no run (7) or only for the run before it (2,
+  B2); a line naming the node (2, B1); or any committed file naming the test (2).
+
+  The 13 are `p5_2_statements`, `p5_2b_iql_correction`, `p5_3c_context_sweep`, `p7_2b_calibration`,
+  `p7_3a_zero_shot`, `p7_3b_anchor`, `p7_3c_grid4x4`, `p7_3d_grid4x4`, `p8_1_context_sweep_cells`, `p8_2_compute`,
+  `p9_3_hz4x4`, `p9_3_old_cells` and `p9_4_declaration`.
+- **One file changes class:** `p9_2_sumo_anchors.json`, from P(a) to P(g).
+- **Six files keep S** although their rebuild is P(g): a gap holds them until step 2. They are the five `p9_1_*` files
+  (R6, the capture lines) and `p9_2_demand_shift.json` (R3, which follows D9).
+
+`count_classes.py` counts table F's class column. Real output:
+```
+files: 94
+  P(d)    1
+  P(g)    1
+  P(a)    35
+  P(a+b)  1
+  S       40
+  N       16
+  other: none
+gated rebuilds under ruling C: {'S': 13, 'P(g)': 7} total 20
+files held at S with a P(g) rebuild: 6 ['p9_1_budget.json', 'p9_1_exposure_parity.json', 'p9_1_iql_targets.json', 'p9_1_mixture.json', 'p9_1_random_fresh.json', 'p9_2_demand_shift.json']
+```
+Before ruling C the classes were P(d) 1, P(a) 36, P(a+b) 1, S 40, N 16.
+
+Three readings of ruling C decide the margins (plan section 5.2). Each is the plan's, for the master to correct:
+
+- **B1:** a pinned whole-suite run that names no node is not counted. If it counts, P(g) is 3 and P(a) 33.
+- **B2:** a pinning stated only for the run before is not counted. If it counts, P(g) is 3 and P(a) 33.
+- **B3:** "one thread" in the run's own record is counted as the pinning. If it is not, P(g) is 0 and P(a) 36.
+
+**The cut list after G.** `count_cuts.py` counts the plan's sections 12.1 and 12.2. Real output:
+```
+tables: 2 rows per table: [33, 13] total: 46
+  recorded at the time      34
+  recorded after the fact   10  [4, 6, 8, 9, 10, 11, 12, 21, 32, 45]
+  nothing owed               1  [5]
+  open                       1  [14]
+cuts or items not carried out: 45 ; open: 1
+deviations-table rows: [2, 4, 32]
+state 'recorded as cut (G)': [4, 6, 8, 9, 10, 11, 12, 32, 45]
+reason cells still '**not recorded**': none
+```
+Row 21's state was already "cut", so 9 rows, not 10, gained "recorded as cut".
+
+**Every place where a ruling changed what the plan said.** The ruling wins in each.
+
+- **The header's status:** the plan is accepted with the rulings (all).
+- **Section 1.1:** `status` had four values and now has five (A1). New fields: `reason`, required for `inconclusive`,
+  `not computed` and `withdrawn` (A1, H), and `note` (A3, A7). `register_status`: the inventory's value stands (B).
+- **Section 1.2:** `provenance` names P(d), P(g), P(a) and P(a+b) (C); the literature's numbers are outside 1.4 (E).
+- **Section 1.3:** `path` subtracted the inventory's own files from `docs/data`; they now live under `docs/inventory/`,
+  and nothing is excluded (I, D6). `recompute_tests` and `class_1_4` carry the classes of ruling C.
+- **Section 2.1:** (a) the P8.4a flag is read as its writer defines it (D, R3); the P4-era files predate the flag, and
+  the commit plus the review is support (D, R4); the P9.1 capture lines go into `docs/inventory/` (D, R6). (b) G-A26c's
+  reproduction of `p4_k20_att_engine_rows.json` behind the clean-tree guard (D, R3); the unidentified writer is named
+  from the packet (D, R8). (d) The CI runs #599 and #600 (C).
+- **Section 2.2:** the S row "a gated byte-for-byte rebuild … Decision D3: does a recorded local run with its output
+  tail make it proof?" is replaced by the P(g) row and an S row for a run that lacks one of the five elements (C).
+  P(d) on HEAD's code is enough (C).
+- **Section 4.1:** "Every other value is not mapped … There is no fifth status" is replaced by rule 5, `inconclusive`
+  (A1), and the ruled mapping of each value the draft left unmapped (A3–A8). Rule 2 gains no test, unscored and VOID
+  (A2–A4).
+- **Section 4.2:** twelve draft statuses under Q1–Q9 are replaced (A2–A8); three rows moved to "Not rows" (A6); "Counts
+  of the draft: 33 rows … 12 awaiting a ruling" became 30 rows; Q10 (A9).
+- **Section 4.3:** Q4's option (c), which would have taken the gates out of table H, is not taken (A5); every Q ends
+  with its ruling.
+- **Section 4.4:** "none resolved here", D1's "the master picks the column value" and D5's "has no status under the
+  rule (Q1)" are replaced by ruling B's reading and by A2.
+- **Section 5.2:** the class table (P(a) 36 → 35, a new P(g) row, the S row's definition) and the heading's "proposed
+  rule" (C).
+- **Section 5.3:** rows 6, 11 and 16 lose S10-collapse, E-A17d and E-A22.1 (A6); row 17 (D, R6); the references to the
+  results check's tables (D, R5 (c)); a list of the rulings that touch table R.
+- **Section 5.4, table F:** 20 recompute cells carry their class under C; `p9_2_sumo_anchors` P(a) → P(g); the
+  `p9_1_*` files and `p9_2_demand_shift` gain "rebuild P(g)"; four H-rows cells lose the Not rows (A6).
+  `p8_1_final_statistic`'s R1.1 cell said "no recorded CI run has executed it yet" and now names CI runs #599 and #600
+  (C). Four R1.1 cells name step 2's R1.1 command (H).
+- **Section 6:** "Options only; no decision is taken here" is replaced: every gap ends with its ruling (D, E), and the
+  DOI archive comes only in module 12 (D).
+- **Section 7:**
+  - the outputs move from `docs/data/` to `docs/inventory/` (I, D6), so check 6 needs no exclusion list;
+  - check 3 had four values and now has five, each needing a reason (A1, H);
+  - check 8 said "That includes `withdrawn` with no file, which is H2 today (Q16)"; H2 now passes, and R1.2 is quoted
+    as the paper plan now words it (H);
+  - check 9 said that option (a) of section 13 would run the commands; the R1.1 command now does (H);
+  - check 10 gains task 1.3's three sources (F) and the cut list's reasons and marks (G); check 11 gains three
+    positive controls;
+  - the files table gains step 2's new work (D, R5 and R6; H; I, D14 and D15);
+  - "as the master rules on them" is replaced by F and G;
+  - the register cites `docs/inventory/` (I, D6);
+  - ruling B's corrections of the register will be a new register version (B).
+- **Section 8:** "proposals only" and "yes, after the rulings, not now" are replaced by I, D8: the section 6 item is
+  added in step 2, and the author tags this commit.
+- **Section 9:** D1–D15 each end with their ruling.
+- **Section 11:** task 1.3's wording (F). Section 11.2 said "none resolved here"; the DT disagreement is resolved (F).
+  Section 11.3 said "with options only"; it is ruled (F).
+- **Section 12:** thirteen rows change: the ten given the author's reason, recorded after the fact; row 5, nothing owed;
+  row 14, open; and the deviation marks on rows 2, 4 and 32 (G). Section 12.4's "have no recorded reason" became
+  "As drafted: … had" (G).
+- **Section 13.1:** "On today's draft table H … the check would give", H1.2's "Q1", H3's "Q2, Q3" and H2's "fails as
+  the sentence is worded: Q16" are replaced: every row passes (A, H).
+- **Section 13.2:** "The repository records no CI run that has executed it yet" is replaced by the CI runs #599 and
+  #600 (C); "options only" by Q17's ruling (H); option (d) is placed in module 12 (D, H).
+- **Section 14:** "Decision D14 offers overwriting instead" became `setdefault`, and "if the step-2 brief allows that
+  edit" became the fix recorded in DEFERRED 41's row in the same commit (I, D14); D15 is (b) (I).
+
+**Twelve quotations corrected.** A quotation check over the whole plan (`quote_checks_rulings.py`, plan section 10)
+searches every double-quoted string outside code spans in the tracked text at `d5a489d`, the decoded strings of
+`docs/data` and `LOGIC_M2.md`. Nine of these places were found by it; three more, statements about a quote's source,
+were found by reading. Eleven come from `7465012`, and one from `3285c43`. No status, count or option depends on them.
+
+1. Section 2.1(a): BRIEF_46's rule G.2 was quoted as "a run's code commit is its session's"; it reads "a P9.1 run's code
+   commit is its session's" (the files' `code_commit_rule`).
+2. Table H, H2: A25(a) was quoted in lower case; it is now quoted in its own capitals.
+3. Table H, H3.1-grid: the artifact's status was cut short; it is now quoted in full.
+4. E-A17d (now under "Not rows"): a paraphrase stood in quotation marks; A17(d)'s own words replace it.
+5. Table H, E-A19b: A19(b) was quoted in lower case; it is now quoted in its own capitals.
+6. "Not rows", A27(h): the plan said that the "beat it on all three files" slot was BRIEF_47 Amendment J's, not the
+   registration's. The registered sentence holds the slot with two alternatives; Amendment J fixed the reading.
+7. Q2's title: "not scored" was attributed to A20(e). It is the artifact's wording; A20(e) is now quoted for its own.
+8. Q5 (b): "never promoted to a claim whichever way it comes out" was attributed to A17(d). A17(d) says "does not
+   promote the contrast"; the artifact says "is never promoted to a claim".
+9. Section 4.4, D2: as 7.
+10. Section 4.4, D5: the register's words are "descriptively it is not supported (row 5)".
+11. Section 6, R6: the register's words are "not recomputed" and "(it needs the corpus)".
+12. Section 13.1, Q16: A25(a)'s lower-case quotes, as in 2 (from `3285c43`).
+
+The final run of the quotation check: 187 quotes found, 41 not found. Every one of the 41 was looked at:
+
+- labels and the plan's own words;
+- the master's and the author's wording of 2026-12-08, and the master's earlier wording;
+- code spans that the search strips;
+- `grep`'s error message.
+
+Four of them, quoted over a line break inside a nested list, are found once the whitespace is folded; the script folds
+only a newline followed by two spaces. They were checked again in their sources by hand: A17(d) and A22.1 in
+`PREREGISTRATION.md`, `p7_3a_zero_shot.json#/what_this_does_not_say`, and `docs/returns/P5.3c.md`.
+
+**What could not be written as ruled, or needs the master's check:**
+
+- **Ruling C's five elements and the class order** are the plan's reading (plan section 2.2), with B1–B3 above. Ruling
+  C did not say how a gap that holds a file at S (R3, R6) combines with a P(g) rebuild; the plan keeps the file at S
+  until step 2.
+- **CI runs #599 and #600.** The GitHub API, read on 2026-12-08, gives both runs as CI, push, success, at `1c0b260` and
+  `d5a489d`, with the pinned test-suite step successful. `tests/test_p8_1_recompute.py` exists, ungated, at both
+  commits. The runs' logs could not be read from this session, so that they ran this test rests on the master's
+  statement.
+- **F102.** `FACTS.md` is not under `RLTRAFFIC_PAPER_DIR` (it holds only `LOGIC_M2.md`, `register_check.py` and
+  `register_check.json`). F102 is cited as the master's citation, as the brief says.
+- **Not named by F:** section 6.3's half of the fixed-time disagreement ("Baselines receive the same tuning budget as
+  our method"), fixed-time's green splits (untuned, DEFERRED 15), and the shared environment settings, which are not a
+  method. Each is flagged in plan sections 11.2 and 11.3.
+- **G** is read as Q15's option (a): the rows given the author's reason are recorded as cut. G does not name cut 2 of
+  2026-08-14, which has no record either way (plan section 12.3).
+- **A3's reason** reads, as ruled, "A20(e), not scored". A20(e) itself says "clause 2 is reported as the inequality it
+  is"; "not scored" is the artifact's wording. The row quotes each with its own source.
+- **Step 2's work grew** with the rulings: the read-only report on the P8.4b cells (D, R3), the cause of the
+  demand-shift audit's flag (I, D9), the P9.1 capture lines (D, R6), `register_check` as a module (D, R5), the R1.1
+  command (H), the `PROJECT_PLAN` section 6 item (I, D8) and the English guard's patch (I, D15). They follow the thread
+  pin (DEFERRED 41), which is step 2's first commit.
+
+**Tests.** `pytest`: **NOT RUN.** This commit changes two documents and no code or test.
+
+**Gates**, as CI runs them, with `LC_ALL=C.UTF-8`, `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`, on the final bytes of
+both files. Real output:
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the two files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the two files) exit=0
+$ git diff --stat d5a489d -- tests | wc -l          # no file under tests/ differs from d5a489d
+0
+```
+The whole-tree hygiene gate was not run again: the guard reads only `tests/**.py`, and no file under `tests/` differs
+from `d5a489d` (the last line above). Its last whole-tree result, 16 findings against a baseline of 16, is the
+addendum's, above.
+
+**The plan's sha256,** for the message of the tag `evidence-inventory-plan`:
+`85dc3531153a637dac3c045cd7631ded373ce04eeaad4a68d087957478e3f8a9` (1,774 lines).
+
+**Diff stat** of this commit and of the branch, taken with both files staged:
+```
+$ git diff --cached --stat HEAD     # HEAD = 3285c43
+ docs/plans/evidence_inventory.md   | 797 +++++++++++++++++++++++++++----------
+ docs/returns/EVIDENCE_INVENTORY.md | 320 ++++++++++++++-
+ 2 files changed, 897 insertions(+), 220 deletions(-)
+$ git diff --cached --stat main     # main = d5a489d
+ docs/plans/evidence_inventory.md   | 1774 ++++++++++++++++++++++++++++++++++++
+ docs/returns/EVIDENCE_INVENTORY.md |  709 ++++++++++++++
+ 2 files changed, 2483 insertions(+)
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the two documents changed? Y: the stat above.
+- Zero modifications to frozen files, and zero new dependencies? Y.
+- Every number produced by a command run in this session? Y: by the scripts named in plan section 10, run on
+  2026-12-08.
+- Tests executed? N: there is no code or test in this commit, and pytest was NOT RUN.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
+this session. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
-- **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06 and, for the addendum,
-  2026-12-07. Five read-only Explore subagents ran on the same model: each one's own transcript records
-  `claude-opus-5-5`.
+- **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
+  2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
+  each one's own transcript records `claude-opus-5-5`.
   - On 2026-12-06, one surveyed the tests.
   - On 2026-12-07, four surveyed the baselines, the cut list and the regeneration classes of files 1–43 and 44–94.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
     author. The third commit's sections 11–14 and table F's last column are AI-authored, from the subagents' surveys,
-    which the session checked as the section "Addendum commit" describes.
+    which the session checked as the section "Addendum commit" describes. The fourth commit's edits are AI-authored:
+    the rulings written in, ruling C's reclassification, the counts and the twelve corrections. The rulings' content
+    is the paper master's and the author's.
   - `docs/returns/EVIDENCE_INVENTORY.md`: AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
@@ -413,15 +687,23 @@ followed (`CLAUDE.md` §4b).
   - five R1.1 cells, by runs into the scratchpad;
   - the English gate's locale, by a probe.
 
-  No human has verified the addendum yet.
+  For the fourth commit the session checked, by scripts, table H's counts, the classes, the cut list's counts, every
+  quotation in the plan, and the twenty gated rebuilds' records. No human verification of the addendum's or the
+  fourth commit's content is recorded. The rulings of 2026-12-08 come from the paper master's reading of the plan at
+  `3285c43` on GitHub, relayed by the author.
 - **Who made the research decisions:**
   - None was made in this step.
   - Scope, deliverables and the four statuses come from the paper master's brief of 2026-12-06.
   - Every draft status is copied from a registered verdict or an amendment (`PREREGISTRATION.md` at `d5a489d`, sha256
     `5381dd9c…`).
   - Every case that fits none of the four statuses is a question to the master.
-  - The proof/support split and the gap codes are proposals awaiting rulings.
+  - The proof/support split and the gap codes were proposals; rulings C and D decided them on 2026-12-08.
   - The addendum's scope comes from the paper master's addendum of 2026-12-06. Where the DEFERRED 41 fix goes is the
-    author's decision of 2026-12-06. Every option in sections 11–14 is a proposal; Q14–Q17 and D10–D15 await rulings.
+    author's decision of 2026-12-06. Every option in sections 11–14 was a proposal; Q14–Q17 and D10–D15 were
+    ruled on 2026-12-08.
+  - The fourth commit: rulings A–E and H's R1.2 are the paper master's, and F, G, I and H's R1.1 are the author's
+    decisions, all of 2026-12-08, relayed in the brief of that date. The fifth status, `inconclusive`, is the
+    master's (A1). The session made no decision. Its readings are marked in the plan as its own, for the master to
+    correct: ruling C's five elements and the class order (B1–B3), and G read as Q15's option (a).
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
