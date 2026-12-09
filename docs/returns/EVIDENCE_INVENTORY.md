@@ -1078,6 +1078,7 @@ committed code. That contradicted the correction's last paragraph, B.1 itself an
 `output/p5_2b/rederivation` (findings F1–F3 below). On 2026-12-09 the master accepted F1–F3 and replaced the sample with
 a re-roll of the rest of the campaign. Phase 1 builds the re-roll's module and its declaration in five commits, then
 stops. The author runs the re-roll and the demand-shift audit's re-run. Phase 2 and parts C–H follow after the run.
+On 2026-12-09 phase 1's five commits were made, and the step stopped for the author's run.
 
 **CI for `b592d9d`.** Run #606 (`48149871676`): success on both legs and on libc-matrix. Each leg: 4,356 passed,
 501 skipped, 0 failed; English 4 and hygiene 16, no regression against the baselines. Run #600 at `d5a489d` had 4,353
@@ -1334,6 +1335,354 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any later one.
 
+### Phase 1, commits 2 to 4: the re-roll's module and its declaration
+
+| commit | subject (shortened) | files |
+|---|---|---|
+| `3a2e938` | 2 of 5 (test): 46 tests against a signature-only skeleton, 46 fail on `NotImplementedError` | `offline/p8_4b_remeasure.py` (skeleton), `tests/test_p8_4b_remeasure.py` |
+| `5db95e1` | 3 of 5 (feat): the module; the 46 tests pass, unchanged | `offline/p8_4b_remeasure.py` |
+| `8cf7af6` | 4 of 5 (docs): the declaration, built at `5db95e1` from `output/`, read only | `docs/inventory/p8_4b_remeasure_declaration.json`, `docs/inventory/p8_4b_remeasure_list.txt`, `docs/inventory/p8_4b_remeasure_declaration.md` |
+
+**Tests first.** `tests/test_p8_4b_remeasure.py` was committed red in `3a2e938`, against a skeleton whose 55
+functions all raise:
+- 46 failed and 0 passed;
+- `grep -c "^E       NotImplementedError"` returned 46, and no other `E` line appeared;
+- the failures were first reached at 12 functions.
+
+The same file, unchanged, passes 46 of 46 at `5db95e1`. The module was drafted in the scratchpad before the tests
+were written, and the tests were run against that draft before `3a2e938`. That changed the draft four times and the
+tests three times. `3a2e938`'s message lists each change. Two are findings:
+- a dry run of the draft's declaration on the real campaign showed that the thesis quantity lists both arms with
+  their coefficients;
+- a second start in the same second could overwrite a run record.
+
+**Mutation check** (`step2/mut/run_mutations.py` in the scratchpad): 36 mutations of the module, each run against the
+test file, and 36 killed. The first round of 25 left one survivor, "a listed name that is no campaign cell accepted",
+and its test was added before `3a2e938`. The mutations cover:
+- the list rule;
+- the comparison: which fields it ignores, the old cell's sha256, missing and failed records;
+- `reproduces_committed` computed, and `committed_att_ours` taken from the index;
+- no systemic stop;
+- every refusal of the run;
+- the engine seed passed to `probe_episode`;
+- the thesis check's values and its arms;
+- the audit's allowed paths;
+- resume, the stop file, the hours bound and the exit codes;
+- the CLI's list and manifest checks.
+
+**The declaration** (`8cf7af6`), written in 3.4 s by
+`python -m offline.p8_4b_remeasure declare --code-commit 5db95e1e9ccbd37ad21048a60da3f85a0b14410e` at `5db95e1`,
+reading `output/` only:
+- **the rule:** every `cell_*.json` of `output/p8_4b_rederivation/`, except a cell that P9.1's manifest declares,
+  whose file in `output/p9_1_runs/old_cells/hz1x1` is equal to the campaign cell on every field except `seconds`
+  and `seconds_rollout`, under `==`;
+- **the list:** `docs/inventory/p8_4b_remeasure_list.txt`, one line per cell, `<cell file name> <sha256 of the old
+  cell>`, sorted with `sorted()`. Its digest, the sha256 of the file's bytes, is
+  `786116bcf9fabbb3e628e5b1f60cdc7d6c28e970e4a4e0d50649e6b9bbcbedc6`, and its bytes are those of the dry run's list
+  before `5db95e1`;
+- **counts:** 20,300 cells: hz1x1 4,600 in 10 groups, grid4x4 15,700 in 33 groups. Every group holds 500 cells,
+  except hz1x1 `maxpressure` and grid4x4 `dt_nomix@mappo1000` and `dt_spatial@mappo1000`, with 100 each;
+- **check (a):** 38,500 campaign cells; P9.1's manifest declares 18,200; all 18,200 are left out, each with an equal
+  re-roll; 20,300 are listed; 0 exceptions;
+- **check (b):** the quantity `p1.grid4x4.mappo1000.dt_nomix.creation` of `p8_1_final_statistic.json`, register
+  row 31: −1.59 % [−2.62, −0.96]. It is the gap `p5_1:dt_nomix@grid4x4_mappo1000` minus
+  `p5_1:behaviour@grid4x4_mappo1000` on `att_engine` at the creation clock, both arms read from `p9_1` records
+  through `final_statistic.RecordStore`, the reader the final statistic uses. Each of its 1,000 records, 500 per
+  arm, maps by (scenario, arm, seed, draw) to a distinct campaign cell, equal on `att_ours` and `att_engine` under
+  `==`. All 1,000 cells are on the list, and no record is without a cell;
+- **the committed index**, the session's addition: the index the run reads (`att_rederivation.committed_att_index`
+  at the code root) against each listed old cell's `committed_att_ours`, under `==`: 20,300 of 20,300 equal;
+- **the comparison:** every field under `==`, recursively, except `seconds` and `seconds_rollout`. No field is
+  declared as one that may differ: with the handover's roots every path string comes out as the campaign's, as P9.1's
+  18,200 re-rolls show;
+- **D9:** the commands below, and the two allowed differences, `/git_dirty` and `/files/*/config`.
+
+**Expected time**, from the declaration:
+- one process: 13.29 h at P8.4a's rates (`att_rederivation.MEASURED_SECONDS_PER_EPISODE`, one process: 1.29 s per
+  hz1x1 episode and 2.67 s per grid4x4 episode), and 19.48 h by the old cells' own recorded `seconds`;
+- five processes: the longest shard takes 2.66 h at the rates, and 3.91 h by the recorded seconds; the five shards
+  take 3.84 to 3.91 h by the recorded seconds.
+
+The campaign's own wall time, quoted from `docs/returns/P8.4b.md` (section 4c,
+disclosure 3, and section 5): "Clean 5-way is 1.973 cells/s; the campaign took ≈3.2 h". That quote does not agree
+with the campaign's own records:
+- at the quoted rate, 38,500 cells take 5.42 h;
+- each of the campaign's five shards' recorded `seconds` sums to between 5.73 and 5.80 h. One process rolls its cells
+  one after another, so its wall time is at least that sum.
+
+The run's plan line therefore uses the recorded seconds, and the quote is given beside it only for comparison, as the
+brief asks.
+
+**Policy loads.** Every learned arm's factory loads its checkpoint inside `factory(env)`, which `probe_episode` calls
+once per episode:
+- the loaders are `att_rederivation.build_cell_factory`, `method_tier_grid._dt_factory`,
+  `offline_baselines._baseline_factory` and `dt_gate._mappo_factory`;
+- so every load is inside an old cell's recorded `seconds`;
+- a factory build outside them happens once per (scenario, arm, seed) per process, 203 per process here. The builds
+  are counted, and the time of one was not recorded anywhere.
+
+**Dry runs on real data before `5db95e1`** (read only; output only in the scratchpad):
+- the declaration gave the same counts as above;
+- `compare`'s code path, run on the 18,200 left-out cells against P9.1's re-rolls, printed `18200 compared, 0
+  differing`. Those cells were written between 2026-08-31T10:45:20Z and 18:32:58Z;
+- in a process started like the run, every repository package resolved inside the code root.
+
+**Beyond the brief, each for a stated reason** (none changes a rule of the brief):
+1. `--hours`, required, and a stop file (CLAUDE.md section 5). A session plans itself, prints the plan, and ends
+   between cells at its bound or on the stop file, with exit 3. As in P9.1 and P9.3, no session starts while the stop
+   file exists.
+2. The work directory must be an immediate child of `output/`, because `admission_probe.default_protected_roots`
+   protects every other child of `output/`. The captures and the stop file therefore go to a sibling,
+   `output/p8_4b_remeasure_captures`.
+3. The run also refuses a campaign manifest whose sha256 is not the declared one, and a listed name that is not a
+   campaign cell.
+4. The module check also resolves the repository packages that are not imported yet (`importlib.util.find_spec`). The
+   venv's editable install maps `agent`, `algorithms`, `envs`, `experiments`, `metrics`, `rewards`, `states` and
+   `utils` to the main tree, so a package imported late could come from there.
+5. A failed cell is written as `failed_*.json` and retried on the next start. A run record is never overwritten.
+6. `status` and `compare` refuse a list that is not the declared one, and `compare` refuses a work directory that
+   declares another run.
+7. `declare` refuses another HEAD or a tracked change, and records the full `git status --porcelain` in the
+   declaration: in this session, the eleven sandbox placeholders.
+8. The declaration checks the committed index that the run will read against every listed old cell's
+   `committed_att_ours`.
+
+### Commands for the author: the re-roll at `8cf7af6` and the D9 audit at `bdf07ac5`
+
+Run nothing before the experiments master has checked the commits on GitHub. Commit `8cf7af6` is commit 4 of 5, the
+declaration, and the run's worktree is created at it. Every command runs from the author's own terminal, outside the
+sandbox. **No command deletes or moves anything.** The one exception is optional and the author's own: the stop file,
+if the author creates it, is removed by hand before the next session, as in P9.1 and P9.3. The commands write only
+into:
+- the two new worktrees;
+- `/home/filip/rltraffic/output/p8_4b_remeasure/`, the run's records (the declaration's `work_dir`);
+- `/home/filip/rltraffic/output/p8_4b_remeasure_captures/`, the captures and the stop file (`captures_dir`);
+- `/home/filip/rltraffic/output/p9_2_audit_rerun/`, the new audit file and its captures;
+- `/tmp/p9_2_audit_rerun_scratch/`, the audit's scratch. The audit removes its two materialisations itself and
+  leaves its copies of the four sim configs there.
+
+**0. Nothing exists yet (seconds).**
+```bash
+for p in /home/filip/rltraffic-p84b-remeasure /home/filip/rltraffic-p92-audit-rerun \
+         /home/filip/rltraffic/output/p8_4b_remeasure /home/filip/rltraffic/output/p8_4b_remeasure_captures \
+         /home/filip/rltraffic/output/p9_2_audit_rerun /tmp/p9_2_audit_rerun_scratch; do
+  if test -e "$p"; then echo "EXISTS: $p -- stop here"; else echo "absent: $p"; fi
+done
+```
+Expected: six lines that begin `absent:`.
+
+**1. The two worktrees and the two capture directories (seconds).**
+```bash
+git -C /home/filip/rltraffic worktree add --detach /home/filip/rltraffic-p84b-remeasure 8cf7af66b7acd97a60b43dbfe497d4462edccd46
+git -C /home/filip/rltraffic worktree add --detach /home/filip/rltraffic-p92-audit-rerun bdf07ac5527670c74e127e89ce063a8e0138e934
+mkdir /home/filip/rltraffic/output/p8_4b_remeasure_captures /home/filip/rltraffic/output/p9_2_audit_rerun
+```
+
+**2. The handover's exports, in every terminal or tmux window that runs a command below (seconds).**
+```bash
+cd /home/filip/rltraffic-p84b-remeasure
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export RLTRAFFIC_CORPUS_V11=/home/filip/rltraffic/datasets_v11
+export RLTRAFFIC_CORPUS=/home/filip/rltraffic/datasets
+```
+
+**3. The run tree's state, printed and captured (seconds).**
+```bash
+git status --porcelain | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/git_status_porcelain.txt
+git rev-parse HEAD | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/git_rev_parse_head.txt
+```
+Expected: the first prints nothing; the second prints `8cf7af66b7acd97a60b43dbfe497d4462edccd46`.
+
+**4a. The run, five ways: about 3.9 h without a break, each session at most 4 h.** One command per shard, each in
+its own tmux window after step 2. Each shard has 4,060 cells. At P8.4a's rates a shard takes 2.66 h; by the old
+cells' own recorded seconds, measured while the campaign ran five processes, it takes 3.84 to 3.91 h.
+```bash
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 0 --of 5 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard0of5.txt
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 1 --of 5 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard1of5.txt
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 2 --of 5 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard2of5.txt
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 3 --of 5 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard3of5.txt
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 4 --of 5 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard4of5.txt
+```
+
+**4b. Or the run in one process: about 13 to 20 h of work, in sessions of at most 4 h.** The same work in one
+process: 13.3 h at P8.4a's rates, 19.5 h by the old cells' recorded seconds. Each session ends by itself after 4 h;
+the same command resumes it.
+```bash
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 0 --of 1 --hours 4 --torch-threads 1; echo "exit=$?"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard0of1.txt
+```
+Use 4a or 4b, never both at once. Before anything is written, every start prints its refusals or a `PLAN:` line: the
+cells, those already written, the hours expected and the bound. Its exit code says how it ended:
+
+| exit | meaning |
+|---|---|
+| 0 | the shard is done, and every cell this session rolled reproduced its committed `att_ours` |
+| 1 | the shard is done, and a cell this session rolled failed or did not reproduce: it is recorded, and `compare` lists it |
+| 2 | refused, nothing written: read the `REFUSED:` lines |
+| 3 | ended at the hours bound or on the stop file: the same command resumes it |
+
+The exit code covers only the cells its session rolled. `status` counts every cell, and `compare` checks every cell.
+
+To end every running shard after the cell in flight:
+`touch /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP`. No session starts while that file exists. Remove
+it by hand before the next session.
+
+**5. Status, at any time (seconds).**
+```bash
+/home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure status | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/status.txt
+```
+The run is complete when it prints `"complete": true` and `"written": 20300`.
+
+**6. Compare, after the run is complete (a few minutes: it reads the 20,300 old cells and their 20,300 new
+records).**
+```bash
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare --out /home/filip/rltraffic/output/p8_4b_remeasure_captures/compare.json; echo "exit=$?"; } 2>&1 | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/compare_output.txt
+```
+Expected first line: `20300 compared, 0 differing`, then exit 0. Any difference is printed, one line each.
+
+**7. D9: the audit re-run at `bdf07ac5`, in the same session (about 30 s; the original took 31 s,
+`docs/returns/P9.2-preflight.md` section 2).** The audit is independent of the run, and may run before or after it.
+```bash
+cd /home/filip/rltraffic-p92-audit-rerun
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export RLTRAFFIC_CORPUS_V11=/home/filip/rltraffic/datasets_v11
+export RLTRAFFIC_CORPUS=/home/filip/rltraffic/datasets
+git status --porcelain | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_status_porcelain.txt
+git rev-parse HEAD | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_rev_parse_head.txt
+{ /home/filip/rltraffic/.venv/bin/python -m offline.demand_shift audit --out /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --scratch /tmp/p9_2_audit_rerun_scratch; echo "exit=$?"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/audit_output.txt
+```
+Expected: `git status` prints nothing, `HEAD` is `bdf07ac5527670c74e127e89ce063a8e0138e934`, and the audit exits 0.
+
+**8. compare-audit, from the run's worktree (seconds).**
+```bash
+cd /home/filip/rltraffic-p84b-remeasure
+{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare-audit --new /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --out /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit.json; echo "exit=$?"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit_output.txt
+```
+Expected, when step 7's `git status` printed nothing, five lines that end `allowed`:
+- `/files/bc-tyc/config`, `/files/kn-hz/config`, `/files/qc-yn/config` and `/files/sb-sx/config`, whose old value
+  names `/home/filip/rltraffic-p92` and whose new value names `/home/filip/rltraffic-p92-audit-rerun`;
+- `/git_dirty old=True new=False`.
+
+Then `5 differences, 0 not allowed: only the allowed fields differ`, and exit 0. Any line that ends `NOT ALLOWED`
+returns D9 to the paper master, and `p9_2_demand_shift.json` stays at S.
+
+### The run's preflight at `8cf7af6`, called read-only
+
+Before this commit the session called the run's own `preflight_refusals` at `8cf7af6`, as a function, with the
+arguments `_cmd_run` passes (`step2/preflight_probe.py` in the scratchpad). The call reads only; it starts no run and
+writes nothing.
+- With `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`: one refusal, `git status --porcelain` not empty. Its entries are
+  the eleven sandbox placeholders, which a fresh worktree outside the sandbox does not have.
+- With both variables unset: the same refusal, and the threads refusal.
+- No other refusal fired: the tree against `5db95e1` outside `docs/`, the engine seed, the campaign manifest's
+  sha256, the list's digest, the work directory (absent), the stop file (absent), and the module origins (every
+  repository package inside `/home/filip/rltraffic-inv`).
+
+Neither `output/p8_4b_remeasure` nor `output/p8_4b_remeasure_captures` exists, and no file under `output/` is newer
+than 2026-12-08 22:00 local time (`find /home/filip/rltraffic/output -newermt ...` printed none, at
+2026-12-09T10:35:51Z).
+
+### This commit (phase 1, commit 5 of 5: the declaration's test and the commands)
+
+```
+$ git diff --cached --stat HEAD     # HEAD = 8cf7af6
+ docs/returns/EVIDENCE_INVENTORY.md        | 371 +++++++++++++++++++++++++++++-
+ tests/test_p8_4b_remeasure_declaration.py |  80 +++++++
+ 2 files changed, 449 insertions(+), 2 deletions(-)
+```
+
+- `tests/test_p8_4b_remeasure_declaration.py`: 4 tests, ungated. They read only `docs/inventory/` and
+  `docs/data/p9_2_demand_shift_audit.json`, as committed. They recompute the list's digest, its line count and its
+  counts by scenario and by group from the list's own bytes, by routes that do not call the module's counting
+  functions. They check the Markdown against the declaration's rendering, and pin the counts of the rulings of
+  2026-12-09 and row 31's 1,000 records. Positive controls: the module's check reports a list one line short and a
+  Markdown one byte longer, and the line pattern refuses a 63-digit sha256.
+- A mutation check of the new test, on copies of the committed files in the scratchpad: the unchanged copy passes 4
+  of 4. One changed digit of a sha256 in the list, one scenario count in the JSON, and another code commit each fail
+  2 of 4.
+- CI installs no CityFlow and no MOSS. With `cityflow`, `moss` and `libsumo` made unimportable before pytest starts
+  (`step2/no_engines.py` in the scratchpad), the two test files pass: 50 passed (46 and 4). CityFlow is imported only
+  on the cell path, never when the module is imported.
+- The tests that read every tracked or every `offline/` module pass with the new files in place: 15 passed. They are
+  `tests/test_offline_naming_guard.py`, `tests/test_packaging.py` (a wheel built from the tracked files),
+  `test_every_offline_module_with_a_main_can_actually_be_run`,
+  `test_no_module_outside_calibration_imports_a_calibration_dependency` and
+  `test_the_driver_derives_its_tree_from_its_own_location_and_refuses_the_implementers`.
+- Phase 1 adds no gated test. CI on the push is therefore expected to observe 501 skipped on each leg, as run #606
+  did, and 50 more passed than #606's 4,356. That is an expectation, not an observation. The whole suite was NOT RUN
+  in phase 1; the brief's two whole-suite runs come at the end of step 2.
+
+Gates, run by `gates_p1.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`. The whole-tree hygiene gate ran once for this commit, with the new test in place; the English
+gate and the frozen guard ran again on the final bytes of both files.
+
+| commit | English, whole tree | the commit's files | hygiene, whole tree | frozen guard |
+|---|---|---|---|---|
+| `3a2e938` | 4, baseline 4 | English and hygiene exit 0 | 16, baseline 16 | exit 0 |
+| `5db95e1` | 4, baseline 4 | English and hygiene exit 0 | not run: no file under `tests/` changed | exit 0 |
+| `8cf7af6` | 4, baseline 4 | English and hygiene exit 0 | not run: no file under `tests/` changed | exit 0 |
+| this commit | 4, baseline 4 | English and hygiene exit 0 | 16, baseline 16 | exit 0 |
+
+```
+# run 1 of 2: the new test in place, the whole-tree hygiene gate included
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh tests/test_p8_4b_remeasure_declaration.py
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh tests/test_p8_4b_remeasure_declaration.py
+check_test_hygiene.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+ci_gate.py guard-gate --name hygiene exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+# run 2 of 2: both files, before this transcript and the stat were pasted in; the whole-tree hygiene gate
+# is skipped because run 1 ran it on the same files under tests/
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh tests/test_p8_4b_remeasure_declaration.py docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh tests/test_p8_4b_remeasure_declaration.py docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run (no file under tests/ differs from the last commit at which it ran)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for phase 1, commits 2 to 5** (Y/N):
+
+- Tests written first and committed red? Y: `3a2e938`, 46 failed, every one on `NotImplementedError`.
+- A test edited to make it pass? N: `tests/test_p8_4b_remeasure.py` is byte-identical at `3a2e938` and at this
+  commit.
+- The run's worktree at `8cf7af6` differs from `5db95e1` only under `docs/`? Y: `git diff --name-only 5db95e1 8cf7af6
+  -- . ':(exclude)docs'` prints nothing.
+- The per-cell functions imported, never copied? Y: each is looked up on its own module at call time, and the call
+  equivalence test compares every argument with `run_campaign`'s.
+- Zero modifications to frozen files, and zero new dependencies? Y: the frozen guard exits 0 at every commit. The
+  module imports the standard library, the repository's own modules and, inside the run command only, torch.
+- Nothing written under `output/` or `paper/`? Y: `declare` and the probes read `output/` only, and the `find` above
+  printed none. `paper/` was not read in phase 1.
+- An episode rolled, an audit run or a worktree created? N.
+- Every number produced by a command run in this session? Y.
+- The whole suite run? N: NOT RUN in phase 1. The suite runs at the end of step 2, as the brief orders.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -1346,8 +1695,8 @@ in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any lat
     in the main session. Neither wrote a file. The worktree's only untracked entries are the eleven placeholder
     dotfiles, no file under `output/` changed in the 26 hours before this commit, and the scratchpad holds only the
     session's own files.
-  - For phase 1 of step 2, on 2026-12-08 (the survey behind findings F1–F3, and the stop) and on 2026-12-09, the
-    same model, with no subagent.
+  - For phase 1 of step 2, on 2026-12-08 (the survey behind findings F1–F3, and the stop) and on 2026-12-09 (its
+    five commits), the same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -1362,6 +1711,10 @@ in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any lat
     track's script, and it is not in the repository.
   - Step 2, phase 1: the packet's section "Step 2, phase 1" and the plan's section 15 are AI-authored. The rulings
     they quote, the correction of fact (points 1–3) and the gap paragraph are the paper master's, copied verbatim.
+  - Step 2, phase 1, commits 2 to 5: `offline/p8_4b_remeasure.py`, `tests/test_p8_4b_remeasure.py` and
+    `tests/test_p8_4b_remeasure_declaration.py` are AI-authored. The three files under `docs/inventory/` are the
+    output of the module's `declare` command, run by the session at `5db95e1` and reading `output/` only. The
+    packet's sections for commits 2 to 5, the author's commands among them, are AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -1403,6 +1756,11 @@ in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any lat
     `output/p5_2b/rederivation` left out are the master's rulings of 2026-12-09. The session made no decision.
     Findings F1–F3 are its own, and it stopped on 2026-12-08 under the brief's rule ("On any surprise: stop and
     report").
+  - Step 2, phase 1, commits 2 to 5: what the module does is the brief of 2026-12-09, item 3 (a)–(g); the list's
+    scope is the master's decision 2 of 2026-12-09; the five commits are (k1). The session's additions beyond the
+    brief (section "Phase 1, commits 2 to 4", "Beyond the brief") are implementation choices, each with its reason.
+    None changes what is re-rolled, what is compared or which field may differ. The session made no research
+    decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -1412,5 +1770,14 @@ in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any lat
   2026-12-09; the master's own check of them is not recorded here. The session checked the correction's points 1–3
   against the repository, and re-checked every fact of F1–F3 and of the directory survey with read-only commands on
   2026-12-09 before this commit.
+- **Human verification performed in step 2, phase 1, commits 2 to 5:** none recorded yet. The author and the
+  experiments master check the commits on GitHub before the run. The session ran, on 2026-12-09:
+  - the 46 tests red against the skeleton (46 failed, every one on `NotImplementedError`) and green against the module
+    (46 passed);
+  - 36 mutations of the module, all killed, and 3 of the committed declaration's copies, each caught by 2 of the
+    declaration test's 4 tests;
+  - the 50 new tests with `cityflow`, `moss` and `libsumo` unimportable, as in CI: 50 passed;
+  - the dry runs on real data and the run's preflight at `8cf7af6`, all read only;
+  - the gates at every commit.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
