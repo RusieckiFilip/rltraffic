@@ -1841,6 +1841,161 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during phase 2. It was not followed (`CLAUDE.md` §4b).
 
+### Part C (2026-12-09): the generator, the declaration and the inventory
+
+**What this commit adds.**
+
+| file | what it is |
+|---|---|
+| `offline/evidence_inventory.py` | the generator, stdlib only: `history` (needs the full history), `build` and `check` |
+| `docs/inventory/evidence_inventory_declaration.json` | the reviewed inputs: table H, the Not rows, the register's transcription, the per-file facts, the baselines and the cut list, as ruled |
+| `docs/inventory/evidence_inventory_history.json` | written by `history`: each file's add and last commits, the 87 recorded commits resolved, the two guards, the configuration files' commits |
+| `docs/inventory/evidence_inventory.json` and `.md` | written by `build`; the Markdown is rendered from the JSON alone |
+| `tests/test_evidence_inventory.py` | 42 ungated tests: checks 1–10 of plan section 7, each with its positive controls (check 11), and the rulings by a second route |
+| `tests/test_evidence_inventory_gated.py` | 4 gated tests, each skip naming its category: `shallow_checkout` 2, `paper_register` 1, `campaign_output` 1 |
+| `docs/plans/evidence_inventory.md` | revision 15.2: what part C built, and where it differs from the sections above |
+
+**Commands.** `python -m offline.evidence_inventory history --out docs/inventory/evidence_inventory_history.json`
+(full clone), then `python -m offline.evidence_inventory build --out-dir docs/inventory`, then
+`python -m offline.evidence_inventory check`, which printed "0 problems".
+
+**The rulings, as the inventory holds them.**
+- **Classes:** P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 (94 files). `p9_2_demand_shift.json` is P(g);
+  `p9_2_demand_shift_audit.json` is S, with reading (c).
+- **Statuses:** 13 confirmed, 5 refuted, 6 inconclusive, 1 withdrawn, 5 not computed (30 H rows), and 8 Not rows.
+- **The cut list:** 46 items. 34 reasons were recorded at the time, 10 after the fact (the author's reason of
+  2026-12-08), 1 owed nothing (row 5) and 1 is open, not a cut (row 14). Rows 2, 4 and 32 are deviations from the
+  registration.
+- **The master's additions of 2026-12-08:**
+  - (1) ruling C's text, in the declaration's `rulings`;
+  - (2) task 1.3's notes (a), (b) and (c);
+  - (3) cut 2 of 2026-08-14 did not fire, with its note that no record exists either way;
+  - (4) A3's two sources at H3.2-grid;
+  - (5) F102 replaced by `docs/plans/p4.md` sections 3.1–3.2 and `docs/returns/P4.4.md` section 4.3;
+  - (6) CI #599's two `junit.xml`, by path and sha256, checked by the gated `campaign_output` test; #600 stays support.
+- **The measurement, described once:** the campaign recorded no commit; `att_ours` was reproduced in every cell under
+  `==`; every one of the 38,500 cells has been re-rolled on committed code and is equal on every field except
+  `seconds` and `seconds_rollout` (18,200 by P9.1 at `c58afb8`, 20,300 by the run of 2026-12-09 at `8cf7af6`).
+
+**The R3 field** ("rests on creation-clock values of the P8.4b cells"). Each route is traced in the inventory
+(`docs/inventory/evidence_inventory.md`, "Routes and notes, by row"). A "yes" route names both re-rolls. A "no" route
+that reads a P9.1 re-roll records that re-roll's equality with the campaign cell under `==`.
+
+| answer | register rows |
+|---|---|
+| yes (17) | 2, 3, 5, 6, 7, 12, 13, 16, 17, 18, 19, 20, 21, 26, 27, 28, 31 |
+| no (14) | 1, 4, 8, 9, 10, 11, 14, 15, 22, 23, 24, 25, 29, 30 |
+
+- **The nine rows R3.3 left open:**
+  - 9, 10, 14, 15 and 30: no; their numbers are SUMO measurements, and ρ is computed within SUMO.
+  - 22: no; `p9_1_budget` reads P9.1's re-rolls and new P9.1 cells.
+  - 23: no; `p9_3_hz4x4` holds P9.3's own cells.
+  - 18: yes; its supplement's return-token contrast is `p5_3b_nortg`'s comparison, whose DT column was read from the
+    hz1x1 `dt@mix50` cells.
+  - 19: yes; its supplement's original random tier is P5.3b's, identified through `p5_3b_nortg`'s `dt@random` rows.
+- **Row 28:** yes, through rows 1–4, 8, 12, 16 and 27 (its Evidence column), of which 2, 3, 12, 16 and 27 rest on the
+  cells.
+- **Rows 8, 11, 24 and 29:** no, with the reasons of B.1.
+- **Rows 2, 3 and 13:** ruling D's (c), with the tree note. The tree note is on every "yes" row.
+- **The `dt@random` rows of `p5_3b_nortg.json`:** read from the campaign cells. The file is "yes"; those cells' re-roll
+  is P9.1's.
+- **The final statistic's hz1x1 route:** its hz1x1 quantities read P9.1's re-rolls (no). The file is "yes" through its
+  grid4x4 quantities: 15 of the 80 for row 31, the thesis number among them, 2 of 2 for row 12 and 1 of 1 for row 16.
+- **Files, 11 "yes":** `p4_k20_att_engine_rows`, `p5_2_statements`, `p5_2b_iql_correction`, `p5_3b_nortg`,
+  `p8_1_final_statistic`, `p8_4b_rederivation`, `p9_1_exposure_parity`, `p9_1_iql_targets`, `p9_1_random_fresh`,
+  `p9_2_sumo_anchors` and `p9_3_old_cells`.
+
+**Red, then green.**
+- **Red:** the first 42 tests (38 ungated, 4 gated) ran against a signature-only skeleton, with a `{}` placeholder for
+  each of the three built files: 38 failed (35 on `NotImplementedError`, 3 on `KeyError` against the placeholder
+  inventory), and 4 passed, because they read only the declaration ("38 failed, 4 passed in 1.35s").
+- **Not run red:** three tests were added later, with the code they test: the two flag tests and the row-citation test.
+  The mutation check below kills a mutation of each code path they test (`flags_unexplained`,
+  `provenance_ignores_rows`).
+- **Red, for the routes:** the re-roll test, and the additions test strengthened for addition 1, ran red first: "1 failed"
+  (`KeyError: 'reroll'`), then "2 failed" (also `KeyError: 'ruling_c'`).
+- **Green:** "46 passed in 25.59s" (42 ungated, 4 gated), with `RLTRAFFIC_PAPER_DIR` set and `output/` present. Again
+  on the final bytes, after row 28's route was made to name row 8 (revision 15.2, item 7): "46 passed in 26.88s".
+
+**Mutation check.**
+- **24 mutations of the module,** each a deliberate defect in one check or in the build, run by the session's scratchpad
+  harness `step2/phase2/mutate_c.py`: "24 of 24 killed; module restored".
+- **Two more, of the route rendering added afterwards:** both killed by check 1's byte test.
+
+**As in CI.**
+- **The setup:** a depth-1 clone of the branch at `2e45e7d`, with this commit's files added to its index; `cityflow`,
+  `moss` and `libsumo` unimportable; `RLTRAFFIC_OUTPUT_ROOT=/nonexistent`; no `RLTRAFFIC_PAPER_DIR`.
+- **The result:** "42 passed, 4 skipped in 16.61s", and on the final bytes "42 passed, 4 skipped in 15.19s". The four
+  skips:
+  - `shallow_checkout: the repository is SHALLOW ...`, twice;
+  - `paper_register: needs RLTRAFFIC_PAPER_DIR ...`;
+  - `campaign_output: /nonexistent/ci_runs/p8_1_ceiling/46488944336/... is not present ...`.
+
+**Found while building (revision 15.2), for the master:**
+- **Q-C1.** Row 28 cites "Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)", which the plan's table R missed. No document
+  of the repository holds it. `docs/reviews/P8.2-G1.md` has that date, but no section 4.1 or 4.5. The inventory lists the
+  review as another source, not in the repository, with no ruling.
+- **R7 per file: not done.** 39 files are flagged by their writer; the per-packet check is open. Classes do not change.
+- **Part F and the classes.** When part F puts the P9.1 capture lines and the provenance blocks under
+  `docs/inventory/` (R6 (a)), section 2.2's rule would let the seven R6 files be classed again: a gap holds a file at S
+  only until its ruled action lands. The brief states the classes P(g) 2 and S 39. Part C keeps them, and part F
+  raises the question rather than moving a class.
+
+### This commit (phase 2, part C)
+
+```
+ docs/inventory/evidence_inventory.json             | 18982 +++++++++++++++++++
+ docs/inventory/evidence_inventory.md               |   437 +
+ docs/inventory/evidence_inventory_declaration.json | 10934 +++++++++++
+ docs/inventory/evidence_inventory_history.json     |  1839 ++
+ docs/plans/evidence_inventory.md                   |    82 +
+ docs/returns/EVIDENCE_INVENTORY.md                 |   167 +
+ offline/evidence_inventory.py                      |  1267 ++
+ tests/test_evidence_inventory.py                   |   439 +
+ tests/test_evidence_inventory_gated.py             |   150 +
+ 9 files changed, 34297 insertions(+)
+```
+
+Gates, run by `gates_p1.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`. Two runs are merged below. The whole-tree hygiene gate ran once, in the first run, on the final
+bytes of `tests/`: the two test files were last written at 17:26:47Z and 17:34:24Z, before that gate started at
+17:39Z. The other gates ran again on the final bytes of all nine files, with the same output.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh offline/evidence_inventory.py tests/test_evidence_inventory.py tests/test_evidence_inventory_gated.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh offline/evidence_inventory.py tests/test_evidence_inventory.py tests/test_evidence_inventory_gated.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+ci_gate.py guard-gate --name hygiene exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only part C's files changed? Y: the stat above.
+- The plan's tagged text unchanged? Y: the plan's diff is 82 added lines at its end, revision 15.2, and no line removed.
+- Every count the brief states, held by the inventory and checked by a test by a second route? Y.
+- Tests executed? Y: 46 passed with `output/` and the paper directory present; 42 passed and 4 skipped as in CI.
+  The whole suite was NOT RUN; it runs after part H.
+- Zero modifications to frozen files, and zero new dependencies? Y: the module uses the standard library only.
+- `docs/data` and `PREREGISTRATION.md` unchanged? Y.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during part C. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -1878,6 +2033,11 @@ during phase 2. It was not followed (`CLAUDE.md` §4b).
     `docs/inventory/p8_4b_remeasure_result.json` was assembled by the session's scratchpad script
     (`step2/phase2/build_result.py`) from the author's run files under `output/`, read only; its values are copied,
     and the run they record is the author's. The packet's section "Step 2, phase 2" is AI-authored.
+  - Step 2, phase 2, part C: `offline/evidence_inventory.py`, `tests/test_evidence_inventory.py`,
+    `tests/test_evidence_inventory_gated.py` and the plan's revision 15.2 are AI-authored.
+    `docs/inventory/evidence_inventory_declaration.json` was assembled by the session's scratchpad script
+    (`step2/phase2/build_declaration.py`, with `extra_blocks.py` and `decl_h.py`) from the plan's own tables and the
+    survey behind them, with the rulings applied; the history file, the JSON and the Markdown are the module's output.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -1928,6 +2088,11 @@ during phase 2. It was not followed (`CLAUDE.md` §4b).
     is the paper master's rulings of 2026-12-08 and 2026-12-09 as the brief of 2026-12-09, phase 2, applies them. The
     record's form and its tests are the session's implementation of the brief's item 5. The session made no research
     decision.
+  - Step 2, phase 2, part C: every class, status, cut reason and R3 answer is the paper master's rulings (A–I of
+    2026-12-08, R3 and D9, the additions of 2026-12-08 and the decisions of 2026-12-09) or the author's decisions
+    (F, G, I and R1.1), as the briefs quote them. The routes of the R3 field are the session's traces, under decision
+    3's reading (i). The readings listed in the plan's revision 15.2 are the session's, for the master to correct. Q-C1
+    is open. The session made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -1952,5 +2117,7 @@ during phase 2. It was not followed (`CLAUDE.md` §4b).
   phase 2"). The session re-ran `compare` and `compare-audit` read only, and both wrote files byte-identical to the
   author's. It ran the new tests with `output/` present (5 passed) and as in CI (1 passed, 4 skipped), and a mutation
   check of the record (each of 5 mutations caught).
+- **Human verification performed in step 2, phase 2, part C:** none recorded yet. The session ran the tests red and
+  green, 26 mutations of the module (all killed), the CI emulation in a shallow clone, and the gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.

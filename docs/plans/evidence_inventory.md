@@ -1859,3 +1859,85 @@ text, verbatim:
   - Then phase 2: compare, the record and the gated tests.
   - Then parts C–H of the brief of 2026-12-08, with "the sample" read as "the list" and the R3 field as decision 3
     rules.
+
+### 15.2 2026-12-09: part C built, and where it differs from the sections above
+
+**Source.** The brief of 2026-12-09 (phase 2), part C, with the master's additions of 2026-12-08 and the rulings R3 and
+D9 applied to the re-roll's result. Part C writes `offline/evidence_inventory.py`, the declaration, the history file, the
+inventory's JSON and Markdown under `docs/inventory/`, and the two test files. Where the brief and the sections above
+differ, the brief is followed; where neither says, section 7 is followed. Everything below is the session's own reading,
+for the master to correct.
+
+**How the declaration was made.** Section 7 calls it hand-written and reviewed. It was assembled by a script in the
+session's scratchpad (`step2/phase2/build_declaration.py`, with `extra_blocks.py` and `decl_h.py`) from this plan's own
+tables at the tag (table H of section 4.2, table R of 5.3, table F of 5.4, the census of 5.2, the baselines of 11.1, the
+cut list of 12.1–12.3) and from the read-only survey behind table F (made at `d5a489d`, whose `docs/data` is
+byte-identical to this commit's). The rulings of 2026-12-08 and 2026-12-09 were applied on top, then the result was
+reviewed. Every structured fact in it is re-checked against the repository by `tests/test_evidence_inventory.py`.
+
+**Where it differs from the sections above.**
+
+1. **Commit resolution (section 1.3).** "`main` (an ancestor of `origin/main`)" became "`ancestor` (an ancestor of HEAD
+   when `history` ran)". CI has no `origin/main`, and a resolution against `main` would change the history file every
+   time `main` moved. All 86 commits the files record are ancestors; `8b647a40…` is absent, as R2 says.
+2. **Packets and reviews per file (section 1.3).** They are frozen in the declaration from the survey at `d5a489d`.
+   `build` does not search `docs/returns/` or `docs/reviews/`, because a later packet that names a file would otherwise
+   change the inventory's bytes. A declaration revision refreshes them.
+3. **Reading (section 7, check 10).** The tracked set comes from the index; bytes come from the working tree, which in
+   CI is the checkout of the commit under test. A cited document must be tracked. A quotation is matched with every run
+   of white space folded to one space, because Markdown wraps a quotation across lines: the author's reason of
+   2026-12-08 is wrapped in section 12.4 of this plan.
+4. **Commit pointers (section 1.3).** A pointer writes `*` for every list index, so one pointer stands for every element
+   of a list. Each pointer carries its role. A 40-hex run inside a longer string, or in a text file, has no pointer and
+   the role `in text`.
+5. **`commit_disagreement` (section 1.3)** is set when a file records more than one distinct commit in the roles run
+   time and write time. 23 files carry it. All are kept with their pointers. The five `p9_1_*` files are such a case
+   by design: their stages ran at `140149e`, `cb61ee7` and `c58afb8`.
+6. **Inputs' digests (section 1.3).** The column records where each input's current sha256 sits in the file: 151 of the
+   209 links carry it. A recorded digest that differs from the current one cannot be told by a rule from an unrelated
+   digest beside the input's name (a probe found four such pairs, all checkpoint digests), so no "differs" flag is
+   computed.
+7. **Table R (section 5.3).**
+   - Row 28's Evidence column also names "Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)". Table R missed it, because its
+     pattern was case-sensitive. No document of the repository holds a review of that date with those sections:
+     `docs/reviews/P8.2-G1.md` is dated 2026-10-03, but its section 4 is a reviewer's findings on P8.2's latency
+     harness, with no 4.1 and no 4.5 (checked on 2026-12-09). The register's list of sources names "the reviews of
+     2026-10-03 and 2026-10-28". The inventory lists the review as another source, not in the repository and not
+     ruled: **Q-C1 for the master.**
+   - Rows 28, 29 and 30 cite other register rows: 28 cites rows 1–4, 8, 12, 16 and 27; 29 cites row 24; 30 cites
+     row 9. The provenance column now inherits: a row is "in the repository" only if every row it cites is. Two rows
+     of 31 are in the repository: 8 and 27. Without the inheritance, row 28, which cites no file, would read "in the
+     repository" with nothing behind it.
+   - Ruling R3.3 names rows 1–4, 12, 16 and 27 for row 28. Its Evidence column also names row 8, which is "no". Row
+     28's answer, yes, does not change. Its route names all eight rows and says that the ruling's text omits row 8.
+8. **"Section 11.7" (cut 14).** It is item 7 of the registration's section 11, a numbered list, not a heading. The anchor
+   check accepts a numbered item of a section.
+9. **A check beyond checks 1–10.** Every true dirty flag in a file has a declared meaning at the same pointer, and every
+   declared meaning still holds (`check_flags`, with its positive controls). The six flags of R3 are the only ones.
+10. **Check 9** accepts a subcommand or option when the module's source holds it as a quoted string. Most parsers write
+    `add_parser("name"`, and some name their subcommands in a tuple.
+11. **R7 (section 6).** A file is flagged when its writer is one of the 21 modules that call
+    `offline.dt_gate.runtime_provenance`, which reads HEAD and the dirty flag in the process's working directory: 39
+    files. The per-file check that section 6 describes (did the run, by its packet, start from a run worktree?) is
+    **not done** in part C. Classes do not change.
+12. **The R3 field's routes** name their re-roll, as decision 3 of 2026-12-09 asks: every "yes" carries the re-roll of
+    2026-12-09 at `8cf7af6` (code `5db95e1`) and P9.1's at `c58afb8`, with the equality under `==`; every "no" whose
+    route reads a P9.1 re-roll carries that re-roll's equality with the campaign cell.
+
+13. **Addition 1 (ruling C)** is recorded as text in the declaration's `rulings`, and a test reads it there. The classes
+    it decides are those of section 5.2 as ruled.
+14. **Addition 6 (CI #599).** The regeneration entry of `p8_1_final_statistic.json` no longer says that no recorded CI
+    run has executed its recompute test. It cites run #599's two `junit.xml`, by path and sha256 in the declaration's
+    `ci_records`, and a gated test reads them; run #600 stays support.
+
+**The tests.** `tests/test_evidence_inventory.py` holds 42 ungated tests: checks 1–10, each with its positive controls
+(check 11), the flags and row-citation checks above, and the rulings by a second route. The four gated tests are in
+`tests/test_evidence_inventory_gated.py`.
+
+**Counts, by a second route in the test.** Classes P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39 and N 16 (94 files);
+statuses 13 confirmed, 5 refuted, 6 inconclusive, 1 withdrawn and 5 not computed (30 H rows), with 8 Not rows; the cut
+list's 46 items, 34 recorded at the time, 10 after the fact, 1 nothing owed and 1 open; 17 register rows and 11 files
+rest on creation-clock values of the P8.4b cells.
+
+**The skip count.** Part C adds four gated tests, as section 7 says: `shallow_checkout` +2, `paper_register` +1 and
+`campaign_output` +1.

@@ -1,0 +1,1839 @@
+{
+ "alignment": "files and configuration files by path; commits by the value a file records; guards by the path of the file whose clean tree they support. Never by position.",
+ "commits": {
+  "01bb0c5836eab57c6190fcf11aed01b88da293d9": {
+   "date": "2026-09-20T23:21:24+02:00",
+   "full": "01bb0c5836eab57c6190fcf11aed01b88da293d9",
+   "resolution": "ancestor"
+  },
+  "03b722cf4d364ebe6d9f2f631ce4c4c8c55328c6": {
+   "date": "2026-10-16T13:53:59+02:00",
+   "full": "03b722cf4d364ebe6d9f2f631ce4c4c8c55328c6",
+   "resolution": "ancestor"
+  },
+  "0426a73662fdcb93b79db136993d475b48d06de3": {
+   "date": "2026-10-16T16:12:02+02:00",
+   "full": "0426a73662fdcb93b79db136993d475b48d06de3",
+   "resolution": "ancestor"
+  },
+  "0d3ccce7ceaa41052de2e02be3ca72a0d02fe3da": {
+   "date": "2026-08-13T21:48:36+02:00",
+   "full": "0d3ccce7ceaa41052de2e02be3ca72a0d02fe3da",
+   "resolution": "ancestor"
+  },
+  "0e1b6eb33837e026e13e3e46ba12257de7ce265e": {
+   "date": "2026-08-14T15:26:19+02:00",
+   "full": "0e1b6eb33837e026e13e3e46ba12257de7ce265e",
+   "resolution": "ancestor"
+  },
+  "0f7e2f94ad52a6011ca457104dc874fb313961eb": {
+   "date": "2026-11-28T15:07:29+01:00",
+   "full": "0f7e2f94ad52a6011ca457104dc874fb313961eb",
+   "resolution": "ancestor"
+  },
+  "10d8fe8172cac067af504b9616199eadb524c39d": {
+   "date": "2026-09-24T20:40:34+02:00",
+   "full": "10d8fe8172cac067af504b9616199eadb524c39d",
+   "resolution": "ancestor"
+  },
+  "13732f3afc92b677cc348b06e5052ff2e8103d33": {
+   "date": "2026-08-12T10:49:29+02:00",
+   "full": "13732f3afc92b677cc348b06e5052ff2e8103d33",
+   "resolution": "ancestor"
+  },
+  "140149e": {
+   "date": "2026-10-16T13:43:47+02:00",
+   "full": "140149e02837243999e59fa5a3daa74c3ec624f1",
+   "resolution": "ancestor"
+  },
+  "1414daa21e7c509f92530cc24ea488f22a903146": {
+   "date": "2026-08-08T01:03:09+02:00",
+   "full": "1414daa21e7c509f92530cc24ea488f22a903146",
+   "resolution": "ancestor"
+  },
+  "1d6519eb7c052eeebd6446550e92270a26bf1aa9": {
+   "date": "2026-10-14T16:04:33+02:00",
+   "full": "1d6519eb7c052eeebd6446550e92270a26bf1aa9",
+   "resolution": "ancestor"
+  },
+  "1e26bb7c42f914e4286af915e2984c574f6faf18": {
+   "date": "2026-10-07T23:12:45+02:00",
+   "full": "1e26bb7c42f914e4286af915e2984c574f6faf18",
+   "resolution": "ancestor"
+  },
+  "1f35ea3d16df7e0bd4b5eca9d809979b091dc763": {
+   "date": "2026-08-13T19:45:46+02:00",
+   "full": "1f35ea3d16df7e0bd4b5eca9d809979b091dc763",
+   "resolution": "ancestor"
+  },
+  "1f446f2363092673dc5cf6d3ad95c59ed678276d": {
+   "date": "2026-09-29T15:19:43+02:00",
+   "full": "1f446f2363092673dc5cf6d3ad95c59ed678276d",
+   "resolution": "ancestor"
+  },
+  "2021cc7ffeb7d91e70f94a349ba8fe36b5f4d9ec": {
+   "date": "2026-08-15T21:00:19+02:00",
+   "full": "2021cc7ffeb7d91e70f94a349ba8fe36b5f4d9ec",
+   "resolution": "ancestor"
+  },
+  "20804f581db36980ef92cd3ba9dab7cd40bd7392": {
+   "date": "2026-08-13T11:51:29+02:00",
+   "full": "20804f581db36980ef92cd3ba9dab7cd40bd7392",
+   "resolution": "ancestor"
+  },
+  "23e18b8f9f90b2bb347b0634f23c37c2181b93a8": {
+   "date": "2026-10-16T16:02:00+02:00",
+   "full": "23e18b8f9f90b2bb347b0634f23c37c2181b93a8",
+   "resolution": "ancestor"
+  },
+  "24d717d33091018d7e7aef31b9c5e65eb46b701a": {
+   "date": "2026-09-10T14:00:48+02:00",
+   "full": "24d717d33091018d7e7aef31b9c5e65eb46b701a",
+   "resolution": "ancestor"
+  },
+  "270ce378d29c941773edf11b0984f3bf4d405b3c": {
+   "date": "2026-08-15T15:40:40+02:00",
+   "full": "270ce378d29c941773edf11b0984f3bf4d405b3c",
+   "resolution": "ancestor"
+  },
+  "2872dbd35d524f7dff49513ecb52e8c4b1d0f59b": {
+   "date": "2026-11-19T10:57:55+01:00",
+   "full": "2872dbd35d524f7dff49513ecb52e8c4b1d0f59b",
+   "resolution": "ancestor"
+  },
+  "293514740cc9f0f97d55c300b39d4988405ebd86": {
+   "date": "2026-08-13T14:30:28+02:00",
+   "full": "293514740cc9f0f97d55c300b39d4988405ebd86",
+   "resolution": "ancestor"
+  },
+  "307e5cb7fd0913e196230843fcf00a540ece9f97": {
+   "date": "2026-10-15T22:39:44+02:00",
+   "full": "307e5cb7fd0913e196230843fcf00a540ece9f97",
+   "resolution": "ancestor"
+  },
+  "35ec8d7c231dc04c9ccbbfabdd024c95eeb30de4": {
+   "date": "2026-08-16T01:32:24+02:00",
+   "full": "35ec8d7c231dc04c9ccbbfabdd024c95eeb30de4",
+   "resolution": "ancestor"
+  },
+  "3bfb00739aa35694270b49410b0ec90c273c11a5": {
+   "date": "2026-11-19T09:58:32+01:00",
+   "full": "3bfb00739aa35694270b49410b0ec90c273c11a5",
+   "resolution": "ancestor"
+  },
+  "3f8d0490f8808940d82673c91755365ba978bcf0": {
+   "date": "2026-08-31T23:27:53+02:00",
+   "full": "3f8d0490f8808940d82673c91755365ba978bcf0",
+   "resolution": "ancestor"
+  },
+  "42119554ba696f37022752d499acca90c22017cb": {
+   "date": "2026-09-26T12:45:06+02:00",
+   "full": "42119554ba696f37022752d499acca90c22017cb",
+   "resolution": "ancestor"
+  },
+  "46e682cfc2004d40fe5f74e0e9b3dc05f39f21c4": {
+   "date": "2026-09-10T01:02:48+02:00",
+   "full": "46e682cfc2004d40fe5f74e0e9b3dc05f39f21c4",
+   "resolution": "ancestor"
+  },
+  "4859641534dc19db17de1b21d81f24e86bc51eda": {
+   "date": "2026-08-18T16:41:17+02:00",
+   "full": "4859641534dc19db17de1b21d81f24e86bc51eda",
+   "resolution": "ancestor"
+  },
+  "4dcbedc25021634c199897beffeab4d806b9afc2": {
+   "date": "2026-10-28T17:59:33+01:00",
+   "full": "4dcbedc25021634c199897beffeab4d806b9afc2",
+   "resolution": "ancestor"
+  },
+  "4e849fa47825e551c86fa7769497abe44a1554a0": {
+   "date": "2026-10-07T15:39:37+02:00",
+   "full": "4e849fa47825e551c86fa7769497abe44a1554a0",
+   "resolution": "ancestor"
+  },
+  "53e995da714e7842d9d05c1444ca226f10359991": {
+   "date": "2026-08-28T12:11:08+02:00",
+   "full": "53e995da714e7842d9d05c1444ca226f10359991",
+   "resolution": "ancestor"
+  },
+  "570f46050a6a6d1beeeae561aa94bb117ba0ad1e": {
+   "date": "2026-09-10T22:41:43+02:00",
+   "full": "570f46050a6a6d1beeeae561aa94bb117ba0ad1e",
+   "resolution": "ancestor"
+  },
+  "5918dadc05435a6ebd6d75c8617689164afd80ed": {
+   "date": "2026-10-15T22:43:24+02:00",
+   "full": "5918dadc05435a6ebd6d75c8617689164afd80ed",
+   "resolution": "ancestor"
+  },
+  "6e4526c4bb949bb5652b9ec19945f698c1d61210": {
+   "date": "2026-08-13T17:31:43+02:00",
+   "full": "6e4526c4bb949bb5652b9ec19945f698c1d61210",
+   "resolution": "ancestor"
+  },
+  "73bf6378b7ef202fb9a7ad694e999cb3bb0ec98c": {
+   "date": "2026-09-19T22:29:51+02:00",
+   "full": "73bf6378b7ef202fb9a7ad694e999cb3bb0ec98c",
+   "resolution": "ancestor"
+  },
+  "747cb2527b702159900e611d66dee3abf571fb52": {
+   "date": "2026-09-22T18:38:43+02:00",
+   "full": "747cb2527b702159900e611d66dee3abf571fb52",
+   "resolution": "ancestor"
+  },
+  "7b6b59a805ccf85fd8a6a5ceca1ab75fc533f7ae": {
+   "date": "2026-10-27T15:11:44+01:00",
+   "full": "7b6b59a805ccf85fd8a6a5ceca1ab75fc533f7ae",
+   "resolution": "ancestor"
+  },
+  "7ea97fad69f18cf18cd4d1758d1f63ea9c18fdce": {
+   "date": "2026-08-13T14:07:20+02:00",
+   "full": "7ea97fad69f18cf18cd4d1758d1f63ea9c18fdce",
+   "resolution": "ancestor"
+  },
+  "801f28b45b15fc06a456e172a617a2f39d69c82f": {
+   "date": "2026-08-13T21:00:14+02:00",
+   "full": "801f28b45b15fc06a456e172a617a2f39d69c82f",
+   "resolution": "ancestor"
+  },
+  "82a41286b66a94487c927258cb2b614825ad342d": {
+   "date": "2026-09-11T11:45:27+02:00",
+   "full": "82a41286b66a94487c927258cb2b614825ad342d",
+   "resolution": "ancestor"
+  },
+  "8327128c41a36518f1cbebe167454974eeb19feb": {
+   "date": "2026-09-29T01:07:16+02:00",
+   "full": "8327128c41a36518f1cbebe167454974eeb19feb",
+   "resolution": "ancestor"
+  },
+  "862706c70d5d53bc10db80c815bb84fc8aca0fca": {
+   "date": "2026-08-08T15:16:46+02:00",
+   "full": "862706c70d5d53bc10db80c815bb84fc8aca0fca",
+   "resolution": "ancestor"
+  },
+  "87b0406c48a5d3265863c0e7d2eb2255c6c42bb8": {
+   "date": "2026-10-16T13:38:29+02:00",
+   "full": "87b0406c48a5d3265863c0e7d2eb2255c6c42bb8",
+   "resolution": "ancestor"
+  },
+  "886df0f77a1eb39a836e232f846ac98cbecfb257": {
+   "date": "2026-09-20T00:12:37+02:00",
+   "full": "886df0f77a1eb39a836e232f846ac98cbecfb257",
+   "resolution": "ancestor"
+  },
+  "887a65deae8e2b5518f4a9958598787cfdf62f51": {
+   "date": "2026-10-27T17:34:45+01:00",
+   "full": "887a65deae8e2b5518f4a9958598787cfdf62f51",
+   "resolution": "ancestor"
+  },
+  "8b647a4023346f55cb4fb4ec19361b80552570ca": {
+   "date": null,
+   "full": null,
+   "resolution": "absent"
+  },
+  "8bf7eae7732275eb43e914f2e2b24fc40edfebdd": {
+   "date": "2026-09-17T13:42:13+02:00",
+   "full": "8bf7eae7732275eb43e914f2e2b24fc40edfebdd",
+   "resolution": "ancestor"
+  },
+  "9460800ac138e83ed79dd81aceff2ef17a9e491f": {
+   "date": "2026-08-20T00:01:03+02:00",
+   "full": "9460800ac138e83ed79dd81aceff2ef17a9e491f",
+   "resolution": "ancestor"
+  },
+  "98e3efb54dec9325140f329c70ac65ec776a1e19": {
+   "date": "2026-08-13T12:53:24+02:00",
+   "full": "98e3efb54dec9325140f329c70ac65ec776a1e19",
+   "resolution": "ancestor"
+  },
+  "9bda19f66b5c68a0f882ac69392adae437eb917b": {
+   "date": "2026-11-06T20:26:54+01:00",
+   "full": "9bda19f66b5c68a0f882ac69392adae437eb917b",
+   "resolution": "ancestor"
+  },
+  "9c4603ca960e7338da9b8c5c2a3677a1b0185524": {
+   "date": "2026-09-30T22:23:36+02:00",
+   "full": "9c4603ca960e7338da9b8c5c2a3677a1b0185524",
+   "resolution": "ancestor"
+  },
+  "a03cb7a4bb084fdec6d8d02a2cde8e3e8b6935a0": {
+   "date": "2026-08-18T15:19:59+02:00",
+   "full": "a03cb7a4bb084fdec6d8d02a2cde8e3e8b6935a0",
+   "resolution": "ancestor"
+  },
+  "b136c79c16ebda0cc1ead6acbd399fbc9715fe53": {
+   "date": "2026-08-13T12:50:44+02:00",
+   "full": "b136c79c16ebda0cc1ead6acbd399fbc9715fe53",
+   "resolution": "ancestor"
+  },
+  "b35216ca79737ed945b24655d0e19652708e00ab": {
+   "date": "2026-09-18T21:04:51+02:00",
+   "full": "b35216ca79737ed945b24655d0e19652708e00ab",
+   "resolution": "ancestor"
+  },
+  "b4a2fc6532ef71799b885b7115b72aab798e6526": {
+   "date": "2026-08-08T09:54:19+02:00",
+   "full": "b4a2fc6532ef71799b885b7115b72aab798e6526",
+   "resolution": "ancestor"
+  },
+  "b5ef65715780b21414cd3685258ffe801d1dd03f": {
+   "date": "2026-11-20T10:07:19+01:00",
+   "full": "b5ef65715780b21414cd3685258ffe801d1dd03f",
+   "resolution": "ancestor"
+  },
+  "b7bcc2f6f9b07d913a2eb23ff889037537f7e52e": {
+   "date": "2026-08-13T13:40:53+02:00",
+   "full": "b7bcc2f6f9b07d913a2eb23ff889037537f7e52e",
+   "resolution": "ancestor"
+  },
+  "b99b096e7d4573779c44a7f6b4ed1375b1ed6c6d": {
+   "date": "2026-08-12T19:00:53+02:00",
+   "full": "b99b096e7d4573779c44a7f6b4ed1375b1ed6c6d",
+   "resolution": "ancestor"
+  },
+  "bddcb2c303518c536832caa268c8dfac1d7bd06c": {
+   "date": "2026-09-27T22:06:09+02:00",
+   "full": "bddcb2c303518c536832caa268c8dfac1d7bd06c",
+   "resolution": "ancestor"
+  },
+  "bdf07ac5527670c74e127e89ce063a8e0138e934": {
+   "date": "2026-10-15T22:57:13+02:00",
+   "full": "bdf07ac5527670c74e127e89ce063a8e0138e934",
+   "resolution": "ancestor"
+  },
+  "c13aaa983b9da2ad86d3288748e0fef08c736f63": {
+   "date": "2026-08-11T23:37:38+02:00",
+   "full": "c13aaa983b9da2ad86d3288748e0fef08c736f63",
+   "resolution": "ancestor"
+  },
+  "c39bef099d7b740dcc54725745e39d4481382907": {
+   "date": "2026-11-28T15:29:45+01:00",
+   "full": "c39bef099d7b740dcc54725745e39d4481382907",
+   "resolution": "ancestor"
+  },
+  "c41db668615240e2512d27ef0c5a59576483e9b0": {
+   "date": "2026-08-06T12:11:34+02:00",
+   "full": "c41db668615240e2512d27ef0c5a59576483e9b0",
+   "resolution": "ancestor"
+  },
+  "c433eda3401e16a4d3e18b8fb51dab32b65ab773": {
+   "date": "2026-08-25T23:21:42+02:00",
+   "full": "c433eda3401e16a4d3e18b8fb51dab32b65ab773",
+   "resolution": "ancestor"
+  },
+  "c507721348e71b9689aa224290f307fd25a9b32f": {
+   "date": "2026-09-28T23:36:35+02:00",
+   "full": "c507721348e71b9689aa224290f307fd25a9b32f",
+   "resolution": "ancestor"
+  },
+  "c58afb8": {
+   "date": "2026-10-28T22:01:27+01:00",
+   "full": "c58afb8812531310f306d482f531d6b2cc4e2e24",
+   "resolution": "ancestor"
+  },
+  "c58afb8812531310f306d482f531d6b2cc4e2e24": {
+   "date": "2026-10-28T22:01:27+01:00",
+   "full": "c58afb8812531310f306d482f531d6b2cc4e2e24",
+   "resolution": "ancestor"
+  },
+  "c5bf6e3ba171f2856c336fc4291c7134a8299275": {
+   "date": "2026-10-27T17:31:14+01:00",
+   "full": "c5bf6e3ba171f2856c336fc4291c7134a8299275",
+   "resolution": "ancestor"
+  },
+  "cb61ee7": {
+   "date": "2026-10-27T23:49:57+01:00",
+   "full": "cb61ee789f638be53492e4c4117088c9d711457c",
+   "resolution": "ancestor"
+  },
+  "cee0293701883ff0f0850ef66baa12f678ee9117": {
+   "date": "2026-08-15T19:55:37+02:00",
+   "full": "cee0293701883ff0f0850ef66baa12f678ee9117",
+   "resolution": "ancestor"
+  },
+  "cf569af499668180eda010b92c13c336036b4a36": {
+   "date": "2026-08-29T21:45:21+02:00",
+   "full": "cf569af499668180eda010b92c13c336036b4a36",
+   "resolution": "ancestor"
+  },
+  "d2f27c54cd895b1d95e6b4933cb174650415d3dc": {
+   "date": "2026-10-15T21:52:07+02:00",
+   "full": "d2f27c54cd895b1d95e6b4933cb174650415d3dc",
+   "resolution": "ancestor"
+  },
+  "d3d399cb1b6cf34a92e351397f504ba109d0604e": {
+   "date": "2026-11-07T13:23:59+01:00",
+   "full": "d3d399cb1b6cf34a92e351397f504ba109d0604e",
+   "resolution": "ancestor"
+  },
+  "d7dd8c8a4044cec4d16ab5d7553fcd4c81611d84": {
+   "date": "2026-10-16T13:16:09+02:00",
+   "full": "d7dd8c8a4044cec4d16ab5d7553fcd4c81611d84",
+   "resolution": "ancestor"
+  },
+  "d96ba6b90cf50450327472ed87537c072b924c0e": {
+   "date": "2026-10-16T16:05:02+02:00",
+   "full": "d96ba6b90cf50450327472ed87537c072b924c0e",
+   "resolution": "ancestor"
+  },
+  "dafa3ebcc120bf88539fa8ad00f3d848a908d693": {
+   "date": "2026-10-27T12:56:59+01:00",
+   "full": "dafa3ebcc120bf88539fa8ad00f3d848a908d693",
+   "resolution": "ancestor"
+  },
+  "db0266472dc375e6c1481f1afc42ceb7895fb776": {
+   "date": "2026-10-16T16:11:40+02:00",
+   "full": "db0266472dc375e6c1481f1afc42ceb7895fb776",
+   "resolution": "ancestor"
+  },
+  "dd9d4ba255002effbd6f92bb66654554bc486c82": {
+   "date": "2026-09-09T20:47:37+02:00",
+   "full": "dd9d4ba255002effbd6f92bb66654554bc486c82",
+   "resolution": "ancestor"
+  },
+  "ded56a0e46717f4ee0aee6d1912cb97a80c4c797": {
+   "date": "2026-09-15T17:40:07+02:00",
+   "full": "ded56a0e46717f4ee0aee6d1912cb97a80c4c797",
+   "resolution": "ancestor"
+  },
+  "e3ccce1bbba454c6ac0ed38fab4f9ca5e1e8a5ea": {
+   "date": "2026-10-27T15:08:02+01:00",
+   "full": "e3ccce1bbba454c6ac0ed38fab4f9ca5e1e8a5ea",
+   "resolution": "ancestor"
+  },
+  "e4ba53cb1eec3944509013b981870bd7e9a94ec8": {
+   "date": "2026-08-31T00:47:29+02:00",
+   "full": "e4ba53cb1eec3944509013b981870bd7e9a94ec8",
+   "resolution": "ancestor"
+  },
+  "e53626509b90c58544aa68aec52ef35a9ae1a88b": {
+   "date": "2026-08-15T13:06:25+02:00",
+   "full": "e53626509b90c58544aa68aec52ef35a9ae1a88b",
+   "resolution": "ancestor"
+  },
+  "f13358eb14d37592d517c75b7cb6c39a75b05cfd": {
+   "date": "2026-09-18T22:54:00+02:00",
+   "full": "f13358eb14d37592d517c75b7cb6c39a75b05cfd",
+   "resolution": "ancestor"
+  },
+  "f2e1a5f6253855532539a6ec2da91dab562dd63a": {
+   "date": "2026-11-19T13:39:23+01:00",
+   "full": "f2e1a5f6253855532539a6ec2da91dab562dd63a",
+   "resolution": "ancestor"
+  },
+  "f31973ebb770597152807e536dcf3f83cd9cb47e": {
+   "date": "2026-09-15T12:20:07+02:00",
+   "full": "f31973ebb770597152807e536dcf3f83cd9cb47e",
+   "resolution": "ancestor"
+  },
+  "f79ff16c1dda1ab79848b50219445d87b554631c": {
+   "date": "2026-10-27T17:31:54+01:00",
+   "full": "f79ff16c1dda1ab79848b50219445d87b554631c",
+   "resolution": "ancestor"
+  },
+  "fdf0e2c03b5fe9c8ad062a26a2dff43669a1dc1d": {
+   "date": "2026-11-17T21:32:39+01:00",
+   "full": "fdf0e2c03b5fe9c8ad062a26a2dff43669a1dc1d",
+   "resolution": "ancestor"
+  }
+ },
+ "configuration_files": {
+  "agent/DTAgent.py": {
+   "added_in": {
+    "commit": "290bb41235c33eba03621b96743c58cc126f829d",
+    "date": "2026-08-07T23:57:09+02:00",
+    "subject": "tests(P4): red -- 44 failed, 3 passed, 5 errors, every failure a NotImplementedError"
+   },
+   "last_changed_in": {
+    "commit": "12f31e15c046391ef5d67f224acbc635b2a1954d",
+    "date": "2026-08-25T17:12:24+02:00",
+    "subject": "feat(P5.3a): rtg_mode ablation + teacher-forced RTG sensitivity probe"
+   }
+  },
+  "agent/MAPPOAgent.py": {
+   "added_in": {
+    "commit": "13721f25965eaeedcb1bc7f4559ded4efcca49c0",
+    "date": "2026-07-03T21:30:45+02:00",
+    "subject": "Repo initialization"
+   },
+   "last_changed_in": {
+    "commit": "452488a7c5589c62bb083d088b149a10aaa7837d",
+    "date": "2026-08-07T20:26:26+02:00",
+    "subject": "auth(C): apply the C8 metric-key guard to agent/MAPPOAgent.py -- frozen file, human-applied"
+   }
+  },
+  "agent/OfflineBaselines.py": {
+   "added_in": {
+    "commit": "933eb540f2ac8b5e1e5898bb5791a57c84a02051",
+    "date": "2026-08-11T22:26:16+02:00",
+    "subject": "tests(P4.4): red -- 51 failed, 1 passed, 102 NotImplementedError and nothing else"
+   },
+   "last_changed_in": {
+    "commit": "738884bc87dd0062ae2568b2bb2f43ea9f2c137b",
+    "date": "2026-08-11T22:47:36+02:00",
+    "subject": "feat(P4.4): BC, %BC and IQL -- 55 tests green, 20 mutations run, 19 killed and the 20th proved equivalent"
+   }
+  },
+  "algorithms/max_pressure.py": {
+   "added_in": {
+    "commit": "13721f25965eaeedcb1bc7f4559ded4efcca49c0",
+    "date": "2026-07-03T21:30:45+02:00",
+    "subject": "Repo initialization"
+   },
+   "last_changed_in": {
+    "commit": "13721f25965eaeedcb1bc7f4559ded4efcca49c0",
+    "date": "2026-07-03T21:30:45+02:00",
+    "subject": "Repo initialization"
+   }
+  },
+  "docs/data/p4_4_training.json": {
+   "added_in": {
+    "commit": "66fdc30f33021c71e88199c3851a4a999561a507",
+    "date": "2026-08-12T10:36:04+02:00",
+    "subject": "result(P4.4): BC MATCHES the DT, and %BC and IQL both BEAT it -- on its own corpus, draws and budget"
+   },
+   "last_changed_in": {
+    "commit": "e575ff71b9bdcdff8923f502e04153a5cccedb4e",
+    "date": "2026-08-12T14:52:56+02:00",
+    "subject": "fix(P4.4): the review round -- 14 tests, 11 mutations executed, and no reported number moved"
+   }
+  },
+  "docs/data/p4_dt_config.json": {
+   "added_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   },
+   "last_changed_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   }
+  },
+  "docs/data/p9_1_iql_targets.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_3_fixed_time_ruling.json": {
+   "added_in": {
+    "commit": "0426a73662fdcb93b79db136993d475b48d06de3",
+    "date": "2026-10-16T16:12:02+02:00",
+    "subject": "P9.3 C.2: docs/data/p9_3_fixed_time_ruling.json -- the author's ruling recorded (BRIEF_48 Amendment C): k = 2 under 'AMENDMENT C — 2026-10-16', against the unedited sweep artifact by sha256 e8480d8d (status DEFINITION-DEPENDENT, att_engine's argmin 3, att_ours's 2); written by record-ruling at code db02664, tracked tree clean; the C.2 test now passes (fixed_time_k_from_ruling returns 2 and refuses a sweep whose digest differs)"
+   },
+   "last_changed_in": {
+    "commit": "0426a73662fdcb93b79db136993d475b48d06de3",
+    "date": "2026-10-16T16:12:02+02:00",
+    "subject": "P9.3 C.2: docs/data/p9_3_fixed_time_ruling.json -- the author's ruling recorded (BRIEF_48 Amendment C): k = 2 under 'AMENDMENT C — 2026-10-16', against the unedited sweep artifact by sha256 e8480d8d (status DEFINITION-DEPENDENT, att_engine's argmin 3, att_ours's 2); written by record-ruling at code db02664, tracked tree clean; the C.2 test now passes (fixed_time_k_from_ruling returns 2 and refuses a sweep whose digest differs)"
+   }
+  },
+  "experiments/configs/p2_1_mappo_nominal_060.json": {
+   "added_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   },
+   "last_changed_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   }
+  },
+  "experiments/configs/p2_1_mappo_nominal_1000.json": {
+   "added_in": {
+    "commit": "572fe873a6bd6343c4f9ff74339d4a9bae3b47d9",
+    "date": "2026-08-06T14:50:30+02:00",
+    "subject": "prereg(A3): raise B 500 -> 1000 per the pre-declared response; MAPPO beats MaxPressure on hz1x1"
+   },
+   "last_changed_in": {
+    "commit": "572fe873a6bd6343c4f9ff74339d4a9bae3b47d9",
+    "date": "2026-08-06T14:50:30+02:00",
+    "subject": "prereg(A3): raise B 500 -> 1000 per the pre-declared response; MAPPO beats MaxPressure on hz1x1"
+   }
+  },
+  "experiments/configs/p2_1_mappo_nominal_200.json": {
+   "added_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   },
+   "last_changed_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   }
+  },
+  "experiments/configs/p2_1_mappo_nominal_500.json": {
+   "added_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   },
+   "last_changed_in": {
+    "commit": "0e52ff2760bdad9fcaa2f5a4b86ae037ee01ecfb",
+    "date": "2026-08-06T13:22:22+02:00",
+    "subject": "config(P2.1): three nominal-MAPPO budget configs, validated and smoke-tested"
+   }
+  },
+  "experiments/configs/p9_3_mappo_nominal_1000_hz4x4.json": {
+   "added_in": {
+    "commit": "31db1c7f19f9e583ffd82e5fb3c678424ed065d3",
+    "date": "2026-10-15T21:45:43+02:00",
+    "subject": "P9.3 C1 (red): signature-only skeleton of offline/hz4x4_ladder.py, the teacher config (P2.1's with name, checkpoint_dir, output_dir and environments changed), and the Phase A tests -- 51 fail on NotImplementedError, 6 pass (four on the constants and the config, two on the imported A11 scorer)"
+   },
+   "last_changed_in": {
+    "commit": "31db1c7f19f9e583ffd82e5fb3c678424ed065d3",
+    "date": "2026-10-15T21:45:43+02:00",
+    "subject": "P9.3 C1 (red): signature-only skeleton of offline/hz4x4_ladder.py, the teacher config (P2.1's with name, checkpoint_dir, output_dir and environments changed), and the Phase A tests -- 51 fail on NotImplementedError, 6 pass (four on the constants and the config, two on the imported A11 scorer)"
+   }
+  },
+  "experiments/registry.py": {
+   "added_in": {
+    "commit": "13721f25965eaeedcb1bc7f4559ded4efcca49c0",
+    "date": "2026-07-03T21:30:45+02:00",
+    "subject": "Repo initialization"
+   },
+   "last_changed_in": {
+    "commit": "13721f25965eaeedcb1bc7f4559ded4efcca49c0",
+    "date": "2026-07-03T21:30:45+02:00",
+    "subject": "Repo initialization"
+   }
+  },
+  "offline/a27_arms.py": {
+   "added_in": {
+    "commit": "72e85929c17b1a3e2848109719227597463d2fab",
+    "date": "2026-10-15T21:49:30+02:00",
+    "subject": "C2a (A27(a)-(d), (g); BRIEF_46 0, 3.1, 4.3, 4.4): offline/a27_arms.py -- A27's arm vocabulary as one leaf module, because method_tier_grid and tier_sweep must consult it and the campaign module imports both. Every A27 arm as (scenario, name, base method, batch, targets, steps); derive_arm names a training call from its flags and REFUSES any combination A27 did not declare (no second IQL variant, no hz1x1 exposure arm, no iql_t at the ceiling); the registered recipe keeps its registered name at any step count but the 100,000-step ceiling, so fixture runs are untouched, and a registered name at the ceiling is refused. exposure_table computes A27(b)'s row visits exactly (Fraction) from the code constants; fresh_random_factory is A27(d)'s reference, default_rng([seed, draw_id]), the draw recovered by exact config-path lookup."
+   },
+   "last_changed_in": {
+    "commit": "fddcbb243ba9e810e26dcc0cea135362cb457ff5",
+    "date": "2026-10-16T16:12:56+02:00",
+    "subject": "M1 fix B.1(1) (BRIEF_46 Amendment B, the review's MAJOR): on each scenario's random_fresh every recipe outside A27(d)'s list is refused."
+   }
+  },
+  "offline/dt_gate.py": {
+   "added_in": {
+    "commit": "290bb41235c33eba03621b96743c58cc126f829d",
+    "date": "2026-08-07T23:57:09+02:00",
+    "subject": "tests(P4): red -- 44 failed, 3 passed, 5 errors, every failure a NotImplementedError"
+   },
+   "last_changed_in": {
+    "commit": "d1148503e785c9582f6e11c7337fe644b92fb98c",
+    "date": "2026-09-16T14:44:13+02:00",
+    "subject": "feat(P7.3a 3.3+3.4): the env factory, the observed aligned door, and a recorder that names the mistake"
+   }
+  },
+  "offline/offline_baselines.py": {
+   "added_in": {
+    "commit": "933eb540f2ac8b5e1e5898bb5791a57c84a02051",
+    "date": "2026-08-11T22:26:16+02:00",
+    "subject": "tests(P4.4): red -- 51 failed, 1 passed, 102 NotImplementedError and nothing else"
+   },
+   "last_changed_in": {
+    "commit": "e74d057c34bc86898d179dbef10123b5a1a52ee0",
+    "date": "2026-10-15T21:46:58+02:00",
+    "subject": "C1 (A27(c), BRIEF_46 3.1): train_iql(target_dropout=\"active\"|\"off\") -- under \"off\" the three target forwards (q_target(s), the advantage's value(s) as a separate forward taken before the V update, value(s')) run in eval() under no_grad and each module returns to train() immediately after; the trained forwards keep dropout 0.1. \"active\" (the default) is the registered loop: the only refactor is the _awr_weight seam holding the two registered advantage lines, so a test can observe which V the advantage used. The flag is recorded in the checkpoint provenance and the diagnostics."
+   }
+  },
+  "offline/policies/fixed_time.py": {
+   "added_in": {
+    "commit": "9f41b974cd43f4219436c4f9d8ab4cd84134eda6",
+    "date": "2026-08-05T18:05:21+02:00",
+    "subject": "feat(P2.5): fixed-time controller (ladder Tier 1) + plan replay + tests"
+   },
+   "last_changed_in": {
+    "commit": "9f41b974cd43f4219436c4f9d8ab4cd84134eda6",
+    "date": "2026-08-05T18:05:21+02:00",
+    "subject": "feat(P2.5): fixed-time controller (ladder Tier 1) + plan replay + tests"
+   }
+  },
+  "offline/recollect_v11.py": {
+   "added_in": {
+    "commit": "a5d6526ceb00ae79d6cd6748993fa77dd0df38de",
+    "date": "2026-08-07T20:26:26+02:00",
+    "subject": "feat(P2.6): D3 tooling -- campaign, bit-identity gate, att_horizon emitter"
+   },
+   "last_changed_in": {
+    "commit": "a5d6526ceb00ae79d6cd6748993fa77dd0df38de",
+    "date": "2026-08-07T20:26:26+02:00",
+    "subject": "feat(P2.6): D3 tooling -- campaign, bit-identity gate, att_horizon emitter"
+   }
+  },
+  "offline/spatial_mixing.py": {
+   "added_in": {
+    "commit": "fcffaa3f9c2c71b138452414a68ea57015f16c8a",
+    "date": "2026-08-17T11:15:38+02:00",
+    "subject": "P5.1: the campaign module -- declaration, training, evaluation, report"
+   },
+   "last_changed_in": {
+    "commit": "d354ace504fc90d9dcded6a5f079f9644bc26631",
+    "date": "2026-08-18T13:39:37+02:00",
+    "subject": "P5.1 fix round (BRIEF_26): the headline is the distribution's shape, and 5 mutations killed"
+   }
+  },
+  "offline/tier_sweep.py": {
+   "added_in": {
+    "commit": "a94b450c3025cc4c9ddc63d40806725395f6c6dd",
+    "date": "2026-08-19T12:48:53+02:00",
+    "subject": "test+impl(P5.2): the guards, the size match, the new filter arm and the registered scorers"
+   },
+   "last_changed_in": {
+    "commit": "cb61ee789f638be53492e4c4117088c9d711457c",
+    "date": "2026-10-27T23:49:57+01:00",
+    "subject": "Merge branch 'task/p9.1-m1b' into task/p9.1-a27a"
+   }
+  }
+ },
+ "files": {
+  "docs/data/att_ladder_v11.json": {
+   "added_in": {
+    "commit": "0c5f1b8ed9917451d6ee4c35fbd7ee876eff1819",
+    "date": "2026-08-07T20:36:44+02:00",
+    "subject": "result(P2.6): gate passes, corpus lints clean, att_horizon emitted -- P2.6 is DONE"
+   },
+   "last_changed_in": {
+    "commit": "0c5f1b8ed9917451d6ee4c35fbd7ee876eff1819",
+    "date": "2026-08-07T20:36:44+02:00",
+    "subject": "result(P2.6): gate passes, corpus lints clean, att_horizon emitted -- P2.6 is DONE"
+   }
+  },
+  "docs/data/fixed_time_sweep/README.md": {
+   "added_in": {
+    "commit": "b0c3ddf5b63737c097c85e3686be1684e4957e7d",
+    "date": "2026-08-06T23:24:40+02:00",
+    "subject": "data(P2.5): commit the fixed-time tuning sweep as a reportable artifact"
+   },
+   "last_changed_in": {
+    "commit": "b0c3ddf5b63737c097c85e3686be1684e4957e7d",
+    "date": "2026-08-06T23:24:40+02:00",
+    "subject": "data(P2.5): commit the fixed-time tuning sweep as a reportable artifact"
+   }
+  },
+  "docs/data/p0_baselines/results.json": {
+   "added_in": {
+    "commit": "e0eabfcc0f97029981a62a028a86eaf7b7cdd772",
+    "date": "2026-08-04T13:22:41+02:00",
+    "subject": "data(P0.6): make the §3.1 anchors and the timing benchmark reproducible from the repo"
+   },
+   "last_changed_in": {
+    "commit": "e0eabfcc0f97029981a62a028a86eaf7b7cdd772",
+    "date": "2026-08-04T13:22:41+02:00",
+    "subject": "data(P0.6): make the §3.1 anchors and the timing benchmark reproducible from the repo"
+   }
+  },
+  "docs/data/p0_baselines/summary.csv": {
+   "added_in": {
+    "commit": "e0eabfcc0f97029981a62a028a86eaf7b7cdd772",
+    "date": "2026-08-04T13:22:41+02:00",
+    "subject": "data(P0.6): make the §3.1 anchors and the timing benchmark reproducible from the repo"
+   },
+   "last_changed_in": {
+    "commit": "e0eabfcc0f97029981a62a028a86eaf7b7cdd772",
+    "date": "2026-08-04T13:22:41+02:00",
+    "subject": "data(P0.6): make the §3.1 anchors and the timing benchmark reproducible from the repo"
+   }
+  },
+  "docs/data/p0_baselines_horizon/PROVENANCE.md": {
+   "added_in": {
+    "commit": "7fd69a7b81c2db2b109ca6778416fd0856c3491e",
+    "date": "2026-08-06T11:58:39+02:00",
+    "subject": "data(P8.0): re-derived baseline anchors (att_horizon + att_running_mean)"
+   },
+   "last_changed_in": {
+    "commit": "ef748bbd24d9050e9f2d1fdbb7a139faac07510e",
+    "date": "2026-08-06T13:10:40+02:00",
+    "subject": "data(P8.0): MAPPO cells land; N2 confirmed; prefix-equivalence measured"
+   }
+  },
+  "docs/data/p0_baselines_horizon/results.json": {
+   "added_in": {
+    "commit": "7fd69a7b81c2db2b109ca6778416fd0856c3491e",
+    "date": "2026-08-06T11:58:39+02:00",
+    "subject": "data(P8.0): re-derived baseline anchors (att_horizon + att_running_mean)"
+   },
+   "last_changed_in": {
+    "commit": "ef748bbd24d9050e9f2d1fdbb7a139faac07510e",
+    "date": "2026-08-06T13:10:40+02:00",
+    "subject": "data(P8.0): MAPPO cells land; N2 confirmed; prefix-equivalence measured"
+   }
+  },
+  "docs/data/p0_baselines_horizon/summary.csv": {
+   "added_in": {
+    "commit": "7fd69a7b81c2db2b109ca6778416fd0856c3491e",
+    "date": "2026-08-06T11:58:39+02:00",
+    "subject": "data(P8.0): re-derived baseline anchors (att_horizon + att_running_mean)"
+   },
+   "last_changed_in": {
+    "commit": "ef748bbd24d9050e9f2d1fdbb7a139faac07510e",
+    "date": "2026-08-06T13:10:40+02:00",
+    "subject": "data(P8.0): MAPPO cells land; N2 confirmed; prefix-equivalence measured"
+   }
+  },
+  "docs/data/p4_3_p4_gate_effect_sizes.json": {
+   "added_in": {
+    "commit": "7ea97fad69f18cf18cd4d1758d1f63ea9c18fdce",
+    "date": "2026-08-13T14:07:20+02:00",
+    "subject": "P4.3: describe the landscape PAIRED, and score the withdrawn criterion against the outcome"
+   },
+   "last_changed_in": {
+    "commit": "3b28d484d25d82c03cef59dd51e35249fc4f2155",
+    "date": "2026-08-13T17:41:45+02:00",
+    "subject": "P4.3 fix round: F1, F7-F12 and the regeneration proofs -- no reported number changed"
+   }
+  },
+  "docs/data/p4_3_probe.json": {
+   "added_in": {
+    "commit": "7ea97fad69f18cf18cd4d1758d1f63ea9c18fdce",
+    "date": "2026-08-13T14:07:20+02:00",
+    "subject": "P4.3: describe the landscape PAIRED, and score the withdrawn criterion against the outcome"
+   },
+   "last_changed_in": {
+    "commit": "3b28d484d25d82c03cef59dd51e35249fc4f2155",
+    "date": "2026-08-13T17:41:45+02:00",
+    "subject": "P4.3 fix round: F1, F7-F12 and the regeneration proofs -- no reported number changed"
+   }
+  },
+  "docs/data/p4_3_rtg.json": {
+   "added_in": {
+    "commit": "01f46e69df6cbd83307ec6cb0c85cef1771b5439",
+    "date": "2026-08-13T15:06:56+02:00",
+    "subject": "P4.3: the landscape, and the finding is that the return prompt is a WEAK lever in-domain"
+   },
+   "last_changed_in": {
+    "commit": "3b28d484d25d82c03cef59dd51e35249fc4f2155",
+    "date": "2026-08-13T17:41:45+02:00",
+    "subject": "P4.3 fix round: F1, F7-F12 and the regeneration proofs -- no reported number changed"
+   }
+  },
+  "docs/data/p4_4_baselines.json": {
+   "added_in": {
+    "commit": "66fdc30f33021c71e88199c3851a4a999561a507",
+    "date": "2026-08-12T10:36:04+02:00",
+    "subject": "result(P4.4): BC MATCHES the DT, and %BC and IQL both BEAT it -- on its own corpus, draws and budget"
+   },
+   "last_changed_in": {
+    "commit": "e575ff71b9bdcdff8923f502e04153a5cccedb4e",
+    "date": "2026-08-12T14:52:56+02:00",
+    "subject": "fix(P4.4): the review round -- 14 tests, 11 mutations executed, and no reported number moved"
+   }
+  },
+  "docs/data/p4_4_training.json": {
+   "added_in": {
+    "commit": "66fdc30f33021c71e88199c3851a4a999561a507",
+    "date": "2026-08-12T10:36:04+02:00",
+    "subject": "result(P4.4): BC MATCHES the DT, and %BC and IQL both BEAT it -- on its own corpus, draws and budget"
+   },
+   "last_changed_in": {
+    "commit": "e575ff71b9bdcdff8923f502e04153a5cccedb4e",
+    "date": "2026-08-12T14:52:56+02:00",
+    "subject": "fix(P4.4): the review round -- 14 tests, 11 mutations executed, and no reported number moved"
+   }
+  },
+  "docs/data/p4_5_baselines.json": {
+   "added_in": {
+    "commit": "50c7e7f14b45f32fd04367edef2aacd4aba6f113",
+    "date": "2026-08-12T21:02:19+02:00",
+    "subject": "result(P4.5): all three predictions held, and BC inherits its checkpoints' performance"
+   },
+   "last_changed_in": {
+    "commit": "50c7e7f14b45f32fd04367edef2aacd4aba6f113",
+    "date": "2026-08-12T21:02:19+02:00",
+    "subject": "result(P4.5): all three predictions held, and BC inherits its checkpoints' performance"
+   }
+  },
+  "docs/data/p4_5_selection.json": {
+   "added_in": {
+    "commit": "50c7e7f14b45f32fd04367edef2aacd4aba6f113",
+    "date": "2026-08-12T21:02:19+02:00",
+    "subject": "result(P4.5): all three predictions held, and BC inherits its checkpoints' performance"
+   },
+   "last_changed_in": {
+    "commit": "50c7e7f14b45f32fd04367edef2aacd4aba6f113",
+    "date": "2026-08-12T21:02:19+02:00",
+    "subject": "result(P4.5): all three predictions held, and BC inherits its checkpoints' performance"
+   }
+  },
+  "docs/data/p4_6_declaration.json": {
+   "added_in": {
+    "commit": "378225098924663029f0d520c0a7b3c003102cf2",
+    "date": "2026-08-13T20:41:18+02:00",
+    "subject": "feat(P4.6): the grid module, the declaration and P3's diagnostics -- 16/16 mutations killed, Gate G PASS"
+   },
+   "last_changed_in": {
+    "commit": "e528581a97a950b5fb9e8ced306e830bfffeb4dc",
+    "date": "2026-08-14T16:57:33+02:00",
+    "subject": "fix(P4.6/BRIEF_18): F1 withdrawn rescue, F2 wrong table + rename, F3 withdrawal in the artifact, F4 four guards -- 0 of 79,349 numbers moved"
+   }
+  },
+  "docs/data/p4_6_grid.json": {
+   "added_in": {
+    "commit": "0e1b6eb33837e026e13e3e46ba12257de7ce265e",
+    "date": "2026-08-14T15:26:19+02:00",
+    "subject": "result(P4.6): phase 1 complete -- the grid crosses, all three predictions fail, and the DT clones fixed-time exactly"
+   },
+   "last_changed_in": {
+    "commit": "e528581a97a950b5fb9e8ced306e830bfffeb4dc",
+    "date": "2026-08-14T16:57:33+02:00",
+    "subject": "fix(P4.6/BRIEF_18): F1 withdrawn rescue, F2 wrong table + rename, F3 withdrawal in the artifact, F4 four guards -- 0 of 79,349 numbers moved"
+   }
+  },
+  "docs/data/p4_6_selection_diagnostics.json": {
+   "added_in": {
+    "commit": "378225098924663029f0d520c0a7b3c003102cf2",
+    "date": "2026-08-13T20:41:18+02:00",
+    "subject": "feat(P4.6): the grid module, the declaration and P3's diagnostics -- 16/16 mutations killed, Gate G PASS"
+   },
+   "last_changed_in": {
+    "commit": "e528581a97a950b5fb9e8ced306e830bfffeb4dc",
+    "date": "2026-08-14T16:57:33+02:00",
+    "subject": "fix(P4.6/BRIEF_18): F1 withdrawn rescue, F2 wrong table + rename, F3 withdrawal in the artifact, F4 four guards -- 0 of 79,349 numbers moved"
+   }
+  },
+  "docs/data/p4_6_training.json": {
+   "added_in": {
+    "commit": "0d3ccce7ceaa41052de2e02be3ca72a0d02fe3da",
+    "date": "2026-08-13T21:48:36+02:00",
+    "subject": "handoff(P4.6): the phase-1 campaign script for tmux, DEFERRED 39 provenance in the report, and the packet's honest state"
+   },
+   "last_changed_in": {
+    "commit": "0e1b6eb33837e026e13e3e46ba12257de7ce265e",
+    "date": "2026-08-14T15:26:19+02:00",
+    "subject": "result(P4.6): phase 1 complete -- the grid crosses, all three predictions fail, and the DT clones fixed-time exactly"
+   }
+  },
+  "docs/data/p4_7_declaration.json": {
+   "added_in": {
+    "commit": "639f4678ac7a39fc2f0289439c029704a3d2dd3f",
+    "date": "2026-08-15T13:22:03+02:00",
+    "subject": "P4.7: Gate G PASS, the declaration written, and the campaign script ready to launch"
+   },
+   "last_changed_in": {
+    "commit": "639f4678ac7a39fc2f0289439c029704a3d2dd3f",
+    "date": "2026-08-15T13:22:03+02:00",
+    "subject": "P4.7: Gate G PASS, the declaration written, and the campaign script ready to launch"
+   }
+  },
+  "docs/data/p4_7_grid.json": {
+   "added_in": {
+    "commit": "d2e911bdd1ab06c8bb88dba9c827a4a2670ed10c",
+    "date": "2026-08-15T20:59:38+02:00",
+    "subject": "P4.7 DONE: 12 cells landed, Gate P1 passes on the real artifact, Q1-Q3 scored"
+   },
+   "last_changed_in": {
+    "commit": "71aa3b20032addab40443a2618e3886571a3b1ff",
+    "date": "2026-08-15T23:13:35+02:00",
+    "subject": "P4.7 fix round (BRIEF_20): the review's 2 MAJOR and 8 MINOR, no number moved"
+   }
+  },
+  "docs/data/p4_7_selection_diagnostics.json": {
+   "added_in": {
+    "commit": "639f4678ac7a39fc2f0289439c029704a3d2dd3f",
+    "date": "2026-08-15T13:22:03+02:00",
+    "subject": "P4.7: Gate G PASS, the declaration written, and the campaign script ready to launch"
+   },
+   "last_changed_in": {
+    "commit": "639f4678ac7a39fc2f0289439c029704a3d2dd3f",
+    "date": "2026-08-15T13:22:03+02:00",
+    "subject": "P4.7: Gate G PASS, the declaration written, and the campaign script ready to launch"
+   }
+  },
+  "docs/data/p4_7_training.json": {
+   "added_in": {
+    "commit": "6ea3b395c4443a3f6b74204e2deb723c15c1c4a6",
+    "date": "2026-08-15T19:21:24+02:00",
+    "subject": "packet(P4.7): the binding on what the mixture did NOT settle, and the two stale p4.6 declarations"
+   },
+   "last_changed_in": {
+    "commit": "d2e911bdd1ab06c8bb88dba9c827a4a2670ed10c",
+    "date": "2026-08-15T20:59:38+02:00",
+    "subject": "P4.7 DONE: 12 cells landed, Gate P1 passes on the real artifact, Q1-Q3 scored"
+   }
+  },
+  "docs/data/p4_dt_config.json": {
+   "added_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   },
+   "last_changed_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   }
+  },
+  "docs/data/p4_gate.json": {
+   "added_in": {
+    "commit": "5fa416329090ae2ca91879b3e1fb28920d53b954",
+    "date": "2026-08-08T14:49:05+02:00",
+    "subject": "result(P4.2): GATE PASS on the held-out pool -- 104.9558 against a 110.8611 threshold"
+   },
+   "last_changed_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   }
+  },
+  "docs/data/p4_heldout_thresholds.json": {
+   "added_in": {
+    "commit": "b4a2fc6532ef71799b885b7115b72aab798e6526",
+    "date": "2026-08-08T09:54:19+02:00",
+    "subject": "gate(P4.2): the thresholds, measured on the held-out pool BEFORE the first gradient step"
+   },
+   "last_changed_in": {
+    "commit": "b4a2fc6532ef71799b885b7115b72aab798e6526",
+    "date": "2026-08-08T09:54:19+02:00",
+    "subject": "gate(P4.2): the thresholds, measured on the held-out pool BEFORE the first gradient step"
+   }
+  },
+  "docs/data/p4_k20_att_engine_rows.json": {
+   "added_in": {
+    "commit": "1d1f67f3417e7119a1af243ca1554b7bdf2a5ede",
+    "date": "2026-09-28T23:44:25+02:00",
+    "subject": "P5.3c C1b (BRIEF_42 C1, A26(c)'s precondition): docs/data/p4_k20_att_engine_rows.json, extracted by the committed C1a command on a clean tree, before any training"
+   },
+   "last_changed_in": {
+    "commit": "1d1f67f3417e7119a1af243ca1554b7bdf2a5ede",
+    "date": "2026-09-28T23:44:25+02:00",
+    "subject": "P5.3c C1b (BRIEF_42 C1, A26(c)'s precondition): docs/data/p4_k20_att_engine_rows.json, extracted by the committed C1a command on a clean tree, before any training"
+   }
+  },
+  "docs/data/p4_secondary_training_draws.json": {
+   "added_in": {
+    "commit": "53514b6f67873f2a18f8f00bef8a94a013a310b1",
+    "date": "2026-08-08T15:13:03+02:00",
+    "subject": "result(P4): the labelled secondary -- 105.3517 on the training draws, against the brief's 110.73"
+   },
+   "last_changed_in": {
+    "commit": "29b4a9aa07a993a30e7174f536cb2d45d0d3ff0e",
+    "date": "2026-08-08T22:35:59+02:00",
+    "subject": "fix(P4): close all five MAJOR findings from the independent review"
+   }
+  },
+  "docs/data/p4_training.json": {
+   "added_in": {
+    "commit": "5fa416329090ae2ca91879b3e1fb28920d53b954",
+    "date": "2026-08-08T14:49:05+02:00",
+    "subject": "result(P4.2): GATE PASS on the held-out pool -- 104.9558 against a 110.8611 threshold"
+   },
+   "last_changed_in": {
+    "commit": "5fa416329090ae2ca91879b3e1fb28920d53b954",
+    "date": "2026-08-08T14:49:05+02:00",
+    "subject": "result(P4.2): GATE PASS on the held-out pool -- 104.9558 against a 110.8611 threshold"
+   }
+  },
+  "docs/data/p5_1_declaration.json": {
+   "added_in": {
+    "commit": "097f55df8f199d84d4ee1afbe9c731cf7499e328",
+    "date": "2026-08-17T11:19:49+02:00",
+    "subject": "P5.1: the campaign script and the declaration, written before any training"
+   },
+   "last_changed_in": {
+    "commit": "097f55df8f199d84d4ee1afbe9c731cf7499e328",
+    "date": "2026-08-17T11:19:49+02:00",
+    "subject": "P5.1: the campaign script and the declaration, written before any training"
+   }
+  },
+  "docs/data/p5_1_grid.json": {
+   "added_in": {
+    "commit": "4921da941d1a4638d65714e719943e225ade20d2",
+    "date": "2026-08-18T10:55:48+02:00",
+    "subject": "packet(P5.1) GATE 2: P1 FAILED decisively -- spatial mixing HURTS by 39.57 ATT"
+   },
+   "last_changed_in": {
+    "commit": "d354ace504fc90d9dcded6a5f079f9644bc26631",
+    "date": "2026-08-18T13:39:37+02:00",
+    "subject": "P5.1 fix round (BRIEF_26): the headline is the distribution's shape, and 5 mutations killed"
+   }
+  },
+  "docs/data/p5_2_declaration.json": {
+   "added_in": {
+    "commit": "b021c403443ca36c4de44f1e11b61599fa4d1a23",
+    "date": "2026-08-19T20:13:23+02:00",
+    "subject": "impl(P5.2): K2 -- the deferred replicate is anchored by a refusal, not by a promise"
+   },
+   "last_changed_in": {
+    "commit": "b021c403443ca36c4de44f1e11b61599fa4d1a23",
+    "date": "2026-08-19T20:13:23+02:00",
+    "subject": "impl(P5.2): K2 -- the deferred replicate is anchored by a refusal, not by a promise"
+   }
+  },
+  "docs/data/p5_2_declaration_fixedtime.json": {
+   "added_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   },
+   "last_changed_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   }
+  },
+  "docs/data/p5_2_declaration_mappo1000.json": {
+   "added_in": {
+    "commit": "911796e3c73fba5f29bf10144b0c5f8766f250eb",
+    "date": "2026-08-19T19:45:14+02:00",
+    "subject": "plan+impl(P5.2): H/I/J -- four tiers, the threshold carried by rule, and the stop rule enforced by the script"
+   },
+   "last_changed_in": {
+    "commit": "911796e3c73fba5f29bf10144b0c5f8766f250eb",
+    "date": "2026-08-19T19:45:14+02:00",
+    "subject": "plan+impl(P5.2): H/I/J -- four tiers, the threshold carried by rule, and the stop rule enforced by the script"
+   }
+  },
+  "docs/data/p5_2_declaration_maxpressure.json": {
+   "added_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   },
+   "last_changed_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   }
+  },
+  "docs/data/p5_2_declaration_random.json": {
+   "added_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   },
+   "last_changed_in": {
+    "commit": "55e775db308cab9b8ad16f038516dbdf903f7204",
+    "date": "2026-08-22T18:48:56+02:00",
+    "subject": "impl(P5.2): phase R -- the I1/J1 envelope replicate, wired under J2's three conditions"
+   }
+  },
+  "docs/data/p5_2_spatial_footprint.json": {
+   "added_in": {
+    "commit": "2eec40945c121628282fcd587bad198212be47fb",
+    "date": "2026-09-20T00:18:06+02:00",
+    "subject": "data(P5.4): the footprint artifact -- the spatial layer's trained-model influence is TRIVIAL by A22(c), and the paper writes A22(d)'s second sentence"
+   },
+   "last_changed_in": {
+    "commit": "2eec40945c121628282fcd587bad198212be47fb",
+    "date": "2026-09-20T00:18:06+02:00",
+    "subject": "data(P5.4): the footprint artifact -- the spatial layer's trained-model influence is TRIVIAL by A22(c), and the paper writes A22(d)'s second sentence"
+   }
+  },
+  "docs/data/p5_2_statements.json": {
+   "added_in": {
+    "commit": "9fa93e913f6ddd1d0caeb11a5684d246eb940f9b",
+    "date": "2026-10-14T12:55:54+02:00",
+    "subject": "P5.2c G2 (2/3): docs/data/p5_2_statements.json -- P5.2's registered statements, built and committed"
+   },
+   "last_changed_in": {
+    "commit": "5f67361ac0e86f10914bc882a7fa0baadc235c93",
+    "date": "2026-10-14T16:05:36+02:00",
+    "subject": "P5.2c G5-fix: docs/data/p5_2_statements.json rebuilt at C8's last commit (BRIEF_45 Amendment D, D5 steps 3-4)"
+   }
+  },
+  "docs/data/p5_2b_iql_correction.json": {
+   "added_in": {
+    "commit": "9ccd9377736f20d50a1758a2a3067a59e7b8f85a",
+    "date": "2026-10-07T22:44:45+02:00",
+    "subject": "data(P5.2b C9b, Amendment C C2.1): docs/data/p5_2b_iql_correction.json committed by hand, byte-identical to output/p5_2b/artifacts/p5_2b_correction.json (sha256 216b9f24...), the correction run 20261007T152900Z's artifact; its T-regress green"
+   },
+   "last_changed_in": {
+    "commit": "9ccd9377736f20d50a1758a2a3067a59e7b8f85a",
+    "date": "2026-10-07T22:44:45+02:00",
+    "subject": "data(P5.2b C9b, Amendment C C2.1): docs/data/p5_2b_iql_correction.json committed by hand, byte-identical to output/p5_2b/artifacts/p5_2b_correction.json (sha256 216b9f24...), the correction run 20261007T152900Z's artifact; its T-regress green"
+   }
+  },
+  "docs/data/p5_3a_rtg_probe.json": {
+   "added_in": {
+    "commit": "b3c0f91d073fde6544cb9069dca4eef08ae2112e",
+    "date": "2026-08-25T19:00:49+02:00",
+    "subject": "data(P5.3a): the probe artifact -- 40 cells, both tables, the live crosscheck"
+   },
+   "last_changed_in": {
+    "commit": "b41ef76dfeb8abd2b609710d305aee3d6e4a09c0",
+    "date": "2026-08-26T22:24:41+02:00",
+    "subject": "fix(P5.3a): BL-1 and BL-2 closed -- a second route for the probe, and a false exact zero retracted"
+   }
+  },
+  "docs/data/p5_3b_decomposition.json": {
+   "added_in": {
+    "commit": "34ddd98b4e00cc0646881661b8a47a741e85438c",
+    "date": "2026-09-11T10:50:33+02:00",
+    "subject": "data(P5.3b-fix): A13(b)'s decomposition, measured on all 30 cells x 100 draws"
+   },
+   "last_changed_in": {
+    "commit": "34ddd98b4e00cc0646881661b8a47a741e85438c",
+    "date": "2026-09-11T10:50:33+02:00",
+    "subject": "data(P5.3b-fix): A13(b)'s decomposition, measured on all 30 cells x 100 draws"
+   }
+  },
+  "docs/data/p5_3b_nortg.json": {
+   "added_in": {
+    "commit": "6beab47ba646996148de55f28a3828f6b2dbfc84",
+    "date": "2026-09-10T14:46:59+02:00",
+    "subject": "data(P5.3b): the campaign artifact, and a naming hazard its own test caught"
+   },
+   "last_changed_in": {
+    "commit": "d0abfaf4c7ef59649a6c06e4e847cf440c428d8b",
+    "date": "2026-09-11T11:49:29+02:00",
+    "subject": "data(P5.3b-fix E1): regenerate p5_3b_nortg.json with the mn-3/mn-4 additions"
+   }
+  },
+  "docs/data/p5_3c_context_sweep.json": {
+   "added_in": {
+    "commit": "80a70cb3d97ec1aa52ccc03acbfae821eb6b710b",
+    "date": "2026-10-02T17:21:39+02:00",
+    "subject": "P5.3c C4 (BRIEF_42 Amendment E, E3): the committed artifact, its T-regress, and DEFERRED 102's pytest setting -- tests first"
+   },
+   "last_changed_in": {
+    "commit": "80a70cb3d97ec1aa52ccc03acbfae821eb6b710b",
+    "date": "2026-10-02T17:21:39+02:00",
+    "subject": "P5.3c C4 (BRIEF_42 Amendment E, E3): the committed artifact, its T-regress, and DEFERRED 102's pytest setting -- tests first"
+   }
+  },
+  "docs/data/p5_3c_train.json": {
+   "added_in": {
+    "commit": "c55693ac67e83f5bcb7cae2977be00c3aa5476d6",
+    "date": "2026-09-29T20:54:42+02:00",
+    "subject": "data(P5.3c, gate G3): docs/data/p5_3c_train.json PINNED -- the sixty trainings' record (A26(b)), byte-identical to output/p5_3c_training/p5_3c_train.json written by the driver at 1f446f2 under the author's token (start 20260929T134954Z, TRAINING RUN COMPLETE in 16958 s, DRIVER EXIT 0; 60 attempts, 0 re-runs), verified by the coordinator from disk by an independent route: 60/60 checkpoints at their manifest digests with the registered recipe (40,000 = declared steps, no raise, warm-up 1,000, lr 1e-4, wd 1e-4, clip 0.25), K in the config and the provenance, the subject's prompt and statistics equal to P4's / P4.7's published checkpoints, CUDA, deterministic False, code 1f446f2 clean; the K = 20 reproduction EQUAL on 48/48 tensors for all ten pairs against P4's and P4.7's published checkpoints (A26(b)'s measurement; A26.1(a)); the manifest, the timing and the K = 20 record embedded at their digests; file sha256 017808a5e84fada469d6b2d302889ad171b8e429b1612b8ac06c900ef3c6321a"
+   },
+   "last_changed_in": {
+    "commit": "c55693ac67e83f5bcb7cae2977be00c3aa5476d6",
+    "date": "2026-09-29T20:54:42+02:00",
+    "subject": "data(P5.3c, gate G3): docs/data/p5_3c_train.json PINNED -- the sixty trainings' record (A26(b)), byte-identical to output/p5_3c_training/p5_3c_train.json written by the driver at 1f446f2 under the author's token (start 20260929T134954Z, TRAINING RUN COMPLETE in 16958 s, DRIVER EXIT 0; 60 attempts, 0 re-runs), verified by the coordinator from disk by an independent route: 60/60 checkpoints at their manifest digests with the registered recipe (40,000 = declared steps, no raise, warm-up 1,000, lr 1e-4, wd 1e-4, clip 0.25), K in the config and the provenance, the subject's prompt and statistics equal to P4's / P4.7's published checkpoints, CUDA, deterministic False, code 1f446f2 clean; the K = 20 reproduction EQUAL on 48/48 tensors for all ten pairs against P4's and P4.7's published checkpoints (A26(b)'s measurement; A26.1(a)); the manifest, the timing and the K = 20 record embedded at their digests; file sha256 017808a5e84fada469d6b2d302889ad171b8e429b1612b8ac06c900ef3c6321a"
+   }
+  },
+  "docs/data/p7_0_gate.json": {
+   "added_in": {
+    "commit": "9f389c2cfd142f707ee1636db9a23b861832859b",
+    "date": "2026-08-16T01:25:00+02:00",
+    "subject": "P7.0 commit 4: the gate ran, returned B on B2 -- and B2 is a lane-numbering artifact"
+   },
+   "last_changed_in": {
+    "commit": "a2d023cef0922df90d4a25e1103b72242673e5cd",
+    "date": "2026-08-16T11:09:15+02:00",
+    "subject": "P7.0 fix round: the by-lane-id reading is VOID, the movement-paired one is registered, verdict is C"
+   }
+  },
+  "docs/data/p7_1_canonical_order.json": {
+   "added_in": {
+    "commit": "4f37c4f2b0ec96556942caa8bef7afcf2a5d29dc",
+    "date": "2026-09-12T13:01:53+02:00",
+    "subject": "feat(P7.1 G4): the movement-keyed adapter, the paired-scenario table and the CAP audit"
+   },
+   "last_changed_in": {
+    "commit": "7efafa7db420df7ccf78b54977fe52e3a45854a8",
+    "date": "2026-09-12T16:14:14+02:00",
+    "subject": "fix(P7.1 H): the merge reviews' fix round -- both halves, six surviving mutations killed"
+   }
+  },
+  "docs/data/p7_1_conversion_audit.json": {
+   "added_in": {
+    "commit": "4f37c4f2b0ec96556942caa8bef7afcf2a5d29dc",
+    "date": "2026-09-12T13:01:53+02:00",
+    "subject": "feat(P7.1 G4): the movement-keyed adapter, the paired-scenario table and the CAP audit"
+   },
+   "last_changed_in": {
+    "commit": "7efafa7db420df7ccf78b54977fe52e3a45854a8",
+    "date": "2026-09-12T16:14:14+02:00",
+    "subject": "fix(P7.1 H): the merge reviews' fix round -- both halves, six surviving mutations killed"
+   }
+  },
+  "docs/data/p7_1_metric_freeze.json": {
+   "added_in": {
+    "commit": "7cebd4f4c311488f7defa679f93a9259a3891c4f",
+    "date": "2026-09-12T11:36:40+02:00",
+    "subject": "data(P7.1 G3): the metric-freeze artifact -- both ATT definitions, both backends, both teleport regimes"
+   },
+   "last_changed_in": {
+    "commit": "7cebd4f4c311488f7defa679f93a9259a3891c4f",
+    "date": "2026-09-12T11:36:40+02:00",
+    "subject": "data(P7.1 G3): the metric-freeze artifact -- both ATT definitions, both backends, both teleport regimes"
+   }
+  },
+  "docs/data/p7_1_paired_scenarios.json": {
+   "added_in": {
+    "commit": "4f37c4f2b0ec96556942caa8bef7afcf2a5d29dc",
+    "date": "2026-09-12T13:01:53+02:00",
+    "subject": "feat(P7.1 G4): the movement-keyed adapter, the paired-scenario table and the CAP audit"
+   },
+   "last_changed_in": {
+    "commit": "7efafa7db420df7ccf78b54977fe52e3a45854a8",
+    "date": "2026-09-12T16:14:14+02:00",
+    "subject": "fix(P7.1 H): the merge reviews' fix round -- both halves, six surviving mutations killed"
+   }
+  },
+  "docs/data/p7_2b_calibration.json": {
+   "added_in": {
+    "commit": "b63d56bf4a615a375a9b3dcac4d42c6a7e01a8fc",
+    "date": "2026-09-15T19:17:12+02:00",
+    "subject": "feat(P7.2b): the committed artifact (run 4, 92b1592d) and the P7.2b packet"
+   },
+   "last_changed_in": {
+    "commit": "b63d56bf4a615a375a9b3dcac4d42c6a7e01a8fc",
+    "date": "2026-09-15T19:17:12+02:00",
+    "subject": "feat(P7.2b): the committed artifact (run 4, 92b1592d) and the P7.2b packet"
+   }
+  },
+  "docs/data/p7_3a_zero_shot.json": {
+   "added_in": {
+    "commit": "fd98dbd650b24e30aa8508551edb7c2da219f9b2",
+    "date": "2026-09-17T23:00:15+02:00",
+    "subject": "data(P7.3a): the final zero-shot artifact over all 4,700 cells"
+   },
+   "last_changed_in": {
+    "commit": "fd98dbd650b24e30aa8508551edb7c2da219f9b2",
+    "date": "2026-09-17T23:00:15+02:00",
+    "subject": "data(P7.3a): the final zero-shot artifact over all 4,700 cells"
+   }
+  },
+  "docs/data/p7_3a_zero_shot_stage1.json": {
+   "added_in": {
+    "commit": "5142cd45d98e5c0bb8a49bc39c36c6046e4be0e3",
+    "date": "2026-09-17T16:23:19+02:00",
+    "subject": "data(P7.3a): the stage-1 confirmatory artifact, copied from the run's $WORK/artifacts"
+   },
+   "last_changed_in": {
+    "commit": "5142cd45d98e5c0bb8a49bc39c36c6046e4be0e3",
+    "date": "2026-09-17T16:23:19+02:00",
+    "subject": "data(P7.3a): the stage-1 confirmatory artifact, copied from the run's $WORK/artifacts"
+   }
+  },
+  "docs/data/p7_3b_anchor.json": {
+   "added_in": {
+    "commit": "86812e7aebb2fec3c19dd3bdeac078a4b98cb13c",
+    "date": "2026-09-19T15:17:19+02:00",
+    "subject": "anchor(P7.3b): the campaign's committed artifact, copied by hand at the digest the coordinator regenerated"
+   },
+   "last_changed_in": {
+    "commit": "86812e7aebb2fec3c19dd3bdeac078a4b98cb13c",
+    "date": "2026-09-19T15:17:19+02:00",
+    "subject": "anchor(P7.3b): the campaign's committed artifact, copied by hand at the digest the coordinator regenerated"
+   }
+  },
+  "docs/data/p7_3b_anchor_training.json": {
+   "added_in": {
+    "commit": "b8e6cb0ccdddeab7595a5cba35f0b2050d36ae2b",
+    "date": "2026-09-18T21:56:42+02:00",
+    "subject": "anchor(P7.3b sections 3.4+3.5): the anchor as a subject, its rho, its artifact and its driver"
+   },
+   "last_changed_in": {
+    "commit": "b8e6cb0ccdddeab7595a5cba35f0b2050d36ae2b",
+    "date": "2026-09-18T21:56:42+02:00",
+    "subject": "anchor(P7.3b sections 3.4+3.5): the anchor as a subject, its rho, its artifact and its driver"
+   }
+  },
+  "docs/data/p7_3c_finetune.json": {
+   "added_in": {
+    "commit": "c6169005c29e4f134fadeece364cdb95164bfcb1",
+    "date": "2026-09-26T21:39:21+02:00",
+    "subject": "data(P7.3c G7): the thirty trainings' record pinned on main BEFORE any evaluation token (A24(b)) -- docs/data/p7_3c_finetune.json, byte-identical to output/p7_3c_training/p7_3c_finetune.json (sha256 adb59377edc23270ad479a542ed7d120f4b57c784f6e1f109c54624231ae79bf); verified by the coordinator from disk: 30/30 checkpoints, manifest 30/30, every payload's config, stats, rtg_scale, node order, mask, scenario and normalise bitwise its source's (A20(a)'s digests), target_rtg the registered k targets from the calibration artifact, gradient_steps the run's budget, git commit 4211955 on all, cuda non-deterministic, one attempt and no re-run each, weights moved on every fine-tune; corpus digest 5d08b57c, calibration 3e9df8ee, manifest 7ac35bdd"
+   },
+   "last_changed_in": {
+    "commit": "c6169005c29e4f134fadeece364cdb95164bfcb1",
+    "date": "2026-09-26T21:39:21+02:00",
+    "subject": "data(P7.3c G7): the thirty trainings' record pinned on main BEFORE any evaluation token (A24(b)) -- docs/data/p7_3c_finetune.json, byte-identical to output/p7_3c_training/p7_3c_finetune.json (sha256 adb59377edc23270ad479a542ed7d120f4b57c784f6e1f109c54624231ae79bf); verified by the coordinator from disk: 30/30 checkpoints, manifest 30/30, every payload's config, stats, rtg_scale, node order, mask, scenario and normalise bitwise its source's (A20(a)'s digests), target_rtg the registered k targets from the calibration artifact, gradient_steps the run's budget, git commit 4211955 on all, cuda non-deterministic, one attempt and no re-run each, weights moved on every fine-tune; corpus digest 5d08b57c, calibration 3e9df8ee, manifest 7ac35bdd"
+   }
+  },
+  "docs/data/p7_3c_grid4x4.json": {
+   "added_in": {
+    "commit": "574ab412d6393d855e49266d3d56b521b112c73b",
+    "date": "2026-09-28T17:49:35+02:00",
+    "subject": "data(P7.3c C8): the campaign's artifact copied BY HAND into docs/data/p7_3c_grid4x4.json and its T-regress beside DEFERRED 95's (BRIEF_41 Amendment J2.1-J2.2) -- tests first"
+   },
+   "last_changed_in": {
+    "commit": "574ab412d6393d855e49266d3d56b521b112c73b",
+    "date": "2026-09-28T17:49:35+02:00",
+    "subject": "data(P7.3c C8): the campaign's artifact copied BY HAND into docs/data/p7_3c_grid4x4.json and its T-regress beside DEFERRED 95's (BRIEF_41 Amendment J2.1-J2.2) -- tests first"
+   }
+  },
+  "docs/data/p7_3d_calibration.json": {
+   "added_in": {
+    "commit": "0db9d089f8173e2d4451add43cd758b2a9f72dd6",
+    "date": "2026-09-20T23:41:29+02:00",
+    "subject": "data(P7.3d C3a): docs/data/p7_3d_calibration.json -- the 16 registered per-intersection prompts, from 200 probe episodes"
+   },
+   "last_changed_in": {
+    "commit": "0db9d089f8173e2d4451add43cd758b2a9f72dd6",
+    "date": "2026-09-20T23:41:29+02:00",
+    "subject": "data(P7.3d C3a): docs/data/p7_3d_calibration.json -- the 16 registered per-intersection prompts, from 200 probe episodes"
+   }
+  },
+  "docs/data/p7_3d_cap_e.json": {
+   "added_in": {
+    "commit": "d465ec3e9b0edee9f313c4bfffc7e420cb0eff9f",
+    "date": "2026-09-19T22:43:09+02:00",
+    "subject": "data(P7.3d C1, gate G1): docs/data/p7_3d_cap_e.json -- CAP(E) re-run on the rendered grid4x4 parity files, 200/200 draws exact, condition_met true"
+   },
+   "last_changed_in": {
+    "commit": "d465ec3e9b0edee9f313c4bfffc7e420cb0eff9f",
+    "date": "2026-09-19T22:43:09+02:00",
+    "subject": "data(P7.3d C1, gate G1): docs/data/p7_3d_cap_e.json -- CAP(E) re-run on the rendered grid4x4 parity files, 200/200 draws exact, condition_met true"
+   }
+  },
+  "docs/data/p7_3d_grid4x4.json": {
+   "added_in": {
+    "commit": "4b0c4f08eb0f97a95fbc0d43de8c4733825ab93a",
+    "date": "2026-09-25T12:09:28+02:00",
+    "subject": "docs(P7.3d C7): the grid4x4 zero-shot artifact copied by hand and the packet's last section (section 28)"
+   },
+   "last_changed_in": {
+    "commit": "4b0c4f08eb0f97a95fbc0d43de8c4733825ab93a",
+    "date": "2026-09-25T12:09:28+02:00",
+    "subject": "docs(P7.3d C7): the grid4x4 zero-shot artifact copied by hand and the packet's last section (section 28)"
+   }
+  },
+  "docs/data/p7_3d_reference_cells.json": {
+   "added_in": {
+    "commit": "9c4a97998284360749c698c01687e51d38f7d767",
+    "date": "2026-09-22T20:13:34+02:00",
+    "subject": "data(P7.3d C4): docs/data/p7_3d_reference_cells.json -- grid4x4's six frozen anchors, and the CityFlow pedigree PASSED"
+   },
+   "last_changed_in": {
+    "commit": "9c4a97998284360749c698c01687e51d38f7d767",
+    "date": "2026-09-22T20:13:34+02:00",
+    "subject": "data(P7.3d C4): docs/data/p7_3d_reference_cells.json -- grid4x4's six frozen anchors, and the CityFlow pedigree PASSED"
+   }
+  },
+  "docs/data/p8_1_context_sweep_cells.json": {
+   "added_in": {
+    "commit": "0261a90cc386288e5ea5ba613100f4d2318ae433",
+    "date": "2026-11-28T14:09:49+01:00",
+    "subject": "P8.1 step 1: the final statistic's code, green on synthetic data; row 8's per-episode file"
+   },
+   "last_changed_in": {
+    "commit": "0261a90cc386288e5ea5ba613100f4d2318ae433",
+    "date": "2026-11-28T14:09:49+01:00",
+    "subject": "P8.1 step 1: the final statistic's code, green on synthetic data; row 8's per-episode file"
+   }
+  },
+  "docs/data/p8_1_final_statistic.json": {
+   "added_in": {
+    "commit": "b620dfecd54f47eabfa98ab545dd75d572ed2042",
+    "date": "2026-11-29T11:01:34+01:00",
+    "subject": "P8.1 step 3: the final statistic computed once and checked against the plan; the packet completed; the p-value guard's count moved under the author's written authorisation, the copy tied to its source"
+   },
+   "last_changed_in": {
+    "commit": "b620dfecd54f47eabfa98ab545dd75d572ed2042",
+    "date": "2026-11-29T11:01:34+01:00",
+    "subject": "P8.1 step 3: the final statistic computed once and checked against the plan; the packet completed; the p-value guard's count moved under the author's written authorisation, the copy tied to its source"
+   }
+  },
+  "docs/data/p8_2_compute.json": {
+   "added_in": {
+    "commit": "e637e810b7c1d9801ac815684df3ad820979c1e0",
+    "date": "2026-10-05T15:02:49+02:00",
+    "subject": "P8.2 C8 (BRIEF_43 §8, Amendment C, C3.6): docs/data/p8_2_compute.json, committed by hand -- byte-identical to the builder's output"
+   },
+   "last_changed_in": {
+    "commit": "3ee4819b52e5e41876d04da0c79d9acf87314f2e",
+    "date": "2026-10-07T23:17:25+02:00",
+    "subject": "data(P5.2b C9f, BRIEF_44 §3.4, Amendment C C2.2): docs/data/p8_2_compute.json rebuilt by python -P -m offline.compute_table build from the committed, clean tree at 1e26bb7 (output/p5_2b/artifacts/p8_2_compute.json, sha256 38a7f87d...) and committed by hand -- grid4x4.iql's random tier on the corrected cell (five recorded seconds, median 297.8 s [295.7-324.4], 1,152,000 rows, concurrency 1, canaries quoted), the original under superseded; every other row and block equal to P8.2's as committed (asserted); its T-regress green"
+   }
+  },
+  "docs/data/p8_3_d4rl_calibration.json": {
+   "added_in": {
+    "commit": "6d7b9e9a03f8027df4096e04e872d7734ecbcf65",
+    "date": "2026-08-18T17:33:50+02:00",
+    "subject": "result(P8.3): IQL leads on D4RL, the CI crosses zero, and my explanation was falsified"
+   },
+   "last_changed_in": {
+    "commit": "6d7b9e9a03f8027df4096e04e872d7734ecbcf65",
+    "date": "2026-08-18T17:33:50+02:00",
+    "subject": "result(P8.3): IQL leads on D4RL, the CI crosses zero, and my explanation was falsified"
+   }
+  },
+  "docs/data/p8_3_gates.json": {
+   "added_in": {
+    "commit": "0c260120c25dbaeab0e743ccc63d0963e5eedde8",
+    "date": "2026-08-18T15:33:53+02:00",
+    "subject": "gates(P8.3): A and B pass, D FIRES and C was invalid by design -- recorded before any training"
+   },
+   "last_changed_in": {
+    "commit": "0c260120c25dbaeab0e743ccc63d0963e5eedde8",
+    "date": "2026-08-18T15:33:53+02:00",
+    "subject": "gates(P8.3): A and B pass, D FIRES and C was invalid by design -- recorded before any training"
+   }
+  },
+  "docs/data/p8_4a_admission.json": {
+   "added_in": {
+    "commit": "8ea047b4ed35bf4cb35c79a1f6579f9293f3af29",
+    "date": "2026-08-28T19:37:35+02:00",
+    "subject": "feat(P8.4a): the registered escalation phase, and the 39-cell artifact -- 39/39 reference checks exact"
+   },
+   "last_changed_in": {
+    "commit": "5389cf4006010af112ee3df0a591ae037779772c",
+    "date": "2026-08-29T21:45:49+02:00",
+    "subject": "data(P8.4a): both artifacts record code_dirty=False at the same commit"
+   }
+  },
+  "docs/data/p8_4a_admission_escalated.json": {
+   "added_in": {
+    "commit": "7808c565c70c8c8374a9b782ce17599b24ff2f5a",
+    "date": "2026-08-29T17:01:26+02:00",
+    "subject": "docs(P8.4a): Amendment E record -- E3/E4 landed, the restore was already run and re-verified 100/100"
+   },
+   "last_changed_in": {
+    "commit": "5389cf4006010af112ee3df0a591ae037779772c",
+    "date": "2026-08-29T21:45:49+02:00",
+    "subject": "data(P8.4a): both artifacts record code_dirty=False at the same commit"
+   }
+  },
+  "docs/data/p8_4b_g0_reference.json": {
+   "added_in": {
+    "commit": "6885707ffa56d00728dbc74504622d80d3c82f56",
+    "date": "2026-08-30T22:38:43+02:00",
+    "subject": "data(P8.4b-G0): Gate 0 run on hz1x1 AND grid4x4 -- 46 episodes, criterion 1 EXACT on all 46"
+   },
+   "last_changed_in": {
+    "commit": "3e44429237ea0fb992919360568102c0d0455b12",
+    "date": "2026-08-31T00:49:40+02:00",
+    "subject": "data(P8.4b-G0): Gate 0 PASSES on both scenarios under A13's ruled reading -- exit 0"
+   }
+  },
+  "docs/data/p8_4b_rederivation.json": {
+   "added_in": {
+    "commit": "5986f4b0284bcfab29d9ee6a321116073f7eb130",
+    "date": "2026-08-31T22:40:06+02:00",
+    "subject": "feat(P8.4b): A11(d)'s six re-derived under both definitions -- ZERO escalations"
+   },
+   "last_changed_in": {
+    "commit": "2873c11cbfbd970dcbbbcc7e1e24f614f1ed9fe0",
+    "date": "2026-09-01T11:47:25+02:00",
+    "subject": "fix(P8.4b): BL-1 all five mutations killed corpus-free, BL-2 EXECUTED"
+   }
+  },
+  "docs/data/p8_4b_rederivation_preflight.json": {
+   "added_in": {
+    "commit": "7cd47d2789a86650731b74bc9f13a2a17e279f31",
+    "date": "2026-08-31T01:05:27+02:00",
+    "subject": "feat(P8.4b): re-derivation cell enumeration and pre-flight -- NOT CLEAR TO RUN, and it says why"
+   },
+   "last_changed_in": {
+    "commit": "3cc9b3774880f9c08072a44e99d2f0d8d7b3a97a",
+    "date": "2026-08-31T01:14:38+02:00",
+    "subject": "feat(P8.4b): arm-to-checkpoint map complete -- pre-flight CLEAR TO RUN, 385/400 slots, 0 blocked"
+   }
+  },
+  "docs/data/p9_1_budget.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_1_exposure_parity.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_1_iql_targets.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_1_mixture.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_1_random_fresh.json": {
+   "added_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   },
+   "last_changed_in": {
+    "commit": "c0daeb766da69943d0199572431f3ff52903ecd8",
+    "date": "2026-11-06T20:48:27+01:00",
+    "subject": "G4 (BRIEF_46 S.4, step 5): the five A27 artifacts, alone -- p9_1_exposure_parity.json (A27(b)), p9_1_iql_targets.json (A27(c)), p9_1_random_fresh.json (A27(d)), p9_1_mixture.json (A27(e)), p9_1_budget.json (A27(g)); format p9.1-report/1.0; git block 9bda19f, not dirty"
+   }
+  },
+  "docs/data/p9_2_demand_shift.json": {
+   "added_in": {
+    "commit": "b53522700b0761372b1166426657c78a6393e6fa",
+    "date": "2026-10-27T17:38:15+01:00",
+    "subject": "P9.2 G4 part 2 (point 7, exploratory -- not H2): docs/data/p9_2_demand_shift.json (p9.2-demand-shift/1.0), built by offline.demand_shift report in the run tree /home/filip/rltraffic-p92-run2 at dafa3eb from p92-shift stage 1's 15,600 records and copied byte for byte (sha256 668e827b...fa34, 22,311,403 bytes); stage 2 (iql_t) pending"
+   },
+   "last_changed_in": {
+    "commit": "9364a1fc39c2a9ed6fb52c83b2956aac9ebb4421",
+    "date": "2026-10-30T21:54:09+01:00",
+    "subject": "P9.2 G4 part 3 (BRIEF_47 Amendment H, H.4): docs/data/p9_2_demand_shift.json rebuilt with stage 2 present -- built by `report` in the run tree /home/filip/rltraffic-p92-run2 at dafa3eb (clean before and after), which rolled every cell, and copied byte for byte (cmp identical; sha256 daf47cb523f7d928ddd000984af9847db6774dd41378965c342e4b44eec524ac, 26,749,555 bytes). It replaces the stage-1 version (668e827b..., b535227): stage_2 present (3,000 cells), 18,600 cells, 51 checkpoints; the two iql_t arms are the only addition -- every stage-1 arm block, anchor and cell record carried over unchanged. H.2-4: every stage-2 record's checkpoint_sha256 equals the committed pin's for its tier and seed, 3,000 of 3,000, and the pin file still hashes to 119305d2...; the T-regress fails on the stage-1 version (the first differing byte where stage 2's cells begin) and passes on this one."
+   }
+  },
+  "docs/data/p9_2_demand_shift_audit.json": {
+   "added_in": {
+    "commit": "cd8031fa5768a9c3db8073a3bfba52039e931527",
+    "date": "2026-10-15T22:58:25+02:00",
+    "subject": "P9.2 G2: the demand-shift pre-flight audit (p9.2-demand-shift-audit/1.0), committed BEFORE any draw is materialised (A27(h)) -- PASSED on bc-tyc, kn-hz, qc-yn and sb-sx: 2,021 / 743 / 1,417 / 1,671 vehicles (36.76 / 70.11 / 82.68 percent of bc-tyc), one vehicle block equal to bc-tyc's, 8 routes valid against the roadnet, start times within 0-3,599, no aggregate entry, 0 inversions, the randomiser's byte round-trip, roadnet md5 f851fb84 and the fixed-time plan identical to bc-tyc's; draws 1000-1099 materialised twice in scratch and identical, equal to the in-memory draw, and bc-tyc's equal to the main tree's registered draws 100 of 100; the expected flow.json digest of all 300 shifted draws recorded. git_dirty true is the sandbox's eleven dotfile bind mounts (packet)"
+   },
+   "last_changed_in": {
+    "commit": "cd8031fa5768a9c3db8073a3bfba52039e931527",
+    "date": "2026-10-15T22:58:25+02:00",
+    "subject": "P9.2 G2: the demand-shift pre-flight audit (p9.2-demand-shift-audit/1.0), committed BEFORE any draw is materialised (A27(h)) -- PASSED on bc-tyc, kn-hz, qc-yn and sb-sx: 2,021 / 743 / 1,417 / 1,671 vehicles (36.76 / 70.11 / 82.68 percent of bc-tyc), one vehicle block equal to bc-tyc's, 8 routes valid against the roadnet, start times within 0-3,599, no aggregate entry, 0 inversions, the randomiser's byte round-trip, roadnet md5 f851fb84 and the fixed-time plan identical to bc-tyc's; draws 1000-1099 materialised twice in scratch and identical, equal to the in-memory draw, and bc-tyc's equal to the main tree's registered draws 100 of 100; the expected flow.json digest of all 300 shifted draws recorded. git_dirty true is the sandbox's eleven dotfile bind mounts (packet)"
+   }
+  },
+  "docs/data/p9_2_stage2_iql_t_pins.json": {
+   "added_in": {
+    "commit": "4396389f9530a5c723bf7e3a289f33cf8e798882",
+    "date": "2026-10-29T23:07:15+01:00",
+    "subject": "P9.2 stage 2 pre-flight (BRIEF_47 Amendment G, G.5): docs/data/p9_2_stage2_iql_t_pins.json (p9.2-iql-t-pins/1.0, sha256 119305d2...) pins the ten iql_t checkpoints of the mappo1000 and mix50 tiers from P9.1's on-disk run records, naming c58afb8 and /home/filip/rltraffic-p91-run-d from train_capture.txt's first line -- every record checked read-only (format, scenario, tier, arm, seed, 40,000 declared and gradient steps, the checkpoint present, its recomputed sha256 equal to file_sha256 and to G.5's prefix) and every pin loaded through stage 2's own loader on the CPU (30 of 30, the 40,000 steps confirmed from inside each checkpoint, no episode); docs/returns/P9.2-preflight.md gains the stage-2 pre-flight: hours first, what an interruption leaves, the 3,000 cells (0 on disk), and the exact run2 command with STAGE=2 IQL_T_PINS behind a sha256sum -c check"
+   },
+   "last_changed_in": {
+    "commit": "4396389f9530a5c723bf7e3a289f33cf8e798882",
+    "date": "2026-10-29T23:07:15+01:00",
+    "subject": "P9.2 stage 2 pre-flight (BRIEF_47 Amendment G, G.5): docs/data/p9_2_stage2_iql_t_pins.json (p9.2-iql-t-pins/1.0, sha256 119305d2...) pins the ten iql_t checkpoints of the mappo1000 and mix50 tiers from P9.1's on-disk run records, naming c58afb8 and /home/filip/rltraffic-p91-run-d from train_capture.txt's first line -- every record checked read-only (format, scenario, tier, arm, seed, 40,000 declared and gradient steps, the checkpoint present, its recomputed sha256 equal to file_sha256 and to G.5's prefix) and every pin loaded through stage 2's own loader on the CPU (30 of 30, the 40,000 steps confirmed from inside each checkpoint, no episode); docs/returns/P9.2-preflight.md gains the stage-2 pre-flight: hours first, what an interruption leaves, the 3,000 cells (0 on disk), and the exact run2 command with STAGE=2 IQL_T_PINS behind a sha256sum -c check"
+   }
+  },
+  "docs/data/p9_2_sumo_anchors.json": {
+   "added_in": {
+    "commit": "1e7d77c0e5fa565132763ec0a542bca1f20cb044",
+    "date": "2026-10-27T11:32:34+01:00",
+    "subject": "P9.2 G4 (anchors): docs/data/p9_2_sumo_anchors.json (p9.2-sumo-anchors/1.0), built by offline.sumo_anchor_rescore report in the run tree /home/filip/rltraffic-p92-run at 03b722c from p92-sumo's 600 cells and copied byte for byte (sha256 9faa1aaa...fafef6, 2,088,962 bytes); the T-regress test regenerates it byte-identically from this branch's code"
+   },
+   "last_changed_in": {
+    "commit": "1e7d77c0e5fa565132763ec0a542bca1f20cb044",
+    "date": "2026-10-27T11:32:34+01:00",
+    "subject": "P9.2 G4 (anchors): docs/data/p9_2_sumo_anchors.json (p9.2-sumo-anchors/1.0), built by offline.sumo_anchor_rescore report in the run tree /home/filip/rltraffic-p92-run at 03b722c from p92-sumo's 600 cells and copied byte for byte (sha256 9faa1aaa...fafef6, 2,088,962 bytes); the T-regress test regenerates it byte-identically from this branch's code"
+   }
+  },
+  "docs/data/p9_3_corpus_verify.json": {
+   "added_in": {
+    "commit": "a4cddb421abf3782411f0f9660fa75b3b548aaf7",
+    "date": "2026-10-16T16:05:11+02:00",
+    "subject": "P9.3 B.5.1: docs/data/p9_3_corpus_verify.json -- collect verify on the six runs (code d96ba6b, tracked tree clean): 6 runs, 400 episodes, 400 flow digests equal to the main tree's materialised draws, the five teacher checkpoints' recorded sha256 equal to the files, every manifest collected by 5918dad"
+   },
+   "last_changed_in": {
+    "commit": "a4cddb421abf3782411f0f9660fa75b3b548aaf7",
+    "date": "2026-10-16T16:05:11+02:00",
+    "subject": "P9.3 B.5.1: docs/data/p9_3_corpus_verify.json -- collect verify on the six runs (code d96ba6b, tracked tree clean): 6 runs, 400 episodes, 400 flow digests equal to the main tree's materialised draws, the five teacher checkpoints' recorded sha256 equal to the files, every manifest collected by 5918dad"
+   }
+  },
+  "docs/data/p9_3_corpus_verify_fixedtime.json": {
+   "added_in": {
+    "commit": "30ab2f267b4089b6290c108af55d33f8101ddfa1",
+    "date": "2026-10-27T15:08:28+01:00",
+    "subject": "P9.3 E.3.3: docs/data/p9_3_corpus_verify_fixedtime.json -- collect verify on cf_hz4x4__fixedtime (the author's p93-fixedtime, run tree at 0426a73, 'OK: 1/1 run(s), 200 episodes', exit=0), code e3ccce1 clean: 200 episodes, 200 flow digests equal to the main tree's materialised draws, the manifest equal to the command derived from the grid's protocol with the ruled k = 2 (equal split), collected by 0426a73"
+   },
+   "last_changed_in": {
+    "commit": "30ab2f267b4089b6290c108af55d33f8101ddfa1",
+    "date": "2026-10-27T15:08:28+01:00",
+    "subject": "P9.3 E.3.3: docs/data/p9_3_corpus_verify_fixedtime.json -- collect verify on cf_hz4x4__fixedtime (the author's p93-fixedtime, run tree at 0426a73, 'OK: 1/1 run(s), 200 episodes', exit=0), code e3ccce1 clean: 200 episodes, 200 flow digests equal to the main tree's materialised draws, the manifest equal to the command derived from the grid's protocol with the ruled k = 2 (equal split), collected by 0426a73"
+   }
+  },
+  "docs/data/p9_3_corpus_verify_random_fresh.json": {
+   "added_in": {
+    "commit": "f79ff16c1dda1ab79848b50219445d87b554631c",
+    "date": "2026-10-27T17:31:54+01:00",
+    "subject": "P9.3 F.2: docs/data/p9_3_corpus_verify_random_fresh.json -- collect verify on cf_hz4x4__random_fresh (the author's p93-random-fresh, run tree at 7b6b59a, 'OK: 1/1 run(s), 200 episodes', exit=0), code c5bf6e3 clean: 200 episodes, 200 flow digests equal to the main tree's materialised draws, the manifest equal to the derived command (random_rng_scheme per-episode included), A27(d)'s 200 distinct per-intersection action sequences on all 16 intersections by P9.1's registered check and this module's count (joint 200); recounted by a third route (raw sha256 of the int64 columns): equal"
+   },
+   "last_changed_in": {
+    "commit": "f79ff16c1dda1ab79848b50219445d87b554631c",
+    "date": "2026-10-27T17:31:54+01:00",
+    "subject": "P9.3 F.2: docs/data/p9_3_corpus_verify_random_fresh.json -- collect verify on cf_hz4x4__random_fresh (the author's p93-random-fresh, run tree at 7b6b59a, 'OK: 1/1 run(s), 200 episodes', exit=0), code c5bf6e3 clean: 200 episodes, 200 flow digests equal to the main tree's materialised draws, the manifest equal to the derived command (random_rng_scheme per-episode included), A27(d)'s 200 distinct per-intersection action sequences on all 16 intersections by P9.1's registered check and this module's count (joint 200); recounted by a third route (raw sha256 of the int64 columns): equal"
+   }
+  },
+  "docs/data/p9_3_d5_definition_check.json": {
+   "added_in": {
+    "commit": "06d2adf50fbe3bb0a4817c9c82f33a2e6f0f59f4",
+    "date": "2026-10-16T13:32:36+02:00",
+    "subject": "P9.3 A.7 artifact: docs/data/p9_3_d5_definition_check.json (BRIEF_48 Amendment A, exploration -- a disclosure measurement on training draws 1-5; no registered k, tier, anchor, rho or verdict changes). D5's protocol under both ATT definitions, code d7dd8c8 clean, one process, OMP_NUM_THREADS=1. T-regress: all 12 of D5's printed att_horizon cells reproduce to two decimals (hz1x1 7/7, grid4x4 5/5). grid4x4: AGREE at k=1 (D5's k; never_entered 0 at every k). hz1x1: DEFINITION-DEPENDENT -- att_engine's argmin is k=8 (374.56) and att_ours's is k=6 (261.86, D5's registered k); att_engine at k=6 is 13.55 s (3.62 %) above its optimum, att_ours at k=8 is 3.62 s (1.38 %) above its; as on hz4x4 the att_ours optimum keeps more vehicles out (mean never_entered 164.8 at k=6 against 150.2 at k=8). A first attempt hung after 27 of 60 episodes (one thread in a futex wait inside CityFlow's Engine destructor; faulthandler stack recorded) and was re-run unchanged; nothing was written by it"
+   },
+   "last_changed_in": {
+    "commit": "06d2adf50fbe3bb0a4817c9c82f33a2e6f0f59f4",
+    "date": "2026-10-16T13:32:36+02:00",
+    "subject": "P9.3 A.7 artifact: docs/data/p9_3_d5_definition_check.json (BRIEF_48 Amendment A, exploration -- a disclosure measurement on training draws 1-5; no registered k, tier, anchor, rho or verdict changes). D5's protocol under both ATT definitions, code d7dd8c8 clean, one process, OMP_NUM_THREADS=1. T-regress: all 12 of D5's printed att_horizon cells reproduce to two decimals (hz1x1 7/7, grid4x4 5/5). grid4x4: AGREE at k=1 (D5's k; never_entered 0 at every k). hz1x1: DEFINITION-DEPENDENT -- att_engine's argmin is k=8 (374.56) and att_ours's is k=6 (261.86, D5's registered k); att_engine at k=6 is 13.55 s (3.62 %) above its optimum, att_ours at k=8 is 3.62 s (1.38 %) above its; as on hz4x4 the att_ours optimum keeps more vehicles out (mean never_entered 164.8 at k=6 against 150.2 at k=8). A first attempt hung after 27 of 60 episodes (one thread in a futex wait inside CityFlow's Engine destructor; faulthandler stack recorded) and was re-run unchanged; nothing was written by it"
+   }
+  },
+  "docs/data/p9_3_declaration.json": {
+   "added_in": {
+    "commit": "86750403f1deee917e7709ceebc48ff9389b32a8",
+    "date": "2026-10-27T17:35:50+01:00",
+    "subject": "P9.3 E.3.5: docs/data/p9_3_declaration.json -- hz4x4's four tier specs (code 887a65d clean): ladder_att mappo1000 330.015, maxpressure 370.291, fixedtime 534.192, random_fresh 626.467 (order by measured ATT mappo1000 < maxpressure < fixedtime < random_fresh); mean training return -365.1 / -1125.6 / -3775.6 / -5058.7; every tier 200 episodes x 360 x 16 = 1,152,000 decisions; A27(b)'s exposure table (711.1 / 44.4 / 444.4, matched 711.1 / 708.3); ladder_att equal to att_ladder.tier_cells; the grid T-regress equal on all four grid tiers; every hz4x4 value recomputed from the raw .npz arrays: equal"
+   },
+   "last_changed_in": {
+    "commit": "86750403f1deee917e7709ceebc48ff9389b32a8",
+    "date": "2026-10-27T17:35:50+01:00",
+    "subject": "P9.3 E.3.5: docs/data/p9_3_declaration.json -- hz4x4's four tier specs (code 887a65d clean): ladder_att mappo1000 330.015, maxpressure 370.291, fixedtime 534.192, random_fresh 626.467 (order by measured ATT mappo1000 < maxpressure < fixedtime < random_fresh); mean training return -365.1 / -1125.6 / -3775.6 / -5058.7; every tier 200 episodes x 360 x 16 = 1,152,000 decisions; A27(b)'s exposure table (711.1 / 44.4 / 444.4, matched 711.1 / 708.3); ladder_att equal to att_ladder.tier_cells; the grid T-regress equal on all four grid tiers; every hz4x4 value recomputed from the raw .npz arrays: equal"
+   }
+  },
+  "docs/data/p9_3_engine_att_gate.json": {
+   "added_in": {
+    "commit": "887a65deae8e2b5518f4a9958598787cfdf62f51",
+    "date": "2026-10-27T17:34:45+01:00",
+    "subject": "P9.3 E.3.5: docs/data/p9_3_engine_att_gate.json -- A11's gate on hz4x4 (12 cells: maxpressure, fixedtime, mappo1000, random_fresh x draws 1000-1002, seed 101 where stochastic), code f79ff16 clean, under the stall remedy (120 s, 60 restarts; 1 attempt, 0 restarts, 23.3 s): c1 0.0 PASS, c2 exact, c3a 0.0 on 6 uncensored PASS (running reading reported), c3b min 0.533 on 6 censored PASS, c3c agrees (not gating), c4 4 tiers < 7 FAIL by construction (Amendment A, A.3) -- A27(i)'s fail branch: no primary definition on hz4x4; every criterion recomputed from the primitive per-episode fields by an independent route: equal on all 16 fields"
+   },
+   "last_changed_in": {
+    "commit": "887a65deae8e2b5518f4a9958598787cfdf62f51",
+    "date": "2026-10-27T17:34:45+01:00",
+    "subject": "P9.3 E.3.5: docs/data/p9_3_engine_att_gate.json -- A11's gate on hz4x4 (12 cells: maxpressure, fixedtime, mappo1000, random_fresh x draws 1000-1002, seed 101 where stochastic), code f79ff16 clean, under the stall remedy (120 s, 60 restarts; 1 attempt, 0 restarts, 23.3 s): c1 0.0 PASS, c2 exact, c3a 0.0 on 6 uncensored PASS (running reading reported), c3b min 0.533 on 6 censored PASS, c3c agrees (not gating), c4 4 tiers < 7 FAIL by construction (Amendment A, A.3) -- A27(i)'s fail branch: no primary definition on hz4x4; every criterion recomputed from the primitive per-episode fields by an independent route: equal on all 16 fields"
+   }
+  },
+  "docs/data/p9_3_fixed_time_ruling.json": {
+   "added_in": {
+    "commit": "0426a73662fdcb93b79db136993d475b48d06de3",
+    "date": "2026-10-16T16:12:02+02:00",
+    "subject": "P9.3 C.2: docs/data/p9_3_fixed_time_ruling.json -- the author's ruling recorded (BRIEF_48 Amendment C): k = 2 under 'AMENDMENT C — 2026-10-16', against the unedited sweep artifact by sha256 e8480d8d (status DEFINITION-DEPENDENT, att_engine's argmin 3, att_ours's 2); written by record-ruling at code db02664, tracked tree clean; the C.2 test now passes (fixed_time_k_from_ruling returns 2 and refuses a sweep whose digest differs)"
+   },
+   "last_changed_in": {
+    "commit": "0426a73662fdcb93b79db136993d475b48d06de3",
+    "date": "2026-10-16T16:12:02+02:00",
+    "subject": "P9.3 C.2: docs/data/p9_3_fixed_time_ruling.json -- the author's ruling recorded (BRIEF_48 Amendment C): k = 2 under 'AMENDMENT C — 2026-10-16', against the unedited sweep artifact by sha256 e8480d8d (status DEFINITION-DEPENDENT, att_engine's argmin 3, att_ours's 2); written by record-ruling at code db02664, tracked tree clean; the C.2 test now passes (fixed_time_k_from_ruling returns 2 and refuses a sweep whose digest differs)"
+   }
+  },
+  "docs/data/p9_3_fixed_time_sweep.json": {
+   "added_in": {
+    "commit": "6a336564371dd55b32fb9b662ae2ee8c71705e9b",
+    "date": "2026-10-15T22:41:43+02:00",
+    "subject": "P9.3 G2 measurement: docs/data/p9_3_fixed_time_sweep.json (D5 on hz4x4, k in {1,2,3,4,6,8,10,14} x draws 1-5, engine seed 1000, equal split) -- DEFINITION-DEPENDENT: att_engine's argmin is k=3 (544.09 against 553.12 at k=2), att_ours's is k=2 (533.67 against 536.02 at k=3); by the rule declared in docs/plans/p9.3.md before the sweep ran (Q2), no k is chosen and the fixed-time tier waits for the coordinator's ruling; the artifact is the record and is not edited"
+   },
+   "last_changed_in": {
+    "commit": "6a336564371dd55b32fb9b662ae2ee8c71705e9b",
+    "date": "2026-10-15T22:41:43+02:00",
+    "subject": "P9.3 G2 measurement: docs/data/p9_3_fixed_time_sweep.json (D5 on hz4x4, k in {1,2,3,4,6,8,10,14} x draws 1-5, engine seed 1000, equal split) -- DEFINITION-DEPENDENT: att_engine's argmin is k=3 (544.09 against 553.12 at k=2), att_ours's is k=2 (533.67 against 536.02 at k=3); by the rule declared in docs/plans/p9.3.md before the sweep ran (Q2), no k is chosen and the fixed-time tier waits for the coordinator's ruling; the artifact is the record and is not edited"
+   }
+  },
+  "docs/data/p9_3_hz4x4.json": {
+   "added_in": {
+    "commit": "97abd39474c45f28a66801a114f1032e2589bb49",
+    "date": "2026-11-07T13:25:06+01:00",
+    "subject": "P9.3 K.2-3: the two artifacts, written once each from d3d399c (clean) on the main tree's output -- docs/data/p9_3_old_cells.json (sha256 4e40356c...): 25 counterparts, the seven from P5.1/P5.2 and the 18 from P9.1's two pinned artifacts, every cell 500 rows, pending empty; docs/data/p9_3_hz4x4.json (sha256 e01c270c...): 25 cells, 12,500 episodes, 100 training records at 4dcbedc, 8 leaders blocks, no primary definition, the old cells by canonical sha256. output/p9_3's listing unchanged (12,828 files, 12,500 in eval/); no REFUSED line"
+   },
+   "last_changed_in": {
+    "commit": "97abd39474c45f28a66801a114f1032e2589bb49",
+    "date": "2026-11-07T13:25:06+01:00",
+    "subject": "P9.3 K.2-3: the two artifacts, written once each from d3d399c (clean) on the main tree's output -- docs/data/p9_3_old_cells.json (sha256 4e40356c...): 25 counterparts, the seven from P5.1/P5.2 and the 18 from P9.1's two pinned artifacts, every cell 500 rows, pending empty; docs/data/p9_3_hz4x4.json (sha256 e01c270c...): 25 cells, 12,500 episodes, 100 training records at 4dcbedc, 8 leaders blocks, no primary definition, the old cells by canonical sha256. output/p9_3's listing unchanged (12,828 files, 12,500 in eval/); no REFUSED line"
+   }
+  },
+  "docs/data/p9_3_old_cells.json": {
+   "added_in": {
+    "commit": "97abd39474c45f28a66801a114f1032e2589bb49",
+    "date": "2026-11-07T13:25:06+01:00",
+    "subject": "P9.3 K.2-3: the two artifacts, written once each from d3d399c (clean) on the main tree's output -- docs/data/p9_3_old_cells.json (sha256 4e40356c...): 25 counterparts, the seven from P5.1/P5.2 and the 18 from P9.1's two pinned artifacts, every cell 500 rows, pending empty; docs/data/p9_3_hz4x4.json (sha256 e01c270c...): 25 cells, 12,500 episodes, 100 training records at 4dcbedc, 8 leaders blocks, no primary definition, the old cells by canonical sha256. output/p9_3's listing unchanged (12,828 files, 12,500 in eval/); no REFUSED line"
+   },
+   "last_changed_in": {
+    "commit": "97abd39474c45f28a66801a114f1032e2589bb49",
+    "date": "2026-11-07T13:25:06+01:00",
+    "subject": "P9.3 K.2-3: the two artifacts, written once each from d3d399c (clean) on the main tree's output -- docs/data/p9_3_old_cells.json (sha256 4e40356c...): 25 counterparts, the seven from P5.1/P5.2 and the 18 from P9.1's two pinned artifacts, every cell 500 rows, pending empty; docs/data/p9_3_hz4x4.json (sha256 e01c270c...): 25 cells, 12,500 episodes, 100 training records at 4dcbedc, 8 leaders blocks, no primary definition, the old cells by canonical sha256. output/p9_3's listing unchanged (12,828 files, 12,500 in eval/); no REFUSED line"
+   }
+  },
+  "docs/data/p9_3_preflight.json": {
+   "added_in": {
+    "commit": "d79cb0b056da36c922e93b993bc2af82404dc307",
+    "date": "2026-10-15T22:14:33+02:00",
+    "subject": "P9.3 G0: docs/data/p9_3_preflight.json -- canaries 0.75 s / 0.76 s at speed and reproducing; hz4x4 16 x 8 actions on the constructed env, 2,983 single insertions; MaxPressure 1.21 s (draw 0) and 1.16 s (draw 1); MAPPO 59.2-61.2 s per 20 episodes on five concurrent seeds, C8 check passed on all five; projection 3,088 s for 1,009 episodes per cell -> GO under the one-day rule; Mains online, Windows power mode unreadable from the sandbox (recorded). Draws 0-200 and 1000-1099 materialised in the main tree (301 written, re-run 301 kept, tree digest unchanged)"
+   },
+   "last_changed_in": {
+    "commit": "d79cb0b056da36c922e93b993bc2af82404dc307",
+    "date": "2026-10-15T22:14:33+02:00",
+    "subject": "P9.3 G0: docs/data/p9_3_preflight.json -- canaries 0.75 s / 0.76 s at speed and reproducing; hz4x4 16 x 8 actions on the constructed env, 2,983 single insertions; MaxPressure 1.21 s (draw 0) and 1.16 s (draw 1); MAPPO 59.2-61.2 s per 20 episodes on five concurrent seeds, C8 check passed on all five; projection 3,088 s for 1,009 episodes per cell -> GO under the one-day rule; Mains online, Windows power mode unreadable from the sandbox (recorded). Draws 0-200 and 1000-1099 materialised in the main tree (301 written, re-run 301 kept, tree digest unchanged)"
+   }
+  },
+  "docs/data/p9_3_teachers.json": {
+   "added_in": {
+    "commit": "91a3af36ae7dcb49aa56a6ac703133260fadba7b",
+    "date": "2026-10-16T13:40:04+02:00",
+    "subject": "P9.3 A.9 step 2 (teachers): docs/data/p9_3_teachers.json from output/p9_3_runs/p9_3_mappo_nominal_1000/results.json (p93-mappo, run worktree at 5918dad, 'Completed 5/5 cell(s).', exit=0). RUNSPEC_01's criterion: 0 of 5 seeds converged (final / preceding relative changes 0.0515/0.0207, 0.0708/0.0490, 0.0791/0.0219, 0.0498/0.0598, 0.0540/0.0144 for 101-505; recomputed by plain window sums, equal); labelled MAPPO@1000 regardless, P2.1's practice. train_sec 3,725.9-3,784.7 s per seed, an uncontrolled clock with p92's runs sharing the machine (the pre-flight projected 3,088 s). Checkpoints recorded by sha256"
+   },
+   "last_changed_in": {
+    "commit": "91a3af36ae7dcb49aa56a6ac703133260fadba7b",
+    "date": "2026-10-16T13:40:04+02:00",
+    "subject": "P9.3 A.9 step 2 (teachers): docs/data/p9_3_teachers.json from output/p9_3_runs/p9_3_mappo_nominal_1000/results.json (p93-mappo, run worktree at 5918dad, 'Completed 5/5 cell(s).', exit=0). RUNSPEC_01's criterion: 0 of 5 seeds converged (final / preceding relative changes 0.0515/0.0207, 0.0708/0.0490, 0.0791/0.0219, 0.0498/0.0598, 0.0540/0.0144 for 101-505; recomputed by plain window sums, equal); labelled MAPPO@1000 regardless, P2.1's practice. train_sec 3,725.9-3,784.7 s per seed, an uncontrolled clock with p92's runs sharing the machine (the pre-flight projected 3,088 s). Checkpoints recorded by sha256"
+   }
+  },
+  "docs/data/p9_4_cityflow.json": {
+   "added_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   },
+   "last_changed_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   }
+  },
+  "docs/data/p9_4_declaration.json": {
+   "added_in": {
+    "commit": "512c10158b6f8a4b1d1ad17e64c19dd5534f1530",
+    "date": "2026-11-19T11:21:36+01:00",
+    "subject": "P9.4 step C: the declaration (plan 2.4, Amendment A1), computed from the corpus at 2872dbd and committed before the first gradient step as docs/data/p9_4_declaration.json (sha256 8f1f5c32...), pinned in offline/p9_4_mix50_fresh.py; checks (i)-(v) all passed: 200 streams, the expert half equal to mix50's by episode_sha256, the random half on mix50's 100 draws (2-196) with 100 distinct schedules, 200 of 200 trajectory digests recomputed; target_rtg -5959.0 from the expert half, rtg_scale 41135.0 (mix50 40223.0), normalisation basis 400 (mix50 600), 61 streams 1001 -> 1000 and 39 unchanged at 1000, prompts -7431.0185327454665 and -5959.0 unchanged; a test re-derives target, scale and file digests from the raw npz"
+   },
+   "last_changed_in": {
+    "commit": "512c10158b6f8a4b1d1ad17e64c19dd5534f1530",
+    "date": "2026-11-19T11:21:36+01:00",
+    "subject": "P9.4 step C: the declaration (plan 2.4, Amendment A1), computed from the corpus at 2872dbd and committed before the first gradient step as docs/data/p9_4_declaration.json (sha256 8f1f5c32...), pinned in offline/p9_4_mix50_fresh.py; checks (i)-(v) all passed: 200 streams, the expert half equal to mix50's by episode_sha256, the random half on mix50's 100 draws (2-196) with 100 distinct schedules, 200 of 200 trajectory digests recomputed; target_rtg -5959.0 from the expert half, rtg_scale 41135.0 (mix50 40223.0), normalisation basis 400 (mix50 600), 61 streams 1001 -> 1000 and 39 unchanged at 1000, prompts -7431.0185327454665 and -5959.0 unchanged; a test re-derives target, scale and file digests from the raw npz"
+   }
+  },
+  "docs/data/p9_4_training.json": {
+   "added_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   },
+   "last_changed_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   }
+  },
+  "docs/data/p9_4_zero_shot.json": {
+   "added_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   },
+   "last_changed_in": {
+    "commit": "2a3a449786dc3dc1a88c8370f66d84e51d57f00f",
+    "date": "2026-11-22T18:50:03+01:00",
+    "subject": "P9.4 results (step E; exploratory, added after the results): the report at b5ef657 wrote docs/data/p9_4_zero_shot.json, p9_4_cityflow.json and p9_4_training.json from the author's three stages at f2e1a5f (train 20261120T090631Z, cityflow 20261120T115557Z, sumo 20261120T205553Z, one session each), every stopping control passed (the control 5 of 5, Amendment A1's re-hash 200 of 200, CityFlow's two routes equal on all 500 episodes, G1 100 of 100 and G2 40 of 40 under ==); docs/returns/P9.4.md sections 17-21: what ran with its seconds, the controls, every number of R1-R7, the sentences S0-S13 as the numbers chose them (S10: every reading of the transfer test is the original's; S9: corrected - original +12.1 s [3.4, 20.8] on E_sumo in SUMO; S12: no measurable difference in CityFlow; S8: the calibrated prompt slower than the source prompt, against A17(d)'s direction as for the original), an independent stdlib-only recomputation from the raw files (13 blocks, 1.2e-15 relative, wins, losses and every p exact), the report run twice with identical bytes, the erfc guard's count unchanged at 779, the whole suite 3 failed (the sandbox-only tmux tests, 3 passed outside it), 4,459 passed, 288 skipped; the branch's docs/PROJECT_PLAN.md gets the results row"
+   }
+  }
+ },
+ "format_version": "evidence-inventory-history/1.0",
+ "guards": {
+  "docs/data/p5_3c_train.json": {
+   "commit": "8327128c41a36518f1cbebe167454974eeb19feb",
+   "module": "offline/context_sweep.py",
+   "present": true
+  },
+  "docs/data/p8_1_context_sweep_cells.json": {
+   "commit": "9c4603ca960e7338da9b8c5c2a3677a1b0185524",
+   "module": "offline/context_sweep.py",
+   "present": true
+  }
+ },
+ "resolution_rule": "ancestor: an ancestor of HEAD when history ran; elsewhere: an object in the repository that is not; absent: git rev-parse --verify <value>^{commit} fails. Add and last commits: git log --diff-filter=A and git log -1, both without --follow.",
+ "what": "The facts of the evidence inventory that need the full history, written by `python -m offline.evidence_inventory history` in a full clone. CI's checkout is shallow, so `build` reads this file and a gated test (shallow_checkout) regenerates it byte for byte."
+}
