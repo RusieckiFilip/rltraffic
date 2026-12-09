@@ -1,0 +1,442 @@
+{
+  "built_by": {
+    "git_status_porcelain": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n",
+    "head": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+    "tracked_changes": ""
+  },
+  "campaign": {
+    "declared_cells_sha256": "1f29b469dfb523ee3edf67acad341770ab18d1842427bcc6583e84f7b2cb8f4e",
+    "dir": "/home/filip/rltraffic/output/p8_4b_rederivation",
+    "engine_seed": 1000,
+    "manifest_sha256": "9a618ec2c2d9b3326e149f52c5e2835cdf7522937bebecf109175448b8387d5a",
+    "n_cells": 38500
+  },
+  "check_a": {
+    "exceptions": [],
+    "n_campaign_cells": 38500,
+    "n_left_out": 18200,
+    "n_listed": 20300,
+    "n_p9_1_declared": 18200,
+    "rule": "for each cell P9.1's manifest declares: its file in P9.1's directory, equal to the campaign cell on every field except seconds and seconds_rollout, under ==; otherwise the cell stays on the list and is reported here"
+  },
+  "check_b": {
+    "arms": {
+      "p5_1:behaviour@grid4x4_mappo1000": {
+        "files": [
+          "p9_1_exposure_parity.json"
+        ],
+        "records": 500
+      },
+      "p5_1:dt_nomix@grid4x4_mappo1000": {
+        "files": [
+          "p9_1_iql_targets.json",
+          "p9_1_random_fresh.json",
+          "p9_1_exposure_parity.json"
+        ],
+        "records": 500
+      }
+    },
+    "n_distinct_cells": 1000,
+    "n_equal": 1000,
+    "n_on_the_list": 1000,
+    "n_records": 1000,
+    "n_with_a_cell": 1000,
+    "not_on_the_list": [],
+    "quantity": {
+      "arms": [
+        {
+          "clock": "creation",
+          "coefficient": 1,
+          "field": "att_engine",
+          "key": "p5_1:dt_nomix@grid4x4_mappo1000",
+          "source": "p9_1"
+        },
+        {
+          "clock": "creation",
+          "coefficient": -1,
+          "field": "att_engine",
+          "key": "p5_1:behaviour@grid4x4_mappo1000",
+          "source": "p9_1"
+        }
+      ],
+      "controller": "p9_1:p5_1:behaviour@grid4x4_mappo1000|creation",
+      "kind": "gap",
+      "pct_ci95": [
+        -2.6220212893195387,
+        -0.9613096014214867
+      ],
+      "pct_point": -1.5911945201992697,
+      "qid": "p1.grid4x4.mappo1000.dt_nomix.creation",
+      "row": "31"
+    },
+    "records_without_a_cell": [],
+    "unequal": []
+  },
+  "check_committed_index": {
+    "n_checked": 20300,
+    "n_equal": 20300,
+    "unequal": [],
+    "what": "the session's addition: the committed index the run reads (att_rederivation.committed_att_index at the code root) against each listed old cell's committed_att_ours, under =="
+  },
+  "code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+  "comparison": {
+    "declared_exceptions": [],
+    "declared_exceptions_note": "none: with the handover's roots every path string comes out as the campaign's",
+    "not_compared": [
+      "seconds",
+      "seconds_rollout"
+    ],
+    "rule": "for every listed cell, the old file's sha256 equals the declared one; then every field of the new record against the old cell's, recursively, under ==; a missing or failed new record is a difference"
+  },
+  "d9_audit": {
+    "allowed_differences": [
+      "/git_dirty",
+      "/files/*/config"
+    ],
+    "commands": [
+      "test ! -e /home/filip/rltraffic-p92-audit-rerun && test ! -e /home/filip/rltraffic/output/p9_2_audit_rerun && test ! -e /tmp/p9_2_audit_rerun_scratch && echo 'all three absent'",
+      "git -C /home/filip/rltraffic worktree add --detach /home/filip/rltraffic-p92-audit-rerun bdf07ac5527670c74e127e89ce063a8e0138e934",
+      "mkdir /home/filip/rltraffic/output/p9_2_audit_rerun",
+      "cd /home/filip/rltraffic-p92-audit-rerun",
+      "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 RLTRAFFIC_CORPUS_V11=/home/filip/rltraffic/datasets_v11 RLTRAFFIC_CORPUS=/home/filip/rltraffic/datasets",
+      "git status --porcelain | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_status_porcelain.txt",
+      "git rev-parse HEAD | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_rev_parse_head.txt",
+      "{ /home/filip/rltraffic/.venv/bin/python -m offline.demand_shift audit --out /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --scratch /tmp/p9_2_audit_rerun_scratch; echo \"exit=$?\"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/audit_output.txt",
+      "cd /home/filip/rltraffic-p84b-remeasure",
+      "{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare-audit --new /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --out /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit.json; echo \"exit=$?\"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit_output.txt"
+    ],
+    "commit": "bdf07ac5527670c74e127e89ce063a8e0138e934",
+    "committed_file": "docs/data/p9_2_demand_shift_audit.json",
+    "committed_sha256": "202b7357dea842f13bca92b70503103a2c5257d6cfcae7bdcd3735a33e10732a",
+    "out": "/home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json",
+    "scratch": "/tmp/p9_2_audit_rerun_scratch",
+    "tree": "/home/filip/rltraffic-p92-audit-rerun"
+  },
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+    "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+  },
+  "expected_time": {
+    "campaign_wall_time": {
+      "cells": 38500,
+      "cells_per_second": 1.973,
+      "hours_at_the_quoted_rate": 5.420397589682941,
+      "hours_by_recorded_seconds_per_shard": [
+        5.725830849137985,
+        5.796891975720711,
+        5.804850039694768,
+        5.753896296560739,
+        5.768830542430547
+      ],
+      "quoted": "Clean 5-way is 1.973 cells/s; the campaign took \u22483.2 h; and the pre-flight's original 4.07 h estimate was roughly right.",
+      "source": "docs/returns/P8.4b.md, section 4c, disclosure 3, and section 5"
+    },
+    "one_process": {
+      "cells": 20300,
+      "factory_builds": 203,
+      "hours_by_rates": 13.2925,
+      "hours_by_recorded_seconds": 19.475932713129055
+    },
+    "policy_loads_note": "every learned arm's factory loads its checkpoint inside factory(env), which probe_episode calls once per episode, so every load is inside an old cell's recorded seconds (att_rederivation.build_cell_factory, method_tier_grid._dt_factory, offline_baselines._baseline_factory, dt_gate._mappo_factory); a factory build (one per (scenario, arm, seed) per process, outside the recorded seconds) is counted, and its time was not recorded anywhere",
+    "rates_seconds_per_episode": {
+      "grid4x4": 2.67,
+      "hz1x1": 1.29
+    },
+    "rates_source": "att_rederivation.MEASURED_SECONDS_PER_EPISODE: P8.4a's campaign, one process, the same probe_episode path",
+    "recorded_seconds_source": "each old cell's own 'seconds': env construction, policy construction, rollout and the horizon reads (admission_probe.ProbeEpisode.as_record), measured while the campaign ran five processes",
+    "shards": {
+      "cells": [
+        4060,
+        4060,
+        4060,
+        4060,
+        4060
+      ],
+      "factory_builds": [
+        203,
+        203,
+        203,
+        203,
+        203
+      ],
+      "hours_by_rates": [
+        2.6585,
+        2.6585,
+        2.6585,
+        2.6585,
+        2.6585
+      ],
+      "hours_by_rates_longest": 2.6585,
+      "hours_by_recorded_seconds": [
+        3.8364935554874764,
+        3.91192589196176,
+        3.9111867676323486,
+        3.9037742363384393,
+        3.9125522617090285
+      ],
+      "hours_by_recorded_seconds_longest": 3.9125522617090285,
+      "of": 5
+    }
+  },
+  "format_version": "p8.4b-remeasure-declaration/1.0",
+  "list": {
+    "by_group": [
+      {
+        "arm": "bc@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10_perix@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10_perix@mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10_perix@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc_top10_perix@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "behaviour@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "behaviour@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "behaviour@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix@mappo1000",
+        "n": 100,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_nomix_h4@mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial@mappo1000",
+        "n": 100,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "dt_spatial_h4@mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "iql@fixedtime",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "iql@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "iql@maxpressure",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "iql@random",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "random@grid4x4_mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "random@mappo1000",
+        "n": 500,
+        "scenario": "grid4x4"
+      },
+      {
+        "arm": "bc@mappo1000",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "bc_any_20",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "bc_best2_20",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "bc_best2_all",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "bc_top10@mappo1000",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "bc_worst2_20",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "dt@mappo1000",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "iql@mappo1000",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "mappo500",
+        "n": 500,
+        "scenario": "hz1x1"
+      },
+      {
+        "arm": "maxpressure",
+        "n": 100,
+        "scenario": "hz1x1"
+      }
+    ],
+    "by_scenario": {
+      "grid4x4": 15700,
+      "hz1x1": 4600
+    },
+    "digest": "786116bcf9fabbb3e628e5b1f60cdc7d6c28e970e4a4e0d50649e6b9bbcbedc6",
+    "digest_of": "the list file's bytes",
+    "file": "docs/inventory/p8_4b_remeasure_list.txt",
+    "format_version": "p8.4b-remeasure-list/1.0",
+    "line": "<cell file name> <sha256 of the old cell>, sorted with sorted(), each line ending in a newline",
+    "n_cells": 20300
+  },
+  "p9_1_rerolls": {
+    "dir": "/home/filip/rltraffic/output/p9_1_runs/old_cells/hz1x1",
+    "engine_seed": 1000,
+    "manifest_sha256": "7a0e75bc28cbd737184215408ccfa92c6a777712697be9266736824083a9eaf3",
+    "n_declared": 18200
+  },
+  "paths": {
+    "campaign_dir": "/home/filip/rltraffic/output/p8_4b_rederivation",
+    "captures_dir": "/home/filip/rltraffic/output/p8_4b_remeasure_captures",
+    "corpus_root": "/home/filip/rltraffic/datasets_v11",
+    "draws_root": "/home/filip/rltraffic/scenarios/draws",
+    "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+    "output_root": "/home/filip/rltraffic/output",
+    "p9_1_rerolls_dir": "/home/filip/rltraffic/output/p9_1_runs/old_cells/hz1x1",
+    "run_tree": "/home/filip/rltraffic-p84b-remeasure",
+    "stop_file": "/home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP",
+    "work_dir": "/home/filip/rltraffic/output/p8_4b_remeasure"
+  },
+  "rule": "every cell_*.json of the campaign directory, except a cell that P9.1's manifest declares, whose file P9.1's directory holds under the same name, equal to the campaign cell on every field except seconds and seconds_rollout, under ==",
+  "rulings": "the paper master's rulings of 2026-12-08 (R3, D9) and 2026-12-09, in docs/returns/EVIDENCE_INVENTORY.md (section 'Step 2, phase 1') and docs/plans/evidence_inventory.md section 15",
+  "run": {
+    "device": null,
+    "engine_seed": 1000,
+    "per_cell": "att_rederivation.run_campaign's per-cell body, its functions imported: normalise_arm, rederivation_env_settings, materialise_draws.draw_config_path, admission_probe.created_from_flow, build_cell_factory, admission_probe.probe_episode; the campaign manifest's engine_seed; reproduces_committed computed, never asserted",
+    "record_format_version": "p8.4b-rederivation/1.0",
+    "shards": 5,
+    "torch_threads": 1
+  },
+  "what": "P8.4b's campaign re-rolled on committed code: every cell of output/p8_4b_rederivation/ except those P9.1 re-rolled (the paper master's ruling of 2026-12-09, decision 2)"
+}
