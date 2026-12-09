@@ -1772,3 +1772,90 @@ point above 255. All 1,277 lines of that run's output are the same error: "chara
 **Ruled (I, D15, 2026-12-08): (b).** A patch to `scripts/check_english.sh`, under `docs/patches/`: the guard sets
 `LC_ALL=C.UTF-8` itself, and exits with an error when `grep` reports one. The author applies the patch. It is step 2's
 work, done as CLAUDE.md section 1 says for that file: an entry in `docs/patches/README.md`, and `git apply --check`.
+
+## 15. Revisions after the tag (dated; the tagged text above is not rewritten)
+
+The plan was tagged `evidence-inventory-plan` on `a7bf4fb` (plan sha256 `85dc3531…`). Every change after the tag is
+recorded here, dated, and the sections above keep their tagged text. Where a section above and this section disagree,
+this section is the later ruling.
+
+### 15.1 2026-12-08 and 2026-12-09: rulings R3 and D9, and the re-roll of the rest of the campaign
+
+**Source.** The paper master's verdict of 2026-12-08 on step 2's A and B, with its rulings R3 and D9. Then the
+master's rulings of 2026-12-09 on the session's stop report of 2026-12-08 (findings F1–F3). Both were relayed by the
+author. They are quoted in full in the packet (`docs/returns/EVIDENCE_INVENTORY.md`, section "Step 2, phase 1"),
+together with the correction of fact to B.1, findings F1–F3 and the survey of the directories the runner wrote. The
+rulings' operative parts, quoted:
+
+> RULING R3: (r1) with (r3) added.
+> 1. Classes unchanged (r1): a file's class is about the moment of its own writing (plan section 2.2). (r2) is
+> rejected: it would carry the measurement's gap into every copy's class. Instead the inventory gives every file and
+> every register row the field "rests on creation-clock values of the P8.4b cells: yes or no", with the route. [...]
+> 3. Register rows: ruling D's (c) for rows 2, 3 and 13 stands, and the tree note covers every row that rests on the
+> cells. In C, each of the nine unresolved rows (9, 10, 14, 15, 18, 19, 22, 23, 30) gets yes or no by tracing the
+> fields its numbers come from; no row is left without an answer. No route is not "no": row 28 cites no file, but its
+> numbers come from rows 1–4, 12, 16 and 27 (its Evidence column), so it rests on the cells. Rows 8, 11, 24 and 29:
+> no, with the reasons of your report. Trace also the dt@random rows of p5_3b_nortg.json.
+
+> RULING D9.
+> 1. p9_2_demand_shift_audit.json: reading (c), as p8_4a_admission_escalated.json. [...] The file stays S: a true
+> flag is never evidence.
+> 2. p9_2_demand_shift.json: its 18,600 cells record clean code and its flag is a copy of the audit's, so the R3 gap
+> closes: S → P(g). Classes: P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 (94 files).
+> 3. An extra check, in the author's same session as (r3): the demand-shift audit re-run at bdf07ac5, in a fresh
+> worktree outside the sandbox, with git status --porcelain printed before the start, compared field by field with
+> the committed file. Only git_dirty and the absolute paths files/*/config may differ. If anything else differs, D9
+> returns to the master and p9_2_demand_shift.json goes back to S.
+
+> - Decision 2, no sample. The run re-rolls the rest of the campaign: every cell of
+> /home/filip/rltraffic/output/p8_4b_rederivation/ except the 18,200 that P9.1 re-rolled, that is 20,300 cells (the
+> 19,795 never re-rolled, G-A26c's 500, compared then on two fields only, and the preflight's 5). After it, every one of
+> the 38,500 campaign cells has a re-roll on committed code, compared on every field. The sample rule (b) and its seed
+> are dropped.
+> - Decision 3, the R3 field, reading (i): a number read from a P9.1 re-roll gets "no", and its route records the
+> equality under == with the campaign cell; a number read from the campaign cells or from files built from them (the
+> grid through P5.2c's loader, p8_4b_rederivation.json) gets "yes", and after the run its route also names the
+> re-roll: the run, its commit and the equality under ==. The measurement is described once: how many cells were
+> re-rolled and in which run (P9.1: 18,200; this run: 20,300).
+> - Decisions 4 and 5: (k1) is accepted; nothing beyond the P8.4b campaign is added. p5_2b/rederivation is out: it
+> has its own commit with the driver's guard and measured another policy.
+> - Unchanged: R3.1 (classes unchanged, (r2) rejected) and R3.3 (the rows); ruling D9, with the audit re-run in the
+> author's same session; ruling D's (c) for rows 2, 3 and 13; the nine rows and row 28. Task 1.4 is done only after
+> the run, at zero differences. If any value differs, the run finishes its list, compare prints every difference,
+> nothing is changed, and the step waits for the paper master.
+
+**The measurement's evidence, as ruled on 2026-12-09.** R3.1 asks the inventory to describe it once. The master's
+text, verbatim:
+
+> No commit was recorded; att_ours reproduced in every cell under ==. 18,705 cells were re-rolled on committed code,
+> with the commit recorded at the time, and every one was equal under ==: 18,200 by P9.1 at c58afb8, on every field
+> except seconds and seconds_rollout (its driver refused changes to tracked files, a HEAD that is not the commit, a
+> branch and a module loaded from outside the tree; it did not check untracked files); 500 by gate G-A26c at 9c4603ca,
+> on att_engine and att_ours (context_sweep refuses a dirty code tree on the cell path); 5 by P5.2b's preflight at
+> a71a72cf (preflight.json records dirty: false). The other 19,795 were not re-rolled, both arms of the thesis number
+> among them.
+
+**What changes in the sections above:**
+- **Classes (section 5.2).** `p9_2_demand_shift.json` moves from S to P(g) (D9.2). The counts become
+  P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39 and N 16, for 94 files. `p9_2_demand_shift_audit.json` stays S, with reading
+  (c) (D9.1). No other class changes; (r2) is rejected.
+- **A new field on every file and every register row (R3.1, decision 3).** "Rests on creation-clock values of the
+  P8.4b cells: yes or no", with the route. A number read from a P9.1 re-roll gets "no", and its route records the
+  equality with the campaign cell under `==`. A number read from the campaign cells, or from a file built from them,
+  gets "yes". After the run, its route also names the re-roll: the run, its commit and the equality under `==`.
+- **The register rows (R3.3).** Ruling D's (c) stands for rows 2, 3 and 13, and the tree note covers every row that
+  rests on the cells. In part C, rows 9, 10, 14, 15, 18, 19, 22, 23 and 30 each get yes or no by tracing the fields
+  their numbers come from. Row 28 is yes. Rows 8, 11, 24 and 29 are no. The `dt@random` rows of `p5_3b_nortg.json`
+  are traced too.
+- **Task 1.4 and the gate of module 1 (sections 7 and 13).** Task 1.4 is done only after the re-roll, at zero
+  differences. A difference stops the step for the paper master, and nothing is changed.
+- **D9's extra check.** The audit is re-run at `bdf07ac5` in the author's session, and the new file is compared with
+  the committed one field by field. Only `git_dirty` and `files/*/config` may differ.
+- **The order of step 2.**
+  - Phase 1, five commits: the rulings into the packet and this section; the re-roll's tests, red against a
+    signature-only skeleton; the module, green; the declaration, under `docs/inventory/` only; the declaration's
+    consistency test and the author's commands.
+  - Then the author's run of the re-roll and the audit's re-run.
+  - Then phase 2: compare, the record and the gated tests.
+  - Then parts C–H of the brief of 2026-12-08, with "the sample" read as "the list" and the R3 field as decision 3
+    rules.

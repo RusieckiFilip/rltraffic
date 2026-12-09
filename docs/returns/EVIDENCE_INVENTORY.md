@@ -1,6 +1,11 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of step 2, phase 1 (2026-12-09): IN PROGRESS** (section "Step 2, phase 1" below). The paper master
+accepted A and B on 2026-12-08, with a correction of fact to B.1. On 2026-12-09 the master ruled that the rest of
+the P8.4b campaign is re-rolled on committed code: 20,300 cells, run by the author. Phase 1 builds that run's module
+and its declaration in five commits, then stops. Parts C–H wait for the run and for the demand-shift audit's re-run.
+
 **Status of step 2 (2026-12-08): IN PROGRESS, stopped after B** (section "Step 2" below). The author tagged
 `evidence-inventory-plan` on `a7bf4fb`. Step 2's first commit, the thread pin (`6c0e1c7`), is in. Its two read-only
 reports, R3 on the P8.4b cells and D9 on the demand-shift audit's flag, change the plan's reading of files, so the
@@ -749,6 +754,10 @@ $ git show --stat --format= 6c0e1c7
 
 ### B.1, R3: the P8.4b campaign's cells
 
+*Corrected on 2026-12-08 and 2026-12-09: four statements of B.1 are wrong. The master's correction of fact,
+the gap paragraph and the list of what B.1 got wrong are in the section "Step 2, phase 1" below. B.1's text is
+kept here as it was reported.*
+
 Ruling D, R3, for `p8_4b_rederivation.json`: "step 2 first reports, read only, which numbers of the paper rest on the
 P8.4b campaign's cells, and whether the cells have a recorded check that they reproduce the committed `att_ours`
 under `==`". A read-only subagent started on this was stopped at a usage limit before it reported. Nothing of it is
@@ -1060,6 +1069,271 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during step 2. It was not followed (`CLAUDE.md` §4b), in `6c0e1c7` or in this commit.
 
+## Step 2, phase 1 (2026-12-08 and 2026-12-09): the master's verdict, and the re-roll of the rest of the campaign
+
+**Status:** IN PROGRESS. The paper master's verdict of 2026-12-08 accepted A and B, with one correction of fact to
+B.1, and ordered a re-measurement of a declared sample of the campaign's cells. On 2026-12-08 the session stopped before
+its first commit. The records under `output/` showed that 18,705 of the campaign's cells had already been re-rolled on
+committed code. That contradicted the correction's last paragraph, B.1 itself and the brief's premise for
+`output/p5_2b/rederivation` (findings F1–F3 below). On 2026-12-09 the master accepted F1–F3 and replaced the sample with
+a re-roll of the rest of the campaign. Phase 1 builds the re-roll's module and its declaration in five commits, then
+stops. The author runs the re-roll and the demand-shift audit's re-run. Phase 2 and parts C–H follow after the run.
+
+**CI for `b592d9d`.** Run #606 (`48149871676`): success on both legs and on libc-matrix. Each leg: 4,356 passed,
+501 skipped, 0 failed; English 4 and hygiene 16, no regression against the baselines. Run #600 at `d5a489d` had 4,353
+passed and 501 skipped on each leg. The three tests more are those of `tests/test_thread_pin.py`.
+
+### The paper master's verdict of 2026-12-08 on A and B (quoted)
+
+> THE VERDICT. Part A is accepted. Both reports of part B are accepted, with one correction of fact to B.1. Accepted
+> unchanged: addition 6 (#599's junit.xml for both legs, cited by path and sha256; #600 stays support) and the prepared
+> register_check (37 keys; problems 22 and 24), committed in D with both p-values of problem 22 side by side.
+
+### The correction of fact to B.1, points 1–3 (the master's, 2026-12-08, unchanged)
+
+> 1. The cells' att_engine was not measured by the per-second observer. It is CityFlow's own reading, att_engine =
+> float(env._eng.get_average_travel_time()), taken in probe_episode (offline/admission_probe.py) at the horizon of the
+> same episode whose att_ours the cell reproduces under ==, after the rollout and before env.close(). The runner
+> attaches no observer; offline/att_rederivation.py's header at b0507a6 and at 64b434d says "the re-derivation does not
+> observe".
+> 2. offline/admission_probe.py has the same blob, e5439423f048c8246572a59bb090d810bbfb0fea, at all eight runner
+> commits, at 9c4603ca (G-A26c) and at d5a489d; its last change is cf569af (2026-08-29), before the campaign.
+> offline/engine_att_reference.py (env_settings_for, build_factory) changed inside the campaign window only in b1cb088,
+> where one entry of its __all__ list became a comment.
+> 3. The code_dirty and git_dirty flags of p8_4b_rederivation.json were read when the summary was written (code_root
+> /home/filip/rltraffic-p84b-g0, commit 3f8d0490; runtime.measurement_git_commits is empty), not when the cells were
+> rolled. The cells record no flag. The helper counts every path outside docs/ as code, so untracked files at the root
+> would also set code_dirty; what set it then is not recorded.
+
+Checked in this session against the repository, read only:
+- Point 1: `att_engine = float(env._eng.get_average_travel_time())` is `offline/admission_probe.py:558`, and
+  `env.close()` follows at line 560. "the re-derivation / does not observe" is lines 86–87 of
+  `offline/att_rederivation.py` at `b0507a6`, `64b434d` and `d5a489d`.
+- Point 2: `git rev-parse <commit>:offline/admission_probe.py` gives `e5439423…` at `b0507a6`, `40beb68`, `c4d8e87`,
+  `ff8fc80`, `c574a5d`, `2be2324`, `fd3c4c1`, `64b434d`, `9c4603ca` and `d5a489d`. The file's last change is `cf569af`
+  (2026-08-29 21:45:21 +0200). The campaign's cells were written from 2026-08-30T23:38:08Z to 2026-08-31T18:34:43Z.
+  Inside that window, `engine_att_reference.py` changed only in `b1cb088`, whose diff turns the `__all__` entry
+  `"PerSecondEngineObserver"` into a comment. The file's previous change, `e4ba53c` (2026-08-30T22:47:29Z), is about
+  51 minutes before the first cell.
+- Point 3: `p8_4b_rederivation.json#/provenance/code_provenance` holds `code_root` `/home/filip/rltraffic-p84b-g0`,
+  `git_commit` `3f8d0490…`, `code_dirty` true and `git_dirty` true. `#/provenance/runtime/measurement_git_commits` is
+  `[]`. The helper, `admission_probe._git_dirtiness`, reads `git status --porcelain`, which lists untracked files. It
+  counts as code every path that does not start with `docs/` (`_NON_CODE_PREFIXES`).
+
+### The gap paragraph (the master's, 2026-12-09, verbatim; it replaces the correction's last paragraph)
+
+> No commit was recorded; att_ours reproduced in every cell under ==. 18,705 cells were re-rolled on committed code,
+> with the commit recorded at the time, and every one was equal under ==: 18,200 by P9.1 at c58afb8, on every field
+> except seconds and seconds_rollout (its driver refused changes to tracked files, a HEAD that is not the commit, a
+> branch and a module loaded from outside the tree; it did not check untracked files); 500 by gate G-A26c at 9c4603ca,
+> on att_engine and att_ours (context_sweep refuses a dirty code tree on the cell path); 5 by P5.2b's preflight at
+> a71a72cf (preflight.json records dirty: false). The other 19,795 were not re-rolled, both arms of the thesis number
+> among them.
+
+### What B.1 said that is wrong
+
+B.1, committed in `b592d9d`, says four things that the correction and F1–F3 replace. The errors are the session's.
+- "The per-second observer measured it in the same rollout": wrong, see point 1. The runner attaches no observer, and
+  `att_engine` is CityFlow's own reading at the horizon.
+- "the artifact records `code_dirty: true`", given as if it described the cells: wrong, see point 3. The flags were
+  read when the summary was written, and the cells record none.
+- "`att_engine` re-measured on committed code: 500 of the 38,500 cells" and "No other re-measurement of the cells'
+  `att_engine` was found": wrong, see F1–F3. 18,705 cells were re-rolled on committed code, and every one was equal
+  under `==`.
+- The files table treats all 69 record sets of the five `p9_1_*` files as copies of the cells. For the 38 hz1x1 sets
+  they are not. `corrective_round.roll_old_cells` re-rolled those cells into `output/p9_1_runs/old_cells/hz1x1`, and
+  `corrective_report.old_hz1x1_rows` reads the records from there, not from the campaign directory. Under decision 3
+  of 2026-12-09, a number read from these re-rolls gets "no" in the R3 field.
+
+### Findings F1–F3 (the stop report of 2026-12-08, accepted on 2026-12-09)
+
+`step2/phase1_survey.py` in the scratchpad recomputes them; it reads `output/` only and writes nothing. Its output was
+kept beside it as `phase1_survey.out`.
+
+- **F1. P9.1 re-rolled 18,200 of the campaign's cells: 38 whole hz1x1 groups.**
+  - Where: `output/p9_1_runs/old_cells/hz1x1`, written by `corrective_round.roll_old_cells` through `run_campaign`
+    with P8.4b's own builder (`factory_builder=None`).
+  - When: from 2026-11-05T22:47:45Z to 2026-11-06T16:46:29Z. That is inside P9.1's evaluate sessions; all three
+    token lines in `output/p9_1_runs/evaluate_capture.txt` name `c58afb8`, an ancestor of `main`, and the detached
+    run tree `/home/filip/rltraffic-p91-run-d`.
+  - The guard: the driver at `c58afb8` (`offline/campaigns/p9_1_corrective.sh`) prints the token line at line 145,
+    after its refusals. It refuses changes to tracked files (line 110, `git status --porcelain
+    --untracked-files=no`), a HEAD that is not the commit (line 111), a branch (lines 112–113) and a module loaded
+    from outside the run tree (lines 118–119).
+  - The values: every one of the 18,200 equals the campaign cell of the same name in every field except `seconds`
+    and `seconds_rollout`, `att_engine` included. `seconds` differs in all 18,200, so they are re-rolls, not copies.
+  - The committed records: P9.1's files cite these re-rolls 28,700 times ("att_engine and companions re-rolled,
+    reproduces committed att_ours"): 18,200 in `p9_1_iql_targets.json`, 4,000 in `p9_1_mixture.json`, 4,000 in
+    `p9_1_budget.json` and 2,500 in `p9_1_random_fresh.json`.
+- **F2. P5.2b's preflight re-rolled 5 grid4x4 campaign cells:** `iql@random`, seed 101, draws 1000–1004, in
+  `output/p5_2b_runs/preflight_20261006T195405Z/reproduce_p8_4b`. They were written on 2026-10-06 between 19:54:57Z
+  and 19:55:05Z. `preflight.json` records `git`: code root `/home/filip/rltraffic-p52b`, commit `a71a72cf…` (an
+  ancestor of `main`), `dirty` false. All five equal the campaign's in every field except the two times. No
+  `docs/data` file names the directory.
+- **F3. `output/p5_2b/rederivation` has its own commit, recorded at the time.**
+  - Its 500 cells were written on 2026-10-07 between 16:12:06Z and 16:28:45Z. That is inside the run whose token line
+    (`output/p5_2b_runs/correction_capture.txt`) names `4e849fa4…`, an ancestor of `main`, and the run tree
+    `/home/filip/rltraffic-p52b-run`.
+  - The driver at `4e849fa4` (`offline/campaigns/p5_2b_correction.sh`) prints that line at line 147, after its
+    refusals: changes to tracked files (line 101), a module loaded from outside the tree (lines 107–108), a HEAD that
+    is not the commit (line 133) and a branch (lines 134–135).
+  - Its file names are the campaign's grid4x4 `iql@random` names, but none of its 500 cells is equal to the
+    campaign's. It measured the corrected IQL policy, so it re-measures nothing of the campaign.
+- **In sum:** 18,705 cells were re-rolled on committed code with the commit recorded at the time: 18,200 by P9.1,
+  500 by G-A26c (hz1x1 `dt@mappo1000`, not among P9.1's 38 groups) and 5 by the preflight. Every one was equal under
+  `==`. The other 19,795 were not re-rolled: 4,100 hz1x1 cells in 9 groups (`bc@mappo1000`, `bc_any_20`,
+  `bc_best2_20`, `bc_best2_all`, `bc_top10@mappo1000`, `bc_worst2_20`, `iql@mappo1000`, `mappo500`, `maxpressure`)
+  and 15,695 of the 15,700 grid4x4 cells.
+
+**The directories under the brief's rule (a)**, with the record made at the time and the treatment the stop report
+proposed:
+
+| directory under `output/` | cells | record made at the time | treatment proposed |
+|---|---|---|---|
+| `p8_4b_rederivation` | 38,500 | none | re-measured |
+| `p5_2b/rederivation` | 500 | token line `4e849fa4`, with the driver's guard | out (ruled 2026-12-09) |
+| `p5_2b_runs/preflight_20261006T195405Z/reproduce_p8_4b` | 5 | `preflight.json`: `a71a72cf`, `dirty: false` | reaches no `docs/data` file; evidence only |
+| `p9_1_runs/old_cells/hz1x1` | 18,200 | token lines `c58afb8`, with the driver's guard | not re-measured |
+| `p9_1_runs/eval_ii/hz1x1` and `grid4x4` (A27's arms) | 13,500 + 13,000 | token lines `c58afb8`, with the driver's guard | not re-measured |
+| `p9_4_runs/eval_ii` | 500 | token line `f2e1a5f6`, with the driver's guard, which also checks ignored files | not re-measured |
+| `p9_4_scratchpad/reviews/B/q5` and `D/e2a` (review re-runs) | 2 + 500 | none | reach no `docs/data` file; outside the rule |
+| `demand_shift` (P9.2; it reuses the per-cell body without `run_campaign`) | 18,600 | `p9_2_demand_shift.json`: `dafa3eb`, `git_dirty: false` | not re-measured |
+| `sumo_anchor_rescore` (P9.2; the same kind of reuse) | not counted | `p9_2_sumo_anchors.json`: `03b722cf`, `git_dirty: false` | not re-measured |
+| `context_sweep.run_campaign_cell` (P5.3c; the same kind of reuse) | not counted | `p5_3c_context_sweep.json#/provenance`; the runner refuses a chunk whose `code_dirty` is not false | not re-measured |
+
+Left outside the rule, which the author may widen: `nortg_campaign`, `hz4x4_ladder`, `hz4x4_phase_b`,
+`engine_att_reference`, `rtg_calibration` and P8.4a's own campaign. They call `probe_episode` through their own
+per-cell code, not through `rederivation_env_settings` or `build_cell_factory`. The rulings of 2026-12-09 add nothing
+beyond the P8.4b campaign.
+
+### The rulings of 2026-12-08 on R3 and D9 (quoted)
+
+> RULING R3: (r1) with (r3) added.
+> 1. Classes unchanged (r1): a file's class is about the moment of its own writing (plan section 2.2). (r2) is
+> rejected: it would carry the measurement's gap into every copy's class. Instead the inventory gives every file and
+> every register row the field "rests on creation-clock values of the P8.4b cells: yes or no", with the route. The
+> measurement's own evidence is described once: no commit recorded; att_ours reproduced in every cell under ==;
+> att_engine re-measured on committed code for a stated number of cells (G-A26c's 500 and the sample below).
+> 2. A re-measurement of a declared sample (r3), before the module-1 gate. Task 1.4 is done only after it, at zero
+> differences. (r4) is not an option now.
+> 3. Register rows: ruling D's (c) for rows 2, 3 and 13 stands, and the tree note covers every row that rests on the
+> cells. In C, each of the nine unresolved rows (9, 10, 14, 15, 18, 19, 22, 23, 30) gets yes or no by tracing the
+> fields its numbers come from; no row is left without an answer. No route is not "no": row 28 cites no file, but its
+> numbers come from rows 1–4, 12, 16 and 27 (its Evidence column), so it rests on the cells. Rows 8, 11, 24 and 29:
+> no, with the reasons of your report. Trace also the dt@random rows of p5_3b_nortg.json.
+
+> RULING D9.
+> 1. p9_2_demand_shift_audit.json: reading (c), as p8_4a_admission_escalated.json. The cause was recorded at the time
+> (cd8031f, 72 s after the audit), P9.2's plan described the mechanism before the audit (f1614b4), it is visible
+> today, and the audit's code is identical at bdf07ac5 and dafa3eb. The file stays S: a true flag is never evidence.
+> 2. p9_2_demand_shift.json: its 18,600 cells record clean code and its flag is a copy of the audit's, so the R3 gap
+> closes: S → P(g). Classes: P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 (94 files).
+> 3. An extra check, in the author's same session as (r3): the demand-shift audit re-run at bdf07ac5, in a fresh
+> worktree outside the sandbox, with git status --porcelain printed before the start, compared field by field with
+> the committed file. Only git_dirty and the absolute paths files/*/config may differ. If anything else differs, D9
+> returns to the master and p9_2_demand_shift.json goes back to S.
+
+On D9.1's "the audit's code is identical": compared in this session with `ast` source segments, every top-level
+name of `offline/demand_shift.py` that `run_audit` reaches (13 names) is identical at `bdf07ac5` and at `dafa3eb`.
+The module as a whole differs (blobs `44266aab…` and `38879367…`): its CLI (`build_parser`, `main`), the guard, the
+report and the evaluation code changed. The re-run runs at `bdf07ac5` itself. In the committed audit file, only the
+four `files/*/config` strings are machine paths.
+
+### The rulings of 2026-12-09 on the stop report (quoted)
+
+> - F1–F3 are accepted. The master's sentence of 2026-12-08 about the gap ("only G-A26c's 500 … no grid4x4 cell") was
+> taken from your B.1 without checking; the correct numbers are those of F1–F3.
+> - Decision 1, the gap paragraph. Points 1–3 of the correction of fact go into the packet unchanged; its last
+> paragraph is replaced by this text, verbatim: [the gap paragraph above]
+> - Decision 2, no sample. The run re-rolls the rest of the campaign: every cell of
+> /home/filip/rltraffic/output/p8_4b_rederivation/ except the 18,200 that P9.1 re-rolled, that is 20,300 cells (the
+> 19,795 never re-rolled, G-A26c's 500, compared then on two fields only, and the preflight's 5). After it, every one of
+> the 38,500 campaign cells has a re-roll on committed code, compared on every field. The sample rule (b) and its seed
+> are dropped.
+> - Decision 3, the R3 field, reading (i): a number read from a P9.1 re-roll gets "no", and its route records the
+> equality under == with the campaign cell; a number read from the campaign cells or from files built from them (the
+> grid through P5.2c's loader, p8_4b_rederivation.json) gets "yes", and after the run its route also names the
+> re-roll: the run, its commit and the equality under ==. The measurement is described once: how many cells were
+> re-rolled and in which run (P9.1: 18,200; this run: 20,300).
+> - Decisions 4 and 5: (k1) is accepted; nothing beyond the P8.4b campaign is added. p5_2b/rederivation is out: it
+> has its own commit with the driver's guard and measured another policy.
+> - Unchanged: R3.1 (classes unchanged, (r2) rejected) and R3.3 (the rows); ruling D9, with the audit re-run in the
+> author's same session; ruling D's (c) for rows 2, 3 and 13; the nine rows and row 28. Task 1.4 is done only after
+> the run, at zero differences. If any value differs, the run finishes its list, compare prints every difference,
+> nothing is changed, and the step waits for the paper master.
+
+What the rulings of 2026-12-09 replace in those of 2026-12-08:
+- R3.2's sample, with its rule (b) and its seed, is replaced by the re-roll of 20,300 cells.
+- R3.1's "a stated number of cells (G-A26c's 500 and the sample below)" is replaced by the gap paragraph's count, and
+  after the run by "P9.1: 18,200; this run: 20,300".
+- `output/p5_2b/rederivation` is out of the re-roll.
+- (k1) gives phase 1 five commits. The declaration's commit holds `docs/` only, because the run refuses a tree that
+  differs outside `docs/` from the code commit. The consistency test and the author's commands come in a fifth commit,
+  which names the fourth.
+
+**Context for reading a difference after the run, not a prediction.** The run uses the per-cell code at commit 3,
+which descends from `d5a489d`. The modules on that path that changed after the campaign's last runner commit
+(`64b434d`) are `att_rederivation`, `collect`, `dt_gate`, `engine_att_reference`, `materialise_draws`,
+`method_tier_grid`, `offline_baselines`, and two files under `offline/policies/`. `agent/`, `envs/`, `algorithms/`,
+`metrics/`, `states/`, `utils/`, `rewards.py` and `admission_probe.py` did not change.
+
+Inside `att_rederivation.py`, `build_cell_factory`, `normalise_arm`, `committed_att_index`, `cell_file_name`,
+`shard_cells` and every top-level name of the module they reach are unchanged (compared with `ast` source segments).
+The one changed name that `rederivation_env_settings` reaches is `rederivation_corpus_dirs`. It adds A27's tiers
+(`random_fresh` on both scenarios, `mix_m1000_m500` on hz1x1) beside the registered ones. No campaign cell names an
+A27 tier, so every campaign tier resolves through the same declaration as at `64b434d`.
+
+All 38,500 old cells hold the same 24 keys and no non-finite value. No string in them names the campaign's code root.
+The paths in them are 35,700 checkpoint paths under `/home/filip/rltraffic/output`, and the manifest named under
+`/home/filip/rltraffic/datasets_v11` in the detail text of the 600 fixed-time cells. Both are roots the run declares,
+so no field is declared as one that may differ.
+
+### This commit (phase 1, commit 1 of 5: the rulings and the findings, docs only)
+
+```
+$ git diff --cached --stat HEAD     # HEAD = b592d9d
+ docs/plans/evidence_inventory.md   |  87 +++++++++++
+ docs/returns/EVIDENCE_INVENTORY.md | 287 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 374 insertions(+)
+```
+
+Gates, run by `gates_p1.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`,
+`MKL_NUM_THREADS=1` and `LC_ALL=C.UTF-8`. No file under `tests/` changed since `6c0e1c7`, after which the whole-tree
+hygiene gate ran (16 findings against a baseline of 16; CI run #606 observed the same at `b592d9d`), so it did not run
+again.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run (no file under tests/ differs from the last commit at which it ran)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the plan and the packet changed? Y: the stat above.
+- The plan's tagged text unchanged? Y: the plan's diff against `a7bf4fb` adds section 15 after section 14 and deletes
+  no line.
+- Zero modifications to frozen files, and zero new dependencies? Y.
+- Nothing written under `output/` or `paper/`? Y: no file under `output/` is newer than 2026-12-08T22:00Z
+  (`find /home/filip/rltraffic/output -newermt ...` printed none), and `paper/` was not read in phase 1.
+- Every number produced by a command run in this session? Y: the read-only commands above and
+  `step2/phase1_survey.py` in the scratchpad, run on 2026-12-08 and 2026-12-09.
+- Tests executed? N: this commit adds no code and no test, and the whole suite was NOT RUN.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+in phase 1. It was not followed (`CLAUDE.md` §4b), in this commit or in any later one.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -1072,6 +1346,8 @@ during step 2. It was not followed (`CLAUDE.md` §4b), in `6c0e1c7` or in this c
     in the main session. Neither wrote a file. The worktree's only untracked entries are the eleven placeholder
     dotfiles, no file under `output/` changed in the 26 hours before this commit, and the scratchpad holds only the
     session's own files.
+  - For phase 1 of step 2, on 2026-12-08 (the survey behind findings F1–F3, and the stop) and on 2026-12-09, the
+    same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -1084,6 +1360,8 @@ during step 2. It was not followed (`CLAUDE.md` §4b), in `6c0e1c7` or in this c
     is AI-edited: a CLOSED note opens its existing Item cell, and its other text is unchanged. B's two reports are
     AI-authored, from read-only commands. The `register_check` port in the scratchpad is AI-edited from the paper
     track's script, and it is not in the repository.
+  - Step 2, phase 1: the packet's section "Step 2, phase 1" and the plan's section 15 are AI-authored. The rulings
+    they quote, the correction of fact (points 1–3) and the gap paragraph are the paper master's, copied verbatim.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -1120,10 +1398,19 @@ during step 2. It was not followed (`CLAUDE.md` §4b), in `6c0e1c7` or in this c
     additions. Where the fix goes and `setdefault` are the author's decisions (2026-12-06; ruling I, D14). The stop
     after B is the brief's own rule. The session made no decision. B's readings and options, and D9's reading of the
     flag, are proposals for the author and the master.
+  - Step 2, phase 1: rulings R3 and D9 are the paper master's (2026-12-08). The re-roll of the rest of the campaign
+    in place of a sample, its scope of 20,300 cells, the R3 field's reading (i), the five commits (k1) and
+    `output/p5_2b/rederivation` left out are the master's rulings of 2026-12-09. The session made no decision.
+    Findings F1–F3 are its own, and it stopped on 2026-12-08 under the brief's rule ("On any surprise: stop and
+    report").
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
   - the 33,700 committed `p9_1_*` records, against the cells under `==`;
   - the 500 K = 20 rows, against their cells' sha256 and values.
+- **Human verification performed in step 2, phase 1:** none recorded yet. The paper master accepted F1–F3 on
+  2026-12-09; the master's own check of them is not recorded here. The session checked the correction's points 1–3
+  against the repository, and re-checked every fact of F1–F3 and of the directory survey with read-only commands on
+  2026-12-09 before this commit.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
