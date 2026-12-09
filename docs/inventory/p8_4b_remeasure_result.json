@@ -1,0 +1,571 @@
+{
+  "alignment": "every copied file is keyed by its path relative to output_root, and every run record also by its shard; nothing is keyed by position. Values are copied, never computed, except sha256 digests and counts of files.",
+  "commands": {
+    "blocks": [
+      {
+        "step": "0",
+        "text": "for p in /home/filip/rltraffic-p84b-remeasure /home/filip/rltraffic-p92-audit-rerun \\\n         /home/filip/rltraffic/output/p8_4b_remeasure /home/filip/rltraffic/output/p8_4b_remeasure_captures \\\n         /home/filip/rltraffic/output/p9_2_audit_rerun /tmp/p9_2_audit_rerun_scratch; do\n  if test -e \"$p\"; then echo \"EXISTS: $p -- stop here\"; else echo \"absent: $p\"; fi\ndone",
+        "title": "Nothing exists yet (seconds)."
+      },
+      {
+        "step": "1",
+        "text": "git -C /home/filip/rltraffic worktree add --detach /home/filip/rltraffic-p84b-remeasure 8cf7af66b7acd97a60b43dbfe497d4462edccd46\ngit -C /home/filip/rltraffic worktree add --detach /home/filip/rltraffic-p92-audit-rerun bdf07ac5527670c74e127e89ce063a8e0138e934\nmkdir /home/filip/rltraffic/output/p8_4b_remeasure_captures /home/filip/rltraffic/output/p9_2_audit_rerun",
+        "title": "The two worktrees and the two capture directories (seconds)."
+      },
+      {
+        "step": "2",
+        "text": "cd /home/filip/rltraffic-p84b-remeasure\nexport OMP_NUM_THREADS=1 MKL_NUM_THREADS=1\nexport RLTRAFFIC_CORPUS_V11=/home/filip/rltraffic/datasets_v11\nexport RLTRAFFIC_CORPUS=/home/filip/rltraffic/datasets",
+        "title": "The handover's exports, in every terminal or tmux window that runs a command below (seconds)."
+      },
+      {
+        "step": "3",
+        "text": "git status --porcelain | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/git_status_porcelain.txt\ngit rev-parse HEAD | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/git_rev_parse_head.txt",
+        "title": "The run tree's state, printed and captured (seconds)."
+      },
+      {
+        "step": "4a",
+        "text": "{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 0 --of 5 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard0of5.txt\n{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 1 --of 5 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard1of5.txt\n{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 2 --of 5 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard2of5.txt\n{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 3 --of 5 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard3of5.txt\n{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 4 --of 5 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard4of5.txt",
+        "title": "The run, five ways: about 3.9 h without a break, each session at most 4 h."
+      },
+      {
+        "step": "4b",
+        "text": "{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure run --shard 0 --of 1 --hours 4 --torch-threads 1; echo \"exit=$?\"; } 2>&1 | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/run_shard0of1.txt",
+        "title": "Or the run in one process: about 13 to 20 h of work, in sessions of at most 4 h."
+      },
+      {
+        "step": "5",
+        "text": "/home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure status | tee -a /home/filip/rltraffic/output/p8_4b_remeasure_captures/status.txt",
+        "title": "Status, at any time (seconds)."
+      },
+      {
+        "step": "5",
+        "text": "{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare --out /home/filip/rltraffic/output/p8_4b_remeasure_captures/compare.json; echo \"exit=$?\"; } 2>&1 | tee /home/filip/rltraffic/output/p8_4b_remeasure_captures/compare_output.txt",
+        "title": "Status, at any time (seconds)."
+      },
+      {
+        "step": "5",
+        "text": "cd /home/filip/rltraffic-p92-audit-rerun\nexport OMP_NUM_THREADS=1 MKL_NUM_THREADS=1\nexport RLTRAFFIC_CORPUS_V11=/home/filip/rltraffic/datasets_v11\nexport RLTRAFFIC_CORPUS=/home/filip/rltraffic/datasets\ngit status --porcelain | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_status_porcelain.txt\ngit rev-parse HEAD | tee /home/filip/rltraffic/output/p9_2_audit_rerun/git_rev_parse_head.txt\n{ /home/filip/rltraffic/.venv/bin/python -m offline.demand_shift audit --out /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --scratch /tmp/p9_2_audit_rerun_scratch; echo \"exit=$?\"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/audit_output.txt",
+        "title": "Status, at any time (seconds)."
+      },
+      {
+        "step": "8",
+        "text": "cd /home/filip/rltraffic-p84b-remeasure\n{ /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare-audit --new /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --out /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit.json; echo \"exit=$?\"; } 2>&1 | tee /home/filip/rltraffic/output/p9_2_audit_rerun/compare_audit_output.txt",
+        "title": "compare-audit, from the run's worktree (seconds)."
+      }
+    ],
+    "run_by": "the author, 2026-12-09, his report relayed in the brief of 2026-12-09, phase 2: shard 0 was started first, and shards 1 to 4 once its manifest existed; all five ended with exit=0",
+    "source": "docs/returns/EVIDENCE_INVENTORY.md, section \"Commands for the author: the re-roll at `8cf7af6` and the D9 audit at `bdf07ac5`\""
+  },
+  "comparison": {
+    "author": {
+      "path": "p8_4b_remeasure_captures/compare.json",
+      "printed": {
+        "path": "p8_4b_remeasure_captures/compare_output.txt",
+        "sha256": "4cea050f1d59a92e0a7157fbe633803e1002c46fe40cf4314a16f8a15f476326",
+        "text": "20300 compared, 0 differing\nexit=0\n"
+      },
+      "sha256": "248d31fb28389e8c00ea1432fdf6e079722b04fa23bf9cb31ea382efb53e9f9e"
+    },
+    "result": {
+      "code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+      "differences": [],
+      "format_version": "p8.4b-remeasure-comparison/1.0",
+      "list_digest": "786116bcf9fabbb3e628e5b1f60cdc7d6c28e970e4a4e0d50649e6b9bbcbedc6",
+      "n_compared": 20300,
+      "n_differing": 0,
+      "not_compared": [
+        "seconds",
+        "seconds_rollout"
+      ],
+      "old_cells_written": {
+        "first": "2026-08-30T23:38:08Z",
+        "last": "2026-08-31T18:34:43Z"
+      }
+    },
+    "result_line": "20300 compared, 0 differing",
+    "session_rerun": {
+      "at": "task/evidence-inventory at 413f376, where offline/p8_4b_remeasure.py is byte-identical to 5db95e1's and docs/inventory/p8_4b_remeasure_* to 8cf7af6's",
+      "byte_identical_to_the_author_s": true,
+      "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare --out <the session's scratchpad>/compare.json",
+      "date": "2026-12-09",
+      "printed": [
+        "20300 compared, 0 differing"
+      ],
+      "sha256": "248d31fb28389e8c00ea1432fdf6e079722b04fa23bf9cb31ea382efb53e9f9e"
+    }
+  },
+  "d9": {
+    "audit": {
+      "path": "p9_2_audit_rerun/p9_2_demand_shift_audit.json",
+      "printed": {
+        "path": "p9_2_audit_rerun/audit_output.txt",
+        "sha256": "076236f5b89fd41ddfe9a11cd4d079bf305bfc3fca43d318ad398424787cf7f0",
+        "text": "audit PASSED; wrote /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json\nexit=0\n"
+      },
+      "sha256": "fc547306f4f3c30c51515592ff6aaee9b97d6ea17025cbe612cd460f64275e6e"
+    },
+    "captures": {
+      "p9_2_audit_rerun/git_rev_parse_head.txt": {
+        "sha256": "96887c237ce2a30276b7841142afe870149a0b2471d55ec30d3c13b45ee68790",
+        "text": "bdf07ac5527670c74e127e89ce063a8e0138e934\n"
+      },
+      "p9_2_audit_rerun/git_status_porcelain.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "compare_audit": {
+      "author": {
+        "path": "p9_2_audit_rerun/compare_audit.json",
+        "printed": {
+          "path": "p9_2_audit_rerun/compare_audit_output.txt",
+          "sha256": "aebd182fd95c6c93b5ff9842ec27de5dbe046c3017d19bb7fa387b71d15b750c",
+          "text": "/files/bc-tyc/config old='/home/filip/rltraffic-p92/configs/sim/cityflow1x1.json' new='/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1.json' allowed\n/files/kn-hz/config old='/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config3.json' new='/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config3.json' allowed\n/files/qc-yn/config old='/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config2.json' new='/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config2.json' allowed\n/files/sb-sx/config old='/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config4.json' new='/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config4.json' allowed\n/git_dirty old=True new=False allowed\n5 differences, 0 not allowed: only the allowed fields differ\nexit=0\n"
+        },
+        "sha256": "715a6a481139f2fb1e852398565c600f7883938dfc41d45d2f1414c8e9cf658d"
+      },
+      "result": {
+        "allowed_differences": [
+          "/git_dirty",
+          "/files/*/config"
+        ],
+        "committed_sha256": "202b7357dea842f13bca92b70503103a2c5257d6cfcae7bdcd3735a33e10732a",
+        "differences": [
+          {
+            "allowed": true,
+            "field": "/files/bc-tyc/config",
+            "new": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1.json"
+            },
+            "old": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92/configs/sim/cityflow1x1.json"
+            }
+          },
+          {
+            "allowed": true,
+            "field": "/files/kn-hz/config",
+            "new": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config3.json"
+            },
+            "old": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config3.json"
+            }
+          },
+          {
+            "allowed": true,
+            "field": "/files/qc-yn/config",
+            "new": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config2.json"
+            },
+            "old": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config2.json"
+            }
+          },
+          {
+            "allowed": true,
+            "field": "/files/sb-sx/config",
+            "new": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92-audit-rerun/configs/sim/cityflow1x1_config4.json"
+            },
+            "old": {
+              "missing": false,
+              "value": "/home/filip/rltraffic-p92/configs/sim/cityflow1x1_config4.json"
+            }
+          },
+          {
+            "allowed": true,
+            "field": "/git_dirty",
+            "new": {
+              "missing": false,
+              "value": false
+            },
+            "old": {
+              "missing": false,
+              "value": true
+            }
+          }
+        ],
+        "format_version": "p9.2-audit-rerun-comparison/1.0",
+        "n_differences": 5,
+        "n_not_allowed": 0,
+        "new_sha256": "fc547306f4f3c30c51515592ff6aaee9b97d6ea17025cbe612cd460f64275e6e",
+        "verdict": "only the allowed fields differ"
+      },
+      "session_rerun": {
+        "byte_identical_to_the_author_s": true,
+        "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m offline.p8_4b_remeasure compare-audit --new /home/filip/rltraffic/output/p9_2_audit_rerun/p9_2_demand_shift_audit.json --out <the session's scratchpad>/compare_audit.json",
+        "date": "2026-12-09",
+        "sha256": "715a6a481139f2fb1e852398565c600f7883938dfc41d45d2f1414c8e9cf658d"
+      }
+    },
+    "consequence": "ruling D9 of 2026-12-08, point 3, holds: p9_2_demand_shift.json takes P(g); p9_2_demand_shift_audit.json stays S, with reading (c)",
+    "git_status_porcelain": "",
+    "head": "bdf07ac5527670c74e127e89ce063a8e0138e934",
+    "tree": "/home/filip/rltraffic-p92-audit-rerun",
+    "verdict": "only the allowed fields differ"
+  },
+  "declaration": {
+    "code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+    "list_digest": "786116bcf9fabbb3e628e5b1f60cdc7d6c28e970e4a4e0d50649e6b9bbcbedc6",
+    "n_cells": 20300,
+    "path": "docs/inventory/p8_4b_remeasure_declaration.json",
+    "sha256": "465f6734d00be30e31e285486c50fee34cced26cab57204eb4644061478e909a"
+  },
+  "format_version": "p8.4b-remeasure-result/1.0",
+  "old_cells_written": {
+    "first": "2026-08-30T23:38:08Z",
+    "last": "2026-08-31T18:34:43Z"
+  },
+  "old_cells_written_source": "the listed old cells' file modification times, as compare reads them (offline.p8_4b_remeasure.compare, old_cells_written)",
+  "output_root": "/home/filip/rltraffic/output",
+  "rulings": "the paper master's rulings of 2026-12-08 (R3, D9) and 2026-12-09, and the brief of 2026-12-09, phase 2, item 5",
+  "run": {
+    "captures": {
+      "p8_4b_remeasure_captures/git_rev_parse_head.txt": {
+        "sha256": "a13cb5cd13811d1135a31443bc8a54e46b1c61d93d7da71fc13a2bc153dbec75",
+        "text": "8cf7af66b7acd97a60b43dbfe497d4462edccd46\n"
+      },
+      "p8_4b_remeasure_captures/git_status_porcelain.txt": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+    "files": {
+      "cell_files": 20300,
+      "failed_files": 0
+    },
+    "git_status_porcelain": "",
+    "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+    "manifest": {
+      "content": {
+        "campaign_manifest_sha256": "9a618ec2c2d9b3326e149f52c5e2835cdf7522937bebecf109175448b8387d5a",
+        "code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "engine_seed": 1000,
+        "format_version": "p8.4b-remeasure-run-manifest/1.0",
+        "list_digest": "786116bcf9fabbb3e628e5b1f60cdc7d6c28e970e4a4e0d50649e6b9bbcbedc6",
+        "n_cells": 20300
+      },
+      "path": "p8_4b_remeasure/remeasure_manifest.json",
+      "sha256": "ed76f5a4df788d6898becb729f81e3174621119719431ab31a9a5e59b38ae939"
+    },
+    "run_records": {
+      "p8_4b_remeasure/run_2026-12-09T112104Z_shard0of5_897413_0.json": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "code_root": "/home/filip/rltraffic-p84b-remeasure",
+        "command_line": [
+          "/home/filip/rltraffic-p84b-remeasure/offline/p8_4b_remeasure.py",
+          "run",
+          "--shard",
+          "0",
+          "--of",
+          "5",
+          "--hours",
+          "4",
+          "--torch-threads",
+          "1"
+        ],
+        "declared_code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+          "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+        },
+        "git_status_porcelain": "",
+        "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+        "hours": 4.0,
+        "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+        "of": 5,
+        "outcome": {
+          "cells": 4060,
+          "failed": 0,
+          "not_reached": 0,
+          "not_reproducing": 0,
+          "seconds": 13318.98507407098,
+          "skipped_already_written": 0,
+          "stopped": false,
+          "written": 4060
+        },
+        "sha256": "26b5508680a70ccb041bf65811a000b7a16d7f1116243334fe210f1b35d4c76b",
+        "shard": 0,
+        "torch_get_num_threads": 1,
+        "utc_end": "2026-12-09T15:03:03Z",
+        "utc_start": "2026-12-09T11:21:04Z",
+        "versions": {
+          "CityFlow": "0.1",
+          "numpy": "2.5.1",
+          "python": "3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]",
+          "torch": "2.11.0+cu128"
+        }
+      },
+      "p8_4b_remeasure/run_2026-12-09T112257Z_shard1of5_898191_0.json": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "code_root": "/home/filip/rltraffic-p84b-remeasure",
+        "command_line": [
+          "/home/filip/rltraffic-p84b-remeasure/offline/p8_4b_remeasure.py",
+          "run",
+          "--shard",
+          "1",
+          "--of",
+          "5",
+          "--hours",
+          "4",
+          "--torch-threads",
+          "1"
+        ],
+        "declared_code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+          "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+        },
+        "git_status_porcelain": "",
+        "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+        "hours": 4.0,
+        "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+        "of": 5,
+        "outcome": {
+          "cells": 4060,
+          "failed": 0,
+          "not_reached": 0,
+          "not_reproducing": 0,
+          "seconds": 13411.049303801032,
+          "skipped_already_written": 0,
+          "stopped": false,
+          "written": 4060
+        },
+        "sha256": "57593e230c38df59259ac92ef76e601e7f907a09e69d36694aac09c305d34fee",
+        "shard": 1,
+        "torch_get_num_threads": 1,
+        "utc_end": "2026-12-09T15:06:28Z",
+        "utc_start": "2026-12-09T11:22:57Z",
+        "versions": {
+          "CityFlow": "0.1",
+          "numpy": "2.5.1",
+          "python": "3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]",
+          "torch": "2.11.0+cu128"
+        }
+      },
+      "p8_4b_remeasure/run_2026-12-09T112257Z_shard2of5_898196_0.json": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "code_root": "/home/filip/rltraffic-p84b-remeasure",
+        "command_line": [
+          "/home/filip/rltraffic-p84b-remeasure/offline/p8_4b_remeasure.py",
+          "run",
+          "--shard",
+          "2",
+          "--of",
+          "5",
+          "--hours",
+          "4",
+          "--torch-threads",
+          "1"
+        ],
+        "declared_code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+          "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+        },
+        "git_status_porcelain": "",
+        "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+        "hours": 4.0,
+        "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+        "of": 5,
+        "outcome": {
+          "cells": 4060,
+          "failed": 0,
+          "not_reached": 0,
+          "not_reproducing": 0,
+          "seconds": 13415.966820913018,
+          "skipped_already_written": 0,
+          "stopped": false,
+          "written": 4060
+        },
+        "sha256": "e27ec933cc54d0593f6482a460afed5a476111aab0215b02ce462824fb2bd722",
+        "shard": 2,
+        "torch_get_num_threads": 1,
+        "utc_end": "2026-12-09T15:06:33Z",
+        "utc_start": "2026-12-09T11:22:57Z",
+        "versions": {
+          "CityFlow": "0.1",
+          "numpy": "2.5.1",
+          "python": "3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]",
+          "torch": "2.11.0+cu128"
+        }
+      },
+      "p8_4b_remeasure/run_2026-12-09T112257Z_shard3of5_898208_0.json": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "code_root": "/home/filip/rltraffic-p84b-remeasure",
+        "command_line": [
+          "/home/filip/rltraffic-p84b-remeasure/offline/p8_4b_remeasure.py",
+          "run",
+          "--shard",
+          "3",
+          "--of",
+          "5",
+          "--hours",
+          "4",
+          "--torch-threads",
+          "1"
+        ],
+        "declared_code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+          "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+        },
+        "git_status_porcelain": "",
+        "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+        "hours": 4.0,
+        "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+        "of": 5,
+        "outcome": {
+          "cells": 4060,
+          "failed": 0,
+          "not_reached": 0,
+          "not_reproducing": 0,
+          "seconds": 13451.882693498977,
+          "skipped_already_written": 0,
+          "stopped": false,
+          "written": 4060
+        },
+        "sha256": "c55ffa6eb9fc3b97b844bc6f37474ae314ed59a45a5fe87f3c590ce83ecbefed",
+        "shard": 3,
+        "torch_get_num_threads": 1,
+        "utc_end": "2026-12-09T15:07:09Z",
+        "utc_start": "2026-12-09T11:22:57Z",
+        "versions": {
+          "CityFlow": "0.1",
+          "numpy": "2.5.1",
+          "python": "3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]",
+          "torch": "2.11.0+cu128"
+        }
+      },
+      "p8_4b_remeasure/run_2026-12-09T112257Z_shard4of5_898193_0.json": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "code_root": "/home/filip/rltraffic-p84b-remeasure",
+        "command_line": [
+          "/home/filip/rltraffic-p84b-remeasure/offline/p8_4b_remeasure.py",
+          "run",
+          "--shard",
+          "4",
+          "--of",
+          "5",
+          "--hours",
+          "4",
+          "--torch-threads",
+          "1"
+        ],
+        "declared_code_commit": "5db95e1e9ccbd37ad21048a60da3f85a0b14410e",
+        "environment": {
+          "MKL_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "RLTRAFFIC_CORPUS": "/home/filip/rltraffic/datasets",
+          "RLTRAFFIC_CORPUS_V11": "/home/filip/rltraffic/datasets_v11"
+        },
+        "git_status_porcelain": "",
+        "head": "8cf7af66b7acd97a60b43dbfe497d4462edccd46",
+        "hours": 4.0,
+        "interpreter": "/home/filip/rltraffic/.venv/bin/python",
+        "of": 5,
+        "outcome": {
+          "cells": 4060,
+          "failed": 0,
+          "not_reached": 0,
+          "not_reproducing": 0,
+          "seconds": 13411.543562665,
+          "skipped_already_written": 0,
+          "stopped": false,
+          "written": 4060
+        },
+        "sha256": "182b0c635c4ed124bb8c1a5fb6a27259635dbe995e013b4734a7b4cb8437b37b",
+        "shard": 4,
+        "torch_get_num_threads": 1,
+        "utc_end": "2026-12-09T15:06:28Z",
+        "utc_start": "2026-12-09T11:22:57Z",
+        "versions": {
+          "CityFlow": "0.1",
+          "numpy": "2.5.1",
+          "python": "3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]",
+          "torch": "2.11.0+cu128"
+        }
+      }
+    },
+    "shard_outputs": {
+      "p8_4b_remeasure_captures/run_shard0of5.txt": {
+        "first_line": "PLAN: shard 0 of 5: 4060 cells, 0 already written, 4060 to roll; expected 2.66 h by the rates, 3.84 h by the old cells' recorded seconds; this session ends between cells after 4.0 h, or when /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP exists. Work dir /home/filip/rltraffic/output/p8_4b_remeasure",
+        "last_lines": [
+          "written=4060 skipped=0 failed=0 not_reproducing=0 stopped=False not_reached=0; the list: 19841 of 20300 written",
+          "exit=0"
+        ],
+        "sha256": "a0865bd49f4bf30c0c6c9f3d70afd21490746fb77e3c9d91df39a582db4b7905"
+      },
+      "p8_4b_remeasure_captures/run_shard1of5.txt": {
+        "first_line": "PLAN: shard 1 of 5: 4060 cells, 0 already written, 4060 to roll; expected 2.66 h by the rates, 3.91 h by the old cells' recorded seconds; this session ends between cells after 4.0 h, or when /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP exists. Work dir /home/filip/rltraffic/output/p8_4b_remeasure",
+        "last_lines": [
+          "written=4060 skipped=0 failed=0 not_reproducing=0 stopped=False not_reached=0; the list: 20255 of 20300 written",
+          "exit=0"
+        ],
+        "sha256": "dd2ca2ecd523a92c13e4af041cc9728cb57b69d4347d87935a5edca571364250"
+      },
+      "p8_4b_remeasure_captures/run_shard2of5.txt": {
+        "first_line": "PLAN: shard 2 of 5: 4060 cells, 0 already written, 4060 to roll; expected 2.66 h by the rates, 3.91 h by the old cells' recorded seconds; this session ends between cells after 4.0 h, or when /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP exists. Work dir /home/filip/rltraffic/output/p8_4b_remeasure",
+        "last_lines": [
+          "written=4060 skipped=0 failed=0 not_reproducing=0 stopped=False not_reached=0; the list: 20265 of 20300 written",
+          "exit=0"
+        ],
+        "sha256": "9bb81def6ccdd6390b20c53efd053e30ad6906e5a0a5f7eb4b4f0d09503ca72b"
+      },
+      "p8_4b_remeasure_captures/run_shard3of5.txt": {
+        "first_line": "PLAN: shard 3 of 5: 4060 cells, 0 already written, 4060 to roll; expected 2.66 h by the rates, 3.90 h by the old cells' recorded seconds; this session ends between cells after 4.0 h, or when /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP exists. Work dir /home/filip/rltraffic/output/p8_4b_remeasure",
+        "last_lines": [
+          "written=4060 skipped=0 failed=0 not_reproducing=0 stopped=False not_reached=0; the list: 20300 of 20300 written",
+          "exit=0"
+        ],
+        "sha256": "b8fb28ecb713267cc347dc2e4410a02493561bf3ca7e39e48328ad41cec79f3b"
+      },
+      "p8_4b_remeasure_captures/run_shard4of5.txt": {
+        "first_line": "PLAN: shard 4 of 5: 4060 cells, 0 already written, 4060 to roll; expected 2.66 h by the rates, 3.91 h by the old cells' recorded seconds; this session ends between cells after 4.0 h, or when /home/filip/rltraffic/output/p8_4b_remeasure_captures/STOP exists. Work dir /home/filip/rltraffic/output/p8_4b_remeasure",
+        "last_lines": [
+          "written=4060 skipped=0 failed=0 not_reproducing=0 stopped=False not_reached=0; the list: 20258 of 20300 written",
+          "exit=0"
+        ],
+        "sha256": "73ab28e5279635d01de44abea00e395474f25a8d64dd1963770fcdf54d8bd10b"
+      }
+    },
+    "status": {
+      "content": {
+        "complete": true,
+        "failed_not_written": 0,
+        "listed": 20300,
+        "missing": 0,
+        "not_reproducing": 0,
+        "reproducing": 20300,
+        "run_records": 5,
+        "written": 20300
+      },
+      "path": "p8_4b_remeasure_captures/status.txt",
+      "sha256": "ba129268f90f731bbe28b96f246ee81ec252cdff3cf54f876bd5e6827498c05f"
+    },
+    "tree": "/home/filip/rltraffic-p84b-remeasure"
+  },
+  "settles": "Every one of the campaign's 38,500 cells has a re-roll on committed code, compared on every field except seconds and seconds_rollout, and every one is equal under ==: 18,200 by P9.1 at c58afb8 and 20,300 by this run at 8cf7af6 (code 5db95e1), G-A26c's 500 and P5.2b's preflight's 5 among them. Task 1.4 is done at zero differences (the paper master's rulings of 2026-12-08 and 2026-12-09, as the brief of 2026-12-09, phase 2, applies them).",
+  "what": "The author's session of 2026-12-09, from his own terminal, outside the sandbox, by the packet's commands: the re-roll of the 20,300 cells of docs/inventory/p8_4b_remeasure_list.txt in a fresh worktree at 8cf7af6 (code commit 5db95e1), its comparison with the old campaign cells, and the demand-shift audit re-run in a fresh worktree at bdf07ac5 with its comparison against docs/data/p9_2_demand_shift_audit.json. Assembled by the session from output/, read only."
+}

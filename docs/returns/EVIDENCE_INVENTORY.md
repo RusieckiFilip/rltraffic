@@ -1683,6 +1683,164 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
 
+## Step 2, phase 2 (2026-12-09): the run recorded, then parts C–H
+
+**Status:** IN PROGRESS. The author ran the re-roll and the D9 audit re-run on 2026-12-09, and both came out at zero
+differences. Item 5 records them in one commit; parts C to H follow, one commit each, then the two whole-suite runs.
+
+**CI for `413f376`.** Run #607 (`48288964349`): success on both legs and on libc-matrix. Each leg: 4,406 passed and
+501 skipped; English 4 and hygiene 16, no regression against the baselines; "skip ceiling 501 (0 to spare)". That is
+#606's 4,356 passed and 50 more: the 46 tests of `tests/test_p8_4b_remeasure.py` and the 4 of
+`tests/test_p8_4b_remeasure_declaration.py`, as phase 1 expected.
+
+### The author's session of 2026-12-09
+
+As relayed in the brief of 2026-12-09 (phase 2), the author ran the packet's commands from his own terminal, outside
+the sandbox:
+- **D9**, in `/home/filip/rltraffic-p92-audit-rerun`: `git status --porcelain` empty, HEAD `bdf07ac5…`, "audit PASSED;
+  wrote …", exit 0. `compare-audit` printed the four `/files/*/config` paths and `/git_dirty old=True new=False`, each
+  "allowed", then "5 differences, 0 not allowed: only the allowed fields differ", exit 0.
+- **The re-roll**, in `/home/filip/rltraffic-p84b-remeasure`: `git status --porcelain` empty, HEAD `8cf7af6…`. Five
+  shards ran in tmux with `--hours 4 --torch-threads 1`. Shard 0 started first, and shards 1 to 4 once its manifest
+  existed. All five ended with exit 0. `status` reported the run complete, with 20,300 cells written and reproducing.
+  `compare` printed "20300 compared, 0 differing", exit 0.
+
+The session read every file of the run, read only, and found the same. The five run records:
+
+| shard | run record | UTC start | UTC end | git status | OMP, MKL, torch threads | written | failed, not reproducing |
+|---|---|---|---|---|---|---|---|
+| 0 | `run_2026-12-09T112104Z_shard0of5_897413_0.json` | 11:21:04 | 15:03:03 | empty | 1, 1, 1 | 4,060 | 0, 0 |
+| 1 | `run_2026-12-09T112257Z_shard1of5_898191_0.json` | 11:22:57 | 15:06:28 | empty | 1, 1, 1 | 4,060 | 0, 0 |
+| 2 | `run_2026-12-09T112257Z_shard2of5_898196_0.json` | 11:22:57 | 15:06:33 | empty | 1, 1, 1 | 4,060 | 0, 0 |
+| 3 | `run_2026-12-09T112257Z_shard3of5_898208_0.json` | 11:22:57 | 15:07:09 | empty | 1, 1, 1 | 4,060 | 0, 0 |
+| 4 | `run_2026-12-09T112257Z_shard4of5_898193_0.json` | 11:22:57 | 15:06:28 | empty | 1, 1, 1 | 4,060 | 0, 0 |
+
+- **Every record** shows HEAD `8cf7af6`, declared code commit `5db95e1`, code root
+  `/home/filip/rltraffic-p84b-remeasure`, interpreter `/home/filip/rltraffic/.venv/bin/python` and `--hours 4`.
+  Versions: CityFlow 0.1, numpy 2.5.1, Python 3.12.13, torch 2.11.0+cu128. Its command line is
+  `…/offline/p8_4b_remeasure.py run --shard N --of 5 --hours 4 --torch-threads 1`, and no shard was stopped.
+- **Time:** each shard took 3.70 to 3.74 h. Each shard's plan line had predicted 2.66 h at P8.4a's rates and 3.84 to
+  3.91 h by the old cells' recorded seconds.
+- **The work directory** holds the 20,300 listed cells' records, no `failed_*` file, the five run records, and the run
+  manifest: code commit `5db95e1`, list digest `786116bc…`, engine seed 1000, campaign manifest sha256 `9a618ec2…`.
+- **The captures:** the run tree's `git status --porcelain` is empty and its HEAD `8cf7af6…`; the audit tree's status
+  is empty and its HEAD `bdf07ac5…`.
+- **The old cells' write times**, from their files' modification times as `compare` reads them: first
+  2026-08-30T23:38:08Z, last 2026-08-31T18:34:43Z, a span of 18 h 56 min 35 s. A modification time says when a file was
+  last written, not necessarily when its episode ran. It is recorded beside the campaign's quoted ≈3.2 h (section
+  "Phase 1, commits 2 to 4") and not interpreted.
+
+**The session's re-runs, read only.** The session ran `compare` and `compare-audit` at `413f376`, writing into its
+scratchpad. There, `offline/p8_4b_remeasure.py` is byte-identical to `5db95e1`'s and `docs/inventory/p8_4b_remeasure_*`
+to `8cf7af6`'s. Both printed the author's lines, and both wrote files byte-identical to the author's:
+- `compare.json`, sha256 `248d31fb28389e8c00ea1432fdf6e079722b04fa23bf9cb31ea382efb53e9f9e` (`compare` took 10.9 s);
+- `compare_audit.json`, sha256 `715a6a481139f2fb1e852398565c600f7883938dfc41d45d2f1414c8e9cf658d`.
+
+### The record: `docs/inventory/p8_4b_remeasure_result.json`
+
+Format `p8.4b-remeasure-result/1.0`. Every copied file is keyed by its path relative to `output/`, and every run record
+also by its shard. The record copies:
+- the commands: the packet's ten blocks, each checked to occur in the packet;
+- the two trees' captures, and the run manifest;
+- the five run records' start, end, command line, git status, environment (the two thread variables among it),
+  `torch.get_num_threads()`, HEAD, declared code commit, outcome and versions;
+- the five shards' first and last lines, and the status;
+- the comparison with its printed line, and the old cells' write-time span;
+- the audit's printed line and sha256, the audit comparison, its verdict and the verdict's consequence under D9.
+
+It computes nothing but sha256 digests and counts of files. The session assembled it with `step2/phase2/build_result.py`
+in its scratchpad, which reads `output/` only; a committed test checks every copied value against its source.
+
+`tests/test_p8_4b_remeasure_result.py`, 5 tests:
+- **1 ungated test** checks the record against the committed declaration (its sha256, the list's digest and count, the
+  code commit), the committed audit's sha256 and the packet's commands. It also checks the record against itself:
+  - one run record per shard, each with HEAD `8cf7af6`, code commit `5db95e1`, an empty git status, the pins 1, 1 and
+    1, its command line, and 4,060 cells written with none failed;
+  - the status, the comparison, and the audit comparison's five allowed differences.
+
+  Positive controls: a pin of 2, a missing shard, one differing cell and a command not in the packet are each reported.
+- **4 gated tests, category `campaign_output`.** They find `output/` at `RLTRAFFIC_OUTPUT_ROOT`, else at the record's
+  `output_root`. When it is absent, each skips with a reason that begins `campaign_output:`. None calls the module's
+  list, comparison or audit functions:
+  - **the list, recomputed from `output/` by its rule.** Of the 38,500 campaign cells, P9.1's manifest declares
+    18,200, each with its file. A cell whose re-roll equals it, except `seconds` and `seconds_rollout`, is left out.
+    The rest, with their sha256, are byte-identical to the committed list: digest `786116bc…`, hz1x1 4,600,
+    grid4x4 15,700;
+  - **the comparison, recomputed.** Every listed old cell has the declared sha256 and a new record, equal on every field
+    but those two. There is no `failed_*` file, and the write-time span matches;
+  - **the audit comparison, recomputed** by a walk of both files. It finds exactly the five recorded paths, each
+    matching an allowed pattern, with `git_dirty` true in the committed file and false in the re-run;
+  - **every copied fact:** each file's sha256, and the values copied from it.
+- **In CI the four gated tests skip: +4 skips, category `campaign_output`.** With `RLTRAFFIC_OUTPUT_ROOT=/nonexistent`
+  and the engines unimportable, the file gives 1 passed and 4 skipped, each reason naming `campaign_output`.
+- **Tests first.** The file was written before the record, and it failed on the record's absence: a collection error,
+  `FileNotFoundError`. With the record in place, 5 passed; recomputing the list takes 8.6 s.
+- **A mutation check** on copies of the record in the scratchpad. The unchanged copy passes 5 of 5. Each of these is
+  caught, by 1 or 2 tests:
+  - a changed end time;
+  - a changed write-time span, in both places;
+  - a sixth kind of audit difference;
+  - a changed shard line;
+  - a dirty captured status.
+
+### What the result settles (quoted from the brief of 2026-12-09, phase 2)
+
+> - Every one of the campaign's 38,500 cells now has a re-roll on committed code, compared on every field except
+> seconds and seconds_rollout, all equal: 18,200 by P9.1 at c58afb8, and 20,300 by this run at 8cf7af6 (code 5db95e1),
+> G-A26c's 500 and the preflight's 5 among them. Task 1.4 is done at zero differences.
+> - D9's extra check passed: p9_2_demand_shift.json is P(g); p9_2_demand_shift_audit.json stays S, with reading (c).
+> - Classes: P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 (94 files). Classes are unchanged by R3 (R3.1: a file's
+> class is about the moment of its own writing; (r2) is rejected).
+
+### This commit (phase 2, item 5: the run recorded)
+
+```
+ docs/inventory/p8_4b_remeasure_result.json | 571 +++++++++++++++++++++++++++++
+ docs/returns/EVIDENCE_INVENTORY.md         | 173 +++++++++
+ tests/test_p8_4b_remeasure_result.py       | 277 ++++++++++++++
+ 3 files changed, 1021 insertions(+)
+```
+
+Gates, run by `gates_p1.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`. Two runs are merged below. The whole-tree hygiene gate ran once, on the final bytes of `tests/`:
+the test file was last written at 16:26:04Z, before that run started at 16:27Z. The other gates ran again on the final
+bytes of all three files.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh tests/test_p8_4b_remeasure_result.py docs/inventory/p8_4b_remeasure_result.json docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh tests/test_p8_4b_remeasure_result.py docs/inventory/p8_4b_remeasure_result.json docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+ci_gate.py guard-gate --name hygiene exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the record, its test and the packet changed? Y: the stat above.
+- The run's files read only? Y: `output/` is outside the sandbox's writable paths, and the session's re-runs wrote only
+  into its scratchpad.
+- Every value in the record copied from a file read in this session, and checked by a committed test? Y.
+- Tests executed? Y: 5 passed with `output/` present, and 1 passed with 4 skipped as in CI. The whole suite was NOT
+  RUN; it runs after part H.
+- Zero modifications to frozen files, and zero new dependencies? Y.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during phase 2. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -1697,6 +1855,7 @@ during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
     session's own files.
   - For phase 1 of step 2, on 2026-12-08 (the survey behind findings F1–F3, and the stop) and on 2026-12-09 (its
     five commits), the same model, with no subagent.
+  - For phase 2 of step 2, from 2026-12-09, the same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -1715,6 +1874,10 @@ during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
     `tests/test_p8_4b_remeasure_declaration.py` are AI-authored. The three files under `docs/inventory/` are the
     output of the module's `declare` command, run by the session at `5db95e1` and reading `output/` only. The
     packet's sections for commits 2 to 5, the author's commands among them, are AI-authored.
+  - Step 2, phase 2, item 5: `tests/test_p8_4b_remeasure_result.py` is AI-authored.
+    `docs/inventory/p8_4b_remeasure_result.json` was assembled by the session's scratchpad script
+    (`step2/phase2/build_result.py`) from the author's run files under `output/`, read only; its values are copied,
+    and the run they record is the author's. The packet's section "Step 2, phase 2" is AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -1761,6 +1924,10 @@ during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
     brief (section "Phase 1, commits 2 to 4", "Beyond the brief") are implementation choices, each with its reason.
     None changes what is re-rolled, what is compared or which field may differ. The session made no research
     decision.
+  - Step 2, phase 2: what the run settles (task 1.4 done at zero differences, D9's extra check passed, the classes)
+    is the paper master's rulings of 2026-12-08 and 2026-12-09 as the brief of 2026-12-09, phase 2, applies them. The
+    record's form and its tests are the session's implementation of the brief's item 5. The session made no research
+    decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -1779,5 +1946,11 @@ during commits 2 to 5. It was not followed (`CLAUDE.md` §4b).
   - the 50 new tests with `cityflow`, `moss` and `libsumo` unimportable, as in CI: 50 passed;
   - the dry runs on real data and the run's preflight at `8cf7af6`, all read only;
   - the gates at every commit.
+- **Human verification performed in step 2, phase 2:** the author ran, on 2026-12-09, from his own terminal and
+  outside the sandbox, the re-roll of the 20,300 listed cells at `8cf7af6` and the demand-shift audit at `bdf07ac5`,
+  with `status`, `compare` and `compare-audit`, by the packet's commands, and reported their output (section "Step 2,
+  phase 2"). The session re-ran `compare` and `compare-audit` read only, and both wrote files byte-identical to the
+  author's. It ran the new tests with `output/` present (5 passed) and as in CI (1 passed, 4 skipped), and a mutation
+  check of the record (each of 5 mutations caught).
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
