@@ -1,6 +1,12 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of step 2, phase 2 (2026-12-12): BUILT, CI GREEN** (section "Step 2, phase 2" below, to its last part,
+"After the push"). Item 5, parts C–H and step 7 are committed and pushed. Run #608 at `7a012e8` observed 511 skips,
+the author applied the D15 patch (`288f97d`), the ceiling commit `f3e0b0e` raised the ceiling from 501 to 511, and run
+#609 at `f3e0b0e` is green on both legs. The report to the paper master follows; the task's box in `PROJECT_PLAN`
+section 6 is ticked at the merge.
+
 **Status of step 2, phase 1 (2026-12-09): IN PROGRESS** (section "Step 2, phase 1" below). The paper master
 accepted A and B on 2026-12-08, with a correction of fact to B.1. On 2026-12-09 the master ruled that the rest of
 the P8.4b campaign is re-rolled on committed code: 20,300 cells, run by the author. Phase 1 builds that run's module
@@ -2904,6 +2910,142 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 after the fix commit. It was not followed (`CLAUDE.md` §4b).
 
+### After the push (2026-12-12): run #608, the D15 patch `288f97d`, the ceiling `f3e0b0e` and run #609
+
+The author pushed `413f376..7a012e8`, then `7a012e8..f3e0b0e`. The experiments master's checks of the nine commits of
+phase 2 are reported in the brief of 2026-12-12 and are not repeated here.
+
+**Run #608** (id 48980702018) at `7a012e8`: the first run with this task's gated tests, and the observation step 7
+expected.
+
+| leg | job | collected | passed | skipped | failed | errors | pytest's summary line |
+|---|---|---|---|---|---|---|---|
+| ubuntu-24.04 | 150652626686 | 4,983 | 4,472 | 511 | 0 | 0 | `4472 passed, 511 skipped, 4 warnings in 1200.54s (0:20:00)` |
+| ubuntu-22.04 | 150652626850 | 4,983 | 4,472 | 511 | 0 | 0 | `4472 passed, 511 skipped, 4 warnings in 751.65s (0:12:31)` |
+
+- **Red at one step only,** on both legs: step 8, "Gate - counts, cross-check and skip ceiling". It printed
+  `counts: passed=4472 skipped=511 failed=0 errors=0`, then `FAIL pytest-gate: 511 tests skipped against a declared
+  ceiling of 501.` The suite, the three guards, the wheel gate, the upload and the `libc-matrix` job passed.
+- **The skips,** read from each leg's `junit.xml` with a verbatim copy of `output/ci_runs/skips.py`:
+  - Both legs skipped the same 511 tests, with 127 distinct texts.
+  - Against main's last green run, #600 (47681144243 at `d5a489d`: 4,854 collected, 4,353 passed, 501 skipped),
+    10 skips are new, in 8 texts, and none was removed. All 10 are this task's gated tests.
+  - The branch's last green run, #607 (48288964349 at `413f376`: 4,907 collected, 4,406 passed, 501 skipped),
+    skipped exactly what #600 did, by text and by test.
+
+| category | the 501 (the committed breakdown) | #608 | the new skips |
+|---|---|---|---|
+| `shallow_checkout` | 7 | 9 | `test_evidence_inventory_gated.py` 2 |
+| `paper_register` | 3 | 5 | `test_evidence_inventory_gated.py` 1, `test_register_check.py` 1 |
+| `campaign_output` | 127 | 133 | `test_p8_4b_remeasure_result.py` 4, `test_evidence_inventory_gated.py` 1, `test_r6_output_records.py` 1 |
+| the other six | 364 | 364 | none |
+
+Every count is the one step 7 expected.
+
+**`288f97d`: the author's application of the D15 patch,** made with the command in `docs/patches/README.md`, on top
+of `7a012e8`.
+- It changes `scripts/check_english.sh` only, with its mode (100755) unchanged, and its message carries no trailer.
+- **It is the patch, exactly.** In a scratch index, `7a012e8`'s tree with `docs/patches/check_english_locale.patch`
+  applied gives tree `2210aad5…`, which is `288f97d`'s tree. By a second route, `git diff -U1 7a012e8 288f97d` gives
+  the patch's hunks; the only difference is the function name that `git diff` adds to one hunk header.
+- **The guard.** The author's run under `LC_ALL=C` printed the baseline's four findings and `exit=1`. The session's
+  whole-tree run as CI runs it, under `LC_ALL=C.UTF-8`, gave 4 findings against the baseline of 4, the same four
+  lines: `.claude/agents/master-coordinator.md:175`, `docs/patches/claude_guard_g1.patch:32`,
+  `docs/patches/claude_guard_hygiene.patch:4` and `scripts/claude_guard.sh:47`.
+
+**`f3e0b0e`: the ceiling, 501 to 511,** on top of `288f97d`: `ci(ceiling): 501 -> 511 OBSERVED on run 48980702018
+at 7a012e8 -- the evidence inventory's output-, paper- and history-gated tests`.
+- **Files:** `.github/ci/ci_baseline.json` and `tests/test_ci_gate.py`, as in `10702e8`.
+- **What changed in the baseline:**
+  - `skip_ceiling` 501 to 511; `skip_breakdown` as in the table above; `ceiling_if_cityflow_were_built` 438 to 448
+    (511, less the 63 CityFlow-gated skips).
+  - `measured`: a new block for run 48980702018, with its counts, each new text and test, how it was obtained, the
+    tree and the date. The 501 block moved into `superseded` unchanged, with `why_it_was_wrong`: "Not wrong --
+    EXPIRED AS DECLARED". Most of the diff's 403 lines are that block, indented one level deeper.
+  - **One sentence beyond `10702e8`'s pattern.** The `paper_register` entry of `ceiling_is_a_consequence_of`
+    described only P8.1's tests. It now also names this task's two, which read `LOGIC_M2.md` and
+    `register_check.json` in place. It is the master's to keep or strike.
+- **The test:** `CEILING_CHAIN` gains 511 at its head.
+- **How it was built:** by a builder in the scratchpad (`ceiling/build_ceiling_inv.py`), adapted from P8.1's
+  `output/ci_runs/p8_1_ceiling/build_ceiling_p81.py`. It read the three runs' artifacts, downloaded into the
+  scratchpad, and wrote nothing under `output/`. It refuses before writing on any mismatch:
+  - a leg with a failure, or two legs that differ;
+  - a removed skip, or a new skip outside this task's four gated test files;
+  - #600 and #607 differing;
+  - a classification entry that is not a whole new text, or a new text left unclassified;
+  - a count other than the brief's.
+
+  Two controls showed it refusing without writing: one text left out of the classification, and #608 given as the
+  branch's last green run. Two of the session's own errors were caught the same way before the commit:
+  - The classification had dropped the category name that begins three of the texts.
+  - Relative paths broke the gate check, and the builder restored both files.
+
+  Both were fixed, and the committed files come from a clean re-run.
+- **The proof,** run by the builder after the edit: `tests/test_ci_gate.py` gave `34 passed`. On each leg's
+  artifacts, `ci_gate.py pytest-gate` failed with the old baseline (`511 tests skipped against a declared ceiling of
+  501`) and passed with the new one (`OK pytest-gate: passed=4472 skipped=511 failed=0 errors=0, skip ceiling 511 (0
+  to spare)`).
+- **Gates:** English 4 against 4; the two files, exit 0 on both guards; the whole-tree hygiene gate, 16 against 16,
+  since a file under `tests/` changed; the frozen guard, exit 0.
+
+**Run #609** (id 49014689936) at `f3e0b0e`: green on both legs, on every condition of the author's instruction of
+2026-12-12.
+
+| leg | job | collected | passed | skipped | failed | errors | pytest's summary line |
+|---|---|---|---|---|---|---|---|
+| ubuntu-24.04 | 150761908422 | 4,983 | 4,472 | 511 | 0 | 0 | `4472 passed, 511 skipped, 4 warnings in 703.79s (0:11:43)` |
+| ubuntu-22.04 | 150761908056 | 4,983 | 4,472 | 511 | 0 | 0 | `4472 passed, 511 skipped, 4 warnings in 1251.49s (0:20:51)` |
+
+- **Every step passed** on both legs, and so did the `libc-matrix` job (`OK libc-matrix: 2 legs spanning 2 C
+  libraries ['2.35', '2.39']`). The run's conclusion is `success`.
+- **The ceiling gate,** on each leg: `OK pytest-gate: passed=4472 skipped=511 failed=0 errors=0, skip ceiling 511 (0
+  to spare)`.
+- **The English guard,** now the patched one, on each leg: `findings=4 baseline=4`, with the same four lines in each
+  leg's `english.out`. The hygiene guard: `findings=16 baseline=16`. The wheel gate: OK.
+- **The skips are #608's:** the same 511 tests, with the same 127 texts, on both legs.
+- **How it was read:** the verdict lines from the run's log (`gh run view --log`); the counts from each leg's
+  `junit.xml` and `pytest.txt`, downloaded into the scratchpad and checked by `green/check_609.py`.
+
+### This commit (after the push: runs #608 and #609 recorded)
+
+```
+ docs/returns/EVIDENCE_INVENTORY.md | 157 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 157 insertions(+)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`, twice: once before this transcript and the stat were written into the packet, and once on the
+final bytes, with the same output. The whole-tree hygiene gate did not run: no file under `tests/` differs from
+`f3e0b0e`, where it gave 16 findings against the baseline of 16, as run #609 did on both legs.
+`tests/test_p8_4b_remeasure_result.py`, the one test that reads this packet, gave `5 passed` on the edited file.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run in this run (WHOLE=no)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the packet changed? Y: the stat above.
+- Every count above read from a run's artifacts or log, or from an output of this session? Y.
+- Run #609 green on every condition of the author's instruction before this commit? Y: the section above.
+- Anything pushed, tagged or merged by the session? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+before the ceiling commit and before this one. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2966,6 +3108,11 @@ after the fix commit. It was not followed (`CLAUDE.md` §4b).
     AI-authored, and so is the plan's revision 15.7.
   - Step 7: the one-line fix to `offline/register_check.py` (its `__main__` block in double quotes) is AI-edited.
   - Step 7: the record of the two whole-suite runs is AI-authored.
+  - After the push: in `f3e0b0e`, the changes to `.github/ci/ci_baseline.json` and `tests/test_ci_gate.py` are
+    AI-edited, written by the session's builder (`ceiling/build_ceiling_inv.py` in the scratchpad, adapted from P8.1's
+    `build_ceiling_p81.py`); every count in them was read from runs #608, #607 and #600. `scripts/check_english.sh` at
+    `288f97d` is the author's application of the AI-authored patch. The record of runs #608 and #609, and the status
+    of step 2, phase 2, are AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -3037,6 +3184,10 @@ after the fix commit. It was not followed (`CLAUDE.md` §4b).
     15.6 records it. The session made no research decision.
   - Step 2, phase 2, part H: the item is ruling I, D8 (2026-12-08), in the form the plan's section 8 proposed. The
     branch-only version line follows the file's own precedent (`8764eb1`). The session made no research decision.
+  - After the push: the ceiling commit and this docs commit, with their conditions, are the instructions of
+    2026-12-12. The new ceiling is the count run #608 observed, as the baseline's `re_measure_required_at` requires.
+    The sentence added to the `paper_register` entry is the session's, for the master to keep or strike. The session
+    made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -3079,5 +3230,11 @@ after the fix commit. It was not followed (`CLAUDE.md` §4b).
   the failure, and ran the failing test red and green and the module's tests. At `53160b2` it ran the whole suite
   twice, diagnosed and stopped the stalled attempt, ran the three tmux tests outside the sandbox, and emulated CI on
   this task's nine test files.
+- **Human verification performed after the push:** the author applied the D15 patch with the README's command
+  (`288f97d`), ran the guard under `LC_ALL=C` (the baseline's four findings, `exit=1`) and pushed `288f97d` and
+  `f3e0b0e`, as the instructions of 2026-12-12 report. The experiments master's checks of the nine commits of phase 2
+  are reported in the first of those instructions and not recorded here. The session checked `288f97d` against the
+  patch by two routes, read runs #608 and #609 with their artifacts and logs, ran the builder with its two refusal
+  controls and its proof, and ran the gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
