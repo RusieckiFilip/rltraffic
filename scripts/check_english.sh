@@ -9,6 +9,7 @@
 #   bash scripts/check_english.sh a.md b.py       # only these paths (used by the hook)
 #
 # Exit 0 = clean.  Exit 1 = at least one violation; the offending file:line pairs go to stderr.
+# Exit 2 = grep failed on a file (for example, with no UTF-8 locale), so nothing was checked.
 #
 # WHY grep -P WITH EXPLICIT CODEPOINTS, and not the obvious `git grep -E '[ąćęłńóśźż]'`:
 # git's -E engine treats a multibyte bracket expression as a set of raw BYTES, so any UTF-8 character
@@ -18,6 +19,11 @@
 # en-dashes in prose. `grep -P` with \x{...} codepoints matches characters, not bytes.
 
 set -uo pipefail
+# The locale is set here, never inherited (D15 of the evidence inventory, ruled 2026-12-08). `grep -P` reads the
+# \x{...} code points of PL_CLASS below only in a UTF-8 locale: under LC_ALL=C it fails on every file with "character
+# code point value in \x{} or \o{} is too large", and the `|| true` that used to follow turned each failure into "no
+# finding", so a whole-tree sweep read as clean. Without a C.UTF-8 locale grep still fails, and the check below exits 2.
+export LC_ALL=C.UTF-8
 # Being outside a repository is NOT "clean": this used to `exit 0`, so an invocation from any other
 # directory passed silently. Absolute paths still work with no repository; relative ones are then
 # reported as missing below.
@@ -112,7 +118,13 @@ for f in "${FILES[@]}"; do
   [ -f "$f" ] || continue                       # deleted-but-tracked
   grep -qI . "$f" 2>/dev/null || continue       # binary or empty -> skip
   # Blank out allowed proper nouns first, then look for anything Polish that is left.
-  HIT="$(sed -E "s/(${ALLOWED_NAMES})//g" "$f" 2>/dev/null | grep -nP "$PL_CLASS" || true)"
+  HIT="$(sed -E "s/(${ALLOWED_NAMES})//g" "$f" 2>/dev/null | grep -nP "$PL_CLASS"; exit "${PIPESTATUS[1]}")"
+  STATUS=$?
+  # grep exits 0 on a match, 1 on none and 2 on an error. An error is never "no finding" (D15).
+  if [ "$STATUS" -gt 1 ]; then
+    echo "BLOCKED: grep failed on $f (exit $STATUS; LC_ALL=$LC_ALL), so nothing was checked." >&2
+    exit 2
+  fi
   if [ -n "$HIT" ]; then
     while IFS= read -r line; do
       VIOLATIONS+="${f}:${line%%:*}"$'\n'
