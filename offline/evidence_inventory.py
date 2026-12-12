@@ -925,6 +925,21 @@ def check_flags(repo: Repo, declaration: dict[str, Any]) -> list[str]:
     return problems
 
 
+def check_other_sources(repo: Repo, declaration: dict[str, Any]) -> list[str]:
+    """A register row's other source is in the repository only with the tracked files that hold it (``paths``); a
+    source outside names none. Part D (R5) moved three sources inside, and this keeps the claim checkable."""
+    problems = []
+    for name, source in sorted(declaration["register"]["other_sources"].items()):
+        paths = source.get("paths")
+        if source["in_repository"] is True:
+            if not paths:
+                problems.append(f"other source {name!r}: in the repository, and names no file")
+            problems += [f"other source {name!r}: {p} is not tracked" for p in paths or [] if not repo.is_tracked(p)]
+        elif paths is not None:
+            problems.append(f"other source {name!r}: not in the repository, and names the files {paths}")
+    return problems
+
+
 def check_file_set(repo: Repo, declaration: dict[str, Any], inventory: dict[str, Any]) -> list[str]:
     """Check 6: the file rows are exactly the tracked files under docs/data."""
     tracked = repo.tracked(DATA_DIR)
@@ -1209,7 +1224,7 @@ def ungated_problems(repo: Repo, declaration: dict[str, Any], history: dict[str,
     for check in (check_counts,):
         problems += check(declaration)
     for check2 in (check_status_sources, check_statuses, check_closure, check_completeness, check_regeneration,
-                   check_baselines_and_cuts, check_flags):
+                   check_baselines_and_cuts, check_flags, check_other_sources):
         problems += check2(repo, declaration)
     problems += check_digests(repo, inventory)
     problems += check_commit_scan(repo, declaration, history)

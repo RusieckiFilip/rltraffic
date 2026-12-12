@@ -1941,3 +1941,33 @@ rest on creation-clock values of the P8.4b cells.
 
 **The skip count.** Part C adds four gated tests, as section 7 says: `shallow_checkout` +2, `paper_register` +1 and
 `campaign_output` +1.
+
+### 15.3 2026-12-09: part D, `register_check` in the repository (R5)
+
+1. **The module.** `offline/register_check.py` ports the paper track's `register_check.py` (sha256
+   `e42e93d457ef3961dbf382657030fc32a7506a1381aaee7a54c14fe9a999a2b1`, read through `RLTRAFFIC_PAPER_DIR`). It keeps
+   that script's arithmetic and its order. The flat script became one function, `build`, and its `assert` statements
+   became refusals that `python -O` cannot remove. It reads only tracked files under `docs/data`: 15 of them, each
+   pinned by its sha256 in the output.
+2. **The output.** `docs/inventory/register_check.json`, format `register-check/1.0`, written by
+   `python -m offline.register_check` and rebuilt byte for byte by an ungated test. It holds the paper track's 37 keys
+   in their order, then the two added keys, and records no commit and no time.
+3. **The comparison.** Each of the 37 keys equals the paper track's `register_check.json` (sha256
+   `4738222a96347194cc56135807489a6155d70b2130dda01154224654b822b6c5`) value for value, with the same key order and
+   the same types. A gated test (`paper_register`) repeats the comparison wherever the paper track is present.
+4. **Problems 22 and 24**, computed from `docs/data` only, reproduce to their printed digits:
+   - problem 22, both p-values side by side: 3.9559116088995575e-18 over 100 draws and 8.459913539251515e-18 over 98;
+   - problem 24: +0.45 [−0.88, +1.78] s for `mappo1000` and +4.29 [+0.29, +8.29] s for `mix50`.
+5. **The inventory.** The three other sources part D brings in (`register_check.py`, `register_check.json` and
+   "paper-module computation") are in the repository, each with the tracked files that hold it. A new ungated check,
+   `check_other_sources`, holds that claim, and the `check` command runs it. Gap R5's state: (a) and (a') landed; the
+   results check's tables R1–R8 and `FACTS.md` stay (c), for the paper track to replace.
+6. **What moves.** Before part D, two of the 31 register rows were in the repository: 8 and 27. After it there are
+   five: 8, 11, 25, 27 and 31. Rows 11, 25 and 31 had no gap but R5: row 11 cited the script and the paper module's
+   computation (problem 24), row 25 the script, and row 31, the thesis number's row, the JSON. Rows 9 and 10 carry
+   problem 22's p-values but also cite the results check's table R7, so they stay outside under R5 (c). Row 28 stays
+   outside through rows 1–4, 12 and 16 and through the review of 2026-10-03 (Q-C1). No class moves: no file under
+   `docs/data` changed.
+7. **R1.1 (section 13.2).** `register_check`'s output, one of ruling H's two summary files, now exists in the
+   repository. Part E's command regenerates it.
+8. **The skip count.** Part D adds one gated test, in `paper_register` (+1).

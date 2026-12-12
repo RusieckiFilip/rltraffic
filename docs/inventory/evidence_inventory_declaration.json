@@ -8719,7 +8719,7 @@
     "paper/FACTS.md (problem 26)"
    ],
    "ruling": "D, R5 (a) and (a'), 2026-12-08: register_check.py becomes a module under offline/ and its JSON goes under docs/inventory/, with an ungated byte-for-byte test, problems 22 and 24 added to it (step 2, part D); the results check's tables and FACTS.md: (c), the paper track replaces those references",
-   "state": "part D of step 2",
+   "state": "(a) and (a') landed in step 2, part D (2026-12-09): offline/register_check.py and docs/inventory/register_check.json, problems 22 and 24 under their own keys; the results check's tables R1-R8 and FACTS.md stay (c), for the paper track to replace",
    "what": "numbers computed outside the repository"
   },
   "R6": {
@@ -9953,26 +9953,45 @@
    "docs/returns/P5.1-gate2.md": {
     "gap": null,
     "in_repository": true,
+    "paths": [
+     "docs/returns/P5.1-gate2.md"
+    ],
     "ruling": null
    },
    "docs/returns/P9.4.md": {
     "gap": null,
     "in_repository": true,
+    "paths": [
+     "docs/returns/P9.4.md"
+    ],
     "ruling": null
    },
    "paper-module computation": {
     "gap": "R5",
-    "in_repository": false,
+    "in_repository": true,
+    "note": "landed in step 2, part D (2026-12-09), computed from docs/data only: problem 22 under register_problem_22_signed_rank_p (3.9559116088995575e-18 over 100 draws and 8.459913539251515e-18 over 98, side by side) and problem 24 under register_problem_24_prompt_contrast_seconds (+0.45 [-0.88, +1.78] s for mappo1000 and +4.29 [+0.29, +8.29] s for mix50)",
+    "paths": [
+     "offline/register_check.py",
+     "docs/inventory/register_check.json"
+    ],
     "ruling": "D, R5 (a'), 2026-12-08: problems 22 and 24 are added to register_check (step 2, part D)"
    },
    "register_check.json": {
     "gap": "R5",
-    "in_repository": false,
+    "in_repository": true,
+    "note": "landed in step 2, part D (2026-12-09): ported from the paper track's register_check.py (sha256 e42e93d457ef3961dbf382657030fc32a7506a1381aaee7a54c14fe9a999a2b1); its 37 keys equal the paper track's register_check.json (sha256 4738222a96347194cc56135807489a6155d70b2130dda01154224654b822b6c5) value for value",
+    "paths": [
+     "docs/inventory/register_check.json"
+    ],
     "ruling": "D, R5 (a), 2026-12-08: docs/inventory/register_check.json (step 2, part D)"
    },
    "register_check.py": {
     "gap": "R5",
-    "in_repository": false,
+    "in_repository": true,
+    "note": "landed in step 2, part D (2026-12-09): ported from the paper track's register_check.py (sha256 e42e93d457ef3961dbf382657030fc32a7506a1381aaee7a54c14fe9a999a2b1); its 37 keys equal the paper track's register_check.json (sha256 4738222a96347194cc56135807489a6155d70b2130dda01154224654b822b6c5) value for value",
+    "paths": [
+     "offline/register_check.py"
+    ],
     "ruling": "D, R5 (a) and (a'), 2026-12-08: the script becomes offline/register_check.py and its output docs/inventory/register_check.json (step 2, part D)"
    }
   },

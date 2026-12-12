@@ -8,7 +8,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | input | path or version | sha256 |
 |---|---|---|
-| declaration | docs/inventory/evidence_inventory_declaration.json | 6497b573aa94e69a3e2ac46f4532c129086c07b66f12df644c2412de447ed122 |
+| declaration | docs/inventory/evidence_inventory_declaration.json | 90c71fdc21549837b8f1deae0d0d27c966e4c14a5189dc61ac390e8bfcefbf0b |
 | history | docs/inventory/evidence_inventory_history.json | b6b23661f85ba9b95e934594894bed59d7dd6132a235d4d26aab6c2408db36db |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
@@ -20,7 +20,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | files under docs/data, by class (task 1.4) | P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 |
 | H rows, by status (task 1.1) | confirmed 13, refuted 5, inconclusive 6, withdrawn 1, not computed 5 |
 | Not rows | 8 |
-| register rows (results) | 31; in the repository: 2 |
+| register rows (results) | 31; in the repository: 5 |
 | rests on creation-clock values of the P8.4b cells | files 11, register rows 17 |
 | baselines (task 1.3) | 9 |
 | cut list (task 1.5), by reason | recorded at the time 34, recorded after the fact (2026-12-08) 10, nothing was owed 1, open, not a cut 1 |
@@ -81,13 +81,13 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | 2 | registered test | G-P4.4, F-A6 | p4_4_baselines.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S) | register_check.py, Table R1 | no | R3 R4 R5 | yes |
 | 3 | registered test | - | p4_4_baselines.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S), p9_1_iql_targets.json (S) | register_check.py, Table R1 | no | R3 R4 R5 R6 | yes |
 | 4 | exploratory | - | p4_4_baselines.json (S), p4_5_baselines.json (S) | register_check.py, Table R1 | no | R4 R5 | no |
-| 5 | exploratory | H1.2 | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S), p9_1_random_fresh.json (S), p9_3_hz4x4.json (P(a)) | register_check.py | no | R5 R6 | yes |
+| 5 | exploratory | H1.2 | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S), p9_1_random_fresh.json (S), p9_3_hz4x4.json (P(a)) | register_check.py | no | R6 | yes |
 | 6 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_random_fresh.json (S) | register_check.py, Table R2, DTLight PDF (2312.07795v1) | no | R5 R6 | yes |
 | 7 | exploratory | - | p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S), p9_3_hz4x4.json (P(a)) | register_check.py, Table R4 | no | R5 R6 | yes |
 | 8 | registered test | H4, G-A26c, E-A26e-mappo1000, E-A26e-mix50 | p5_3c_context_sweep.json (P(a)), p8_1_final_statistic.json (P(d)) | none | yes | - | no |
 | 9 | registered test (the DT from the best tier) | H3.1-hz1x1 | p7_3a_zero_shot.json (P(a)), p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (S), p9_2_sumo_anchors.json (P(g)), p9_4_cityflow.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, docs/returns/P9.4.md, Table R7 | no | R5 R6 | no |
 | 10 | registered test (the author's decision of 2026-11-17, option (a)) | H3.1-grid | p7_3d_grid4x4.json (P(a)), p8_1_final_statistic.json (P(d)), p9_2_sumo_anchors.json (P(g)) | register_check.py, Table R7 | no | R5 | no |
-| 11 | exploratory | - | p7_3a_zero_shot.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, paper-module computation, docs/returns/P9.4.md | no | R5 | no |
+| 11 | exploratory | - | p7_3a_zero_shot.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, paper-module computation, docs/returns/P9.4.md | yes | - | no |
 | 12 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S) | register_check.py, Table R2 | no | R5 R6 | yes |
 | 13 | registered test | G-P4.2 | p4_gate.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S) | register_check.py, Table R1 | no | R3 R4 R5 | yes |
 | 14 | exploratory | H3.2-hz1x1, H3.2-grid | p7_3a_zero_shot.json (P(a)), p7_3d_grid4x4.json (P(a)), p9_2_sumo_anchors.json (P(g)), p9_4_zero_shot.json (P(a)) | register_check.py, Table R7 | no | R5 | no |
@@ -101,13 +101,13 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | 22 | registered test (problem 19) | P-A27g-mappo1000, P-A27g-mix50 | p9_1_budget.json (S) | none | no | R6 | no |
 | 23 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_3_hz4x4.json (P(a)) | register_check.py, Table R3 | no | R5 | no |
 | 24 | exploratory, added after results | - | p9_2_demand_shift.json (P(g)) | register_check.py, Table R8 | no | R5 | no |
-| 25 | exploratory (descriptive) | - | p8_2_compute.json (P(a)) | register_check.py | no | R5 | no |
+| 25 | exploratory (descriptive) | - | p8_2_compute.json (P(a)) | register_check.py | yes | - | no |
 | 26 | exploratory (descriptive) | H1.1 | none | Table R1, Table R2, register_check.py | no | R5 | yes |
 | 27 | exploratory | - | p5_3b_nortg.json (P(a)), p8_1_final_statistic.json (P(d)) | none | yes | - | yes |
 | 28 | not claimed | - | none | Review of 2026-10-03 | no | R3 R4 R5 R6 | yes |
 | 29 | not claimed | H2 | p9_2_demand_shift.json (P(g)) | register_check.py | no | R5 | no |
 | 30 | exploratory | - | p7_3a_zero_shot.json (P(a)), p7_3b_anchor.json (P(a)), p9_2_sumo_anchors.json (P(g)), p9_4_zero_shot.json (P(a)) | Table R7 | no | R5 R6 | no |
-| 31 | exploratory (descriptive) | H1.2 | p8_1_final_statistic.json (P(d)) | register_check.json | no | R5 | yes |
+| 31 | exploratory (descriptive) | H1.2 | p8_1_final_statistic.json (P(d)) | register_check.json | yes | - | yes |
 
 ### Routes and notes, by row
 
@@ -329,7 +329,7 @@ The campaign recorded no commit; att_ours was reproduced in every cell under ==;
 | R2 | a commit not in the repository | D, R2 (a), 2026-12-08: the point is marked as not checkable | - |
 | R3 | a dirty tree recorded (5 files, 6 flags at the tag) | D, R3, 2026-12-08, with the rulings R3 and D9 of 2026-12-08 and 2026-12-09: classes are about the moment of a file's own writing ((r2) rejected); p8_4a_admission_escalated.json and p9_2_demand_shift_audit.json (c), as their writers define the flags; p9_2_demand_shift.json P(g); p4_k20_att_engine_rows.json: gate G-A26c reproduced its 500 K = 20 rows under == behind the clean-tree guard; p8_4b_rederivation.json: the cells re-rolled (p84b_measurement) | every action of the ruling has landed: the re-roll and the audit re-run of 2026-12-09 |
 | R4 | no clean-tree evidence | D, R4 (a), 2026-12-08: the commit plus the review, as support. The P4-era files were written before the flag existed: dt_gate's git_dirty was added on 2026-08-28 (BRIEF_30 C2) | - |
-| R5 | numbers computed outside the repository | D, R5 (a) and (a'), 2026-12-08: register_check.py becomes a module under offline/ and its JSON goes under docs/inventory/, with an ungated byte-for-byte test, problems 22 and 24 added to it (step 2, part D); the results check's tables and FACTS.md: (c), the paper track replaces those references | part D of step 2 |
+| R5 | numbers computed outside the repository | D, R5 (a) and (a'), 2026-12-08: register_check.py becomes a module under offline/ and its JSON goes under docs/inventory/, with an ungated byte-for-byte test, problems 22 and 24 added to it (step 2, part D); the results check's tables and FACTS.md: (c), the paper track replaces those references | (a) and (a') landed in step 2, part D (2026-12-09): offline/register_check.py and docs/inventory/register_check.json, problems 22 and 24 under their own keys; the results check's tables R1-R8 and FACTS.md stay (c), for the paper track to replace |
 | R6 | a source that exists only under output/ | D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet | part F of step 2 |
 | R7 | a commit read from the working directory rather than the code root | D, R7 (a), 2026-12-08: the code root's commit is recorded beside it, from the packet, as support | candidates flagged by writer (the r7 block); the per-file check of each run's packet is not done in this commit |
 | R8 | writer unidentified | D, R8 (a), 2026-12-08: the writer is named from the packet | named in each file's writer entry |

@@ -407,6 +407,48 @@ def test_a_row_that_cites_other_rows_inherits_their_provenance() -> None:
     assert {i for i in rows if inside(i)} == {i for i, r in rows.items() if r["provenance"]["in_the_repository"]}
 
 
+def test_an_other_source_in_the_repository_names_its_tracked_files() -> None:
+    assert ei.check_other_sources(_repo(), DECLARATION) == []
+    sources = DECLARATION["register"]["other_sources"]
+    # By a second route (git ls-files): part D put register_check and the paper module's computations inside (R5).
+    tracked = set(subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], check=True,
+                                 capture_output=True).stdout.decode().split("\0"))
+    inside = {name: s["paths"] for name, s in sources.items() if s["in_repository"] is True}
+    assert inside == {
+        "docs/returns/P5.1-gate2.md": ["docs/returns/P5.1-gate2.md"], "docs/returns/P9.4.md": ["docs/returns/P9.4.md"],
+        "paper-module computation": ["offline/register_check.py", "docs/inventory/register_check.json"],
+        "register_check.json": ["docs/inventory/register_check.json"], "register_check.py": ["offline/register_check.py"]}
+    assert all(p in tracked for paths in inside.values() for p in paths)
+    assert all("paths" not in s for s in sources.values() if s["in_repository"] is not True)
+    assert INVENTORY["gaps"]["R5"] == DECLARATION["gaps"]["R5"]
+    assert "part D" in DECLARATION["gaps"]["R5"]["state"] and "(c)" in DECLARATION["gaps"]["R5"]["state"]
+    # What it moves: rows 11 (problem 24), 25 and 31 (the thesis number) join rows 8 and 27 in the repository.
+    rows = {r["id"]: r for r in INVENTORY["results"]}
+    assert sorted((i for i, r in rows.items() if r["provenance"]["in_the_repository"]), key=int) == [
+        "8", "11", "25", "27", "31"]
+
+
+@pytest.mark.parametrize("change", ["an untracked file", "no file", "a file named by a source outside"])
+def test_an_other_source_in_the_repository_positive_controls(change: str) -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    sources = mutated["register"]["other_sources"]
+    if change == "an untracked file":
+        sources["register_check.py"]["paths"] = ["offline/no_such_module.py"]
+    elif change == "no file":
+        del sources["register_check.json"]["paths"]
+    else:
+        sources["Table R1"]["paths"] = ["docs/inventory/register_check.json"]
+    assert ei.check_other_sources(_repo(), mutated), change
+
+
+def test_the_check_command_runs_the_other_sources_check() -> None:
+    assert ei.ungated_problems(_repo(), DECLARATION, HISTORY, INVENTORY) == []
+    mutated = copy.deepcopy(DECLARATION)
+    mutated["register"]["other_sources"]["register_check.py"]["paths"] = ["offline/no_such_module.py"]
+    problems = ei.ungated_problems(_repo(), mutated, HISTORY, INVENTORY)
+    assert "other source 'register_check.py': offline/no_such_module.py is not tracked" in problems
+
+
 def test_the_measurement_is_described_once_with_both_rerolls() -> None:
     m = DECLARATION["p84b_measurement"]
     assert m["recorded_commit"] is None and m["cells_with_a_reroll"] == 38500

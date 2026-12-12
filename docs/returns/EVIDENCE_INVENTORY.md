@@ -1996,6 +1996,160 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during part C. It was not followed (`CLAUDE.md` §4b).
 
+### Part D (2026-12-09): `register_check` in the repository (R5)
+
+Ruling D (R5 (a) and (a'), 2026-12-08), as the brief of 2026-12-09 restates it: the paper track's `register_check.py`
+becomes a module under `offline/`, its output goes to `docs/inventory/register_check.json` with an ungated
+byte-for-byte test, and the numbers of the register's problems 22 and 24 are added to it, from `docs/data` only. Part D
+comes before part E because E's command regenerates this output.
+
+| file | what it is |
+|---|---|
+| `offline/register_check.py` | the module: `build(data_dir)`, `serialise`, and `python -m offline.register_check [--data-dir D] [--out F] [--check]` |
+| `docs/inventory/register_check.json` | its output, format `register-check/1.0`: 58,504 bytes, sha256 `3baf66ccd1da78b8ff2c164af6de26971f7a0474f9a0bcca4ada7f587a44b249` |
+| `tests/test_register_check.py` | 8 tests: 7 ungated and 1 gated (`paper_register`) |
+| `offline/evidence_inventory.py` | one new ungated check, `check_other_sources`, which the `check` command runs |
+| `tests/test_evidence_inventory.py` | 5 new tests: the check, its three positive controls, and the `check` command running it |
+| the declaration, the JSON and the Markdown under `docs/inventory/` | rebuilt: three other sources are now in the repository |
+
+**Where it comes from.** The paper track's script, read in place through `RLTRAFFIC_PAPER_DIR` and never copied:
+`/home/filip/rltraffic/paper/register_check.py`, sha256
+`e42e93d457ef3961dbf382657030fc32a7506a1381aaee7a54c14fe9a999a2b1`.
+- The port keeps the script's arithmetic and its order.
+- The flat script became one function, `build`. Its `assert` statements became refusals, which `python -O` cannot
+  remove.
+- The output records both paper-track sha256 under `ported_from`, and the sha256 of its 15 inputs under `inputs`. It
+  records no commit and no time.
+
+**The comparison the brief asks for.** The paper track's output is `/home/filip/rltraffic/paper/register_check.json`,
+sha256 `4738222a96347194cc56135807489a6155d70b2130dda01154224654b822b6c5` (re-read on 2026-12-09).
+- Its 37 keys equal the module's value for value, with the same key order and the same types: 2,928 leaves, counting
+  each key list, each list length and each value.
+- A scratchpad script compared them on 2026-12-09. The gated test compares them leaf by leaf, after checking the
+  file's sha256.
+
+**The added numbers.** All come from `docs/data` only, and each reproduces to its printed digits:
+
+| key | value | the register prints |
+|---|---|---|
+| `register_problem_22_signed_rank_p`, all 100 draws | p = 3.9559116088995575e-18 (`3.96e-18`) | 4.0 × 10⁻¹⁸ (rows 9 and 10) |
+| the same, without draws 1020 and 1042 (98 draws) | p = 8.459913539251515e-18 (`8.46e-18`) | 8.5 × 10⁻¹⁸ |
+| `register_problem_24_prompt_contrast_seconds`, `mappo1000` | +0.45 [−0.88, +1.78] s; 100 draws, 50 slower | +0.45 [−0.88, +1.78] s (row 11) |
+| the same, `mix50` | +4.29 [+0.29, +8.29] s; 100 draws, 66 slower | +4.29 [+0.29, +8.29] s |
+
+- **Problem 22:** the two p-values sit side by side under one key. They equal what P7.3d's artifact recorded for the
+  same test (`p7_3d_grid4x4.json`, `rho.registered_arm.paired_att.e_sumo.fixedtime.wilcoxon_p`, and the same path
+  under `robustness_without_draws_1020_1042`). The module recomputes them from the cells with
+  `offline.dt_gate.wilcoxon_signed_rank`.
+- **Problem 24:** the test recomputes both intervals with numpy from P7.3a's cells, a route that calls nothing of the
+  module.
+
+**The inventory.**
+- **Three sources move inside.** `register_check.py`, `register_check.json` and "paper-module computation" are now
+  in the repository, each listing the tracked files that hold it (`paths`). The two `docs/returns` sources list
+  themselves.
+- **A new ungated check holds the claim.** Under `check_other_sources`, a source in the repository must name its
+  files, each tracked, and a source outside must name none.
+- **Gap R5's state:** (a) and (a') have landed. The results check's tables R1–R8 and `FACTS.md` stay (c), for the
+  paper track to replace.
+- **What moves.** Two of the 31 register rows were in the repository before part D, 8 and 27. Five are now: 8, 11, 25,
+  27 and 31. R5 was the only gap of rows 11, 25 and 31:
+  - row 11 cited the script and the paper module's computation (problem 24);
+  - row 25 cited the script;
+  - row 31, the thesis number's row, cited the JSON.
+- **What does not move.**
+  - Rows 9 and 10 carry problem 22's p-values, but they also cite the results check's table R7, so they stay outside
+    under R5 (c).
+  - No class moves: no file under `docs/data` changed.
+
+**Red, then green.**
+- **Red:** the eight `register_check` tests and the four new inventory tests ran against a signature-only skeleton
+  of the module, with a `{}` placeholder for its output, before either was written: "12 failed, 42 deselected
+  in 0.21s". Each failed for its reason: 2 on the skeleton's `NotImplementedError`; 5 on a `KeyError` and 1 on an
+  assertion against the placeholder; 3 on the missing `check_other_sources`; 1 on the declaration's missing
+  `paths`.
+- **Red, for the `check` command:** the test that `ungated_problems` runs the new check failed while the check was
+  left out of it. It reported only the stale build, not the untracked path ("1 failed"). It passed once the check was
+  wired in.
+- **Green:** "59 passed in 37.36s": the 8 tests of `tests/test_register_check.py` and the 51 of the two inventory files,
+  with `RLTRAFFIC_PAPER_DIR` set and `output/` present. Without `RLTRAFFIC_PAPER_DIR`, `tests/test_register_check.py`
+  gives "7 passed, 1 skipped in 7.16s", its skip reading `paper_register: needs RLTRAFFIC_PAPER_DIR ...`.
+
+**Mutation check.** 25 mutations, run by the session's scratchpad harness `step2/d/mutate_d.py`: "24 of 25 killed; both modules
+restored".
+- **Of the module, 21:** the interval's z and its sd, the rounding, the margin, the Welch degrees of freedom,
+  problem 22's dropped draws, its counts, its printed digits and its baseline arm, problem 24's arms, its seed
+  mean and its second subject, the inputs' digests and their order, the output's encoding, the `--check` mode's
+  exit code and its writing, the ported sha256, the key order and the hz1x1 leader. 20 were killed.
+- **The survivor:** `replay_count` keeping the last fixed-time episode of a draw instead of the first. It is
+  equivalent on the committed inputs: every fixed-time key has one distinct value per draw, on both clocks
+  (`p4_6`: 1 episode per draw; `p5_2` and `p9_3`: 5 equal episodes per draw; checked on 2026-12-09).
+- **Of the inventory's new check, 4:** a source outside naming files, an untracked file, a source inside naming no
+  file, and the check left out of the `check` command. All 4 were killed.
+
+**As in CI.** A depth-1 clone of the branch at `e312b47`, with this commit's files added to its index, `cityflow`, `moss` and
+`libsumo` unimportable, `RLTRAFFIC_OUTPUT_ROOT=/nonexistent` and no `RLTRAFFIC_PAPER_DIR`: "54 passed, 5 skipped
+in 25.16s". The new skip is `tests/test_register_check.py`'s, reading `paper_register: needs RLTRAFFIC_PAPER_DIR:
+the paper track's register_check.json, read in place, never copied`; the other four are part C's.
+
+### This commit (phase 2, part D)
+
+```
+ docs/inventory/evidence_inventory.json             |  227 +-
+ docs/inventory/evidence_inventory.md               |   14 +-
+ docs/inventory/evidence_inventory_declaration.json |   27 +-
+ docs/inventory/register_check.json                 | 3772 ++++++++++++++++++++
+ docs/plans/evidence_inventory.md                   |   30 +
+ docs/returns/EVIDENCE_INVENTORY.md                 |  165 +
+ offline/evidence_inventory.py                      |   17 +-
+ offline/register_check.py                          |  757 ++++
+ tests/test_evidence_inventory.py                   |   42 +
+ tests/test_register_check.py                       |  163 +
+ 10 files changed, 5125 insertions(+), 89 deletions(-)
+```
+
+Gates, run by `gates_p1.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`. Two runs are merged below. The whole-tree hygiene gate ran once, in the first run, on the final
+bytes of `tests/`: the two changed test files were last written at 18:05:18Z and 18:08:40Z on 2026-12-09, before
+that run started at 18:15:27Z. The other gates ran again on the final bytes of all ten files, on 2026-12-12, with
+the same output.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh offline/register_check.py docs/inventory/register_check.json tests/test_register_check.py offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh offline/register_check.py docs/inventory/register_check.json tests/test_register_check.py offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+ci_gate.py guard-gate --name hygiene exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only part D's files changed? Y: the stat above.
+- The plan's tagged text unchanged? Y: the plan's diff adds revision 15.3 at its end, and removes no line.
+- Each of the 37 keys equal to the paper track's file, and both added numbers reproduced to their printed digits? Y.
+  Each is computed in this session and checked by a committed test.
+- Tests executed? Y: 59 passed with the paper directory and `output/` present; 54 passed and 5 skipped as in CI. The whole suite was NOT RUN; it runs after part H.
+- Zero modifications to frozen files, and zero new dependencies? Y: the module imports the standard library and
+  `offline.dt_gate`, and its test imports numpy.
+- `docs/data`, `PREREGISTRATION.md` and `paper/` unchanged? Y: `paper/` was read only, through `RLTRAFFIC_PAPER_DIR`.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during part D. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2038,6 +2192,11 @@ during part C. It was not followed (`CLAUDE.md` §4b).
     `docs/inventory/evidence_inventory_declaration.json` was assembled by the session's scratchpad script
     (`step2/phase2/build_declaration.py`, with `extra_blocks.py` and `decl_h.py`) from the plan's own tables and the
     survey behind them, with the rulings applied; the history file, the JSON and the Markdown are the module's output.
+  - Step 2, phase 2, part D: `offline/register_check.py` is AI-edited from the paper track's `register_check.py`
+    (sha256 `e42e93d4…`), whose arithmetic it keeps; its two added keys are AI-authored. `tests/test_register_check.py`,
+    `check_other_sources` in `offline/evidence_inventory.py`, the five new tests in `tests/test_evidence_inventory.py`
+    and the plan's revision 15.3 are AI-authored. `docs/inventory/register_check.json` is the module's output, and
+    the declaration's three moved sources and gap R5's state were written by the session's builder.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2093,6 +2252,9 @@ during part C. It was not followed (`CLAUDE.md` §4b).
     (F, G, I and R1.1), as the briefs quote them. The routes of the R3 field are the session's traces, under decision
     3's reading (i). The readings listed in the plan's revision 15.2 are the session's, for the master to correct. Q-C1
     is open. The session made no research decision.
+  - Step 2, phase 2, part D: the port, its place and its byte-for-byte test, and the two problems added, are ruling D
+    (R5 (a) and (a'), 2026-12-08), with the paper master's consent, as the brief of 2026-12-09 restates it. The
+    `paths` field and the check that holds it are the session's implementation. The session made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -2119,5 +2281,8 @@ during part C. It was not followed (`CLAUDE.md` §4b).
   check of the record (each of 5 mutations caught).
 - **Human verification performed in step 2, phase 2, part C:** none recorded yet. The session ran the tests red and
   green, 26 mutations of the module (all killed), the CI emulation in a shallow clone, and the gates.
+- **Human verification performed in step 2, phase 2, part D:** none recorded yet. The session compared the 37 keys with
+  the paper track's file, ran the tests red and green, 25 mutations (24 killed, the survivor shown equivalent on the
+  committed inputs), the CI emulation in a shallow clone, and the gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
