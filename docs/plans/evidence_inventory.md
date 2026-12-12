@@ -1999,3 +1999,57 @@ rest on creation-clock values of the P8.4b cells.
 6. **As ruled (H, 2026-12-08).** Options (a) and (e) of the section's list are built: the command, and its listing of
    every file outside its reach with that file's class. Options (b) and (c) are not built now, and (d) waits for
    module 12.
+
+### 15.5 2026-12-12: part F, R6's small text under `docs/inventory/`
+
+1. **What R6 (a) brings in.** Ruling D, R6 (a), 2026-12-08: "the P9.1 commit-capture lines and the records'
+   provenance blocks (small text) go into docs/inventory/". Section 6 lists five R6 sources. Part F copies three of
+   them into `docs/inventory/r6_output_records.json`, format `r6-output-records/1.0`, written by
+   `python -m offline.r6_output_records` from `output/`, which it reads only:
+   - **the P9.1 commit-capture lines:** every "token consumed; stage …" line of the five capture files that the five
+     `p9_1_*` artifacts and `p9_2_stage2_iql_t_pins.json` cite (14 lines). With them go each file's sha256, size and
+     line count, and the 87 citations that point into them.
+   - **the run records' provenance blocks:** the `provenance` block of each of `p7_3c_finetune.json`'s 30 checkpoints,
+     with the checkpoint's sha256.
+   - **the context-sweep cells:** the code commit and dirty flag of each of the 2,500 cells behind
+     `p8_1_context_sweep_cells.json`, as a tally, with the sha256 of the sorted per-cell lines. 2,500 copied blocks
+     would not be small text, and the artifact already pins each cell file by its sha256 (`chunk_sha256`).
+
+   The other two are settled elsewhere: P8.4b's cells by the re-rolls (`p84b_measurement`), and row 17 by ruling (c).
+2. **Its rules.** The record takes them from the declaration's `output_facts`, which part C's gated
+   `check_output_facts` already applies to `output/`. Nothing is stated twice.
+3. **The checks.**
+   - Ungated, against the committed files alone:
+     - every citation resolves to a recorded line, which names the stage, the run tree and the commit that its
+       artifact records;
+     - every checkpoint's sha256 and commit are its run's, with a clean flag;
+     - the cells are the artifact's 2,500, each with a commit the artifact names and a clean flag.
+   - The command itself, with its reading of `output/` replaced by the committed record: it writes the record, and
+     `--check` compares the bytes.
+   - Gated (`campaign_output`): the record is rebuilt from `output/` byte for byte, and each copied text is re-read by
+     a second route.
+   - The declaration's gap R6 names the record (`record`). A new ungated check, `check_gap_records`, which the `check`
+     command runs, reports a gap whose record is not a tracked file.
+4. **Gap R6 lands; the classes do not move, and that differs from section 2.2.** Section 2.2 says that a gap holds a
+   file at S "until its ruled action lands in step 2; the generator then derives the class again". The master's
+   addition (1) of 2026-12-08 says the same. Part F does not derive the classes again:
+   - the brief of 2026-12-09 states the classes (P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16);
+   - part C's packet said that part F would raise the question rather than move a class.
+
+   The question for the master, with options only:
+   - (i) keep the classes as the brief states them, with gap R6 recorded as landed;
+   - (ii) derive them again under section 2.2:
+     - the five `p9_1_*` files ("S R6; rebuild P(g)" at the tag) take P(g), which gives P(g) 7 and S 34;
+     - `p7_3c_finetune.json` ("S R6") takes P(a) or stays at S, for the master: its clean flags are now in the
+       repository, but in the record rather than in the file itself;
+     - `p9_2_stage2_iql_t_pins.json` stays at S under R4 and R8;
+     - rows 5 and 22, whose only gap is R6, join the five rows in the repository (8, 11, 25, 27 and 31), whichever
+       class `p7_3c_finetune.json` takes. This was computed with the generator's own `_provenance` on a changed copy
+       of the declaration.
+5. **What moves.** No class and no register row. The inventory's rebuild changes only the declaration's sha256 and
+   gap R6. Rows that cite the seven R6 files keep gap R6 until the master rules on item 4.
+6. **The skip count.** Part F adds one gated test, in `campaign_output` (+1).
+7. **After the shutdown of 2026-12-12.** The declaration builder of parts C to E was lost with `/tmp`. Part F changes
+   the declaration with a new script that loads it, changes gap R6's `record` and `state`, and writes it back with the
+   serialisation the builder used. Before the change, that serialisation was checked to reproduce the committed
+   declaration byte for byte.

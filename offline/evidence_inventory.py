@@ -940,6 +940,13 @@ def check_other_sources(repo: Repo, declaration: dict[str, Any]) -> list[str]:
     return problems
 
 
+def check_gap_records(repo: Repo, declaration: dict[str, Any]) -> list[str]:
+    """A gap whose ruled action put a record into the repository names it (``record``), and that file is tracked.
+    Part F (R6 (a)) is the first; like ``check_other_sources``, this keeps a gap's stated state checkable."""
+    return [f"gap {name!r}: its record {gap['record']} is not tracked"
+            for name, gap in sorted(declaration["gaps"].items()) if "record" in gap and not repo.is_tracked(gap["record"])]
+
+
 def check_file_set(repo: Repo, declaration: dict[str, Any], inventory: dict[str, Any]) -> list[str]:
     """Check 6: the file rows are exactly the tracked files under docs/data."""
     tracked = repo.tracked(DATA_DIR)
@@ -1224,7 +1231,7 @@ def ungated_problems(repo: Repo, declaration: dict[str, Any], history: dict[str,
     for check in (check_counts,):
         problems += check(declaration)
     for check2 in (check_status_sources, check_statuses, check_closure, check_completeness, check_regeneration,
-                   check_baselines_and_cuts, check_flags, check_other_sources):
+                   check_baselines_and_cuts, check_flags, check_other_sources, check_gap_records):
         problems += check2(repo, declaration)
     problems += check_digests(repo, inventory)
     problems += check_commit_scan(repo, declaration, history)

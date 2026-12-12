@@ -15264,8 +15264,9 @@
     "P8.4b's 38,500 cells (re-rolled on committed code: p84b_measurement)",
     "register row 17's numbers, from docs/returns/P5.1-gate2.md"
    ],
+   "record": "docs/inventory/r6_output_records.json",
    "ruling": "D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet",
-   "state": "part F of step 2",
+   "state": "(a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5)",
    "what": "a source that exists only under output/"
   },
   "R7": {
@@ -16500,7 +16501,7 @@
  "inputs": {
   "declaration": {
    "path": "docs/inventory/evidence_inventory_declaration.json",
-   "sha256": "bf0f047e8b6902ba16bef71eb14f9f16d087c5ad1e3d07ca47d86d387a7ba5de"
+   "sha256": "499f9c47fc059caa1719a35d52918dbbaa30a3e2c0fe14107f8ea462a2b31b1f"
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",

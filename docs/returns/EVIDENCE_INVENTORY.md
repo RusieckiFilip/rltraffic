@@ -2321,6 +2321,205 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during part E. It was not followed (`CLAUDE.md` §4b).
 
+### Part F (2026-12-12): R6's small text under `docs/inventory/`
+
+Ruling D, R6 (a), 2026-12-08, as the brief of 2026-12-09 restates it: the P9.1 commit-capture lines and the records'
+provenance blocks go under `docs/inventory/`, read from `output/` (read only), and a gated `campaign_output` test
+checks them against `output/`.
+
+| file | what it is |
+|---|---|
+| `offline/r6_output_records.py` | the writer: `python -m offline.r6_output_records [--output-root DIR] [--out F] [--check]` |
+| `docs/inventory/r6_output_records.json` | its output, format `r6-output-records/1.0`: 146,070 bytes, sha256 `1260ff7162abd59e2b681f5bdda9f8f302228631214f7164886faad7136b6d01` |
+| `tests/test_r6_output_records.py` | 6 tests: 5 ungated and 1 gated (`campaign_output`) |
+| `offline/evidence_inventory.py` | `check_gap_records`, run by the `check` command: a gap that names its record names a tracked file |
+| `tests/test_evidence_inventory.py` | 2 ungated tests of that check, one of them a positive control |
+| the declaration, the JSON and the Markdown under `docs/inventory/` | rebuilt: gap R6's state and its record |
+
+**What it holds.** Everything is read from `/home/filip/rltraffic/output`, read only. Paths are recorded relative to
+it, and the root is recorded as the artifacts record it, so the bytes do not depend on where `output/` is mounted.
+- **The P9.1 commit-capture lines.** The five capture files under `p9_1_runs/` are cited by the five `p9_1_*`
+  artifacts and by `p9_2_stage2_iql_t_pins.json`.
+  - For each file: its sha256, size and line count, and its "token consumed; stage …" lines. There are 14 in all: 1, 1,
+    1, 3 and 8 for `campaign`, `collect`, `d4rl`, `evaluate` and `train`.
+  - The 87 citations that point into those lines, each by artifact, JSON pointer, file and line: 70 sessions, 15
+    evaluation token lines, 1 d4rl token line and 1 pinned first line.
+- **The run records' provenance blocks.** The `provenance` block of each of `p7_3c_finetune.json`'s 30 checkpoints,
+  with the checkpoint's sha256. All 30 name commit `42119554` and record `runtime.git_dirty` false.
+- **The context-sweep cells.** Section 6's third R6 source: the 2,500 cells behind `p8_1_context_sweep_cells.json`, in
+  `output/p5_3c/cells`.
+  - The artifact pins each cell file by its sha256, and all 2,500 match.
+  - Each cell's code commit and dirty flag sit only in the cell file. The record gives them as a tally: all 2,500 at
+    `9c4603ca`, with `code_dirty` false. It adds the sha256 of the sorted per-cell lines (`1581edb7…`). 2,500 copied
+    blocks would not be small text.
+- **Its rules** come from the declaration's `output_facts`, which part C's gated `check_output_facts` already applies
+  to `output/`.
+- **What it leaves out.** Section 6's other two R6 sources are settled elsewhere: P8.4b's cells by the re-rolls, and
+  row 17 by ruling (c).
+
+**The checks.**
+- **Ungated, against the committed files alone.**
+  - Every citation resolves to a recorded line. A session's line starts "token consumed; stage <stage> <stamp> from
+    <run tree> at <commit>;" with its artifact's values. A token line names its block's stage, run tree and commit. A
+    pinned line is the artifact's own copy.
+  - Every checkpoint's path, sha256 and commit are its run's, with a clean flag.
+  - The cells are the artifact's 2,500, each with one of its `chunk_code_commits` and a clean flag.
+- **Positive controls**, one for each check, each reported by that check:
+  - a changed commit in a line cited by sessions and by the pins;
+  - a changed commit in a token line;
+  - a dropped line;
+  - a dropped citation;
+  - a dropped checkpoint;
+  - a dirty checkpoint;
+  - a dirty tally;
+  - a wrong cell count;
+  - a moved cells directory;
+  - another output root.
+- **Ungated, on a synthetic directory:** the cells' block on two cells, its digest recomputed from two lines written
+  out in the test. A cell that differs from its row's sha256 is refused, and so is a row named twice.
+- **Ungated, the command:** with its reading of `output/` replaced by the committed record, it writes the record and
+  leaves no `.partial` file. `--check` reports a missing file and a changed line as differing, and the written bytes
+  as identical. Without `--output-root`, the root is `$RLTRAFFIC_OUTPUT_ROOT`.
+- **Gated (`campaign_output`):** the record rebuilt from `output/` equals the committed bytes. Each copied text is
+  re-read by a second route: the capture lines with `str.splitlines`, each checkpoint's sha256 with `hashlib`, and the
+  cells' lines rebuilt from a listing of their directory.
+
+**Gap R6 and the classes.** R6 (a) has landed. The declaration's gap R6 says so and names its record,
+`docs/inventory/r6_output_records.json`. `check_gap_records` keeps that name pointing at a tracked file, as part D's
+`check_other_sources` does for the register's sources. **No class moves, and that differs from the plan's section
+2.2** (revision 15.5, item 4).
+- Section 2.2 says that a gap holds a file at S "until its ruled action lands in step 2; the generator then derives
+  the class again", and the master's addition (1) of 2026-12-08 says the same.
+- Part F keeps the classes that the brief of 2026-12-09 states, because part C's packet said that part F would raise
+  the question rather than move a class.
+
+The options for the master:
+- (i) keep the classes as the brief states them, with gap R6 recorded as landed;
+- (ii) derive them again under section 2.2:
+  - the five `p9_1_*` files ("S R6; rebuild P(g)" at the tag) take P(g), which gives P(g) 7 and S 34;
+  - `p7_3c_finetune.json` takes P(a) or stays at S: its clean flags are now in the repository, but in the record
+    rather than in the file itself;
+  - `p9_2_stage2_iql_t_pins.json` stays at S under R4 and R8;
+  - register rows 5 and 22, whose only gap is R6, join the five rows in the repository (8, 11, 25, 27 and 31),
+    whichever class `p7_3c_finetune.json` takes. This was computed with the generator's own `_provenance` on a
+    changed copy of the declaration.
+
+**After the shutdown.** The declaration builder of parts C to E was lost with `/tmp`.
+- Part F changes the declaration with a new script, `step2/f/apply_f.py` in the scratchpad. It loads the declaration,
+  changes gap R6's `record` and `state`, and writes it back with the builder's serialisation
+  (`json.dumps(..., sort_keys=True, indent=1, ensure_ascii=False)` and a final newline). Before the change, that
+  serialisation was checked to reproduce the committed declaration byte for byte. The declaration's diff is the
+  `record` line and the `state` line.
+- Part F's module and tests were written again after the shutdown, from the repository and `output/`. Every run below
+  is from after the restart.
+
+**Red, then green.**
+- **Red 1:** the six tests of `tests/test_r6_output_records.py` ran against a signature-only skeleton of the module and
+  a placeholder record, `{}`, with the two new tests of `tests/test_evidence_inventory.py`: `8 failed in 0.22s`.
+  - The skeleton keeps only the two readers that the test module calls while it is collected (`output_facts` and
+    `output_root_from_environment`). Every other function raises `NotImplementedError`.
+  - The six failed on the placeholder (`KeyError: 'format_version'` and `KeyError: 'capture_files'`) and on the
+    skeleton (`NotImplementedError`, four times). The two failed on `AttributeError`: no `check_gap_records` yet.
+- **Red 2:** with `check_gap_records` added and not yet run by `ungated_problems`, the two tests gave `2 failed`. One
+  failed because the declaration named no record yet, the other because `ungated_problems` did not report the
+  positive control.
+- **Red 3:** with the check wired in, `1 failed, 1 passed`. The test that still failed was waiting for the declaration.
+- **Green:** with the module, its record written from `output/`, the declaration changed and the inventory rebuilt
+  (`check`: "0 problems"), this task's nine test files gave `129 passed in 136.45s`. The paper directory and `output/`
+  were present, so every gated test ran.
+
+**Mutation check.** 26 mutations, all killed, each module restored byte for byte afterwards. They ran on part F's
+final bytes in the clone described under "As in CI", with `output/` present so that the gated test ran too. The bytes:
+module `19a8b0d7…`, its tests `e483d4f6…`, `offline/evidence_inventory.py` `984e4104…` and
+`tests/test_evidence_inventory.py` `ab018dc0…`.
+- **23 mutations of `offline/r6_output_records.py`**, each run against `tests/test_r6_output_records.py`:
+  - the capture lines split on a newline instead of `str.splitlines`; the pinned line not cited, or cited as line 2;
+    a token line's number off by one;
+  - each check of `check_record` disabled in turn: the format and root, the citations, a session's line, a pinned
+    line, a token line, the runs, a checkpoint's flag, the cells' directory, their count and their flag;
+  - a cell's sha256 not checked; a row named twice allowed; a cell's flag written in Python's form;
+  - the record indented by 2; the checkpoints in reverse order;
+  - the command: `--check` always identical, or comparing sizes only; the `.partial` file never moved into place;
+    `$RLTRAFFIC_OUTPUT_ROOT` ignored.
+- **3 mutations of `check_gap_records`** in `offline/evidence_inventory.py`, each run against its two tests: it never
+  reports; it reports tracked records instead of untracked ones; `ungated_problems` does not run it.
+
+An earlier run, made before the command's test and its four mutations were added, killed the first 19 with the five
+tests the file held then.
+
+**As in CI.** On 2026-12-12, in a fresh depth-1 clone of the branch at `fe366df` with part F's files added:
+- `cityflow`, `moss`, `libsumo`, `traci` and `sumolib` were made unimportable;
+- `RLTRAFFIC_PAPER_DIR`, `RLTRAFFIC_CORPUS` and `RLTRAFFIC_CORPUS_V11` were unset, and `RLTRAFFIC_OUTPUT_ROOT` pointed
+  at a directory that does not exist.
+
+This task's nine test files gave `119 passed, 10 skipped in 96.16s`. Every skip reason starts with its category:
+
+| category | skips | tests |
+|---|---|---|
+| `shallow_checkout` | 2 | part C (2) |
+| `paper_register` | 2 | part C (1), part D (1) |
+| `campaign_output` | 6 | part C (1), item 5 (4), part F (1) |
+
+### This commit (phase 2, part F)
+
+```
+ docs/inventory/evidence_inventory.json             |    5 +-
+ docs/inventory/evidence_inventory.md               |    4 +-
+ docs/inventory/evidence_inventory_declaration.json |    3 +-
+ docs/inventory/r6_output_records.json              | 5589 ++++++++++++++++++++
+ docs/plans/evidence_inventory.md                   |   54 +
+ docs/returns/EVIDENCE_INVENTORY.md                 |  210 +
+ offline/evidence_inventory.py                      |    9 +-
+ offline/r6_output_records.py                       |  304 ++
+ tests/test_evidence_inventory.py                   |   22 +
+ tests/test_r6_output_records.py                    |  207 +
+ 10 files changed, 6401 insertions(+), 6 deletions(-)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`. Two runs are merged below. The whole-tree hygiene gate ran once, in the first run, on the final
+bytes of `tests/`: the two changed test files were last written at 10:56:02Z on 2026-12-12, before that run started at
+11:05:13Z. The other gates ran again on the final bytes of all ten files, with the same output.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh offline/r6_output_records.py tests/test_r6_output_records.py docs/inventory/r6_output_records.json offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh offline/r6_output_records.py tests/test_r6_output_records.py docs/inventory/r6_output_records.json offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+## guard gate: hygiene
+findings=16 baseline=16
+OK guard-gate[hygiene]: findings=16, no regression against baseline
+ci_gate.py guard-gate --name hygiene exit=0
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only part F's files changed? Y: the stat above.
+- `output/` read only? Y: the writer opens files under it only to read them, and it wrote its record into the
+  worktree.
+- The plan's tagged text unchanged? Y: the plan's diff adds revision 15.5 at its end, and removes no line.
+- Every copied line and block equal to its source, by a second route? Y: the gated test, run with `output/` present.
+- A class moved? N. Section 2.2 would derive the classes again, and the question goes to the master (revision 15.5).
+- Tests executed? Y: 129 passed locally; 119 passed and 10 skipped as in CI. The whole suite was NOT RUN; it runs
+  after part H.
+- Zero modifications to frozen files, and zero new dependencies? Y: the writer imports the standard library and
+  `offline.evidence_inventory`, and imports torch only to read the checkpoints.
+- `docs/data` and `PREREGISTRATION.md` unchanged? Y.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during part F. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2371,6 +2570,11 @@ during part E. It was not followed (`CLAUDE.md` §4b).
   - Step 2, phase 2, part E: `offline/reproduce.py`, `tests/test_reproduce.py`, check 9's changed expectation in
     `tests/test_evidence_inventory.py` and the plan's revision 15.4 are AI-authored. The declaration's regeneration
     entries were written by the session's builder; the inventory's JSON and Markdown are the module's output.
+  - Step 2, phase 2, part F: `offline/r6_output_records.py`, `tests/test_r6_output_records.py`, `check_gap_records`
+    in `offline/evidence_inventory.py`, the two new tests in `tests/test_evidence_inventory.py` and the plan's
+    revision 15.5 are AI-authored. `docs/inventory/r6_output_records.json` is the module's output, read from
+    `output/`. Gap R6's `record` and `state` were written by the session's script (`step2/f/apply_f.py`); the
+    inventory's JSON and Markdown are the module's output.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2433,6 +2637,10 @@ during part E. It was not followed (`CLAUDE.md` §4b).
     (e) built), as the brief of 2026-12-09 restates it. The move of three files from Y-cmd to Y-CI applies the plan's
     own definition of the classes (section 13.2), and revision 15.4 records it for the master to check. The session
     made no research decision.
+  - Step 2, phase 2, part F: what goes into the record is ruling D (R6 (a), 2026-12-08), as the brief of 2026-12-09
+    restates it. The tally of the 2,500 cells, the `record` field and the check that holds it are the session's
+    implementation. Keeping the classes follows part C's packet and the classes the brief states; revision 15.5
+    sets out the difference from section 2.2 for the master. The session made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -2465,5 +2673,7 @@ during part E. It was not followed (`CLAUDE.md` §4b).
 - **Human verification performed in step 2, phase 2, part E:** none recorded yet. The session ran the tests red and
   green and 13 mutations (all killed). It ran the command in this worktree and in a fresh shallow clone, each followed
   by a clean `git diff --exit-code`, then the CI emulation and the gates.
+- **Human verification performed in step 2, phase 2, part F:** none recorded yet. The session ran the tests red and
+  green, 26 mutations (all killed), the CI emulation in a shallow clone, and the gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.

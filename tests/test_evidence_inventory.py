@@ -481,3 +481,25 @@ def test_the_masters_additions_of_2026_12_08_are_in_the_declaration() -> None:
                   "B1, B2 and B3 are rejected", "a file takes its strongest class"):
         assert words in ruling_c, words
     assert INVENTORY["rulings"]["ruling_c"] == ruling_c
+
+
+def test_a_gap_names_its_record_and_the_record_is_tracked() -> None:
+    assert ei.check_gap_records(_repo(), DECLARATION) == []
+    # Part F (R6 (a)): the small text from output/ is in the repository, and gap R6 names the file that holds it.
+    assert {k: g["record"] for k, g in DECLARATION["gaps"].items() if "record" in g} == {
+        "R6": "docs/inventory/r6_output_records.json"}
+    assert INVENTORY["gaps"]["R6"] == DECLARATION["gaps"]["R6"]
+    assert "part F" in DECLARATION["gaps"]["R6"]["state"] and "row 17 stays (c)" in DECLARATION["gaps"]["R6"]["state"]
+    tracked = set(subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], check=True,
+                                 capture_output=True).stdout.decode().split("\0"))
+    assert DECLARATION["gaps"]["R6"]["record"] in tracked
+    record = json.loads((REPO / DECLARATION["gaps"]["R6"]["record"]).read_text(encoding="utf-8"))
+    assert record["format_version"] == "r6-output-records/1.0"
+
+
+def test_a_gap_record_positive_control_and_the_check_command_runs_it() -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    mutated["gaps"]["R6"]["record"] = "docs/inventory/no_such_record.json"
+    problem = "gap 'R6': its record docs/inventory/no_such_record.json is not tracked"
+    assert ei.check_gap_records(_repo(), mutated) == [problem]
+    assert problem in ei.ungated_problems(_repo(), mutated, HISTORY, INVENTORY)
