@@ -1971,3 +1971,31 @@ rest on creation-clock values of the P8.4b cells.
 7. **R1.1 (section 13.2).** `register_check`'s output, one of ruling H's two summary files, now exists in the
    repository. Part E's command regenerates it.
 8. **The skip count.** Part D adds one gated test, in `paper_register` (+1).
+
+### 15.4 2026-12-12: part E, the R1.1 command (section 13.2; ruling H)
+
+1. **The command.** `python -m offline.reproduce`, run in a clone's root, rewrites five files in place from committed
+   records, without training and without a simulator. After it, `git diff --exit-code` is clean. The five files:
+   - `docs/data/p8_1_final_statistic.json`, by `offline.final_statistic.build_artifact` with the plan's seeds and
+     replicate count, its recorded `provenance` block re-injected, as `tests/test_p8_1_recompute.py` does;
+   - `docs/inventory/register_check.json`, by `offline.register_check` (part D, which therefore came first);
+   - `docs/data/p5_2_declaration.json`, by `offline.tier_sweep declare-campaign`, run into a scratch directory;
+   - `docs/data/p7_1_canonical_order.json` and `docs/data/p7_1_paired_scenarios.json`, by `offline.backend_alignment
+     tables`, run into a scratch directory.
+2. **What it never rewrites.** `docs/data/p7_1_conversion_audit.json`: the `tables` command writes it too, and in a
+   fresh clone it would lose its grid4x4 pair, because the RESCO candidates are gitignored. That copy stays in the
+   scratch directory and is discarded.
+3. **The listing.** The command then lists the other 90 tracked files under `docs/data`, each with its regeneration
+   class from the inventory. It refuses (exit 2, nothing written) when a tracked file has no class there, because the
+   listing it owes would be incomplete. `--out-root DIR` writes the five files under `DIR` instead and leaves the
+   tree alone; the ungated test `tests/test_reproduce.py` runs it that way and compares the bytes.
+4. **The regeneration classes move** (section 13.2's table at the tag: Y-CI 1, Y-cmd 3). Y-CI means an ungated test
+   rebuilds the file byte for byte from committed files; Y-cmd means a command does and no test runs it. The R1.1
+   test now runs the command for `p5_2_declaration`, `p7_1_canonical_order` and `p7_1_paired_scenarios`, so they are
+   Y-CI: Y-CI 4, Y-cmd 0. Each regeneration entry of the four files names the command and the test, and the
+   conversion audit's entry says that the command never rewrites it. No provenance class moves.
+5. **The thread pin.** The command's two subprocesses inherit the environment, with `OMP_NUM_THREADS` and
+   `MKL_NUM_THREADS` set to 1 where unset (`DEFERRED` 41).
+6. **As ruled (H, 2026-12-08).** Options (a) and (e) of the section's list are built: the command, and its listing of
+   every file outside its reach with that file's class. Options (b) and (c) are not built now, and (d) waits for
+   module 12.

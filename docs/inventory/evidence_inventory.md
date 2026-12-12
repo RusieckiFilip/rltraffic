@@ -8,7 +8,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | input | path or version | sha256 |
 |---|---|---|
-| declaration | docs/inventory/evidence_inventory_declaration.json | 90c71fdc21549837b8f1deae0d0d27c966e4c14a5189dc61ac390e8bfcefbf0b |
+| declaration | docs/inventory/evidence_inventory_declaration.json | bf0f047e8b6902ba16bef71eb14f9f16d087c5ad1e3d07ca47d86d387a7ba5de |
 | history | docs/inventory/evidence_inventory_history.json | b6b23661f85ba9b95e934594894bed59d7dd6132a235d4d26aab6c2408db36db |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
@@ -218,7 +218,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | p4_training.json | S R4 | offline/dt_gate.py | b4a2fc6532ef (ancestor) | none | 1 | N-train | no | - | - |
 | p5_1_declaration.json | N R1 R4 | offline/spatial_mixing.py | none recorded | none | 0 | N-corpus | no | - | - |
 | p5_1_grid.json | N R1 R4 | offline/spatial_mixing.py | none recorded | none | 1 | N-output | no | - | - |
-| p5_2_declaration.json | N R1 R4 | offline/tier_sweep.py | none recorded | none | 0 | Y-cmd | no | - | - |
+| p5_2_declaration.json | N R1 R4 | offline/tier_sweep.py | none recorded | none | 0 | Y-CI | no | - | - |
 | p5_2_declaration_fixedtime.json | N R1 R4 | offline/tier_sweep.py | none recorded | none | 0 | N-corpus | no | - | - |
 | p5_2_declaration_mappo1000.json | N R1 R4 | offline/tier_sweep.py | none recorded | none | 0 | N-corpus | no | - | - |
 | p5_2_declaration_maxpressure.json | N R1 R4 | offline/tier_sweep.py | none recorded | none | 0 | N-corpus | no | - | - |
@@ -232,10 +232,10 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | p5_3c_context_sweep.json | P(a) | offline/context_sweep.py | 9c4603ca960e (ancestor) | /provenance/report_code/code_dirty false | 7 | N-output | no | 8 | E-A26e-mappo1000, E-A26e-mix50, G-A26c, H4 |
 | p5_3c_train.json | P(a+b) | offline/context_sweep.py | 1f446f236309 (ancestor), 8327128c41a3 (ancestor) | guard offline/context_sweep.py@8327128c | 1 | N-output | no | - | E-A26.1a, H4 |
 | p7_0_gate.json | S R4 | offline/transfer_gate.py | 35ec8d7c231d (ancestor) | none | 3 | N-output | no | - | G-P7.0 |
-| p7_1_canonical_order.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | Y-cmd | no | - | - |
+| p7_1_canonical_order.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | Y-CI | no | - | - |
 | p7_1_conversion_audit.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | N-local | no | - | - |
 | p7_1_metric_freeze.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | N-output | no | - | - |
-| p7_1_paired_scenarios.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | Y-cmd | no | - | - |
+| p7_1_paired_scenarios.json | N R1 R4 | offline/backend_alignment.py | none recorded | none | 0 | Y-CI | no | - | - |
 | p7_2b_calibration.json | P(a) | offline/transfer_calibration.py | ded56a0e4671 (ancestor), f31973ebb770 (ancestor) | /canary/git_dirty false; /git_dirty false | 4 | N-output | no | - | - |
 | p7_3a_zero_shot.json | P(a) | offline/transfer_curve.py | 8bf7eae77322 (ancestor) | /canary/git_dirty false; /cells/*/git_dirty false; /git_dirty false | 10 | N-output | no | 9, 11, 14, 30 | H3.1-hz1x1, H3.2-hz1x1, H3.3-hz1x1 |
 | p7_3a_zero_shot_stage1.json | P(a) | offline/transfer_curve.py | 8bf7eae77322 (ancestor) | /canary/git_dirty false; /cells/*/git_dirty false; /git_dirty false | 0 | N-output | no | - | - |

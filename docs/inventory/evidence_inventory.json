@@ -5879,7 +5879,7 @@
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
-    "class": "Y-cmd",
+    "class": "Y-CI",
     "commands": [
      {
       "as_written": "python -m offline.tier_sweep --out-dir DIR declare-campaign",
@@ -5888,10 +5888,19 @@
        "--out-dir",
        "declare-campaign"
       ]
+     },
+     {
+      "as_written": "python -m offline.reproduce [--out-root DIR]",
+      "module": "offline/reproduce.py",
+      "words": [
+       "--out-root"
+      ]
      }
     ],
-    "nodes": [],
-    "text": "Y-cmd: `python -m offline.tier_sweep --out-dir DIR declare-campaign`, code constants only; byte-identical (run 2026-12-07); no test"
+    "nodes": [
+     "tests/test_reproduce.py::test_the_command_regenerates_the_five_files_byte_for_byte_and_lists_every_other_file"
+    ],
+    "text": "Y-CI: the R1.1 command, `python -m offline.reproduce` (part E), regenerates it byte for byte through the command below, and `test_reproduce` runs that command; at the tag: Y-cmd: `python -m offline.tier_sweep --out-dir DIR declare-campaign`, code constants only; byte-identical (run 2026-12-07); no test"
    },
    "register_rows": [],
    "rests_on_p84b_cells": {
@@ -7798,7 +7807,7 @@
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
-    "class": "Y-cmd",
+    "class": "Y-CI",
     "commands": [
      {
       "as_written": "python -m offline.backend_alignment --repo-root . --out-dir DIR tables",
@@ -7808,10 +7817,19 @@
        "--out-dir",
        "tables"
       ]
+     },
+     {
+      "as_written": "python -m offline.reproduce [--out-root DIR]",
+      "module": "offline/reproduce.py",
+      "words": [
+       "--out-root"
+      ]
      }
     ],
-    "nodes": [],
-    "text": "Y-cmd: `python -m offline.backend_alignment --repo-root . --out-dir DIR tables`; byte-identical (run 2026-12-07); no test"
+    "nodes": [
+     "tests/test_reproduce.py::test_the_command_regenerates_the_five_files_byte_for_byte_and_lists_every_other_file"
+    ],
+    "text": "Y-CI: the R1.1 command, `python -m offline.reproduce` (part E), regenerates it byte for byte through the command below, and `test_reproduce` runs that command; at the tag: Y-cmd: `python -m offline.backend_alignment --repo-root . --out-dir DIR tables`; byte-identical (run 2026-12-07); no test"
    },
    "register_rows": [],
    "rests_on_p84b_cells": {
@@ -7887,7 +7905,7 @@
     "class": "N-local",
     "commands": [],
     "nodes": [],
-    "text": "N-local: the same `tables` command needs the gitignored RESCO candidates (`--candidates-root`); without them the grid4x4 pair drops (run 2026-12-07)"
+    "text": "N-local: the same `tables` command needs the gitignored RESCO candidates (`--candidates-root`); without them the grid4x4 pair drops (run 2026-12-07); the R1.1 command, `python -m offline.reproduce` (part E), discards the copy that command writes, so it never rewrites it"
    },
    "register_rows": [],
    "rests_on_p84b_cells": {
@@ -8026,7 +8044,7 @@
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
-    "class": "Y-cmd",
+    "class": "Y-CI",
     "commands": [
      {
       "as_written": "backend_alignment tables",
@@ -8034,10 +8052,19 @@
       "words": [
        "tables"
       ]
+     },
+     {
+      "as_written": "python -m offline.reproduce [--out-root DIR]",
+      "module": "offline/reproduce.py",
+      "words": [
+       "--out-root"
+      ]
      }
     ],
-    "nodes": [],
-    "text": "Y-cmd: `backend_alignment tables`, as for the canonical order; byte-identical (run 2026-12-07) in a tree without the gitignored `scenarios/draws`; no test"
+    "nodes": [
+     "tests/test_reproduce.py::test_the_command_regenerates_the_five_files_byte_for_byte_and_lists_every_other_file"
+    ],
+    "text": "Y-CI: the R1.1 command, `python -m offline.reproduce` (part E), regenerates it byte for byte through the command below, and `test_reproduce` runs that command; at the tag: Y-cmd: `backend_alignment tables`, as for the canonical order; byte-identical (run 2026-12-07) in a tree without the gitignored `scenarios/draws`; no test"
    },
    "register_rows": [],
    "rests_on_p84b_cells": {
@@ -9982,11 +10009,20 @@
    ],
    "regeneration": {
     "class": "Y-CI",
-    "commands": [],
-    "nodes": [
-     "tests/test_p8_1_recompute.py::test_the_committed_final_statistic_is_recomputed_byte_for_byte"
+    "commands": [
+     {
+      "as_written": "python -m offline.reproduce [--out-root DIR]",
+      "module": "offline/reproduce.py",
+      "words": [
+       "--out-root"
+      ]
+     }
     ],
-    "text": "Y-CI: `test_p8_1_recompute` rebuilds it from committed `docs/data`, with the recorded provenance copied in; CI run #599 (46488944336, at `1c0b260`) ran it on both legs, by its two junit.xml (addition 6 of 2026-12-08; `ci_records`); run #600 is support"
+    "nodes": [
+     "tests/test_p8_1_recompute.py::test_the_committed_final_statistic_is_recomputed_byte_for_byte",
+     "tests/test_reproduce.py::test_the_command_regenerates_the_five_files_byte_for_byte_and_lists_every_other_file"
+    ],
+    "text": "Y-CI: `test_p8_1_recompute` rebuilds it from committed `docs/data`, with the recorded provenance copied in; CI run #599 (46488944336, at `1c0b260`) ran it on both legs, by its two junit.xml (addition 6 of 2026-12-08; `ci_records`); run #600 is support; the R1.1 command, `python -m offline.reproduce` (part E), regenerates it the same way, and `test_reproduce` runs that command"
    },
    "register_rows": [
     "1",
@@ -16464,7 +16500,7 @@
  "inputs": {
   "declaration": {
    "path": "docs/inventory/evidence_inventory_declaration.json",
-   "sha256": "90c71fdc21549837b8f1deae0d0d27c966e4c14a5189dc61ac390e8bfcefbf0b"
+   "sha256": "bf0f047e8b6902ba16bef71eb14f9f16d087c5ad1e3d07ca47d86d387a7ba5de"
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",

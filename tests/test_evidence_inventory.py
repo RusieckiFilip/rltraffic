@@ -270,8 +270,10 @@ def test_check_8_positive_controls(change: str) -> None:
 def test_check_9_every_regeneration_names_a_real_test_node_or_command() -> None:
     assert ei.check_regeneration(_repo(), DECLARATION) == []
     classes = Counter(f["regeneration"]["class"] for f in DECLARATION["files"].values())
-    assert classes == Counter({"N-output": 45, "N-corpus": 16, "N-train": 15, "N-ckpt": 5, "Y-cmd": 3, "N-local": 3,
-                               "N-sim": 3, "N-hand": 2, "N-prov": 1, "Y-CI": 1})
+    # Section 13.2's table at the tag had Y-CI 1 and Y-cmd 3. Part E's ungated test runs the R1.1 command, which
+    # rebuilds the three Y-cmd files, so they are Y-CI now (revision 15.4).
+    assert classes == Counter({"N-output": 45, "N-corpus": 16, "N-train": 15, "N-ckpt": 5, "N-local": 3,
+                               "N-sim": 3, "N-hand": 2, "N-prov": 1, "Y-CI": 4})
 
 
 def test_check_9_positive_controls_a_missing_node_and_an_undefined_subcommand() -> None:
