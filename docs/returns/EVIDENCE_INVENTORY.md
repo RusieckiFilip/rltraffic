@@ -2731,6 +2731,70 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during part H. It was not followed (`CLAUDE.md` §4b).
 
+### Step 7 (2026-12-12): the first whole-suite run, and a fix to part D
+
+**The first run**, at `df11d6c`, with `OMP_NUM_THREADS` and `MKL_NUM_THREADS` unset so that `tests/conftest.py` was
+the only pin, and with the paper directory and `output/` present: `4 failed, 4690 passed, 289 skipped, 30 warnings in
+1409.93s (0:23:29)`.
+- **Three failures were the sandbox:** the tmux tests of `test_p7_3c_campaign.py`, `test_p7_3c_corpus_driver.py` and
+  `test_p7_3d_campaign_path.py`, each failing with "couldn't create directory /tmp/tmux-1000 (Read-only file
+  system)". P9.4's packet records the same three failing inside the sandbox and passing outside it.
+- **One was this task's:** `tests/test_att_rederivation.py::test_every_offline_module_with_a_main_can_actually_be_run`
+  reported `register_check.py`. The test reads every module under `offline/` that defines `main()`, and looks for the
+  text `__name__ == "__main__"`. Part D's port kept the paper track's quoting, `if __name__ == '__main__':`, which the
+  test does not recognise.
+  - **The command worked all along.** Before the fix, `python -m offline.register_check --check` printed
+    "docs/inventory/register_check.json: identical" and exited 0, so what parts D and E say about the command holds.
+  - **The fix:** the block is now written with double quotes, as the other 50 modules under `offline/` that define
+    `main()` write it. The test is unchanged.
+  - **Red, then green:** the test alone gave `1 failed in 0.06s` before the fix and `1 passed in 0.06s` after it.
+    `tests/test_register_check.py` and `tests/test_reproduce.py`, with the paper directory present, gave `12 passed
+    in 45.13s`, and `--check` still printed "identical".
+  - **Why part D missed it:** part D's runs covered this task's test files, not `tests/test_att_rederivation.py`. CI
+    runs that test ungated, so it would have failed there.
+
+The second run of the brief's pair did not start at `df11d6c`. Both runs start again at this commit.
+
+### This commit (step 7, the fix to part D)
+
+```
+ docs/returns/EVIDENCE_INVENTORY.md | 67 ++++++++++++++++++++++++++++++++++++++
+ offline/register_check.py          |  2 +-
+ 2 files changed, 68 insertions(+), 1 deletion(-)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`, twice: once before this transcript and the stat were written into the packet, and once on the
+final bytes of both files, with the same output. The whole-tree hygiene gate did not run: no file under `tests/`
+differs from part F's commit `d33abbb`, where it gave 16 findings against the baseline of 16.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh offline/register_check.py docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh offline/register_check.py docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run in this run (WHOLE=no)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the `__main__` line of `offline/register_check.py` changed in code? Y: the stat above, one line.
+- A test changed? N. The failing test is unchanged; the code now satisfies it.
+- `docs/inventory/register_check.json` unchanged? Y: `--check` prints "identical".
+- Tests executed? Y: the red and green runs above. The whole suite runs next, twice, at this commit.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during step 7. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2791,6 +2855,7 @@ during part H. It was not followed (`CLAUDE.md` §4b).
     `docs/patches/README.md` and the plan's revision 15.6 are AI-authored.
   - Step 2, phase 2, part H: in `docs/PROJECT_PLAN.md`, the item, the version line and the Decisions-Log row are
     AI-authored, and so is the plan's revision 15.7.
+  - Step 7: the one-line fix to `offline/register_check.py` (its `__main__` block in double quotes) is AI-edited.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2900,5 +2965,7 @@ during part H. It was not followed (`CLAUDE.md` §4b).
   session ran the seven cases on a scratch copy of the guard, `git apply --check`, and the gates.
 - **Human verification performed in step 2, phase 2, part H:** none recorded yet. The session ran the gates, and the
   generator's `check` ("0 problems") on the edited `PROJECT_PLAN.md`.
+- **Human verification performed in step 7:** none recorded yet. The session ran the whole suite at `df11d6c`, found
+  the failure, and ran the failing test red and green and the module's tests.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
