@@ -2653,6 +2653,84 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during part G. It was not followed (`CLAUDE.md` §4b).
 
+### Part H (2026-12-12): the `PROJECT_PLAN` section 6 item
+
+Ruling I, D8 (2026-12-08), as the brief of 2026-12-09 restates it: the item `EVIDENCE_INVENTORY` under Phase P10,
+unticked, following the file's own conventions (its version line, and a Decisions-Log row if its rules ask for one). It
+is ticked at the merge.
+
+**What changes in `docs/PROJECT_PLAN.md`:** one line changed and two added, and nothing else.
+- **The item**, first under "Phase P10 — Paper & release": `- [ ] **EVIDENCE_INVENTORY**`, labelled so that this
+  packet, `docs/returns/EVIDENCE_INVENTORY.md`, matches it by its base name. One item, not four, as the plan's
+  section 8 proposed. It names the plan and its tag, the packet, and what step 2 built.
+- **The version line.** The file states no rule for it, so it follows the file's own record. The four edits since
+  3.51 (`8764eb1`, `2a3a449`, `a17518f` and `1c0b260`) each changed the version line and added one Decisions-Log row.
+  An edit made on a branch only named its branch:
+  `8764eb1` set "3.51-p9.4 (branch `task/p9.4-mix50-fresh` only; `main` stays at 3.51)", and the merge set 3.52.
+  This edit sets "3.53-evidence-inventory (branch `task/evidence-inventory` only; `main` stays at 3.53)", dated
+  2026-12-12, so that no version of `main` is claimed before the merge.
+- **One Decisions-Log row**, dated 2026-12-12, first under the log's header (newest first), naming ruling I, D8.
+
+**The diff:**
+```diff
+diff --git a/docs/PROJECT_PLAN.md b/docs/PROJECT_PLAN.md
+index 815e264..ecfe333 100644
+--- a/docs/PROJECT_PLAN.md
++++ b/docs/PROJECT_PLAN.md
+@@ -3 +3 @@
+-**Version:** 3.53 · **Last updated:** 2026-11-29 · **Maintained in:** Master Coordination Chat
++**Version:** 3.53-evidence-inventory (branch `task/evidence-inventory` only; `main` stays at 3.53) · **Last updated:** 2026-12-12 · **Maintained in:** Master Coordination Chat
+@@ -759,0 +760 @@ Python ≥3.12, PyTorch, type hints (`from __future__ import annotations`), nump
++- [ ] **EVIDENCE_INVENTORY** The evidence inventory, one task with one packet (`docs/returns/EVIDENCE_INVENTORY.md`): tasks 1.1, 1.3, 1.4 and 1.5 of the paper plan, the gate of its module 1 (R1.1 and R1.2) and the thread pin of `DEFERRED` 41. Plan `docs/plans/evidence_inventory.md` at the tag `evidence-inventory-plan` (`a7bf4fb`), with its dated revisions in section 15; built on `task/evidence-inventory` in step 2 (2026-12-08 to 2026-12-12): `offline/evidence_inventory.py` with the inventory under `docs/inventory/`, `offline/register_check.py`, `offline/reproduce.py` (R1.1's one command), `offline/p8_4b_remeasure.py` (the author's re-roll of 20,300 campaign cells on committed code, "20300 compared, 0 differing") and `offline/r6_output_records.py`. Unticked until the merge commit, which ticks it (`CLAUDE.md` section 6).
+@@ -1824,0 +1826 @@ is still running"* are two claims, and the second needs its own command.
++| 2026-12-12 | **EVIDENCE_INVENTORY gets its §6 item, under Phase P10, on its branch only and unticked (ruling I, D8, 2026-12-08).** One item for tasks 1.1, 1.3, 1.4 and 1.5 of the paper plan, the gate of its module 1 and the thread pin of `DEFERRED` 41, because they are one task with one packet. The merge commit ticks it. | The plan's section 8 proposed one item, not four, labelled so that `docs/returns/EVIDENCE_INVENTORY.md` matches it by its base name, as the manual drift check reads (automation: `DEFERRED` 26). `CLAUDE.md` section 6 makes the ticked box part of the merge commit. The version line names the branch, as P9.4's did (`3.51-p9.4`), so that no version of `main` is claimed before the merge. |
+```
+
+**The drift check** (`PROJECT_PLAN` section 6) reads `main` only and is not automated (`DEFERRED` 26). This box counts
+from the merge commit, which ticks it (`CLAUDE.md` section 6).
+
+### This commit (phase 2, part H)
+
+```
+ docs/PROJECT_PLAN.md               |  4 +-
+ docs/plans/evidence_inventory.md   |  8 ++++
+ docs/returns/EVIDENCE_INVENTORY.md | 84 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 95 insertions(+), 1 deletion(-)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`, twice: once before this transcript and the stat were written into the packet, and once on the
+final bytes of all three files, with the same output. The whole-tree hygiene gate did not run: no file under
+`tests/` differs from part F's commit `d33abbb`, where it gave 16 findings against the baseline of 16.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/PROJECT_PLAN.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/PROJECT_PLAN.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run in this run (WHOLE=no)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only `docs/PROJECT_PLAN.md`, the plan and this packet changed? Y: the stat above.
+- The item unticked? Y: `- [ ]`.
+- `main` untouched? Y: the commit is on `task/evidence-inventory`, and `main` is still `d5a489d`.
+- Tests executed? NOT RUN for this commit: it changes no code and no test. The whole suite runs next, at this commit.
+- Zero new dependencies? Y.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during part H. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2711,6 +2789,8 @@ during part G. It was not followed (`CLAUDE.md` §4b).
   - Step 2, phase 2, part G: `docs/patches/check_english_locale.patch` is AI-authored, an edit of
     `scripts/check_english.sh` at `9edfc33`, which the session read and did not write. Its entry in
     `docs/patches/README.md` and the plan's revision 15.6 are AI-authored.
+  - Step 2, phase 2, part H: in `docs/PROJECT_PLAN.md`, the item, the version line and the Decisions-Log row are
+    AI-authored, and so is the plan's revision 15.7.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2780,6 +2860,8 @@ during part G. It was not followed (`CLAUDE.md` §4b).
   - Step 2, phase 2, part G: the patch is the author's decision D15 (ruling I, 2026-12-08), as the brief of
     2026-12-09 restates it. Exit 2 for a failed grep is the session's reading of "exits with an error"; revision
     15.6 records it. The session made no research decision.
+  - Step 2, phase 2, part H: the item is ruling I, D8 (2026-12-08), in the form the plan's section 8 proposed. The
+    branch-only version line follows the file's own precedent (`8764eb1`). The session made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -2816,5 +2898,7 @@ during part G. It was not followed (`CLAUDE.md` §4b).
   green, 26 mutations (all killed), the CI emulation in a shallow clone, and the gates.
 - **Human verification performed in step 2, phase 2, part G:** none recorded yet; the author applies the patch. The
   session ran the seven cases on a scratch copy of the guard, `git apply --check`, and the gates.
+- **Human verification performed in step 2, phase 2, part H:** none recorded yet. The session ran the gates, and the
+  generator's `check` ("0 problems") on the edited `PROJECT_PLAN.md`.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.

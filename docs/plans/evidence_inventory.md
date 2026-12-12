@@ -2064,3 +2064,11 @@ rest on creation-clock values of the P8.4b cells.
 3. **Tested on a scratch copy**, as the brief asks: under `LC_ALL=C` a file with Polish text is reported, and under
    C.UTF-8 the whole tree gives 4 findings against the baseline of 4. The packet's part G gives all seven cases.
 4. **The author applies it.** Until then, section 14's interim rule stands for every run of the English gate.
+
+### 15.7 2026-12-12: part H, the `PROJECT_PLAN` section 6 item
+
+1. **The item** is section 8's proposal: `EVIDENCE_INVENTORY` under Phase P10, unticked, one item for the whole task.
+2. **The version line** names the branch: "3.53-evidence-inventory (branch `task/evidence-inventory` only; `main`
+   stays at 3.53)", as P9.4's branch-only edit did (`8764eb1`). The merge commit sets `main`'s next version and ticks
+   the box.
+3. **One Decisions-Log row**, as each of the four edits since 3.51 added one.
