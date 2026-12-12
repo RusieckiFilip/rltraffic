@@ -2795,6 +2795,115 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during step 7. It was not followed (`CLAUDE.md` §4b).
 
+### Step 7 (2026-12-12): the two whole-suite runs at `53160b2`
+
+**The runs.** `step7/run_suite.sh` in the scratchpad ran `python -u -m pytest -q -p no:cacheprovider -r fEs` in this
+worktree at `53160b2`, with no tracked change, one run after the other and never in parallel.
+- **The environment:** both runs set `RLTRAFFIC_PAPER_DIR` to the paper directory and unset `RLTRAFFIC_CORPUS`,
+  `RLTRAFFIC_CORPUS_V11` and `RLTRAFFIC_OUTPUT_ROOT`, so the main tree's `output/` was read. No skip in either run falls
+  in `campaign_output`, `paper_register` or `shallow_checkout`: every gated test of this task ran.
+- **The log:** `-u` sends each progress character to the log at once, so a silent log means a silent run. Each log
+  prints the two thread variables as the run's Python sees them.
+
+| run | thread variables | as the run saw them | result | UTC |
+|---|---|---|---|---|
+| 1 | unset in the shell; `tests/conftest.py` the only pin | `<unset>`, `<unset>` | `3 failed, 4691 passed, 289 skipped, 29 warnings in 1427.39s (0:23:47)` | 11:52:38 to 12:16:27 |
+| 2 | both set to 1, as CI does | `1`, `1` | `3 failed, 4691 passed, 289 skipped, 29 warnings in 1521.27s (0:25:21)` | 12:51:22 to 13:16:45 |
+
+- **Equal, as section 14 requires.** Passed, skipped and failed are the same. The 289 skip lines are identical once
+  sorted, and so are the three failure lines. 4,983 tests were collected in each.
+- **The three failures are the sandbox's,** in both runs: the tmux tests of `tests/test_p7_3c_campaign.py`,
+  `tests/test_p7_3c_corpus_driver.py` and `tests/test_p7_3d_campaign_path.py`. Each log shows "couldn't create
+  directory /tmp/tmux-1000 (Read-only file system)" three times. Run outside the sandbox at `53160b2`, with both
+  variables set to 1, the three gave `3 passed in 29.14s`, and none of their tmux sessions was left.
+
+**A first attempt at run 2 stalled. It is not a record.**
+- **Where:** it started at 12:16:36Z and wrote nothing after 12:19:39Z, after 1,136 results (1,075 passed, 61
+  skipped, 0 failed). The next test in the collection order, 1,137 of 4,983, is
+  `tests/test_engine_att_reference.py::test_first_seen_is_start_time_plus_one_interval_on_a_synthetic_flow`. It builds
+  `cityflow.Engine(config, 1)`, takes 60 steps, checks two assertions and returns.
+- **What the process showed,** read from outside the sandbox at 12:47Z, because a sandboxed `ps` sees only its own
+  processes:
+  - one thread and no child;
+  - blocked in `futex` (syscall 202, op `0x189`): a private wait with no timeout;
+  - the CityFlow module mapped;
+  - `py-spy dump` put the innermost Python frame at pytest's call of the test (`_pytest/python.py:167`), with no frame
+    of the test above it. The test had returned, and its locals were being released.
+- **The cause:** every sign matches `DEFERRED` 104. `Engine::~Engine()` sets the plain `bool finished` and then walks
+  a two-party barrier. The engine's one worker thread, reading `finished` at its loop head first, has already left,
+  so the destructor waits forever. The row records the race four times: P5.3c's canary and one of its campaign
+  workers (2026-09-29 and 2026-09-30), and P9.1's evaluate stage (2026-11-05 and 2026-11-06). This is an occurrence
+  in the test suite. `CityFlow/` is frozen, and the row is not this task's to edit.
+- **The pin is not involved.** `DEFERRED` 41's pin governs the OpenMP and MKL thread pools. The engine's worker is a
+  `std::thread` that the pin does not govern, so this stall bears neither for nor against section 14's statement.
+- **Stopped:** with SIGTERM at 12:51:14Z, from outside the sandbox, 31 minutes after the log's last write. pytest
+  exited 143, and no process was left. Its diagnostics are in the scratchpad (`step7/stall_diagnostics.txt`). Run 2
+  then started again and is the record.
+
+**As in CI, at the tip.** A fresh depth-1 clone of the branch at `53160b2`, set up as in part F: this task's nine
+test files gave `119 passed, 10 skipped in 80.58s`. The skips are `campaign_output` 6, `paper_register` 2 and
+`shallow_checkout` 2.
+
+**What CI should observe** once the author has applied the D15 patch and pushed:
+- **Skipped: 511.** That is run #607's 501 at `413f376` and this task's 10 gated tests. By category:
+  - `shallow_checkout` 9 (7 + 2: part C);
+  - `paper_register` 5 (3 + 2: parts C and D);
+  - `campaign_output` 133 (127 + 6: item 5's 4, part C's 1 and part F's 1);
+  - the other six unchanged: `corpus_or_checkpoint` 187, `cityflow` 63, `sumo_traci` 21, `matplotlib` 2,
+    `grid4x4_resco_candidates` 18, `main_tree_interpreter` 73.
+- **The plan's 505** (shallow_checkout 9, paper_register 4, campaign_output 128) counted part C's four gated tests.
+  Item 5, part D and part F add six more.
+- **Passed: 4,472.** That is run #607's 4,406 and 66: the nine files' 119, less the 53 that run #607 already
+  counted (`tests/test_thread_pin.py` 3, `tests/test_p8_4b_remeasure.py` 46, `tests/test_p8_4b_remeasure_declaration.py`
+  4). No other file under `tests/` changed since `413f376`.
+- **Failed: 0.** The patch moves no test: no test runs the guard's code or pins its bytes, and `git apply --check`
+  exits 0 at `53160b2`.
+- **Red at one step only,** "Gate - counts, cross-check and skip ceiling", with "511 tests skipped against a declared
+  ceiling of 501". That run is the observation. The ceiling is then raised, 501 to 511, in its own ci(ceiling)
+  commit, as `10702e8` did after P8.1's run 46251038937.
+
+### This commit (step 7, the runs recorded)
+
+```
+ docs/returns/EVIDENCE_INVENTORY.md | 114 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 113 insertions(+), 1 deletion(-)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`, twice: once before this transcript and the stat were written into the packet, and once on the
+final bytes, with the same output. The whole-tree hygiene gate did not run: no file under `tests/` differs from part
+F's commit `d33abbb`, where it gave 16 findings against the baseline of 16. `tests/test_p8_4b_remeasure_result.py`,
+the one test that reads this packet, gave `5 passed` on the edited file.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run in this run (WHOLE=no)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only the packet changed? Y: the stat above.
+- Both runs at one head, with no tracked change, one after the other? Y: each log's header names `53160b2` and 0
+  tracked changes, and their times do not overlap.
+- Every count above read from a log or an output of this session? Y. The expected CI counts are arithmetic on run
+  #607's recorded counts and the emulation's, and are marked as expected.
+- The stalled attempt left behind? N: stopped, and no process was left.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+after the fix commit. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2856,6 +2965,7 @@ during step 7. It was not followed (`CLAUDE.md` §4b).
   - Step 2, phase 2, part H: in `docs/PROJECT_PLAN.md`, the item, the version line and the Decisions-Log row are
     AI-authored, and so is the plan's revision 15.7.
   - Step 7: the one-line fix to `offline/register_check.py` (its `__main__` block in double quotes) is AI-edited.
+  - Step 7: the record of the two whole-suite runs is AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2966,6 +3076,8 @@ during step 7. It was not followed (`CLAUDE.md` §4b).
 - **Human verification performed in step 2, phase 2, part H:** none recorded yet. The session ran the gates, and the
   generator's `check` ("0 problems") on the edited `PROJECT_PLAN.md`.
 - **Human verification performed in step 7:** none recorded yet. The session ran the whole suite at `df11d6c`, found
-  the failure, and ran the failing test red and green and the module's tests.
+  the failure, and ran the failing test red and green and the module's tests. At `53160b2` it ran the whole suite
+  twice, diagnosed and stopped the stalled attempt, ran the three tmux tests outside the sandbox, and emulated CI on
+  this task's nine test files.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
