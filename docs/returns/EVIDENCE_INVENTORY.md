@@ -2520,6 +2520,139 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 during part F. It was not followed (`CLAUDE.md` §4b).
 
+### Part G (2026-12-12): D15, the English guard's locale, as a patch
+
+The author's decision D15 (ruling I, 2026-12-08), as the brief of 2026-12-09 restates it:
+- a patch to `scripts/check_english.sh` under `docs/patches/`;
+- the guard sets `LC_ALL=C.UTF-8` itself, and exits with an error when `grep` reports one;
+- the patch is tested on a scratch copy: under `LC_ALL=C` a file with Polish text must be reported, and the whole tree
+  under C.UTF-8 must still give 4 findings against the baseline of 4;
+- the session does not edit `scripts/`, and the author applies the patch.
+
+| file | what it is |
+|---|---|
+| `docs/patches/check_english_locale.patch` | the patch, derived against `scripts/check_english.sh` at `9edfc33` (unchanged since; an ancestor of `main`'s `d5a489d`) |
+| `docs/patches/README.md` | its entry, at the top (the file is newest first), in the form of the 2026-09-15 entry for `check_english_explicit_paths.patch` |
+
+**The patch.** Three hunks, with one line of context, so that the context carries none of the Polish letters that the
+guard's comments quote. A three-line context would have carried line 13's quoted class: the 2026-09-16 correction in
+the README records that such a patch once put CI red.
+1. `export LC_ALL=C.UTF-8` after `set -uo pipefail`, with a comment naming D15: the guard sets its locale and never
+   inherits it.
+2. The grep's own exit status is kept, by `exit "${PIPESTATUS[1]}"` inside the command substitution, in place of
+   `|| true`. On a status above 1 the guard prints "BLOCKED: grep failed on <file> (exit <n>; LC_ALL=<locale>), so
+   nothing was checked." and exits 2.
+3. The header names exit 2.
+
+Why exit 2. The plan's section 14 says only "exits with an error". The guard already uses 0 for clean and 1 for
+findings. `ci_gate.py guard-gate` refuses any other exit ("these guards return 0 (clean) or 1 (findings), so anything
+else means…", `.github/ci/ci_gate.py`). In CI, which runs the guard on the whole tree, a guard that cannot search
+therefore fails the gate loudly. A run on named files, which has no baseline behind it, exits 2 where it used to exit 0.
+
+**How it was made.** A `cp` of `scripts/check_english.sh` into the scratchpad was refused by the permission layer,
+correctly: `cp` is one of the routes `CLAUDE.md` rule 1 names. The refusal was not worked around. As for the
+2026-09-15 patch, the script was read and the modified copy written to the scratchpad
+(`step2/g/check_english.patched.sh`). The refused command ran nothing, so it never created the scratch directory. The
+next command's `cd` into that directory therefore failed, and its `diff` redirection created an empty
+`check_english_locale.patch` at the worktree's root (11:47 local time). The file was the session's own, untracked and
+never staged, and it was deleted at once. Nothing under `scripts/` was written.
+
+**The cases,** run by `step2/g/run_cases.sh` at `d33abbb` under `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`, the
+current guard against the patched copy. The Polish test file is written by the script from UTF-8 bytes, so no Polish
+letter enters a tracked file.
+
+| case | the current guard | the patched copy |
+|---|---|---|
+| 1. a file with Polish text, `LC_ALL=C` | exit 0, no finding, 1 grep error (wrong) | **exit 1, the finding** |
+| 2. the same file, `LC_ALL=C.UTF-8` | exit 1, the finding | exit 1, the finding |
+| 3. an English file with an arrow and a dash, `LC_ALL=C` | exit 0, after a grep error | exit 0, no error |
+| 4. the whole tree, `LC_ALL=C.UTF-8`, as CI runs it | exit 1, 4 findings | exit 1, output byte-identical; `ci_gate.py`: findings=4 baseline=4, OK |
+| 5. the whole tree, `LC_ALL=C` | exit 0, and all 1,302 output lines are grep errors (wrong); `ci_gate.py` exit 1, findings=0 baseline=4 | **exit 1, the same 4 findings**: output byte-identical to case 4's |
+| 6. the patched copy with its locale line set to `C` | - | **exit 2**: "BLOCKED: grep failed on <file> (exit 2; LC_ALL=C), so nothing was checked." |
+| 7. `git apply --check` | - | exit 0 |
+
+The script's output:
+```
+== 1. a file with Polish text, LC_ALL=C
+current                            LC_ALL=C        exit=0  findings=0  grep-errors=1
+patched                            LC_ALL=C        exit=1  findings=1  grep-errors=0
+== 2. the same file, LC_ALL=C.UTF-8
+current                            LC_ALL=C.UTF-8  exit=1  findings=1  grep-errors=0
+patched                            LC_ALL=C.UTF-8  exit=1  findings=1  grep-errors=0
+== 3. an English file with an arrow and a dash, LC_ALL=C
+current                            LC_ALL=C        exit=0  findings=0  grep-errors=1
+patched                            LC_ALL=C        exit=0  findings=0  grep-errors=0
+== 4. the whole tracked tree, LC_ALL=C.UTF-8, as CI runs it
+current exit=1 lines=8; patched exit=1 lines=8
+the two outputs are byte-identical
+ci_gate.py guard-gate on the patched output: exit=0
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+== 5. the whole tracked tree, LC_ALL=C
+current exit=0 lines=1302 of which grep errors: 1302
+patched exit=1 lines=8 of which grep errors: 0
+the patched outputs under C and under C.UTF-8 are byte-identical
+ci_gate.py guard-gate on the current output under C: exit=1
+findings=0 baseline=4
+FAIL guard-gate[english]: the guard reported no findings at all while 4 are on record. Either they were genuinely fixed 
+== 6. the patched guard with its locale line set to C (no UTF-8 locale): grep fails
+patched, LC_ALL=C forced inside    LC_ALL=C.UTF-8  exit=2  findings=0  grep-errors=1
+BLOCKED: grep failed on <scratchpad>/step2/g/cases/english.md (exit 2; LC_ALL=C), so nothing was checked.
+== 7. git apply --check of the patch against this tree
+git apply --check exit=0
+```
+
+**Also checked.** `git apply --check` exit 0 at `d33abbb`. Applied in a scratch repository, the patch gives exactly the
+patched copy. The English guard exits 0 on the patch file.
+
+### This commit (phase 2, part G)
+
+```
+ docs/patches/README.md                  |  50 +++++++++++
+ docs/patches/check_english_locale.patch |  25 ++++++
+ docs/plans/evidence_inventory.md        |  11 +++
+ docs/returns/EVIDENCE_INVENTORY.md      | 141 ++++++++++++++++++++++++++++++++
+ 4 files changed, 227 insertions(+)
+```
+
+Gates, run by `gates.sh` in the scratchpad as `ci.yml` runs them, under `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`
+and `LC_ALL=C.UTF-8`, twice: once before this transcript and the stat were written into the packet, and once on the
+final bytes of all four files, with the same output. The whole-tree hygiene gate did not run. It reads only
+`tests/**.py`, and no file under `tests/` differs from part F's commit `d33abbb`, where it gave 16 findings against
+the baseline of 16.
+```
+$ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+$ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+$ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+## guard gate: english
+findings=4 baseline=4
+OK guard-gate[english]: findings=4, no regression against baseline
+ci_gate.py guard-gate --name english exit=0
+$ bash scripts/check_english.sh docs/patches/check_english_locale.patch docs/patches/README.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_english.sh (the commit's files) exit=0
+$ bash scripts/check_test_hygiene.sh docs/patches/check_english_locale.patch docs/patches/README.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md
+check_test_hygiene.sh (the commit's files) exit=0
+whole-tree hygiene gate: not run in this run (WHOLE=no)
+$ bash scripts/claude_guard.sh --frozen-only
+claude_guard.sh --frozen-only exit=0
+```
+
+**Self-review for this commit** (Y/N):
+
+- Only part G's files changed? Y: the stat above.
+- `scripts/` untouched? Y: the frozen-files guard above, and `git diff --stat` shows no path under `scripts/`.
+- A file with Polish text reported under `LC_ALL=C` by the patched guard? Y: case 1.
+- The whole tree under C.UTF-8 still 4 findings against the baseline of 4? Y: case 4, with the gate's own check.
+- The patch applies? Y: `git apply --check` exit 0, and the scratch application equals the patched copy.
+- Tests executed? NOT RUN for this commit: it changes no code and no test. The cases above are its checks. The whole
+  suite runs after part H.
+- Zero new dependencies? Y.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
+during part G. It was not followed (`CLAUDE.md` §4b).
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -2575,6 +2708,9 @@ during part F. It was not followed (`CLAUDE.md` §4b).
     revision 15.5 are AI-authored. `docs/inventory/r6_output_records.json` is the module's output, read from
     `output/`. Gap R6's `record` and `state` were written by the session's script (`step2/f/apply_f.py`); the
     inventory's JSON and Markdown are the module's output.
+  - Step 2, phase 2, part G: `docs/patches/check_english_locale.patch` is AI-authored, an edit of
+    `scripts/check_english.sh` at `9edfc33`, which the session read and did not write. Its entry in
+    `docs/patches/README.md` and the plan's revision 15.6 are AI-authored.
 - **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
   on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
   corrects them. The session cross-checked its own counts:
@@ -2641,6 +2777,9 @@ during part F. It was not followed (`CLAUDE.md` §4b).
     restates it. The tally of the 2,500 cells, the `record` field and the check that holds it are the session's
     implementation. Keeping the classes follows part C's packet and the classes the brief states; revision 15.5
     sets out the difference from section 2.2 for the master. The session made no research decision.
+  - Step 2, phase 2, part G: the patch is the author's decision D15 (ruling I, 2026-12-08), as the brief of
+    2026-12-09 restates it. Exit 2 for a failed grep is the session's reading of "exits with an error"; revision
+    15.6 records it. The session made no research decision.
 - **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
   mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
@@ -2675,5 +2814,7 @@ during part F. It was not followed (`CLAUDE.md` §4b).
   by a clean `git diff --exit-code`, then the CI emulation and the gates.
 - **Human verification performed in step 2, phase 2, part F:** none recorded yet. The session ran the tests red and
   green, 26 mutations (all killed), the CI emulation in a shallow clone, and the gates.
+- **Human verification performed in step 2, phase 2, part G:** none recorded yet; the author applies the patch. The
+  session ran the seven cases on a scratch copy of the guard, `git apply --check`, and the gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.

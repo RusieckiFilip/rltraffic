@@ -1,5 +1,55 @@
 # Patches a Claude Code session cannot apply itself
 
+## `check_english_locale.patch` — the English guard sets its own locale, and a grep error is no longer read as "no finding" (D15 of the evidence inventory)
+
+**Apply with:**
+```bash
+cd /home/filip/rltraffic-inv && git apply docs/patches/check_english_locale.patch && { LC_ALL=C bash scripts/check_english.sh; echo "exit=$? (expect 1, with the same four lines as under C.UTF-8)"; } && git add scripts/check_english.sh && git commit -m "apply(check_english): the guard sets LC_ALL=C.UTF-8 itself, and a grep error exits 2 instead of reading as no finding (D15; docs/patches/check_english_locale.patch)"
+```
+Derived against `scripts/check_english.sh` as of `9edfc33` (2026-09-15), its last change, an ancestor of `main`'s
+`d5a489d`. If that file has changed since, re-derive rather than force. **Verified before hand-off:** `git apply
+--check` exit 0 at `d33abbb`, the patched copy equal to the result of applying the patch in a scratch repository, and the
+seven cases below run against the current guard and the patched copy. The diff has one line of context, so that its
+context carries none of the letters the guard documents: the 2026-09-16 correction in the
+`check_english_explicit_paths.patch` entry.
+
+**Why it is a patch and not a commit.** `scripts/**` is denied at permission level (CLAUDE.md rule 1), and the
+author's decision D15 (ruling I, 2026-12-08) is a patch that the author applies. The candidate was built as the
+2026-09-15 entry's was: the script read, and the modified copy written to the session's scratchpad. A `cp` of the
+script was refused by the permission layer, correctly, and the refusal was not worked around.
+
+**The defect it fixes — a guard that reported clean on text it never searched.** The paper master found it on
+2026-12-06, and the evidence inventory's plan reproduced it (its section 14). Under `LC_ALL=C`, `grep -P` cannot read
+the `\x{...}` code points of `PL_CLASS`, and it exits 2 on every file with "character code point value in \x{} or
+\o{} is too large". The `|| true` after the grep turned each error into "no finding", so the guard exited 0 on a file
+of Polish text. On the whole tree it printed nothing and exited 0. CI's gate refused that run only because it expects
+the baseline's four findings; a run on named files has no baseline behind it. Neither `ci.yml` nor the guard set a
+locale.
+
+**What it does.**
+1. `export LC_ALL=C.UTF-8` after `set -uo pipefail`: the guard sets its locale and never inherits it.
+2. The grep's own exit status is kept, `exit "${PIPESTATUS[1]}"` inside the command substitution, instead of being
+   masked by `|| true`. On a status above 1 the guard prints "BLOCKED: grep failed on <file> (exit <n>;
+   LC_ALL=<locale>), so nothing was checked." and exits 2. CI's `ci_gate.py guard-gate` refuses any exit but 0 or 1,
+   so a guard that cannot search fails the gate loudly.
+3. The header names exit 2.
+
+**Falsified, not asserted** (the current guard against the patched copy, at `d33abbb`):
+
+| case | the current guard | the patched copy |
+|---|---|---|
+| 1. a file with Polish text, `LC_ALL=C` | exit 0, no finding, 1 grep error (wrong) | **exit 1, the finding** |
+| 2. the same file, `LC_ALL=C.UTF-8` | exit 1, the finding | exit 1, the finding |
+| 3. an English file with an arrow and a dash, `LC_ALL=C` | exit 0, after a grep error | exit 0, no error |
+| 4. the whole tree, `LC_ALL=C.UTF-8`, as CI runs it | exit 1, 4 findings | exit 1, output byte-identical; `ci_gate.py`: findings=4 baseline=4, OK |
+| 5. the whole tree, `LC_ALL=C` | exit 0, and all 1,302 output lines are grep errors (wrong); `ci_gate.py` exit 1, findings=0 baseline=4 | **exit 1, the same 4 findings**: output byte-identical to case 4's |
+| 6. the patched copy with its locale line set to `C` | - | **exit 2**: "BLOCKED: grep failed on <file> (exit 2; LC_ALL=C), so nothing was checked." |
+| 7. `git apply --check` | - | exit 0 |
+
+**Not changed here.** The four known findings (`ci_baseline.json`: three copies of the guard's own documentation of
+its character class, and quoted Polish in a frozen agent definition; P0.9, still open) are untouched. Under C.UTF-8 the
+patched guard's whole-tree output is byte-identical to the current one's.
+
 ## `ci_gate_ceiling_487_p9_3.patch` — the skip ceiling moves 451 → 487 after P9.3's merge; every new skip is one of P9.3's corpus-, CityFlow-, output- or history-gated tests
 
 **Apply with:**

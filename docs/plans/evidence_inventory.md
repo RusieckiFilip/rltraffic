@@ -2053,3 +2053,14 @@ rest on creation-clock values of the P8.4b cells.
    the declaration with a new script that loads it, changes gap R6's `record` and `state`, and writes it back with the
    serialisation the builder used. Before the change, that serialisation was checked to reproduce the committed
    declaration byte for byte.
+
+### 15.6 2026-12-12: part G, the English guard's locale (D15), as a patch
+
+1. **The patch.** `docs/patches/check_english_locale.patch`, derived against `scripts/check_english.sh` at `9edfc33`,
+   with its entry in `docs/patches/README.md`. The guard sets `LC_ALL=C.UTF-8` itself, and it keeps grep's exit status
+   instead of masking it with `|| true`.
+2. **"Exits with an error" is exit 2** (section 14's ruling names no code). The guard uses 0 for clean and 1 for
+   findings, and `ci_gate.py guard-gate` refuses any other exit, so in CI a guard that cannot search fails the gate.
+3. **Tested on a scratch copy**, as the brief asks: under `LC_ALL=C` a file with Polish text is reported, and under
+   C.UTF-8 the whole tree gives 4 findings against the baseline of 4. The packet's part G gives all seven cases.
+4. **The author applies it.** Until then, section 14's interim rule stands for every run of the English gate.
