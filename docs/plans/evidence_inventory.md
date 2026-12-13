@@ -2161,3 +2161,42 @@ packet and this revision). The rest is not this round's:
    paper master only when all of these hold: R7 changes no class; no gated test is added (the ceiling stays 511); CI is
    green at the tip; the author's own check gives five identical files and "0 problems". If R7 changes a class, the
    report goes to the paper master before the merge.
+
+### 15.9 2026-12-13: after the merge, register row 15's resampled interval, H4's note and gate R1
+
+The author fast-forwarded `main` from `d5a489d` to `3b4af76` on 2026-12-13. The paper master, accepting the merge, set
+a follow-up on this branch, as P8.1's follow-up (`d5a489d`) worked on its own branch after its merge. Three commits:
+a, `ece867a` (the key, its tests and the regenerated `register_check.json`); b, `22a8001` (H4's note and the rebuilt
+inventory); and c (the packet, `PROJECT_PLAN` and this revision).
+
+1. **Register row 15's gap closure, resampled (point 1; commit a).** `offline/register_check.py` gains a third added
+   key, `register_row_15_gap_closure_resampled`, beside problems 22 and 24 (revision 15.3). It is A24's closure
+   fraction on grid4x4 at k = 100, with the five seeds and the 100 draws resampled as P8.1 resamples them, through
+   `offline/final_statistic.py`'s own functions: 10,000 replicates, seed 20261128 and P8.1's check seed 20261129.
+   - Both arms are resampled in P8.1's seed group of the zero-shot arm, `p7_3d:mappo1000_dt_nomix_h4/b_mean_k100`,
+     because each seed's fine-tuned model starts from that seed's zero-shot model.
+   - G is held at clause 3's registered value in every replicate.
+   - The key copies A24(d)'s registered point, interval and verdict unchanged, and is labelled exploratory, added
+     after the results (2026-12-13).
+   - The interval is [0.306, 0.867] with 20261128 and [0.301, 0.866] with 20261129. The primary rounds to
+     [0.31, 0.87], so the brief's stop condition did not fire.
+   - The paper track's 37 keys stay value for value, and the format version stays `register-check/1.0`.
+2. **H4's note (point 2; commit b).** The declaration's H4 record gains a note: the artifact's key and the
+   registration say "confirmatory", while the paper calls this test a "registered test" (the paper track's labels; its
+   R2 gate note of 2026-12-13); `docs/data` is frozen, so the artifact keeps its key. It is a manual edit, with the
+   tests passing (revision 15.8, item 4), and the `assembled` text names it among the manual edits. The inventory is
+   rebuilt with the committed generator, and no class, status or R3 answer changes.
+3. **Gate R1 is not closed on `main` (the paper master's correction of 2026-12-13).** `main` carries the gate's tools:
+   R1.1's command (section 13.2; revision 15.4) and table H, which check 8 holds against R1.2. A reviewer passes the
+   gate: a fresh session that runs R1.1 and checks R1.2. The author's check at `ced9e17` stays the record of human
+   verification. `PROJECT_PLAN`'s ticked item gains one clause that says so.
+4. **The skip count.** No gated test is added: the ceiling stays 511, and CI's counts change only by commit a's five
+   ungated tests.
+5. **The merge rule for this follow-up (the paper master's, 2026-12-13):**
+   - green CI at the new tip;
+   - no new gated test;
+   - the author's own check at the new tip, giving five identical files and "0 problems";
+   - `main` fast-forwarded by the author;
+   - a report after the merge.
+
+   Had the interval not rounded to [0.31, 0.87], the report would have gone to the paper master before the merge.

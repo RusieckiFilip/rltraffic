@@ -1,6 +1,14 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of the follow-up after the merge (2026-12-13): DONE, NOT PUSHED** (section "After the merge (2026-12-13)"
+below). The author fast-forwarded `main` to `3b4af76` on 2026-12-13, and run #613 on `main` is green. Three commits add
+register row 15's resampled interval to `offline/register_check.py` ([0.306, 0.867] with seed 20261128 and
+[0.301, 0.866] with 20261129; A24(d)'s registered interval and verdict unchanged), H4's "registered test" note to the
+declaration, and this record. No class, status or R3 answer changes, and no gated test is added, so the ceiling stays
+511. Gate R1 of module 1 is not closed on `main`. This tip goes to `main` by fast-forward once CI is green here and the
+author's own check here passes.
+
 **Status of step 2 (2026-12-13): DONE, to be merged into `main` by fast-forward to this commit once CI is green
 here** (section "Before the merge (2026-12-13)" below). This commit is the last before the merge, under the paper
 master's merge rule of 2026-12-13. It touches only this packet and `docs/PROJECT_PLAN.md`, where it ticks the task's
@@ -2026,7 +2034,7 @@ comes before part E because E's command regenerates this output.
 | file | what it is |
 |---|---|
 | `offline/register_check.py` | the module: `build(data_dir)`, `serialise`, and `python -m offline.register_check [--data-dir D] [--out F] [--check]` |
-| `docs/inventory/register_check.json` | its output, format `register-check/1.0`: 58,504 bytes, sha256 `3baf66ccd1da78b8ff2c164af6de26971f7a0474f9a0bcca4ada7f587a44b249` |
+| `docs/inventory/register_check.json` | its output, format `register-check/1.0`: 60,869 bytes, sha256 `21c2916dc8b54a4c986bf7fea29de5975e649498bfa9720ea441bad159bf8af2` (2026-12-13, after the merge: row 15's key added, section "After the merge (2026-12-13)"; at part D, 58,504 bytes and `3baf66cc…`) |
 | `tests/test_register_check.py` | 8 tests: 7 ungated and 1 gated (`paper_register`) |
 | `offline/evidence_inventory.py` | one new ungated check, `check_other_sources`, which the `check` command runs |
 | `tests/test_evidence_inventory.py` | 5 new tests: the check, its three positive controls, and the `check` command running it |
@@ -3650,6 +3658,221 @@ hygiene guard 16 against 16. This commit changes no code and no test.
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again for
 this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none.
 
+### After the merge (2026-12-13): register row 15's resampled interval, H4's "registered test" note and the record of the merge
+
+**The brief.** "EVIDENCE INVENTORY, AFTER THE MERGE: ROW 15'S RESAMPLED INTERVAL, THE "REGISTERED TEST" NOTE, AND THE
+RECORD OF THE MERGE": the paper master's points of 2026-12-13, set when it accepted the merge. The work is on
+`task/evidence-inventory`, as P8.1's follow-up (`d5a489d`) worked on its own branch after its merge. It is three
+commits, each staged by name and with no trailer:
+- a, `ece867a`: the key, its tests and the regenerated `docs/inventory/register_check.json`;
+- b, `22a8001`: H4's note and the rebuilt inventory;
+- c, this commit: this packet, `docs/PROJECT_PLAN.md` and the plan's revision 15.9.
+
+**The merge rule for this follow-up (the paper master's, 2026-12-13):**
+- green CI at the new tip;
+- no new gated test;
+- the author's own check at the new tip: five identical files and "0 problems";
+- `main` fast-forwarded by the author;
+- a report after the merge.
+
+If the 20261128 interval had not rounded to [0.31, 0.87], the report would have gone to the paper master before the
+merge. It rounds to [0.31, 0.87].
+
+**The merge.** The author fast-forwarded `main` on GitHub on 2026-12-13 from `d5a489d` to `3b4af76`, with
+`git push origin 3b4af7615dbf3204a8cf5053329dbe63490b28a7:refs/heads/main`, after run #612 was green at `3b4af76`. The
+session checked, read only:
+- `origin/main` and `origin/task/evidence-inventory` are both `3b4af76`;
+- `d5a489d..3b4af76` holds 28 commits, all on the first-parent line: no merge commit, and no message with a trailer
+  line;
+- origin holds 35 tags, none of them new and none on `3b4af76`.
+
+The local `main` branch stays at `d5a489d`: the session does not move it.
+
+**CI runs #612 and #613,** read by the session, read only, as it read #611:
+
+| | #612 | #613 |
+|---|---|---|
+| id | `49135045911` | `49149312676` |
+| commit, branch | `3b4af76`, `task/evidence-inventory` | `3b4af76`, `main` (the merge push) |
+| from – to (UTC) | 16:35:48Z – 17:13:31Z | 18:50:07Z – 19:29:47Z |
+| collected, each leg | 5,017 | 5,017 |
+| passed / skipped / failed / errors, each leg | 4,506 / 511 / 0 / 0 | 4,506 / 511 / 0 / 0 |
+| ceiling gate | "skip ceiling 511 (0 to spare)" | the same |
+| English / hygiene guard | 4 against 4 / 16 against 16 | the same |
+| skips and collected tests | identical to #611's | identical to #612's |
+
+- **Both runs,** a push each, concluded success: the two suite legs and `libc-matrix` (C libraries 2.35 and 2.39),
+  with no failed step. The wheel gate passed on both legs.
+- **The legs** of each run are identical to each other, by skip message (127 distinct texts), by skipped test and by
+  collected test. Each leg's skips and collected tests equal the same leg's in the run before, with none added and
+  none removed. pytest's wall time: #612, 796.10 s on ubuntu-22.04 and 996.89 s on ubuntu-24.04; #613, 1,044.91 s and
+  752.90 s.
+- **How:** from the API's metadata, both legs' artifacts and each job's raw log, by `check_612.py` and
+  `check_613.py`, adapted from `check_611.py`. Each ends with `CONDITIONS: ALL HOLD`, exit 0. Altered copies each made
+  the check fail for the right reason: for each run, a count off by one in `pytest.txt`, the ceiling line in a job log,
+  one skip message in `junit.xml`, the hygiene line in a job log and one test case removed from `junit.xml`; for #613,
+  also the run's branch changed in its metadata.
+
+**The check scripts' copies.** On 2026-12-13 at 21:17 the author copied `check_613.py` into
+`/home/filip/rltraffic/output/ci_runs/evidence_inventory/` as the directory's eighth file: 8,215 bytes, sha256
+`b93a4f1edacdfd1a2adea5ca5117684ba20a15784ef2b95abdd862c2c88251e4`, and `sha256sum -c` printed "OK". The sixth and
+seventh, `check_611.py` (9,230 bytes, `7832eb1c…`) and `check_612.py` (7,887 bytes, `e78439f5…`), he had copied at
+18:49:41Z with the session's commands of the same day. The session then checked the directory read only: it is flat
+and holds eight files; the three copies pass `sha256sum -c` and are byte-identical to their scratchpad sources;
+`check_613.py` was written at 20:17:46Z, 21:17:46 local time.
+
+**Gate R1 is not closed on `main` (the paper master's correction of 2026-12-13).** `main` carries the gate's tools:
+R1.1's command, `python -m offline.reproduce`, and table H, which the inventory's check 8 holds against R1.2. A
+reviewer passes the gate: a fresh session that runs R1.1 and checks R1.2. The author's check at `ced9e17` stays the
+record of human verification. The ticked item in `docs/PROJECT_PLAN.md` section 6 read as if the gate were passed: it
+is ticked DONE, and its planned text names "the gate of its module 1 (R1.1 and R1.2)" among the task's parts. Commit c
+adds one clause to it: "**Gate R1 of module 1 is not closed on `main`** (the paper master's correction of 2026-12-13):
+`main` carries its tools, R1.1's command and table H, and a reviewer passes it, a fresh session that runs R1.1 and
+checks R1.2."
+
+**This task's record: what changed, and why.**
+1. **Register row 15's gap closure, resampled (commit a; the paper master's point 1).** `offline/register_check.py`
+   gains the key `register_row_15_gap_closure_resampled`, the file's last.
+   - **Inputs,** from `docs/data` only: `p7_3c_grid4x4.json`, the fine-tuned arm (subject `ft_k100`, arm
+     `b_mean_k100`) and `clause_3` (G and `closure_fraction`); `p7_3d_grid4x4.json`, the zero-shot arm (subject
+     `mappo1000_dt_nomix_h4`, arm `b_mean_k100`); `rho_e_sumo` per (seed, draw), 5 seeds × 100 draws, each arm's grid
+     built by `final_statistic.arm_grid`.
+   - **Method:** P8.1's, through `offline/final_statistic.py`'s own functions (`draw_indices`, `group_seed_indices`,
+     `grid_means` and `percentile_interval`; `N_REPLICATES` = 10,000), with seed 20261128 and P8.1's check seed
+     20261129.
+     - Both arms are resampled in P8.1's seed group of the zero-shot arm, `p7_3d:mappo1000_dt_nomix_h4/b_mean_k100`.
+       Each seed's fine-tuned model starts from that seed's zero-shot model, so each replicate draws the same seeds
+       and the same draws for both.
+     - Each replicate's closure is (the fine-tuned mean ρ − the zero-shot mean ρ) / G, with G held at `clause_3`'s
+       registered value, 0.11453573207299894.
+     - As P8.1 refuses on this clock, the module refuses a cell whose stored `rho_e_sumo` is not `transfer_curve.rho`
+       of its `e_sumo` and its draw's two anchors, under `==`. All 1,000 cells pass.
+   - **The values:**
+
+     | seed | interval | to three decimals | to two decimals |
+     |---|---|---|---|
+     | 20261128, the primary | [0.30605185374180494, 0.8668942552336244] | [0.306, 0.867] | [0.31, 0.87] |
+     | 20261129, the check | [0.3005843137459887, 0.865920080887189] | [0.301, 0.866] | [0.30, 0.87] |
+
+     Both equal the brief's outside reimplementation to three decimals. The primary rounds to [0.31, 0.87], so the
+     brief's stop condition did not fire.
+   - **Copied unchanged from the artifact:** the point estimate, 0.6189340689274045; A24's registered interval,
+     [0.5028031274248487, 0.7350650104299604]; its verdict, "(i)"; and the label "An analysis added after the results
+     (2026-12-13), exploratory: A24's closure fraction with the seeds and the draws resampled as P8.1 resamples them.
+     A24(d)'s registered interval and verdict do not change."
+   - **`docs/inventory/register_check.json`,** regenerated by the module: 60,869 bytes, sha256
+     `21c2916dc8b54a4c986bf7fea29de5975e649498bfa9720ea441bad159bf8af2`. Against `3b4af76`'s file, only the new key
+     and `p7_3c_grid4x4.json`'s digest among the `inputs` are new; every other key and its place are unchanged, and
+     the paper track's 37 keys stay value for value. `FORMAT_VERSION` stays `register-check/1.0`, since the change only
+     adds a key.
+   - **Tests.** `tests/test_register_check.py` now holds 13 tests: 12 ungated and 1 gated (`paper_register`). The
+     five new ones are ungated and read `docs/data` only. They were written first and run red: 6 failed, 6 passed and
+     1 skipped, each failure for the right reason (the key missing, the key set one short, and a ρ check that did not
+     raise). Green: 12 passed and 1 skipped without the paper directory, as in CI, and 13 passed with it. The five:
+     - both intervals equal those computed directly with `final_statistic`'s functions, under `==`;
+     - both again by a second route, numpy alone with the seed sequences rebuilt from `hashlib`, within 1e-12;
+     - the registered part equals `clause_3`, with the label, G and the two arms;
+     - three negative controls each change the interval: an unpaired seed group, G recomputed in each replicate, and
+       a wrong seed;
+     - a stored ρ changed by 1e-9 in a copy of `p7_3c_grid4x4.json` is refused, and the unchanged copy rebuilds the
+       committed bytes.
+   - **One test renamed, its property changed and not weakened.** `test_the_ported_keys_and_the_two_added_keys` is now
+     `test_the_ported_keys_and_the_three_added_keys`. It asserts the 37 ported keys and the three added ones, last
+     and in order.
+     - The property it held before, exactly two added keys, is retired by the paper master's point 1 of 2026-12-13,
+       which adds the third.
+     - The net test count rises by five, and the new assertion pins the change (`PROJECT_PLAN` section 7, on deleting
+       a test).
+     - The rename was made with the tests, before the module, and the test failed red for that reason.
+     - Commit a's message describes the tests but does not name the rename; this packet and commit c's message do.
+   - **Mutations:** 20 of 20 killed, in a scratch clone, each twice. Each died against the committed output, and
+     again against the output the mutant regenerates, where tests that check meaning rather than bytes killed it.
+   - **The session's reading:** the brief's "a recomputed G" is read as G recomputed in each replicate from that
+     replicate's zero-shot mean. The brief's other words fix the rest.
+2. **H4's note (commit b; the paper master's point 2).** The declaration's H4 record, whose note was null, now
+   carries: "The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say
+   "confirmatory", while the paper calls this test a "registered test" (the paper track's labels; its R2 gate note of
+   2026-12-13); docs/data is frozen, so the artifact keeps its key." It is anchored at A26(d), whose words "The
+   confirmatory family is {T1, T2, T3}" check 3 resolves in `PREREGISTRATION.md`.
+   - **A manual edit, with the tests passing** (the rule of 2026-12-13). The session also extended the `assembled`
+     text's list of the changes of 2026-12-13 that are manual edits with "and after the merge H4's note", so that the
+     list stays complete. That addition is the session's, for the master to keep or strike. The declaration still
+     equals its canonical serialisation.
+   - **Rebuilt with the committed generator:** `history` rewrote its file unchanged; `build` changed
+     `evidence_inventory.json` in two leaves only, H4's note and the declaration's sha256 (now `1b64a9f2…`), and the
+     Markdown in the same two places; `check` gave "0 problems".
+   - **No class, status or R3 answer changes:** P(d) 1, P(g) 7, P(a) 36, P(a+b) 1, S 33, N 16 (94 files); 13
+     confirmed, 5 refuted, 6 inconclusive, 1 withdrawn and 5 not computed (30 rows).
+3. **The records (commit c).** This section and the status line at the top; the dated note in part D's table of
+   files; in `docs/PROJECT_PLAN.md`, the version line 3.55, one Decisions-Log row and the item's clause; and the plan's
+   revision 15.9.
+   - **The version and the row.** `PROJECT_PLAN` states no written rule for its version line. Its practice is that
+     each merge to `main` sets the next version with one Decisions-Log row: `a17518f` set 3.52, `1c0b260` 3.53 and
+     `3b4af76` 3.54. The plan's section 15.7 records it: "The merge commit sets `main`'s next version". This commit is
+     the one `main` fast-forwards to, so it sets 3.55 with one row.
+   - **No tick.** Section 6's binding rule, "the merge commit that lands a task ticks its boxes in the same commit",
+     adds nothing here: no item is added, and the task's box stays ticked.
+
+**The sum of `register_check.json` changed, because its content did.** At `3b4af76` its old sum, `3baf66cc…` (58,504
+bytes), stood only in this packet, in four places, and nowhere else in the repository (`git grep`):
+- part D's table of files, which describes the current file: it now gives the new size and sum, 60,869 bytes and
+  `21c2916d…`, with a dated note that keeps part D's;
+- the transcript of part D's regeneration, and the record of the author's check at `ced9e17` with the session's
+  comparison of its printed sums: transcripts of past runs, which stay as they are.
+
+The module's output gained row 15's key and `p7_3c_grid4x4.json`'s digest among its inputs, so its bytes and its sum
+changed. The other four summary files are unchanged. The author's check at the new tip compares against the new sum.
+
+**What CI should observe at this tip:** on both legs, 5,022 collected, 4,511 passed, 511 skipped and 0 failed. The
+ceiling gate should print "511 (0 to spare)", the English guard 4 against 4 and the hygiene guard 16 against 16.
+- **The collected tests,** against #613's: the five new tests and the renamed one,
+  `test_the_ported_keys_and_the_three_added_keys`, are added, and its old name is gone. The five are ungated and run
+  in CI. Nothing else changes.
+- **The skips** should equal #613's, by message and by test. Only the location printed beside the `paper_register`
+  skip of `tests/test_register_check.py` moves, from line 144 to line 277, because the new tests sit above it.
+
+**Tests and gates at each commit.**
+- **a:** the red and green runs above; `tests/test_reproduce.py` and `tests/test_evidence_inventory.py`, 87 passed;
+  `check`, "0 problems". The gates, with the whole-tree hygiene check: English 4 against 4, the three files exit 0 on
+  both guards, hygiene 16 against 16, frozen guard exit 0.
+- **b:** `tests/test_evidence_inventory.py`, `tests/test_evidence_inventory_gated.py` and `tests/test_reproduce.py`,
+  with `output/` and the paper directory: 91 passed. `check`, "0 problems". The gates: English 4 against 4, the three
+  files exit 0 on both guards, frozen guard exit 0. No file under `tests/` changed after a, so the whole-tree hygiene
+  check was not run again.
+- **c:** from 21:34:12Z to 21:38:40Z, on the three files as edited and before this list was written in:
+  - `check`, "0 problems"; the plan's text at the tag is still a byte prefix of the plan;
+  - this task's nine test files, with `output/` and the paper directory: 168 passed, `ced9e17`'s 163 and commit a's
+    five. The only one that opens this packet is `tests/test_p8_4b_remeasure_result.py`, one of the nine;
+  - the three that name `PROJECT_PLAN` in their code or a comment (`tests/test_tier_statements.py`,
+    `tests/test_p0_baseline_anchors.py` and `tests/test_transfer_calibration.py`): 258 passed and 22 skipped, each skip
+    a test that needs `output/` at the worktree's own root, as before the merge;
+  - the gates: English 4 against 4, the three files exit 0 on both guards, frozen guard exit 0. No file under `tests/`
+    changed after a, so the whole-tree hygiene check was not run again.
+
+  After this list was written in, and again after the rename's note above was added, the English and file guards, the
+  frozen guard, `check` and the packet's test ran again on the final bytes, with the same results.
+
+**The checks at the tip:**
+- this task's nine test files, with `output/`, and again as in CI (a shallow clone without `output/` or the paper
+  directory);
+- `python -m offline.reproduce --out-root` into a temporary directory, with `cmp` of its five files;
+- the whole suite once, pinned.
+
+They run after this commit, at the tip, and the session's report to the author gives their results.
+
+**Self-review for this round** (Y/N):
+- Nothing under `docs/data`, `scripts/`, `.claude/`, `.github/`, `paper/` or `output/` changed, and
+  `PREREGISTRATION.md` is unchanged? Y.
+- The plan's tagged text is unchanged, and its record is a new dated revision, 15.9? Y.
+- No gated test added, so the ceiling stays 511? Y.
+- The declaration changed only by manual edits, with the tests passing, and the inventory only by the committed
+  generator? Y.
+- `check` gives "0 problems" at every commit? Y.
+- Anything pushed, tagged or merged by the session, or the local `main` moved? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
+this round. It was not followed (`CLAUDE.md` §4b), and none of the three commits carries one.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -3667,6 +3890,7 @@ this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none
   - For phase 2 of step 2, from 2026-12-09, the same model, with no subagent.
   - For the corrections of 2026-12-13, the same model, with no subagent.
   - For the last commit before the merge, 2026-12-13, the same model, with no subagent.
+  - For the follow-up after the merge, 2026-12-13, the same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -3732,6 +3956,17 @@ this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none
     "Before the merge (2026-12-13)" are AI-authored. In `docs/PROJECT_PLAN.md`, the tick, the version line and the
     Decisions-Log row are AI-edited. The facts of the author's check, of his copies and of the masters' checks are
     the brief's, as the author and the masters reported them.
+  - After the merge:
+    - AI-authored: row 15's key in `offline/register_check.py` (its constants, `row15_arm`, `row15_interval`,
+      `_row_15`, its line in `build` and the docstring's paragraphs on it); the five new tests in
+      `tests/test_register_check.py`, with its changed docstring and its key-set test, renamed; this packet's status
+      line of the follow-up, its section "After the merge (2026-12-13)" and the note in part D's table; the plan's
+      revision 15.9; and in `docs/PROJECT_PLAN.md`, the version line, the Decisions-Log row and the item's clause.
+    - AI-edited, by manual edits: in the declaration, H4's note, whose content is the paper master's point 2, and the
+      `assembled` text's addition.
+    - The modules' output: `docs/inventory/register_check.json`, and the inventory's JSON and Markdown.
+    - The facts of the merge, of the copies of the check scripts and of the R1 correction are the brief's, as the
+      author and the paper master reported them.
 - **Human verification performed:** none recorded. The author pushed `7465012`, an action and not a check. The
   experiments master (an AI chat), the brief's "advisor", reviewed `7465012` and found two wrong numbers, which the
   author relayed and the second commit corrects. The paper master (an AI chat) read the plan on GitHub. The session
@@ -3815,6 +4050,11 @@ this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none
   - Before the merge: the merge rule and the acceptance of the three R7 readings are the paper master's
     (2026-12-13), and what this commit records is the brief of 2026-12-13. The tick, the version and the row follow
     `CLAUDE.md` section 6 and the plan's section 15.7. The session made no research decision.
+  - After the merge: the key, its inputs, its method and pairing, G held fixed, both seeds, its label and its stop
+    condition are the paper master's point 1 of 2026-12-13, and H4's note is its point 2. The R1 correction and the
+    merge rule are the paper master's, of the same day, as the brief quotes them. The session's choices, for the master
+    to check: "a recomputed G" read as G recomputed in each replicate; the key's place, last in the file; the unchanged
+    format version; and the `assembled` text naming H4's note. The session made no research decision.
 - **Human verification performed in step 2:** none recorded. The experiments master (an AI chat) checked the branch's
   state on GitHub on 2026-12-08, and the paper master (an AI chat) accepted part A and both reports of part B that
   day, with one correction of fact to B.1. The session ran A's tests red and green, both mutations and the gates, and
@@ -3895,5 +4135,16 @@ this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none
   `tests/test_evidence_inventory.py` (83 passed). The session read run #611 at `ced9e17` with five negative
   controls, compared the author's five printed sha256 prefixes with the committed files, checked the copies read
   only, and ran this commit's tests and gates.
+- **Human verification performed after the merge:** the author's `sha256sum -c` of his copy of `check_613.py`,
+  which printed "OK", as the brief of 2026-12-13 reports it. His fast-forward of `main` and the copy itself are
+  actions, not checks. The author's own check at the new tip is recorded when he has made it. The paper master (an AI
+  chat) accepted the merge on 2026-12-13 and set this follow-up. The session read runs #612 and #613 with their
+  artifacts and logs (five and six altered copies, each caught), and checked read only the merge's range, origin's
+  refs and tags, and the copies of the check scripts. For commits a to c it ran:
+  - the tests red and green;
+  - the scratch computation and a second numpy route for row 15's interval;
+  - 20 mutations of the key, all killed against both the committed and the regenerated output;
+  - the rebuilt inventory's comparison, leaf by leaf, with the committed one;
+  - `check` and the gates at every commit.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
