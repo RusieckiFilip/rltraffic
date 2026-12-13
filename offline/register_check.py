@@ -9,8 +9,9 @@ paper prints must come from the repository (task 1.4). Every key the paper track
 same order, and equals that file value for value. The paper track's script is a flat script; here it is one function,
 :func:`build`, and its ``assert`` statements became explicit refusals, so they hold under ``python -O`` too.
 
-**What is added** (ruling D, R5: "The numbers of the register's problems 22 and 24 are added to it"), under new keys,
-computed from ``docs/data`` only:
+**What is added**, under new keys, computed from ``docs/data`` only: the numbers of the register's problems 22 and 24
+(ruling D, R5: "The numbers of the register's problems 22 and 24 are added to it") and register row 15's resampled
+interval (the paper master's point of 2026-12-13):
 
 - ``register_problem_22_signed_rank_p``: the smallest p of the paired signed-rank test, which the register's rows 9
   and 10 print as 4.0 × 10⁻¹⁸ at 100 draws and 8.5 × 10⁻¹⁸ at 98 (its problem 22: "recomputed in this module: 3.96 ×
@@ -20,21 +21,39 @@ computed from ``docs/data`` only:
 - ``register_problem_24_prompt_contrast_seconds``: row 11's calibrated minus source-domain prompt in seconds (its
   problem 24: "+4.29 [+0.29, +8.29] s for the original mixture's DT ... and +0.45 [−0.88, +1.78] s for the best tier's
   DT"), from P7.3a's cells with the estimator below.
+- ``register_row_15_gap_closure_resampled``: register row 15's gap closure (A24, the grid's fine-tuned DT at k = 100)
+  with its seeds and draws resampled. **An analysis added after the results (2026-12-13), exploratory; A24(d)'s
+  registered interval and verdict do not change**, and the key carries them unchanged from ``clause_3`` of
+  ``p7_3c_grid4x4.json``, with the point estimate. In each of P8.1's 10,000 replicates the closure is (the fine-tuned
+  DT's mean ρ − the zero-shot DT's mean ρ) / G: ρ is ``rho_e_sumo`` per (seed, draw), 5 seeds × 100 draws; the
+  fine-tuned arm is ``ft_k100`` / ``b_mean_k100`` of ``p7_3c_grid4x4.json``, the zero-shot arm
+  ``mappo1000_dt_nomix_h4`` / ``b_mean_k100`` of ``p7_3d_grid4x4.json``; and G is fixed at ``clause_3``'s registered
+  value (A24(d): G = 1 − ρ̄₀). The replicates and the interval come from ``offline/final_statistic.py``'s own
+  functions (``draw_indices``, ``group_seed_indices``, ``grid_means``, ``percentile_interval``), with P8.1's seed
+  20261128 and, as P8.1 does, its check seed 20261129, both recorded. Both arms share P8.1's seed group of the
+  zero-shot arm, ``p7_3d:mappo1000_dt_nomix_h4/b_mean_k100``: the fine-tuned model of each seed starts from that seed's
+  zero-shot model, so the replicates are paired by seed and by draw. As P8.1 does on this clock, a cell whose stored
+  ``rho_e_sumo`` is not ρ of its draw's anchors (``offline.transfer_curve.rho``, compared under ``==``) is refused.
 
-**Estimator** (as ``dt_gate.mean_ci95``): per draw, the mean over the seeds present; the paired per-draw difference;
+**Estimator**, everywhere but row 15's key (as ``dt_gate.mean_ci95``): per draw, the mean over the seeds present; the
+paired per-draw difference;
 mean ± 1.96 · sd(ddof=1) / sqrt(n_draws). Values are rounded as the paper track rounds them (two decimals, four for ρ
 and for the recovered fractions); p-values are kept at full precision, with the register's printed form beside them.
 
 **Alignment convention.** Every number sits under a named key (a tier, an arm, a metric), never at a position; each
 record set is keyed ``<source>:<arm>@<tier>`` exactly as the paper track keys it, and a draw is matched to a draw by
-its ``draw_id``, never by its order.
+its ``draw_id``, never by its order. Row 15's values are placed by their (``seed``, ``draw_id``) through
+``final_statistic.arm_grid``, which refuses a missing, repeated or extra pair.
 
 **Determinism.** The module reads only files under ``docs/data`` (their sha256 are recorded under ``inputs``). Its
 arithmetic is Python's float arithmetic, ``math.sqrt`` (correctly rounded by IEEE 754) and ``dt_gate``'s deterministic
 ``erfc``, and it writes ``json.dumps(..., indent=1)`` plus a final newline. The same inputs give the same bytes on any
 machine under Python 3.12, the version ``pyproject.toml`` requires and CI runs; 3.12's float ``sum`` is compensated, so
-an older Python could differ in the last digit of a value that is not rounded. The output records no commit and no
-time.
+an older Python could differ in the last digit of a value that is not rounded. Row 15's numbers are numpy float64
+arithmetic in ``final_statistic``'s fixed reduction order, on replicate indices from numpy's PCG64 seeded through
+``SeedSequence``, and an interval end is an order statistic: the same values on every machine, as for P8.1's own
+artifact, which CI rebuilds byte for byte. Importing ``offline.final_statistic`` loads torch (through
+``offline.offline_baselines``); no number here uses it. The output records no commit and no time.
 
 Usage: ``python -m offline.register_check`` writes ``docs/inventory/register_check.json``; ``--data-dir`` and
 ``--out`` change the two paths; ``--check`` compares instead of writing and exits 1 on any difference.
@@ -52,7 +71,9 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
 
+from offline import final_statistic as fs
 from offline.dt_gate import wilcoxon_signed_rank
+from offline.transfer_curve import rho as transfer_rho
 
 FORMAT_VERSION = "register-check/1.0"
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +94,16 @@ LEARNERS = ['dt', 'bc', 'bc_top10', 'iql']
 DELTA = 0.6263  # the registered equivalence margin (s): the DT's own margin over its behaviour policy
 T975 = {4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}  # two-sided 95 % t quantiles
 CONTROLLERS = [101, 202, 303, 404, 505]  # the five MAPPO controllers that collected the best tier
+
+#: Register row 15 (the paper master's point of 2026-12-13): the key; each arm as (file, subject, arm); the field; and
+#: the one seed group both arms share, P8.1's group of the zero-shot arm (``final_statistic.seed_group``'s name for it).
+ROW15_KEY = 'register_row_15_gap_closure_resampled'
+ROW15_FINE_TUNED = ('p7_3c_grid4x4.json', 'ft_k100', 'b_mean_k100')
+ROW15_ZERO_SHOT = ('p7_3d_grid4x4.json', 'mappo1000_dt_nomix_h4', 'b_mean_k100')
+ROW15_FIELD = 'rho_e_sumo'
+ROW15_SEED_GROUP = 'p7_3d:mappo1000_dt_nomix_h4/b_mean_k100'
+ROW15_LABEL = ("An analysis added after the results (2026-12-13), exploratory: A24's closure fraction with the seeds "
+               "and the draws resampled as P8.1 resamples them. A24(d)'s registered interval and verdict do not change.")
 
 
 def _require(condition: bool, message: object) -> None:
@@ -670,9 +701,11 @@ def build(data_dir: Path = DEFAULT_DATA_DIR) -> dict[str, Any]:
 
     # =========================================================================================
     # Added in the repository (ruling D, R5, 2026-12-08): the register's problems 22 and 24.
+    # Then the paper master's point of 2026-12-13: register row 15's interval, resampled.
     # =========================================================================================
     out['register_problem_22_signed_rank_p'] = _problem_22(grid_file)
     out['register_problem_24_prompt_contrast_seconds'] = _problem_24(c1)
+    out[ROW15_KEY] = _row_15(load(ROW15_FINE_TUNED[0]), load(ROW15_ZERO_SHOT[0]))
 
     return {'format_version': FORMAT_VERSION, 'ported_from': PORTED_FROM,
             'inputs': {fn: digests[fn] for fn in sorted(digests)}} | out
@@ -727,6 +760,95 @@ def _problem_24(cells: list[dict[str, Any]]) -> dict[str, Any]:
                            'calibrated_minus_source_prompt_s': r(mean_ci([cal[d] - src[d] for d in draws])),
                            'n_calibrated_slower': sum(1 for d in draws if cal[d] > src[d])}
     return result
+
+
+def row15_arm(cells: list[dict[str, Any]], subject: str, arm: str, *, label: str,
+              group: str = ROW15_SEED_GROUP) -> fs.ArmGrid:
+    """One arm's ρ grid, 5 seeds × 100 draws, built by ``final_statistic.arm_grid`` and resampled in *group*.
+
+    Refused, as P8.1 refuses on this clock (``final_statistic.RecordStore``), when a cell's stored ``rho_e_sumo`` is not
+    ``transfer_curve.rho`` of its own ``e_sumo`` and its draw's two anchors in the same file, compared under ``==``.
+    """
+    fixed = {c['draw_id']: float(c['e_sumo']) for c in cells if c['arm'] == 'fixedtime' and c.get('subject') is None}
+    pressure = {c['draw_id']: float(c['e_sumo']) for c in cells
+                if c['arm'] == 'maxpressure' and c.get('subject') is None}
+    rows = [c for c in cells if c.get('subject') == subject and c['arm'] == arm]
+    for c in rows:
+        draw = c['draw_id']
+        _require(draw in fixed and draw in pressure, f'{label}: draw {draw} has no anchors in its file')
+        expected = transfer_rho(float(c['e_sumo']), fixed[draw], pressure[draw])
+        _require(c[ROW15_FIELD] == expected, f"{label}: seed {c['seed']}, draw {draw}: the stored {ROW15_FIELD} "
+                 f"{c[ROW15_FIELD]!r} is not rho of its draw's anchors ({expected!r})")
+    return fs.arm_grid(rows, field=ROW15_FIELD, label=label, group=group)
+
+
+def row15_interval(fine_tuned: fs.ArmGrid, zero_shot: fs.ArmGrid, gap: float, seed: int,
+                   n_replicates: int = fs.N_REPLICATES) -> tuple[float, float]:
+    """The 95 % percentile interval of (the fine-tuned mean ρ − the zero-shot mean ρ) / *gap* over P8.1's replicates.
+
+    ``final_statistic.ReplicateIndices`` draws the shared draws once (``draw_indices``) and each seed group's slots once
+    (``group_seed_indices``). Each arm is resampled in its own grid's group, so two arms in one group are paired by
+    seed and by draw. A replicate's mean is ``final_statistic.grid_means``, in P8.1's reduction order; *gap* is held
+    fixed in every replicate; the interval is ``final_statistic.percentile_interval``.
+    """
+    indices = fs.ReplicateIndices(seed, n_replicates)
+    tuned = fs.grid_means(fs.replicate_grids(fine_tuned, indices))
+    shot = fs.grid_means(fs.replicate_grids(zero_shot, indices))
+    return fs.percentile_interval((tuned - shot) / gap)
+
+
+def _row_15(fine_tuned_file: dict[str, Any], zero_shot_file: dict[str, Any]) -> dict[str, Any]:
+    """Register row 15: A24's gap closure on grid4x4 at k = 100, its seeds and draws resampled as P8.1 resamples them
+    (the paper master's point of 2026-12-13); A24(d)'s registered interval and verdict are copied, never recomputed."""
+    clause = fine_tuned_file['clause_3']
+    gap = clause['G']
+    _require(isinstance(gap, float) and math.isfinite(gap) and gap > 0, ('row 15: G is not a positive number', gap))
+    zero_shot_ref = fs.ArmRef('p7_3d', f'{ROW15_ZERO_SHOT[1]}/{ROW15_ZERO_SHOT[2]}', 'rho')
+    _require(fs.seed_group(zero_shot_ref) == ROW15_SEED_GROUP,
+             ("row 15: the shared group is not P8.1's group of the zero-shot arm", fs.seed_group(zero_shot_ref)))
+    tuned = row15_arm(fine_tuned_file['cells'], ROW15_FINE_TUNED[1], ROW15_FINE_TUNED[2],
+                      label=f'p7_3c:{ROW15_FINE_TUNED[1]}/{ROW15_FINE_TUNED[2]}|rho')
+    shot = row15_arm(zero_shot_file['cells'], ROW15_ZERO_SHOT[1], ROW15_ZERO_SHOT[2], label=zero_shot_ref.label)
+    resampled: dict[str, Any] = {}
+    for name, seed in (('primary', fs.PRIMARY_SEED), ('check', fs.CHECK_SEED)):
+        low, high = row15_interval(tuned, shot, gap, seed)
+        resampled[name] = {'seed': seed, 'interval': [low, high],
+                           'interval_2_decimals': [round(low, 2), round(high, 2)]}
+    fraction = clause['closure_fraction']
+    return {
+        'register_row': 15,
+        'label': ROW15_LABEL,
+        'what': "A24's gap closure on grid4x4 at k = 100: in each replicate, (the fine-tuned DT's mean rho - the "
+                "zero-shot DT's mean rho) / G, over the five seeds and the 100 held-out draws resampled together; rho "
+                "is rho_e_sumo per (seed, draw)",
+        'fine_tuned_arm': {'file': ROW15_FINE_TUNED[0], 'subject': ROW15_FINE_TUNED[1], 'arm': ROW15_FINE_TUNED[2],
+                           'field': ROW15_FIELD},
+        'zero_shot_arm': {'file': ROW15_ZERO_SHOT[0], 'subject': ROW15_ZERO_SHOT[1], 'arm': ROW15_ZERO_SHOT[2],
+                          'field': ROW15_FIELD},
+        'seeds': list(tuned.stored_seeds),
+        'n_draws': int(tuned.values.shape[1]),
+        'method': {
+            'as': "P8.1's hierarchical bootstrap, through offline/final_statistic.py's own functions: draw_indices, "
+                  "group_seed_indices, grid_means and percentile_interval",
+            'n_replicates': fs.N_REPLICATES,
+            'seed_group': ROW15_SEED_GROUP,
+            'pairing': "both arms are resampled in P8.1's seed group of the zero-shot arm: the fine-tuned model of each "
+                       "seed starts from that seed's zero-shot model, so a replicate draws the same seeds and the same "
+                       "draws for both arms",
+            'G': gap,
+            'G_source': "p7_3c_grid4x4.json /clause_3/G: A24(d)'s constant, G = 1 - the zero-shot mean rho, held fixed "
+                        "in every replicate",
+            'interval': "the ceil(0.025 B)-th and the ceil(0.975 B)-th of the B sorted replicate values",
+        },
+        'resampled': resampled,
+        'registered': {
+            'point_estimate': fraction['value'],
+            'interval': [fraction['ci95_low'], fraction['ci95_high']],
+            'verdict': clause['verdict'],
+            'source': 'p7_3c_grid4x4.json /clause_3/closure_fraction (value, ci95_low, ci95_high) and '
+                      '/clause_3/verdict',
+        },
+    }
 
 
 def serialise(result: dict[str, Any]) -> bytes:

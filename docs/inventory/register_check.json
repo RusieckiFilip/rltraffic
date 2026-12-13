@@ -14,6 +14,7 @@
   "p4_5_baselines.json": "b4c2a2b206a6986168caaaef85eb5293266b9a1825e27dcdf0dcc8e7363e02ab",
   "p5_3b_nortg.json": "7ecf4b7050f9c900765a104fc94bf74df48393f4d1c2d923d1a31577ee890d8d",
   "p7_3a_zero_shot.json": "e7a0d290a3179ffea8185496b593ee794d438c28f200e806f3c35566c389fb70",
+  "p7_3c_grid4x4.json": "1bcea367d86fa1943d45c747634b7ed2e49cb3c174f44a532c7e8ba13ca66e1d",
   "p7_3d_grid4x4.json": "c63c371ff14d208d16b9fbfa6d3daa31975679c90b20b5a4b44fbed60760b0b7",
   "p8_3_gates.json": "12c6177f06ffd917adbad170d65a1a2290fb6d95ccbc056f8a9ade548f6340fd",
   "p9_1_budget.json": "444a7005da8334489545fe1d19070fee1948426f7b196814f08597c0ff7fc1c3",
@@ -3767,6 +3768,73 @@
     8.29
    ],
    "n_calibrated_slower": 66
+  }
+ },
+ "register_row_15_gap_closure_resampled": {
+  "register_row": 15,
+  "label": "An analysis added after the results (2026-12-13), exploratory: A24's closure fraction with the seeds and the draws resampled as P8.1 resamples them. A24(d)'s registered interval and verdict do not change.",
+  "what": "A24's gap closure on grid4x4 at k = 100: in each replicate, (the fine-tuned DT's mean rho - the zero-shot DT's mean rho) / G, over the five seeds and the 100 held-out draws resampled together; rho is rho_e_sumo per (seed, draw)",
+  "fine_tuned_arm": {
+   "file": "p7_3c_grid4x4.json",
+   "subject": "ft_k100",
+   "arm": "b_mean_k100",
+   "field": "rho_e_sumo"
+  },
+  "zero_shot_arm": {
+   "file": "p7_3d_grid4x4.json",
+   "subject": "mappo1000_dt_nomix_h4",
+   "arm": "b_mean_k100",
+   "field": "rho_e_sumo"
+  },
+  "seeds": [
+   101,
+   202,
+   303,
+   404,
+   505
+  ],
+  "n_draws": 100,
+  "method": {
+   "as": "P8.1's hierarchical bootstrap, through offline/final_statistic.py's own functions: draw_indices, group_seed_indices, grid_means and percentile_interval",
+   "n_replicates": 10000,
+   "seed_group": "p7_3d:mappo1000_dt_nomix_h4/b_mean_k100",
+   "pairing": "both arms are resampled in P8.1's seed group of the zero-shot arm: the fine-tuned model of each seed starts from that seed's zero-shot model, so a replicate draws the same seeds and the same draws for both arms",
+   "G": 0.11453573207299894,
+   "G_source": "p7_3c_grid4x4.json /clause_3/G: A24(d)'s constant, G = 1 - the zero-shot mean rho, held fixed in every replicate",
+   "interval": "the ceil(0.025 B)-th and the ceil(0.975 B)-th of the B sorted replicate values"
+  },
+  "resampled": {
+   "primary": {
+    "seed": 20261128,
+    "interval": [
+     0.30605185374180494,
+     0.8668942552336244
+    ],
+    "interval_2_decimals": [
+     0.31,
+     0.87
+    ]
+   },
+   "check": {
+    "seed": 20261129,
+    "interval": [
+     0.3005843137459887,
+     0.865920080887189
+    ],
+    "interval_2_decimals": [
+     0.3,
+     0.87
+    ]
+   }
+  },
+  "registered": {
+   "point_estimate": 0.6189340689274045,
+   "interval": [
+    0.5028031274248487,
+    0.7350650104299604
+   ],
+   "verdict": "(i)",
+   "source": "p7_3c_grid4x4.json /clause_3/closure_fraction (value, ci95_low, ci95_high) and /clause_3/verdict"
   }
  }
 }
