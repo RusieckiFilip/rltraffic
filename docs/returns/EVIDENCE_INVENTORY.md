@@ -1,6 +1,14 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of step 2 (2026-12-13): DONE, to be merged into `main` by fast-forward to this commit once CI is green
+here** (section "Before the merge (2026-12-13)" below). This commit is the last before the merge, under the paper
+master's merge rule of 2026-12-13. It touches only this packet and `docs/PROJECT_PLAN.md`, where it ticks the task's
+box and sets the version to 3.54. CI run #611 at `ced9e17` is green on both legs: 5,017 collected, 4,506 passed, 511
+skipped and 0 failed. The author's own check at `ced9e17` regenerated the five summary files byte for byte, and
+`check` gave "0 problems". The paper master accepted the three flagged R7 readings on 2026-12-13, so R7 changes no
+class.
+
 **Status of the corrections of 2026-12-13: DONE, NOT PUSHED** (section "The corrections of 2026-12-13, before the
 merge" below). The paper master accepted step 2 on 2026-12-13 and ruled on its open points. Commits a to d carry out
 points 3, 4, 5, 7, 8, 10, 11 and 12. R7 changes no class, on the session's reading of three answers, which the section
@@ -3175,6 +3183,9 @@ when he has made it.
   | `gates.sh` | 3617 | `4a6b1f628271fcde21cfd17b209b562fa7bc9bd0166543d0b747c3b8e438f949` |
   | `step7/stall_diagnostics.txt` | 1213 | `d29d313fb5bf21476fd0a39d66c5e7ec0d56a1423223ff5e5af153d9850af830` |
 
+  **The copies now exist (2026-12-13, before the merge).** The author ran the commands below at 15:54 from his own
+  terminal. `/home/filip/rltraffic/output/ci_runs/evidence_inventory/` holds exactly these five files, and each is
+  `OK` under `sha256sum -c` (section "Before the merge (2026-12-13)" below).
 - **The commands for the author,** from his own terminal, outside the sandbox, before the machine restarts (a restart
   clears `/tmp`). `mkdir` refuses an existing directory, `cp -n` never overwrites, and nothing is moved:
   ```bash
@@ -3465,6 +3476,180 @@ present.
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
 this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits carries one.
 
+### Before the merge (2026-12-13): run #611, the author's check and the box ticked
+
+**The brief.** "EVIDENCE INVENTORY, STEP 2: THE LAST COMMIT BEFORE THE MERGE." One docs commit after `ced9e17`
+records what happened after the session's report on commits a to d, and ticks the box. It touches only this packet
+and `docs/PROJECT_PLAN.md`.
+
+**The merge rule now (the paper master's, 2026-12-13).** It replaces the rule in the section "The corrections of
+2026-12-13". The experiments master merges without another report when all of these hold:
+- one docs commit after `ced9e17` records the above and ticks the box, and it touches only
+  `docs/returns/EVIDENCE_INVENTORY.md` and `docs/PROJECT_PLAN.md`;
+- CI at that new tip is green: 5,017 collected, 4,506 passed, 511 skipped, 0 failed, ceiling 511 (0 to spare);
+- `main` goes to that tip by fast-forward, with no merge commit and no trailer. The author pushes `main`.
+
+If the commit must touch anything else (`offline/`, `docs/data`, `docs/inventory`, the plan, tests), or CI fails,
+there is no merge. This commit touches only the two files.
+
+**CI run #611 at `ced9e17`,** read by the session, read only, once it had ended:
+
+| | ubuntu-22.04 | ubuntu-24.04 |
+|---|---|---|
+| collected | 5,017 | 5,017 |
+| passed | 4,506 | 4,506 |
+| skipped | 511 | 511 |
+| failed / errors | 0 / 0 | 0 / 0 |
+| ceiling gate | "skip ceiling 511 (0 to spare)" | the same |
+| English guard | 4 against 4 | the same |
+| hygiene guard | 16 against 16 | the same |
+| commit checked out | `ced9e17` | `ced9e17` |
+
+- **The run:** #611 (`49124384322`), a push at `ced9e17`, from 14:55:11Z to 15:45:02Z, concluded success. All three
+  jobs, the two suite legs and `libc-matrix` (C libraries 2.35 and 2.39), succeeded with no failed step. The wheel
+  gate passed on both legs.
+- **The skips are identical to #610's** on each leg, by message (127 distinct texts) and by test, and the two legs
+  are identical to each other. `english.out` and `hygiene.out` are byte-identical to #610's.
+- **The collected tests** are #610's 4,983 and 34 more, with none removed. All 34 are in
+  `tests/test_evidence_inventory.py`, the only test file the corrections changed. They equal a local collection of
+  that file at `ced9e17` (83 tests) minus #610's 49.
+- **How:** from the API's metadata, both legs' artifacts and each job's raw log, by `scripts611/check_611.py` in the
+  scratchpad (9,230 bytes, sha256 `7832eb1ca894e920598d1f18318bb2864bb4a0e55907423df9b8011c46bf7374`), adapted from
+  `check_610.py`. It ends with `CONDITIONS: ALL HOLD`, exit 0. Five altered copies each made it fail for the right
+  reason: a count off by one in `pytest.txt`, the ceiling line in a job log, one skip message in `junit.xml`, the
+  hygiene line in a job log, and one test case removed from `junit.xml`. The script writes no committed content and
+  is not one of point 12's five, so it stays in the scratchpad.
+
+**The session's checks at `ced9e17`,** which the section "The corrections of 2026-12-13" said this packet would
+record:
+- this task's nine test files, with `output/` and the paper directory: `163 passed`;
+- the same nine as in CI, in a fresh depth-1 clone at `ced9e17` with the engines unimportable and no paper
+  directory, corpus or `output/`: `153 passed, 10 skipped`, the same ten skips as at `53160b2`. The clone's tracked
+  tree was unchanged after the run;
+- `python -m offline.reproduce --out-root` into a new temporary directory: the five files identical under `cmp`, the
+  worktree unchanged, and `check` "0 problems". These three checks ran from 13:50:18Z to 13:56:43Z;
+- the whole suite once, pinned, with the paper directory set, from 13:56:54Z to 14:29:26Z: `3 failed, 4725 passed,
+  289 skipped` in 32:29, 5,017 collected. Its skip lines and its three failures are those of step 7's pinned run;
+  only `passed` moved, by the corrections' 34 tests. The three failures are the tmux tests, whose socket the sandbox
+  denies ("Operation not permitted"). Outside the sandbox the same three gave `3 passed in 38.72s`, with no tmux
+  server before or after. The run never went silent.
+
+**The author's check at `ced9e17`,** as the brief of 2026-12-13 reports it. He ran the block of the section "The
+corrections of 2026-12-13" from his own terminal, outside the sandbox, with one refusal that the experiments master
+added: the block refuses unless `offline` is imported from the clone.
+- **First run, 15:56:** it created `/tmp/ei-check-clone-20261213`, a clone at `ced9e17`, and
+  `/tmp/ei-check-out-20261213`. Its output was not kept.
+- **Second run, the record,** in the new directories `/tmp/ei-check-clone-20261213b` and
+  `/tmp/ei-check-out-20261213b`; the block had refused the old names, as designed. It printed:
+  - "the pushed tip: ced9e17729edecf619cfb30c2294d8c943bae073";
+  - "offline is imported from /tmp/ei-check-clone-20261213b/offline/__init__.py";
+  - from `python -m offline.reproduce`: the five files regenerated with sha256 `0cb157a5…`, `3baf66cc…`,
+    `b0c19536…`, `3b50a391…` and `9550cd3f…` (`p8_1_final_statistic`, `register_check`, `p5_2_declaration`,
+    `p7_1_canonical_order` and `p7_1_paired_scenarios`), each "identical" under `cmp`; "never rewritten:
+    docs/data/p7_1_conversion_audit.json"; and the list of the 90 files not regenerated, with their classes;
+  - from `python -m offline.evidence_inventory check`: "0 problems";
+  - nothing from `git status --porcelain`.
+- **The session's comparison:** each printed prefix begins the sha256 of the same file committed at `ced9e17`:
+  `0cb157a5de294f97…`, `3baf66ccd1da78b8…`, `b0c195363a9ac904…`, `3b50a3917faba4bd…` and `9550cd3f8e0b555a…`.
+
+**Point 12's copies.** The author's action and his check, as the brief reports them:
+- at 15:54 he created `/home/filip/rltraffic/output/ci_runs/evidence_inventory/` with the five files;
+- `sha256sum -c` printed "OK" for each of `build_ceiling_inv.py`, `check_609.py`, `check_610.py`, `gates.sh` and
+  `stall_diagnostics.txt`;
+- `ls -la` listed exactly those five (18304, 3816, 6976, 3617 and 1213 bytes), and `cp` printed only its warning
+  that `-n` is non-portable.
+
+The session then checked the copies, read only. The directory is flat, and its five files were written at 14:54:40Z,
+15:54:40 local time. Each passes `sha256sum -c` against point 12's table and is byte-identical to its scratchpad
+source.
+
+**The R7 readings, accepted (2026-12-13).** The paper master (an AI chat) checked at `ced9e17` the declaration's r7
+records, the lines they cite and `main`'s first-parent history. On 2026-12-13 it accepted the three readings the
+corrections flagged (`p5_2_spatial_footprint`, `p5_3b_nortg` and `p7_3b_anchor_training`): R7 changes no class. Its
+record is `claude/inwentarz_r7_decyzja_mastera_2026-12-13.md` in the paper project, outside the repository. The
+declaration is not changed: the merge rule keeps `docs/inventory/` out of this commit, and the three records stay as
+committed, each saying first what its answer rests on.
+
+**The experiments master's check (an AI chat).** It checked commits a to d on GitHub:
+- files as reported, no trailers, and the protected paths untouched;
+- the plan's tagged text still a byte prefix;
+- the inventory's counts, the R7 records and the texts.
+
+In another environment it ran `check` ("0 problems") and `tests/test_evidence_inventory.py`: 83 passed, 49 of which
+existed before the corrections and 34 are new.
+
+**What CI should observe at this commit:** the same as at `ced9e17`. On both legs: 5,017 collected, 4,506 passed,
+511 skipped and 0 failed. The ceiling gate should print "511 (0 to spare)", the English guard 4 against 4 and the
+hygiene guard 16 against 16. This commit changes no code and no test.
+
+### This commit (before the merge)
+
+```
+ docs/PROJECT_PLAN.md               |   5 +-
+ docs/returns/EVIDENCE_INVENTORY.md | 206 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 209 insertions(+), 2 deletions(-)
+```
+- **`docs/PROJECT_PLAN.md`,** by the file's own conventions:
+  - the item `EVIDENCE_INVENTORY` under Phase P10 ticked. As P8.1's tick did, it opens with "DONE" and the merge,
+    gives one sentence on what the task gave, and keeps the planned text after "*(As planned:)*";
+  - the version line set to 3.54, `main`'s next version, and its date to 2026-12-13. The plan's section 15.7 says:
+    "The merge commit sets `main`'s next version and ticks the box";
+  - one Decisions-Log row, at the top of the log.
+- **This packet:** the status line at the top, the line beside point 12's table, this section, and in the
+  AI-assistance record the point "Human verification performed before the merge", with this commit's tool,
+  authorship and decision lines.
+- **Tests, before the commit,** from 16:00:52Z to 16:08:57Z, on the two files as edited and before the stat, this
+  list and the gates' output were written in:
+  - the test files that read this packet or the plan, found by grep under `tests/`: 19 test files mention
+    `PROJECT_PLAN` or this packet, and only `tests/test_p8_4b_remeasure_result.py` opens either file, this packet. It
+    is one of the nine below. The three that name the plan in their code or a comment (`tests/test_tier_statements.py`,
+    `tests/test_p0_baseline_anchors.py` and `tests/test_transfer_calibration.py`) ran too: `258 passed, 22 skipped`,
+    each skip a test that needs `output/` at the worktree's own root;
+  - `python -m offline.evidence_inventory check`: "0 problems";
+  - this task's nine test files, with `output/` and the paper directory: `163 passed`;
+  - the nine as in CI: the two files committed in a scratch clone at `ced9e17`, a commit that never left the
+    scratchpad, then a depth-1 clone of that, with the engines unimportable and no paper directory, corpus or
+    `output/`: `153 passed, 10 skipped`, the same ten skips as at `ced9e17`. The clone's tracked tree was unchanged
+    after the run.
+
+  The Decisions-Log row's last wording edit came during the worktree run. No test reads the plan, and the scratch
+  commit holds the plan's final bytes.
+- **Gates,** twice. The first run, below, includes the whole-tree hygiene check, as the brief asks, though no file
+  under `tests/` changes; it ran before this transcript and the stat were written into the packet. The second ran the
+  English, file and frozen guards on the final bytes and printed the same lines for them:
+  ```
+  $ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+  $ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+  check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+  $ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+  ## guard gate: english
+  findings=4 baseline=4
+  OK guard-gate[english]: findings=4, no regression against baseline
+  ci_gate.py guard-gate --name english exit=0
+  $ bash scripts/check_english.sh docs/returns/EVIDENCE_INVENTORY.md docs/PROJECT_PLAN.md
+  check_english.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh docs/returns/EVIDENCE_INVENTORY.md docs/PROJECT_PLAN.md
+  check_test_hygiene.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+  check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+  ## guard gate: hygiene
+  findings=16 baseline=16
+  OK guard-gate[hygiene]: findings=16, no regression against baseline
+  ci_gate.py guard-gate --name hygiene exit=0
+  $ bash scripts/claude_guard.sh --frozen-only
+  claude_guard.sh --frozen-only exit=0
+  ```
+
+**Self-review for this commit** (Y/N):
+- Only `docs/returns/EVIDENCE_INVENTORY.md` and `docs/PROJECT_PLAN.md` changed? Y.
+- Nothing under `offline/`, `docs/data`, `docs/inventory`, `docs/plans/`, `tests/`, `scripts/`, `.claude/`,
+  `.github/`, `paper/` or `output/` changed, and `PREREGISTRATION.md` is unchanged? Y.
+- `check` gives "0 problems", and the tests pass with no change outside the two files? Y.
+- Anything pushed, tagged or merged by the session? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again for
+this commit. It was not followed (`CLAUDE.md` §4b), and the commit carries none.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -3481,6 +3666,7 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
     five commits), the same model, with no subagent.
   - For phase 2 of step 2, from 2026-12-09, the same model, with no subagent.
   - For the corrections of 2026-12-13, the same model, with no subagent.
+  - For the last commit before the merge, 2026-12-13, the same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -3542,6 +3728,10 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
     - AI-edited: in `docs/notes/DEFERRED.md`, row 104's Item cell, which gains the fifth occurrence from the facts the
       brief gives; the rest of the row is unchanged.
     - The generator's output: the history file, the JSON and the Markdown.
+  - Before the merge: this packet's status line of 2026-12-13, the line beside point 12's table and the section
+    "Before the merge (2026-12-13)" are AI-authored. In `docs/PROJECT_PLAN.md`, the tick, the version line and the
+    Decisions-Log row are AI-edited. The facts of the author's check, of his copies and of the masters' checks are
+    the brief's, as the author and the masters reported them.
 - **Human verification performed:** none recorded. The author pushed `7465012`, an action and not a check. The
   experiments master (an AI chat), the brief's "advisor", reviewed `7465012` and found two wrong numbers, which the
   author relayed and the second commit corrects. The paper master (an AI chat) read the plan on GitHub. The session
@@ -3622,6 +3812,9 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
     them, and so is the merge rule. The ten R7 answers are the session's readings of the packets and records under
     point 8's rule. Three of them rest on less than a printed command and say so, for the master to check. The
     session made no research decision.
+  - Before the merge: the merge rule and the acceptance of the three R7 readings are the paper master's
+    (2026-12-13), and what this commit records is the brief of 2026-12-13. The tick, the version and the row follow
+    `CLAUDE.md` section 6 and the plan's section 15.7. The session made no research decision.
 - **Human verification performed in step 2:** none recorded. The experiments master (an AI chat) checked the branch's
   state on GitHub on 2026-12-08, and the paper master (an AI chat) accepted part A and both reports of part B that
   day, with one correction of fact to B.1. The session ran A's tests red and green, both mutations and the gates, and
@@ -3689,5 +3882,18 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
   - the gates at every commit.
 
   The checks at the tip follow this commit.
+- **Human verification performed before the merge:** the author's own check at `ced9e17`, on 2026-12-13, from his
+  own terminal and outside the sandbox. In a fresh clone of the pushed tip, `python -m offline.reproduce --out-root`
+  regenerated the five summary files, each identical under `cmp` to the committed one; `python -m
+  offline.evidence_inventory check` printed "0 problems"; and `git status --porcelain` printed nothing. He ran it
+  twice: the first run, at 15:56, kept no output, and the second, in new directories, is the record (section "Before
+  the merge (2026-12-13)"). He also checked his copies of point 12 with `sha256sum -c`, which printed "OK" for each of
+  the five. Making the copies, at 15:54, was his action and not a check, and so was his push of `ced9e17`. The paper
+  master (an AI chat) checked at `ced9e17` the declaration's r7 records, the lines they cite and `main`'s
+  first-parent history, and accepted the three flagged R7 readings on 2026-12-13. The experiments master (an AI chat)
+  checked commits a to d on GitHub, and in another environment ran `check` ("0 problems") and
+  `tests/test_evidence_inventory.py` (83 passed). The session read run #611 at `ced9e17` with five negative
+  controls, compared the author's five printed sha256 prefixes with the committed files, checked the copies read
+  only, and ran this commit's tests and gates.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
