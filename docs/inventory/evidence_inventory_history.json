@@ -1,5 +1,5 @@
 {
- "alignment": "files and configuration files by path; commits by the value a file records; guards by the path of the file whose clean tree they support. Never by position.",
+ "alignment": "files and configuration files by path; commits by the value a file records; guards by the path of the file whose clean tree they support; R7 lines by <path>@<commit>:<line>. Never by position.",
  "commits": {
   "01bb0c5836eab57c6190fcf11aed01b88da293d9": {
    "date": "2026-09-20T23:21:24+02:00",
@@ -1834,6 +1834,7 @@
    "present": true
   }
  },
- "resolution_rule": "ancestor: an ancestor of HEAD when history ran; elsewhere: an object in the repository that is not; absent: git rev-parse --verify <value>^{commit} fails. Add and last commits: git log --diff-filter=A and git log -1, both without --follow.",
+ "r7_lines": {},
+ "resolution_rule": "ancestor: an ancestor of HEAD when history ran; elsewhere: an object in the repository that is not; absent: git rev-parse --verify <value>^{commit} fails. Add and last commits: git log --diff-filter=A and git log -1, both without --follow. R7 lines: line <line> of git show <commit>:<path>, or null when git cannot show it.",
  "what": "The facts of the evidence inventory that need the full history, written by `python -m offline.evidence_inventory history` in a full clone. CI's checkout is shallow, so `build` reads this file and a gated test (shallow_checkout) regenerates it byte for byte."
 }

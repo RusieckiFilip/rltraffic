@@ -9,7 +9,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | input | path or version | sha256 |
 |---|---|---|
 | declaration | docs/inventory/evidence_inventory_declaration.json | 499f9c47fc059caa1719a35d52918dbbaa30a3e2c0fe14107f8ea462a2b31b1f |
-| history | docs/inventory/evidence_inventory_history.json | b6b23661f85ba9b95e934594894bed59d7dd6132a235d4d26aab6c2408db36db |
+| history | docs/inventory/evidence_inventory_history.json | 77e252a6f746cdd70011a61d9cb99a139b981ff710ae24c5cb3443dae4ba4f47 |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
 
@@ -22,6 +22,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | Not rows | 8 |
 | register rows (results) | 31; in the repository: 5 |
 | rests on creation-clock values of the P8.4b cells | files 11, register rows 17 |
+| R7, file by file (the paper master's point 8, 2026-12-13) | candidates 39; checked 0; not checked (class S or N) 0; from another worktree 0 |
 | baselines (task 1.3) | 9 |
 | cut list (task 1.5), by reason | recorded at the time 34, recorded after the fact (2026-12-08) 10, nothing was owed 1, open, not a cut 1 |
 
@@ -320,6 +321,14 @@ The campaign recorded no commit; att_ours was reproduced in every cell under ==;
 |---|---|---|---|---|
 | P9.1 | c58afb881253 | 18200 | every field except seconds and seconds_rollout | 0 |
 | the re-roll of 2026-12-09 (step 2 of this task) | 8cf7af66b7ac | 20300 | every field except seconds and seconds_rollout | 0 |
+
+## R7, file by file (the paper master's point 8, 2026-12-13)
+
+candidates flagged by writer only; the per-file check of each run's packet (did it start from a run worktree, and which code root's commit) is not done in this commit
+
+| file | class R7 gives | run | from another worktree | working directory | code root | code root's commit | answer |
+|---|---|---|---|---|---|---|---|
+
 
 ## Gaps R1-R8 (section 6, as ruled)
 

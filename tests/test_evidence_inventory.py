@@ -503,3 +503,238 @@ def test_a_gap_record_positive_control_and_the_check_command_runs_it() -> None:
     problem = "gap 'R6': its record docs/inventory/no_such_record.json is not tracked"
     assert ei.check_gap_records(_repo(), mutated) == [problem]
     assert problem in ei.ungated_problems(_repo(), mutated, HISTORY, INVENTORY)
+
+
+# ------------------------------------------------------------------------- R7, file by file (point 8, 2026-12-13)
+# The paper master's point 8: each P candidate's packet says whether its run started from a worktree other than the
+# process's working directory. A checked record cites the lines that show it; the 29 S and N candidates read
+# "not checked: class S or N". The record below is built here from the repository, not read from the declaration.
+P84A = "docs/data/p8_4a_admission.json"
+P84A_COMMIT = "cf569af499668180eda010b92c13c336036b4a36"
+PROBE = "offline/admission_probe.py"
+PROBE_LINE = '        "working_directory": str(Path.cwd()),'
+
+
+def _line_of(path: str, text: str) -> int:
+    hits = [n for n, ln in enumerate((REPO / path).read_text(encoding="utf-8").split("\n"), 1) if text in ln]
+    assert len(hits) == 1, (path, text, hits)
+    return hits[0]
+
+
+def _head(path: str, text: str) -> dict:
+    return {"kind": "head", "path": path, "line": _line_of(path, text), "text": text}
+
+
+def _probe_cite() -> dict:
+    return {"kind": "commit", "path": PROBE, "commit": P84A_COMMIT, "line": 1563, "text": '"working_directory": str('}
+
+
+def _r7_history(lines: dict | None = None) -> dict:
+    history = copy.deepcopy(HISTORY)
+    history["r7_lines"] = dict(history.get("r7_lines", {}))
+    history["r7_lines"][f"{PROBE}@{P84A_COMMIT}:1563"] = PROBE_LINE
+    history["r7_lines"].update(lines or {})
+    return history
+
+
+def _p84a_record() -> dict:
+    return {
+        "answer": "it started from another worktree: the code root's commit is beside it, and its own record gives P(a)",
+        "at_the_time_record": [_head(P84A, '"code_dirty": false'), _head(P84A, '"git_dirty": false')],
+        "basis": "recorded at the time by the run itself",
+        "checked": True, "class": "P(a)", "code_root": "/home/filip/rltraffic-p84a", "code_root_commit": P84A_COMMIT,
+        "code_root_commit_source": [_head("docs/returns/P8.4a.md",
+                                          "code_provenance.git_commit cf569af49966  git_dirty False")],
+        "run": "the regeneration after BL-2",
+        "started_from_another_worktree": True,
+        "where": [_head(P84A, '"working_directory": "/home/filip/rltraffic"'),
+                  _head(P84A, '"code_root": "/home/filip/rltraffic-p84a"'), _probe_cite()],
+        "working_directory": "/home/filip/rltraffic",
+    }
+
+
+def _declaration_with(records: dict) -> dict:
+    mutated = copy.deepcopy(DECLARATION)
+    mutated["r7"]["files"] = records
+    return mutated
+
+
+def _candidates(declaration: dict = DECLARATION) -> dict[str, str]:
+    return {p: f["class"]["class"] for p, f in declaration["files"].items() if f["r7_candidate"]}
+
+
+def test_r7_the_check_passes_on_the_committed_declaration_and_history() -> None:
+    assert ei.check_r7(_repo(), DECLARATION, HISTORY) == []
+    assert ei.R7_NOT_CHECKED == {"checked": False, "record": "not checked: class S or N"}
+    # By a second route: 39 candidates, flagged by writer; R7 can lower only a P class.
+    classes = Counter(_candidates().values())
+    assert sum(classes.values()) == 39 and classes["S"] + classes["N"] in (29, 30)
+
+
+def test_r7_a_record_built_from_the_repository_passes() -> None:
+    assert ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, _p84a_record()) == []
+
+
+# Each change, and the words of the problem it must raise: a control fails if the change trips another branch only.
+R7_CONTROLS = {
+    "another class": ("class", "P(a+b)", "R7 gives P(a+b), but the file's class is P(a)"),
+    "a class that is not P": ("class", "S", "a record made at the time gives P(a) or P(a+b), not S"),
+    "one root called two": ("started_from_another_worktree", False, "started_from_another_worktree says whether"),
+    "no commit from the packet": ("code_root_commit_source", [], "records the code root's commit from the packet"),
+    "no record made at the time": ("at_the_time_record", [], "without a record made at the time the file goes to S"),
+    "no line for where": ("where", [], "no line shows where the run started"),
+    "a commit the file does not record": ("code_root_commit", "0" * 40, "is not one the file records"),
+    "a key missing": ("basis", None, "missing ['basis']"),
+    "an unexpected key": ("note", "x", "unexpected ['note']"),
+    "an empty answer": ("answer", " ", "answer is empty"),
+    "checked neither true nor false": ("checked", "yes", "checked is true or false"),
+}
+
+
+@pytest.mark.parametrize("change", sorted(R7_CONTROLS))
+def test_r7_record_positive_controls(change: str) -> None:
+    key, value, words = R7_CONTROLS[change]
+    record = _p84a_record()
+    if value is None:
+        del record[key]
+    else:
+        record[key] = value
+    problems = ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, record)
+    assert any(words in p for p in problems), (change, problems)
+    assert all(p.startswith(f"{P84A}: ") for p in problems), problems
+
+
+R7_CITATION_CONTROLS = {
+    "a line off by one": ("where", 0, "line", 1, "does not contain '\"working_directory\": \"/home/filip/rltraffic\"'"),
+    "an untracked path": ("code_root_commit_source", 0, "path", "docs/returns/NO_SUCH_PACKET.md",
+                          "docs/returns/NO_SUCH_PACKET.md is not tracked"),
+    "a line number that is not a number": ("where", 0, "line", "44564", "names a path, a line number and its text"),
+    "an empty text": ("where", 0, "text", "", "names a path, a line number and its text"),
+    "a citation of unknown kind": ("where", 0, "kind", "web", "a citation of unknown kind"),
+    "a commit line the history lacks": ("where", 2, "line", 1564, "the history does not record that line"),
+    "a commit cited by an abbreviation": ("where", 2, "commit", P84A_COMMIT[:12], "names the commit in full"),
+    "a head line past the end": ("where", 0, "line", 10 ** 7, "does not contain"),
+}
+
+
+@pytest.mark.parametrize("change", sorted(R7_CITATION_CONTROLS))
+def test_r7_citation_positive_controls(change: str) -> None:
+    key, index, field, value, words = R7_CITATION_CONTROLS[change]
+    record = _p84a_record()
+    if field == "line" and isinstance(value, int) and value < 10:
+        record[key][index]["line"] += value
+    else:
+        record[key][index][field] = value
+    problems = ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, record)
+    assert any(words in p for p in problems), (change, problems)
+
+
+@pytest.mark.parametrize("change", ["a line without its text", "a line git could not show"])
+def test_r7_a_commit_line_is_read_from_the_history(change: str) -> None:
+    value = '        "code_root": str(root),' if change == "a line without its text" else None
+    problems = ei.r7_record_problems(_repo(), DECLARATION, _r7_history({f"{PROBE}@{P84A_COMMIT}:1563": value}), P84A,
+                                     _p84a_record())
+    assert problems == [f"{P84A}: {PROBE}@{P84A_COMMIT}:1563 does not contain '\"working_directory\": str('"]
+
+
+def test_r7_an_output_citation_names_its_file_and_sha256() -> None:
+    record = _p84a_record()
+    good = {"kind": "output", "path": "output/runs/x.txt", "sha256": "a" * 64, "line": 1, "text": "x"}
+    record["at_the_time_record"].append(good)
+    assert ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, record) == []
+    for field, value in (("sha256", ""), ("path", "docs/runs/x.txt")):
+        bad = copy.deepcopy(record)
+        bad["at_the_time_record"][-1][field] = value
+        assert ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, bad) == [
+            f"{P84A}: {value if field == 'path' else 'output/runs/x.txt'}:1: a line under output/ names its file there "
+            "and the file's sha256"], field
+
+
+def test_r7_a_record_from_the_same_tree_needs_no_commit_from_the_packet() -> None:
+    record = _p84a_record() | {"started_from_another_worktree": False, "working_directory": "/home/filip/rltraffic-p84a",
+                               "code_root_commit_source": [], "at_the_time_record": []}
+    assert ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, record) == []
+    record["working_directory"] = "/home/filip/rltraffic"
+    assert ei.r7_record_problems(_repo(), DECLARATION, _r7_history(), P84A, record)
+
+
+def test_r7_an_unchecked_record_is_only_for_class_s_or_n() -> None:
+    by_class = {}
+    for path, c in sorted(_candidates().items()):
+        by_class.setdefault(c, path)
+    for c in ("S", "N"):
+        assert ei.r7_record_problems(_repo(), DECLARATION, HISTORY, by_class[c], dict(ei.R7_NOT_CHECKED)) == [], c
+        other = {"checked": False, "record": "not checked"}
+        assert ei.r7_record_problems(_repo(), DECLARATION, HISTORY, by_class[c], other), c
+    assert ei.r7_record_problems(_repo(), DECLARATION, HISTORY, P84A, dict(ei.R7_NOT_CHECKED)) == [
+        f"{P84A}: class P(a) can be lowered by R7, so its record must be checked"]
+
+
+def test_r7_every_candidate_and_no_other_file_carries_a_record() -> None:
+    problems = ei.check_r7(_repo(), _declaration_with({}), HISTORY)
+    assert sorted(p for p in problems if p.endswith(": an R7 candidate without a record")) == sorted(
+        f"{p}: an R7 candidate without a record" for p in _candidates())
+    outsider = next(p for p, f in sorted(DECLARATION["files"].items()) if not f["r7_candidate"])
+    records = {p: dict(ei.R7_NOT_CHECKED) for p in _candidates()} | {outsider: dict(ei.R7_NOT_CHECKED)}
+    assert f"{outsider}: a record, but not an R7 candidate" in ei.check_r7(_repo(), _declaration_with(records), HISTORY)
+
+
+def test_r7_the_history_records_exactly_the_lines_the_records_cite() -> None:
+    extra = _r7_history({"offline/x.py@" + "1" * 40 + ":1": "x"})
+    problems = ei.check_r7(_repo(), DECLARATION, extra)
+    assert "offline/x.py@" + "1" * 40 + ":1: the history records a line that no R7 record cites" in problems
+
+
+def test_r7_commit_lines_reads_each_cited_line_at_its_commit() -> None:
+    head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], check=True, capture_output=True,
+                          text=True).stdout.strip()
+    shown = subprocess.run(["git", "-C", str(REPO), "show", f"HEAD:{ei.JSON_PATH}"], check=True, capture_output=True,
+                           text=True).stdout.split("\n")
+    record = _p84a_record()
+    record["where"] = [{"kind": "commit", "path": ei.JSON_PATH, "commit": head, "line": 2, "text": shown[1][:8]},
+                       {"kind": "commit", "path": "offline/no_such_module.py", "commit": head, "line": 1, "text": "x"}]
+    lines = ei.r7_commit_lines(_repo(), _declaration_with({P84A: record}))
+    assert lines == {f"{ei.JSON_PATH}@{head}:2": shown[1], f"offline/no_such_module.py@{head}:1": None}
+
+
+def test_r7_output_lines_are_checked_against_the_output_root(tmp_path: Path) -> None:
+    data = b'#!/usr/bin/env bash\ncd "$WORK_TREE"\n'
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "runs" / "launcher.sh").write_bytes(data)
+    cite = {"kind": "output", "path": "output/runs/launcher.sh", "sha256": hashlib.sha256(data).hexdigest(),
+            "line": 2, "text": 'cd "$WORK_TREE"'}
+    record = _p84a_record()
+    record["at_the_time_record"] = [cite]
+    assert ei.r7_output_problems(_declaration_with({P84A: record}), tmp_path) == []
+    for change, value, problem in (
+            ("sha256", "0" * 64, f"output/runs/launcher.sh: sha256 {cite['sha256']}, declared {'0' * 64}"),
+            ("line", 1, "output/runs/launcher.sh:1 does not contain 'cd \"$WORK_TREE\"'"),
+            ("path", "output/runs/absent.sh", "output/runs/absent.sh is absent"),
+            ("path", "runs/launcher.sh", "runs/launcher.sh is absent")):
+        bad = copy.deepcopy(record)
+        bad["at_the_time_record"][0][change] = value
+        assert ei.r7_output_problems(_declaration_with({P84A: bad}), tmp_path) == [f"{P84A}: {problem}"], change
+    # The gated check of output/ runs it (plan section 7: output/ facts are campaign_output's).
+    bad["at_the_time_record"][0]["path"] = "output/runs/absent.sh"
+    problems = ei.check_output_facts(_repo(), _declaration_with({P84A: bad}), tmp_path, lambda p: {})
+    assert ei.r7_output_problems(_declaration_with({P84A: bad}), tmp_path)[0] in problems
+
+
+def test_r7_the_inventory_carries_each_record_and_the_markdown_lists_the_checked_ones() -> None:
+    records = DECLARATION["r7"].get("files", {})
+    for row in INVENTORY["files"]:
+        assert row["r7"] == records.get(row["path"]), row["path"]
+    assert "files" not in INVENTORY["r7"]
+    checked = {p: r for p, r in records.items() if r["checked"]}
+    assert INVENTORY["counts"]["r7"] == {
+        "candidates": len(_candidates()), "checked": len(checked), "not_checked": len(records) - len(checked),
+        "from_another_worktree": sum(r["started_from_another_worktree"] for r in checked.values())}
+    markdown = (REPO / ei.MARKDOWN_PATH).read_text(encoding="utf-8")
+    assert "## R7, file by file" in markdown
+    for path, r in checked.items():
+        assert f"`{path}`" in markdown and ei._cell(r["answer"]) in markdown, path
+
+
+def test_r7_the_check_command_runs_the_r7_check() -> None:
+    problems = ei.ungated_problems(_repo(), _declaration_with({}), HISTORY, INVENTORY)
+    assert f"{P84A}: an R7 candidate without a record" in problems

@@ -74,6 +74,13 @@ REGENERATION_CLASSES = ("Y-CI", "Y-cmd", "N-output", "N-corpus", "N-train", "N-c
 WORD = "a word the plan quotes, not a quotation"
 FLAG_KEYS = ("git_dirty", "dirty", "code_dirty")
 REGISTER_COLUMNS = ("id", "claim", "number", "evidence", "hypothesis", "when_fixed", "label", "scope")
+#: R7, file by file (the paper master's point 8, 2026-12-13): the record of an S or N candidate, which R7 cannot lower.
+R7_NOT_CHECKED = {"checked": False, "record": "not checked: class S or N"}
+#: The keys of a checked R7 record, and the three places a cited line can live: a tracked file at HEAD, a file at a
+#: recorded commit (read by ``history``), or a file under output/ (read by the gated check of output/).
+R7_KEYS = ("answer", "at_the_time_record", "basis", "checked", "class", "code_root", "code_root_commit",
+           "code_root_commit_source", "run", "started_from_another_worktree", "where", "working_directory")
+R7_CITATION_KINDS = ("head", "commit", "output")
 
 _RUN40 = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{40}(?![0-9a-fA-F])")
 _COMMIT_VALUE = re.compile(r"[0-9a-f]{7,12}|[0-9a-f]{40}")
@@ -506,12 +513,42 @@ def build_history(repo: Repo, declaration: dict[str, Any]) -> dict[str, Any]:
                  "`python -m offline.evidence_inventory history` in a full clone. CI's checkout is shallow, so `build` "
                  "reads this file and a gated test (shallow_checkout) regenerates it byte for byte."),
         "alignment": ("files and configuration files by path; commits by the value a file records; guards by the path "
-                      "of the file whose clean tree they support. Never by position."),
+                      "of the file whose clean tree they support; R7 lines by <path>@<commit>:<line>. Never by "
+                      "position."),
         "resolution_rule": ("ancestor: an ancestor of HEAD when history ran; elsewhere: an object in the repository "
                             "that is not; absent: git rev-parse --verify <value>^{commit} fails. Add and last commits: "
-                            "git log --diff-filter=A and git log -1, both without --follow."),
+                            "git log --diff-filter=A and git log -1, both without --follow. R7 lines: line <line> of "
+                            "git show <commit>:<path>, or null when git cannot show it."),
         "files": files, "commits": commits, "guards": guards, "configuration_files": dict(sorted(configuration.items())),
+        "r7_lines": r7_commit_lines(repo, declaration),
     }
+
+
+def _r7_citations(record: Any) -> list[dict[str, Any]]:
+    """A checked record's cited lines: where the run started, the code root's commit, the record made at the time."""
+    if not isinstance(record, dict) or record.get("checked") is not True:
+        return []
+    return [c for key in ("where", "code_root_commit_source", "at_the_time_record")
+            for c in (record.get(key) or []) if isinstance(c, dict)]
+
+
+def r7_line_key(citation: dict[str, Any]) -> str:
+    """The history's key for a line cited at a commit: ``<path>@<commit>:<line>``."""
+    return f"{citation.get('path')}@{citation.get('commit')}:{citation.get('line')}"
+
+
+def r7_commit_lines(repo: Repo, declaration: dict[str, Any]) -> dict[str, str | None]:
+    """For ``history``: each line an R7 record cites at a recorded commit, read there (``None`` when unreadable)."""
+    lines: dict[str, str | None] = {}
+    for record in (declaration["r7"].get("files") or {}).values():
+        for c in _r7_citations(record):
+            if c.get("kind") != "commit":
+                continue
+            shown = repo.git("show", f"{c.get('commit')}:{c.get('path')}", check=False)
+            text = shown.stdout.split("\n") if shown.returncode == 0 else []
+            n = c.get("line")
+            lines[r7_line_key(c)] = text[n - 1] if isinstance(n, int) and 0 < n <= len(text) else None
+    return dict(sorted(lines.items()))
 
 
 def _guard_line_problem(source: str, guard: dict[str, Any]) -> str | None:
@@ -583,6 +620,7 @@ def _file_row(repo: Repo, declaration: dict[str, Any], history: dict[str, Any], 
         "packets_reviews": f["packets_reviews"], "register_rows": reg.get(path, []), "h_rows": hyp.get(path, []),
         "inputs": inputs, "seeds_draws": f["seeds_draws"], "class": f["class"], "regeneration": f["regeneration"],
         "rests_on_p84b_cells": f["rests_on_p84b_cells"], "r7_candidate": f["r7_candidate"],
+        "r7": (declaration["r7"].get("files") or {}).get(path),
     }
 
 
@@ -651,6 +689,11 @@ def build_inventory(repo: Repo, declaration: dict[str, Any], history: dict[str, 
         "results_in_the_repository": sum(r["provenance"]["in_the_repository"] for r in results),
         "rests_on_p84b_cells": {"files": sum(r["rests_on_p84b_cells"]["answer"] == "yes" for r in files),
                                 "register_rows": sum(r["rests_on_p84b_cells"]["answer"] == "yes" for r in results)},
+        "r7": {"candidates": sum(r["r7_candidate"] for r in files),
+               "checked": sum(bool(r["r7"]) and r["r7"].get("checked") is True for r in files),
+               "not_checked": sum(bool(r["r7"]) and r["r7"].get("checked") is False for r in files),
+               "from_another_worktree": sum(bool(r["r7"]) and r["r7"].get("started_from_another_worktree") is True
+                                            for r in files)},
         "files": len(files), "hypotheses": len(hypotheses), "not_rows": len(declaration["not_rows"]),
         "results": len(results), "baselines": len(baselines), "cuts": len(declaration["cuts"]),
     }
@@ -680,7 +723,7 @@ def build_inventory(repo: Repo, declaration: dict[str, Any], history: dict[str, 
         "register_status_table": declaration["register"]["status_table"],
         "register_disagreements": declaration["register_disagreements"], "gaps": declaration["gaps"],
         "p84b_measurement": declaration["p84b_measurement"], "ci_records": declaration["ci_records"],
-        "r7": declaration["r7"], "cited_by_none": declaration["cited_by_none"],
+        "r7": {k: v for k, v in declaration["r7"].items() if k != "files"}, "cited_by_none": declaration["cited_by_none"],
     }
 
 
@@ -698,6 +741,17 @@ def _table(header: list[str], rows: list[list[Any]]) -> list[str]:
 
 def _short(path: str) -> str:
     return path[len(DATA_DIR) + 1:] if path.startswith(DATA_DIR + "/") else path
+
+
+def _r7_cite(c: dict[str, Any]) -> str:
+    """A cited line as ``path:line``, ``path@commit:line`` or ``output/...:line (sha256 ...)``, then its text."""
+    if c.get("kind") == "commit":
+        place = f"{c.get('path')}@{str(c.get('commit'))[:12]}:{c.get('line')}"
+    elif c.get("kind") == "output":
+        place = f"{c.get('path')}:{c.get('line')} (sha256 {str(c.get('sha256'))[:12]})"
+    else:
+        place = f"{c.get('path')}:{c.get('line')}"
+    return f"{place} `` {c.get('text')} ``"
 
 
 def render_markdown(inventory: dict[str, Any]) -> str:
@@ -730,6 +784,9 @@ def render_markdown(inventory: dict[str, Any]) -> str:
         ["register rows (results)", f"{counts['results']}; in the repository: {counts['results_in_the_repository']}"],
         ["rests on creation-clock values of the P8.4b cells",
          f"files {counts['rests_on_p84b_cells']['files']}, register rows {counts['rests_on_p84b_cells']['register_rows']}"],
+        ["R7, file by file (the paper master's point 8, 2026-12-13)",
+         f"candidates {counts['r7']['candidates']}; checked {counts['r7']['checked']}; not checked (class S or N) "
+         f"{counts['r7']['not_checked']}; from another worktree {counts['r7']['from_another_worktree']}"],
         ["baselines (task 1.3)", counts["baselines"]],
         ["cut list (task 1.5), by reason", ", ".join(f"{k} {v}" for k, v in counts["cut_reasons"].items())],
     ])
@@ -782,6 +839,23 @@ def render_markdown(inventory: dict[str, Any]) -> str:
     out += _table(["re-roll", "commit", "cells", "compared", "differing"],
                   [[r["by"], (r.get("commit") or r.get("head", ""))[:12], r["cells"], r["compared"], r["differing"]]
                    for r in m["rerolls"]])
+    checked = [f for f in inventory["files"] if f["r7"] and f["r7"].get("checked") is True]
+    unchecked = [f for f in inventory["files"] if f["r7"] and f["r7"].get("checked") is False]
+    out += ["", "## R7, file by file (the paper master's point 8, 2026-12-13)", "", _cell(inventory["r7"]["state"]), ""]
+    out += _table(["file", "class R7 gives", "run", "from another worktree", "working directory", "code root",
+                   "code root's commit", "answer"],
+                  [[_short(f["path"]), f["r7"]["class"], f["r7"]["run"],
+                    "yes" if f["r7"]["started_from_another_worktree"] else "no", f["r7"]["working_directory"],
+                    f["r7"]["code_root"], f["r7"]["code_root_commit"][:12], f["r7"]["answer"]] for f in checked])
+    out.append("")
+    for f in checked:
+        out.append(f"- `{f['path']}`: {_cell(f['r7']['basis'])}")
+        for label, key in (("where the run started", "where"), ("the code root's commit", "code_root_commit_source"),
+                           ("the record made at the time", "at_the_time_record")):
+            out += [f"  - {label}: {_r7_cite(c)}" for c in f["r7"][key]]
+    if unchecked:
+        out += ["", f"Not checked, class S or N ({len(unchecked)}): "
+                + ", ".join(f"`{_short(f['path'])}`" for f in unchecked) + "."]
     out += ["", "## Gaps R1-R8 (section 6, as ruled)", ""]
     out += _table(["gap", "what", "ruling", "state"],
                   [[k, v["what"], v["ruling"], v.get("state", "")] for k, v in sorted(inventory["gaps"].items())])
@@ -945,6 +1019,100 @@ def check_gap_records(repo: Repo, declaration: dict[str, Any]) -> list[str]:
     Part F (R6 (a)) is the first; like ``check_other_sources``, this keeps a gap's stated state checkable."""
     return [f"gap {name!r}: its record {gap['record']} is not tracked"
             for name, gap in sorted(declaration["gaps"].items()) if "record" in gap and not repo.is_tracked(gap["record"])]
+
+
+def _r7_citation_problem(repo: Repo, history: dict[str, Any], c: Any) -> str | None:
+    """``None`` when the cited line holds its text: at HEAD, in the history's copy of the line at its commit, or (for
+    output/) when the citation is well formed, since the gated check reads output/ itself."""
+    if not isinstance(c, dict) or c.get("kind") not in R7_CITATION_KINDS:
+        return f"a citation of unknown kind: {c!r}"
+    where, line, text = c.get("path"), c.get("line"), c.get("text")
+    if not isinstance(where, str) or not isinstance(line, int) or line < 1 or not isinstance(text, str) or not text:
+        return f"a citation names a path, a line number and its text: {c!r}"
+    if c["kind"] == "head":
+        if not repo.is_tracked(where):
+            return f"{where} is not tracked"
+        lines = repo.read_text(where).split("\n")
+        return None if line <= len(lines) and text in lines[line - 1] else f"{where}:{line} does not contain {text!r}"
+    if c["kind"] == "commit":
+        if not isinstance(c.get("commit"), str) or not _RUN40.fullmatch(c["commit"]):
+            return f"{where}:{line}: a line cited at a commit names the commit in full"
+        recorded = history.get("r7_lines", {})
+        if r7_line_key(c) not in recorded:
+            return f"{r7_line_key(c)}: the history does not record that line"
+        if recorded[r7_line_key(c)] is None or text not in recorded[r7_line_key(c)]:
+            return f"{r7_line_key(c)} does not contain {text!r}"
+        return None
+    if not where.startswith("output/") or not isinstance(c.get("sha256"), str) or not _SHA256.fullmatch(c["sha256"]):
+        return f"{where}:{line}: a line under output/ names its file there and the file's sha256"
+    return None
+
+
+def r7_record_problems(repo: Repo, declaration: dict[str, Any], history: dict[str, Any], path: str,
+                       record: dict[str, Any]) -> list[str]:
+    """One file's R7 record against the repository (point 8 of 2026-12-13).
+
+    An S or N candidate reads ``R7_NOT_CHECKED``: R7 cannot lower it. A P candidate is checked: the lines that show
+    where its run started; if from another worktree, the code root's commit from the packet (R7 (a)) and the record made
+    at the time, which gives P(a) or P(a+b) (without one the file goes to S). R7 changes no class otherwise: the class
+    it gives is the file's, unless the file is held at S by another open gap (ruling C)."""
+    f = declaration["files"][path]
+    cls = f["class"]["class"]
+    if not isinstance(record, dict):
+        return [f"{path}: an R7 record is an object"]
+    if record.get("checked") is False:
+        problems = [] if record == R7_NOT_CHECKED else [f"{path}: an unchecked record reads {R7_NOT_CHECKED!r}"]
+        if cls not in ("S", "N"):
+            problems.append(f"{path}: class {cls} can be lowered by R7, so its record must be checked")
+        return problems
+    if record.get("checked") is not True:
+        return [f"{path}: checked is true or false"]
+    missing, extra = [k for k in R7_KEYS if k not in record], sorted(set(record) - set(R7_KEYS))
+    if missing or extra:
+        return [f"{path}: an R7 record's keys: missing {missing}, unexpected {extra}"]
+    problems = [f"{path}: {key} is empty" for key in ("answer", "basis", "run", "code_root", "working_directory")
+                if not isinstance(record[key], str) or not record[key].strip()]
+    other, given = record["started_from_another_worktree"], record["class"]
+    if not isinstance(other, bool) or other != (record["working_directory"] != record["code_root"]):
+        problems.append(f"{path}: started_from_another_worktree says whether the working directory and the code root "
+                        "differ")
+    if not record["where"]:
+        problems.append(f"{path}: no line shows where the run started")
+    if other is True:
+        if not record["code_root_commit_source"]:
+            problems.append(f"{path}: a run from another worktree records the code root's commit from the packet")
+        if record["at_the_time_record"] and given not in ("P(a)", "P(a+b)"):
+            problems.append(f"{path}: a record made at the time gives P(a) or P(a+b), not {given}")
+        if not record["at_the_time_record"] and given != "S":
+            problems.append(f"{path}: without a record made at the time the file goes to S, not {given}")
+    held = cls == "S" and bool(f["class"]["gaps"])
+    if given != cls and not (held and given in PROOF):
+        problems.append(f"{path}: R7 gives {given}, but the file's class is {cls}")
+    if record["code_root_commit"] not in f["commits"]:
+        problems.append(f"{path}: the code root's commit {record['code_root_commit']!r} is not one the file records")
+    for c in _r7_citations(record):
+        problem = _r7_citation_problem(repo, history, c)
+        if problem:
+            problems.append(f"{path}: {problem}")
+    return problems
+
+
+def check_r7(repo: Repo, declaration: dict[str, Any], history: dict[str, Any]) -> list[str]:
+    """R7, file by file: every candidate and no other file carries a record, each record holds, and the history records
+    exactly the lines the records cite at their commits. Without ``r7.files`` no per-file record is claimed."""
+    records = declaration["r7"].get("files")
+    problems: list[str] = []
+    cited: set[str] = set()
+    if records is not None:
+        candidates = {p for p, f in declaration["files"].items() if f["r7_candidate"]}
+        problems += [f"{p}: an R7 candidate without a record" for p in sorted(candidates - set(records))]
+        problems += [f"{p}: a record, but not an R7 candidate" for p in sorted(set(records) - candidates)]
+        for p in sorted(set(records) & candidates):
+            problems += r7_record_problems(repo, declaration, history, p, records[p])
+            cited |= {r7_line_key(c) for c in _r7_citations(records[p]) if c.get("kind") == "commit"}
+    problems += [f"{key}: the history records a line that no R7 record cites"
+                 for key in sorted(set(history.get("r7_lines", {})) - cited)]
+    return problems
 
 
 def check_file_set(repo: Repo, declaration: dict[str, Any], inventory: dict[str, Any]) -> list[str]:
@@ -1148,6 +1316,27 @@ def _capture_line(root: Path, declared_root: str, capture: str, number: int) -> 
     return lines[number - 1] if 0 < number <= len(lines) else None
 
 
+def r7_output_problems(declaration: dict[str, Any], root: Path) -> list[str]:
+    """Gated (``campaign_output``): every R7 record's line under output/ is there, in a file of the declared sha256."""
+    problems = []
+    for path, record in sorted((declaration["r7"].get("files") or {}).items()):
+        for c in _r7_citations(record):
+            if c.get("kind") != "output":
+                continue
+            name = str(c.get("path"))
+            target = root / name[len("output/"):]
+            if not name.startswith("output/") or not target.is_file():
+                problems.append(f"{path}: {name} is absent")
+                continue
+            data = target.read_bytes()
+            if hashlib.sha256(data).hexdigest() != c.get("sha256"):
+                problems.append(f"{path}: {name}: sha256 {hashlib.sha256(data).hexdigest()}, declared {c.get('sha256')}")
+            lines, n = data.decode("utf-8").split("\n"), c.get("line")
+            if not isinstance(n, int) or not 0 < n <= len(lines) or str(c.get("text")) not in lines[n - 1]:
+                problems.append(f"{path}: {name}:{n} does not contain {c.get('text')!r}")
+    return problems
+
+
 def check_output_facts(repo: Repo, declaration: dict[str, Any], root: Path,
                        load_checkpoint: Callable[[Path], dict[str, Any]]) -> list[str]:
     """Gated (``campaign_output``): the facts read from ``output/`` hold. ``load_checkpoint`` reads one checkpoint
@@ -1216,7 +1405,7 @@ def check_output_facts(repo: Repo, declaration: dict[str, Any], root: Path,
                 provenance.get("runtime", {}).get("git_dirty") is not few["git_dirty"]:
             problems.append(f"{few['artifact']} {name}: provenance {provenance.get('git_commit')!r}, git_dirty "
                             f"{provenance.get('runtime', {}).get('git_dirty')!r}")
-    return problems
+    return problems + r7_output_problems(declaration, root)
 
 
 def ungated_problems(repo: Repo, declaration: dict[str, Any], history: dict[str, Any],
@@ -1235,6 +1424,7 @@ def ungated_problems(repo: Repo, declaration: dict[str, Any], history: dict[str,
         problems += check2(repo, declaration)
     problems += check_digests(repo, inventory)
     problems += check_commit_scan(repo, declaration, history)
+    problems += check_r7(repo, declaration, history)
     problems += check_file_set(repo, declaration, inventory)
     return problems
 

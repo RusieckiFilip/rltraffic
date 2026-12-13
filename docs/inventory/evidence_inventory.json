@@ -833,6 +833,12 @@
   "files": 94,
   "hypotheses": 30,
   "not_rows": 8,
+  "r7": {
+   "candidates": 39,
+   "checked": 0,
+   "from_another_worktree": 0,
+   "not_checked": 0
+  },
   "rests_on_p84b_cells": {
    "files": 11,
    "register_rows": 17
@@ -2450,6 +2456,7 @@
     "docs/returns/P8.2.md"
    ],
    "path": "docs/data/att_ladder_v11.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -2523,6 +2530,7 @@
     "docs/returns/P9.3-A7.md"
    ],
    "path": "docs/data/fixed_time_sweep/README.md",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -2595,6 +2603,7 @@
     "docs/returns/P7.2b.md"
    ],
    "path": "docs/data/p0_baselines/results.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -2666,6 +2675,7 @@
     "docs/returns/P0-closeout.md"
    ],
    "path": "docs/data/p0_baselines/summary.csv",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -2742,6 +2752,7 @@
     "docs/returns/P8.0.md"
    ],
    "path": "docs/data/p0_baselines_horizon/PROVENANCE.md",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -2824,6 +2835,7 @@
     "docs/returns/P8.0.md"
    ],
    "path": "docs/data/p0_baselines_horizon/results.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -2895,6 +2907,7 @@
     "docs/returns/P8.0.md"
    ],
    "path": "docs/data/p0_baselines_horizon/summary.csv",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -3022,6 +3035,7 @@
     "docs/reviews/P5.3c.md"
    ],
    "path": "docs/data/p4_3_p4_gate_effect_sizes.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3128,6 +3142,7 @@
     "docs/reviews/P7.2b-preflight.md"
    ],
    "path": "docs/data/p4_3_probe.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3393,6 +3408,7 @@
     "docs/reviews/P5.3c.md"
    ],
    "path": "docs/data/p4_3_rtg.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3501,6 +3517,7 @@
     "docs/reviews/P4.6.md"
    ],
    "path": "docs/data/p4_4_baselines.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3663,6 +3680,7 @@
     "docs/reviews/P4.4.md"
    ],
    "path": "docs/data/p4_4_training.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3772,6 +3790,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p4_5_baselines.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3871,6 +3890,7 @@
     "docs/returns/P8.2.md"
    ],
    "path": "docs/data/p4_5_selection.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -3979,6 +3999,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p4_6_declaration.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -4165,6 +4186,7 @@
     "docs/reviews/T4-artifact-consistency.md"
    ],
    "path": "docs/data/p4_6_grid.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -4319,6 +4341,7 @@
     "docs/returns/P4.6.md"
    ],
    "path": "docs/data/p4_6_selection_diagnostics.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -4410,6 +4433,7 @@
     "docs/reviews/A25-A26-proposal.md"
    ],
    "path": "docs/data/p4_6_training.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -4518,6 +4542,7 @@
     "docs/returns/P9.4_evidence/review_A_findings.md"
    ],
    "path": "docs/data/p4_7_declaration.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -4719,6 +4744,7 @@
     "docs/reviews/P8.4b.md"
    ],
    "path": "docs/data/p4_7_grid.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -4873,6 +4899,7 @@
     "docs/returns/P4.7.md"
    ],
    "path": "docs/data/p4_7_selection_diagnostics.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -4967,6 +4994,7 @@
     "docs/returns/P9.4_evidence/review_A_findings.md"
    ],
    "path": "docs/data/p4_7_training.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5062,6 +5090,7 @@
     "docs/reviews/P4.md"
    ],
    "path": "docs/data/p4_dt_config.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -5163,6 +5192,7 @@
     "docs/reviews/T4-artifact-consistency.md"
    ],
    "path": "docs/data/p4_gate.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5280,6 +5310,7 @@
     "docs/reviews/P4.6.md"
    ],
    "path": "docs/data/p4_heldout_thresholds.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5436,6 +5467,7 @@
     "docs/reviews/P5.3c.md"
    ],
    "path": "docs/data/p4_k20_att_engine_rows.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5536,6 +5568,7 @@
     "docs/returns/P4.md"
    ],
    "path": "docs/data/p4_secondary_training_draws.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -5630,6 +5663,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p4_training.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5712,6 +5746,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p5_1_declaration.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -5796,6 +5831,7 @@
     "docs/reviews/T4-artifact-consistency.md"
    ],
    "path": "docs/data/p5_1_grid.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -5876,6 +5912,7 @@
     "docs/reviews/T4-artifact-consistency.md"
    ],
    "path": "docs/data/p5_2_declaration.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -5965,6 +6002,7 @@
     "docs/returns/P5.2.md"
    ],
    "path": "docs/data/p5_2_declaration_fixedtime.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -6045,6 +6083,7 @@
     "docs/returns/P5.2.md"
    ],
    "path": "docs/data/p5_2_declaration_mappo1000.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -6125,6 +6164,7 @@
     "docs/returns/P5.2.md"
    ],
    "path": "docs/data/p5_2_declaration_maxpressure.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -6206,6 +6246,7 @@
     "docs/reviews/P8.2.md"
    ],
    "path": "docs/data/p5_2_declaration_random.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -6343,6 +6384,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p5_2_spatial_footprint.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -6492,6 +6534,7 @@
     "docs/reviews/P5.2c_G3/g3b_coverage.py"
    ],
    "path": "docs/data/p5_2_statements.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -6633,6 +6676,7 @@
     "docs/reviews/P5.2c_G1.md"
    ],
    "path": "docs/data/p5_2b_iql_correction.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -6764,6 +6808,7 @@
     "docs/reviews/P5.3a.md"
    ],
    "path": "docs/data/p5_3a_rtg_probe.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -6881,6 +6926,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p5_3b_decomposition.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -7068,6 +7114,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p5_3b_nortg.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -7216,6 +7263,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p5_3c_context_sweep.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -7619,6 +7667,7 @@
     "docs/reviews/P8.2.md"
    ],
    "path": "docs/data/p5_3c_train.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -7715,6 +7764,7 @@
     "docs/reviews/P7.1-halfB.md"
    ],
    "path": "docs/data/p7_0_gate.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -7804,6 +7854,7 @@
     "docs/returns/P7.1.md"
    ],
    "path": "docs/data/p7_1_canonical_order.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -7899,6 +7950,7 @@
     "docs/returns/P7.1.md"
    ],
    "path": "docs/data/p7_1_conversion_audit.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -7968,6 +8020,7 @@
     "docs/reviews/P7.1-preflight-part1.partial.md"
    ],
    "path": "docs/data/p7_1_metric_freeze.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -8041,6 +8094,7 @@
     "docs/returns/P7.1.md"
    ],
    "path": "docs/data/p7_1_paired_scenarios.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -8178,6 +8232,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p7_2b_calibration.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -8344,6 +8399,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p7_3a_zero_shot.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -8524,6 +8580,7 @@
     "docs/reviews/P7.3d-preflight-2.md"
    ],
    "path": "docs/data/p7_3a_zero_shot_stage1.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -8672,6 +8729,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p7_3b_anchor.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -8796,6 +8854,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p7_3b_anchor_training.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -9003,6 +9062,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p7_3c_finetune.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -9157,6 +9217,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p7_3c_grid4x4.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -9280,6 +9341,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p7_3d_calibration.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -9367,6 +9429,7 @@
     "docs/returns/P7.3d.md"
    ],
    "path": "docs/data/p7_3d_cap_e.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -9507,6 +9570,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p7_3d_grid4x4.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -9660,6 +9724,7 @@
     "docs/reviews/P7.3d.md"
    ],
    "path": "docs/data/p7_3d_reference_cells.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -9766,6 +9831,7 @@
     "docs/returns/P8.1.md"
    ],
    "path": "docs/data/p8_1_context_sweep_cells.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -9984,6 +10050,7 @@
     "docs/returns/P8.1.md"
    ],
    "path": "docs/data/p8_1_final_statistic.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -10419,6 +10486,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p8_2_compute.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -10542,6 +10610,7 @@
     "docs/returns/P9.1-preflight.md"
    ],
    "path": "docs/data/p8_3_d4rl_calibration.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -10630,6 +10699,7 @@
     "docs/returns/P8.3.md"
    ],
    "path": "docs/data/p8_3_gates.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -10740,6 +10810,7 @@
     "docs/reviews/P8.4a.md"
    ],
    "path": "docs/data/p8_4a_admission.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -10860,6 +10931,7 @@
     "docs/returns/P8.4a.md"
    ],
    "path": "docs/data/p8_4a_admission_escalated.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [
     {
@@ -10967,6 +11039,7 @@
     "docs/returns/P8.4b.md"
    ],
    "path": "docs/data/p8_4b_g0_reference.json",
+   "r7": null,
    "r7_candidate": true,
    "recompute_tests": [],
    "regeneration": {
@@ -11094,6 +11167,7 @@
     "docs/reviews/README-2026-10-05.md"
    ],
    "path": "docs/data/p8_4b_rederivation.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -11191,6 +11265,7 @@
     "docs/reviews/P8.2-G1.md"
    ],
    "path": "docs/data/p8_4b_rederivation_preflight.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -11449,6 +11524,7 @@
     "docs/returns/P9.1_evidence/g5_suites.txt"
    ],
    "path": "docs/data/p9_1_budget.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -11756,6 +11832,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_1_exposure_parity.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -12080,6 +12157,7 @@
     "docs/returns/P9.4_evidence/review_C_mandate.md"
    ],
    "path": "docs/data/p9_1_iql_targets.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -12376,6 +12454,7 @@
     "docs/returns/P9.1_evidence/g5_suites.txt"
    ],
    "path": "docs/data/p9_1_mixture.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -12676,6 +12755,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_1_random_fresh.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -12837,6 +12917,7 @@
     "docs/returns/P9.2.md"
    ],
    "path": "docs/data/p9_2_demand_shift.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -12948,6 +13029,7 @@
     "docs/returns/P9.2.md"
    ],
    "path": "docs/data/p9_2_demand_shift_audit.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13050,6 +13132,7 @@
     "docs/returns/P9.2.md"
    ],
    "path": "docs/data/p9_2_stage2_iql_t_pins.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13200,6 +13283,7 @@
     "docs/returns/P9.4_evidence/review_C_findings.md"
    ],
    "path": "docs/data/p9_2_sumo_anchors.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -13320,6 +13404,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_corpus_verify.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13425,6 +13510,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_corpus_verify_fixedtime.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13531,6 +13617,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_corpus_verify_random_fresh.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13636,6 +13723,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_d5_definition_check.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13724,6 +13812,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_declaration.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13812,6 +13901,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_engine_att_gate.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -13908,6 +13998,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_fixed_time_ruling.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -14012,6 +14103,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_fixed_time_sweep.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -14147,6 +14239,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_hz4x4.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -14286,6 +14379,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_old_cells.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -14392,6 +14486,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_preflight.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -14481,6 +14576,7 @@
     "docs/returns/P9.3.md"
    ],
    "path": "docs/data/p9_3_teachers.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -14585,6 +14681,7 @@
     "docs/returns/P9.4.md"
    ],
    "path": "docs/data/p9_4_cityflow.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -14746,6 +14843,7 @@
     "docs/returns/P9.4_evidence/review_B_findings.md"
    ],
    "path": "docs/data/p9_4_declaration.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -14891,6 +14989,7 @@
     "docs/returns/P9.4.md"
    ],
    "path": "docs/data/p9_4_training.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [],
    "regeneration": {
@@ -15078,6 +15177,7 @@
     "docs/returns/P9.4.md"
    ],
    "path": "docs/data/p9_4_zero_shot.json",
+   "r7": null,
    "r7_candidate": false,
    "recompute_tests": [
     {
@@ -16505,7 +16605,7 @@
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",
-   "sha256": "b6b23661f85ba9b95e934594894bed59d7dd6132a235d4d26aab6c2408db36db"
+   "sha256": "77e252a6f746cdd70011a61d9cb99a139b981ff710ae24c5cb3443dae4ba4f47"
   },
   "plan": {
    "path": "docs/plans/evidence_inventory.md",
