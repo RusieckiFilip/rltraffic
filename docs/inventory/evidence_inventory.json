@@ -17390,7 +17390,7 @@
  "inputs": {
   "declaration": {
    "path": "docs/inventory/evidence_inventory_declaration.json",
-   "sha256": "cf0cff3560f73e4b0f7551cb5dbe6f67e1496fa0b1aba003f721bd2914c78ea2"
+   "sha256": "3b0ec8c2f3004e2ee4427211c26017c28527cac62c4e45a8ebb77a226616a846"
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",
@@ -19668,8 +19668,8 @@
     {
      "gap": null,
      "in_repository": false,
-     "note": "row 28 cites \"Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)\"; no document of the repository holds a review of that date with those sections: docs/reviews/P8.2-G1.md is dated 2026-10-03, but its section 4 is a reviewer's findings on P8.2's latency harness, with no 4.1 and no 4.5 (checked on 2026-12-09). The register's list of sources names \"the reviews of 2026-10-03 and 2026-10-28\". Missed by the plan's table R, whose pattern was case-sensitive; found while building (revision 15.2) and not ruled: Q-C1, a question for the master",
-     "ruling": null,
+     "note": "row 28 cites \"Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)\": the paper track's \"reviewer 2\" review of 2026-10-03, written by a Claude session, which lies in the paper project as claude/recenzja_reviewer2_rltraffic_2026-10-03.md, with sections 4.x (the paper master's point 4, 2026-12-13). It is a source of the paper track outside the repository, and an AI review, not an independent one; it does not come into the repository, as FACTS.md does not (R5 (c)). Row 28 claims nothing, so nothing is blocked. It is not docs/reviews/P8.2-G1.md, which is also dated 2026-10-03 but whose section 4 is a reviewer's findings on P8.2's latency harness, with no 4.1 and no 4.5 (checked on 2026-12-09). The plan's table R missed the source, its pattern being case-sensitive; it was found while building (revision 15.2) and asked as Q-C1",
+     "ruling": "Q-C1, 2026-12-13 (the paper master's point 4): the paper track's \"reviewer 2\" review, an AI review written by a Claude session, outside the repository; it does not come in, as FACTS.md does not (R5 (c)), and row 28, which claims nothing, is not blocked",
      "source": "Review of 2026-10-03"
     }
    ],
@@ -19696,7 +19696,7 @@
    "rests_on_p84b_cells": {
     "answer": "yes",
     "reroll": "Re-rolled on committed code and equal under == on every field except seconds and seconds_rollout: every grid4x4 cell, and the hz1x1 cells of ten groups, by the re-roll of 2026-12-09 at 8cf7af6 (code 5db95e1), \"20300 compared, 0 differing\" (docs/inventory/p8_4b_remeasure_result.json); the other hz1x1 cells by P9.1 at c58afb8, 18,200 compared, 0 differing.",
-    "route": "it cites no file; its numbers come from rows 1-4, 8, 12, 16 and 27 (its Evidence column; the ruling's text of 2026-12-09 names all of them but row 8, which rests on the context sweep's own cells), of which rows 2, 3, 12, 16 and 27 rest on the cells"
+    "route": "it cites no file; its numbers come from rows 1-4, 8, 12, 16 and 27 (its Evidence column; the ruling's text of 2026-12-08, repeated on 2026-12-09, names all of them but row 8, which rests on the context sweep's own cells), of which rows 2, 3, 12, 16 and 27 rest on the cells"
    },
    "seeds_draws": [],
    "via_rows": [

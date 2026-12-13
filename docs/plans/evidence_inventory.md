@@ -2072,3 +2072,92 @@ rest on creation-clock values of the P8.4b cells.
    stays at 3.53)", as P9.4's branch-only edit did (`8764eb1`). The merge commit sets `main`'s next version and ticks
    the box.
 3. **One Decisions-Log row**, as each of the four edits since 3.51 added one.
+
+### 15.8 2026-12-13: the paper master's corrections before the merge
+
+The paper master accepted step 2 on 2026-12-13 and ruled on its open points (points 3–14). This round carries out
+points 3, 4, 5, 7, 8, 10, 11 and 12, in four commits: a, `a1f124d` (the generator's per-file R7 record, with its
+tests); b, `fbf8547` (the R7 records); c, `5afa76b` (part F's classes); and d (the texts, `DEFERRED` 104, the
+packet and this revision). The rest is not this round's:
+- point 6: the `paper_register` sentence in `ci_baseline.json` stays;
+- point 9: accepted, and nothing changes;
+- point 13: `docs/returns/P8.4b.md` stays unchanged;
+- point 14: Dependabot waits for task 1.6;
+- the `PROJECT_PLAN` box is ticked at the merge.
+
+1. **R7, file by file (point 8).** It replaces revision 15.2's point 11, which flagged 39 files and left the per-file
+   check undone; the master accepted 15.2's other thirteen readings. Section 2.2's P(a) needs a clean flag written by
+   a helper "reading the code root rather than a different working directory". R7 asks, for each file whose class it
+   can lower, whether the run started from a worktree other than the process's working directory.
+   - **The ten** are the eight P(a) files, `p5_3c_train.json` (P(a+b)) and `p7_3c_finetune.json` (point 3). Each
+     carries a record in the declaration's `r7.files`: the run, the process's working directory and the code root,
+     and the lines (`path:line`) that show where the run started. A run from another worktree also records the code
+     root's commit from the packet (R7 (a)) and the record made at the time. A line is cited in one of three ways:
+     in the working tree (`head`); at the commit it was read at (`commit`, read by `history` into `r7_lines`); or
+     under `output/` with the file's sha256 (`output`, read by the gated `campaign_output` check).
+   - **The other 29** are S or N, which R7 cannot lower; each reads "not checked: class S or N".
+   - **Four started from another worktree.** Each has the code root's commit and a clean flag, written at the time by
+     a helper that reads the code root:
+     - `p8_4a_admission`: `admission_probe.code_provenance`, at `cf569af`;
+     - `p5_2b_iql_correction`: `compute_latency._git_provenance`, at `4e849fa`;
+     - `p5_3c_context_sweep`: `context_sweep._code_provenance`, at `9c4603c`;
+     - `p7_3c_finetune`: `few_shot._code_commit` and `_code_tree_dirty`, at `4211955`; the thirty checkpoints' records
+       are in `docs/inventory/r6_output_records.json`.
+
+     Each keeps P(a); `p7_3c_finetune` takes it.
+   - **Six ran in the tree they imported from:** `p8_4b_g0_reference`, `p5_3c_train`, `p5_3b_decomposition`,
+     `p7_3b_anchor_training`, `p5_3b_nortg` and `p5_2_spatial_footprint`. Each keeps its class, no longer provisional.
+   - **R7 changes no class,** on the session's reading of three files whose answer rests on less than a printed
+     command. Each record's basis says so in its first word:
+     - `p5_2_spatial_footprint` and `p5_3b_nortg` are INFERRED. No command line or capture of the run survives. The
+       packet says the file was generated from a clean tree at the recorded commit, and the run's own record gives
+       the working directory's HEAD as that commit. Both commits are task-branch commits that were never `main`'s tip
+       (`git rev-list --first-parent main`).
+     - `p7_3b_anchor_training` is SETTLED BY RECORDS UNDER `output/`, which the review names: the launcher and the
+       capture. The launcher changes into the worktree it puts on `PYTHONPATH`.
+
+     If the master reads an INFERRED answer as not settled, that file goes to S. The merge rule (item 8) then sends
+     the report to the paper master before the merge.
+2. **The generator (commit a).** `r7_record_problems` holds each record against the repository. `check_r7` requires a
+   record for every candidate and for no other file, and requires the history to record exactly the lines the records
+   cite at commits. Both run in `check`. `r7_output_problems` runs inside the gated `check_output_facts`, so no gated
+   test is added. The inventory carries each file's record, the counts and a Markdown section.
+3. **Part F's classes (point 3: option (ii) of revision 15.5, item 4).** Gap R6 landed in part F, so the classes are
+   derived again under section 2.2:
+   - the five `p9_1_*` files ("S R6; rebuild P(g)" at the tag) take P(g), the gated rebuild their `ruling_c` names;
+   - `p7_3c_finetune.json` takes P(a), on point 8's check, which it passes;
+   - `p9_2_stage2_iql_t_pins.json` stays at S under R4 and R8;
+   - classes: P(d) 1, P(g) 7, P(a) 36, P(a+b) 1, S 33, N 16 (94 files); before: P(d) 1, P(g) 2, P(a) 35, P(a+b) 1,
+     S 39, N 16;
+   - the register rows in the repository: 5, 8, 11, 22, 25, 27 and 31 (7); before: 8, 11, 25, 27 and 31. No file,
+     other source or row carries R6 any more; gap R6 keeps its list of the seven files, as gap R3 kept
+     `p9_2_demand_shift.json` after D9.
+4. **The texts (points 4, 5 and 10; commit d).**
+   - **Q-C1.** The "Review of 2026-10-03" that row 28 cites is the paper track's "reviewer 2" review, written by a
+     Claude session (`claude/recenzja_reviewer2_rltraffic_2026-10-03.md` in the paper project, sections 4.x).
+     - It does not come into the repository, as FACTS.md does not (R5 (c)).
+     - The inventory records it as a source of the paper track outside the repository, and as an AI review, not an
+       independent one.
+     - Row 28 claims nothing, so nothing is blocked.
+   - **The `assembled` text.** The declaration's `assembled` text now names the lost scripts (`build_declaration.py`,
+     with `extra_blocks.py` and `decl_h.py`). It says that "reviewed" means checked by an AI session, the implementing
+     Claude Code session, not by a person.
+     - From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests
+       passing.
+     - Every change of this round was a manual edit.
+   - **Row 28's route:** "the ruling's text of 2026-12-08, repeated on 2026-12-09, names all of them but row 8".
+5. **`DEFERRED` 104 (point 7):** a fifth occurrence in the row's Item cell, where its occurrences are recorded; the
+   other columns are unchanged.
+6. **The packet (points 11 and 12).**
+   - Every "Human verification performed" point states only what the author did himself, with the masters' checks in
+     a separate sentence marked "(an AI chat)".
+   - The five scratchpad files point 12 names, with their sha256, are recorded. The sandbox refused to create
+     `output/ci_runs/evidence_inventory/` ("Read-only file system"), so the packet gives the author's `mkdir`, `cp` and
+     `sha256sum` commands in place of the copies.
+   - The lost scripts are named, and so are the other scratchpad scripts that wrote committed content.
+7. **The skip count.** No gated test is added, so the ceiling stays 511, and CI's counts change only by this round's
+   34 ungated tests.
+8. **The merge rule (the paper master's, 2026-12-13):** the experiments master merges without another report to the
+   paper master only when all of these hold: R7 changes no class; no gated test is added (the ceiling stays 511); CI is
+   green at the tip; the author's own check gives five identical files and "0 problems". If R7 changes a class, the
+   report goes to the paper master before the merge.

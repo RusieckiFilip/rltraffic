@@ -1,6 +1,6 @@
 {
  "alignment": "Every row is keyed by a stable id: an H row by its id (H3.2-grid), a register row by the register's own row id, a file by its path under docs/data. No row is keyed by a line or by its position.",
- "assembled": "Assembled by a script in the session's scratchpad (build_declaration.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how. tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
+ "assembled": "Assembled by a script in the session's scratchpad (step2/phase2/build_declaration.py, with extra_blocks.py and decl_h.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how, and the packet records the declaration as rebuilt in parts D and E. \"Reviewed\" means checked by an AI session, the implementing Claude Code session, not by a person (the paper master's point 5, 2026-12-13). The script was lost when the shutdown of 2026-12-12 cleared the scratchpad; what it produced is committed here and checked by the tests. Part F's change, gap R6's record and state, was written by another scratchpad script (step2/f/apply_f.py), which the packet names with its sha256. From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests passing; the changes of 2026-12-13 (the R7 records, part F's classes and these texts) are manual edits. tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
  "baselines": [
   {
    "added_last_changed_at_tag": "`dt_gate.py` 290bb41 (2026-08-07) / d114850 (2026-09-16); `DTAgent.py` 290bb41 / 12f31e1 (2026-08-25); `p4_dt_config.json` 29b4a9a (2026-08-08), unchanged since",
@@ -10774,8 +10774,8 @@
    "Review of 2026-10-03": {
     "gap": null,
     "in_repository": false,
-    "note": "row 28 cites \"Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)\"; no document of the repository holds a review of that date with those sections: docs/reviews/P8.2-G1.md is dated 2026-10-03, but its section 4 is a reviewer's findings on P8.2's latency harness, with no 4.1 and no 4.5 (checked on 2026-12-09). The register's list of sources names \"the reviews of 2026-10-03 and 2026-10-28\". Missed by the plan's table R, whose pattern was case-sensitive; found while building (revision 15.2) and not ruled: Q-C1, a question for the master",
-    "ruling": null
+    "note": "row 28 cites \"Review of 2026-10-03, §4.1, §4.5(a), §4.5(d)\": the paper track's \"reviewer 2\" review of 2026-10-03, written by a Claude session, which lies in the paper project as claude/recenzja_reviewer2_rltraffic_2026-10-03.md, with sections 4.x (the paper master's point 4, 2026-12-13). It is a source of the paper track outside the repository, and an AI review, not an independent one; it does not come into the repository, as FACTS.md does not (R5 (c)). Row 28 claims nothing, so nothing is blocked. It is not docs/reviews/P8.2-G1.md, which is also dated 2026-10-03 but whose section 4 is a reviewer's findings on P8.2's latency harness, with no 4.1 and no 4.5 (checked on 2026-12-09). The plan's table R missed the source, its pattern being case-sensitive; it was found while building (revision 15.2) and asked as Q-C1",
+    "ruling": "Q-C1, 2026-12-13 (the paper master's point 4): the paper track's \"reviewer 2\" review, an AI review written by a Claude session, outside the repository; it does not come in, as FACTS.md does not (R5 (c)), and row 28, which claims nothing, is not blocked"
    },
    "Table R1": {
     "gap": "R5",
@@ -11662,7 +11662,7 @@
     "rests_on_p84b_cells": {
      "answer": "yes",
      "reroll": "Re-rolled on committed code and equal under == on every field except seconds and seconds_rollout: every grid4x4 cell, and the hz1x1 cells of ten groups, by the re-roll of 2026-12-09 at 8cf7af6 (code 5db95e1), \"20300 compared, 0 differing\" (docs/inventory/p8_4b_remeasure_result.json); the other hz1x1 cells by P9.1 at c58afb8, 18,200 compared, 0 differing.",
-     "route": "it cites no file; its numbers come from rows 1-4, 8, 12, 16 and 27 (its Evidence column; the ruling's text of 2026-12-09 names all of them but row 8, which rests on the context sweep's own cells), of which rows 2, 3, 12, 16 and 27 rest on the cells"
+     "route": "it cites no file; its numbers come from rows 1-4, 8, 12, 16 and 27 (its Evidence column; the ruling's text of 2026-12-08, repeated on 2026-12-09, names all of them but row 8, which rests on the context sweep's own cells), of which rows 2, 3, 12, 16 and 27 rest on the cells"
     },
     "via_rows": [
      "1",

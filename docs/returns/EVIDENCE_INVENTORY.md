@@ -1,6 +1,12 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of the corrections of 2026-12-13: DONE, NOT PUSHED** (section "The corrections of 2026-12-13, before the
+merge" below). The paper master accepted step 2 on 2026-12-13 and ruled on its open points. Commits a to d carry out
+points 3, 4, 5, 7, 8, 10, 11 and 12. R7 changes no class, on the session's reading of three answers, which the section
+flags. Part F's classes are derived again: P(d) 1, P(g) 7, P(a) 36, P(a+b) 1, S 33, N 16. No gated test is added, so
+the ceiling stays 511. The merge waits for a green CI run at the tip and the author's own check.
+
 **Status of step 2, phase 2 (2026-12-12): BUILT, CI GREEN** (section "Step 2, phase 2" below, to its last part,
 "After the push"). Item 5, parts C–H and step 7 are committed and pushed. Run #608 at `7a012e8` observed 511 skips,
 the author applied the D15 patch (`288f97d`), the ceiling commit `f3e0b0e` raised the ceiling from 501 to 511, and run
@@ -2837,9 +2843,10 @@ worktree at `53160b2`, with no tracked change, one run after the other and never
     of the test above it. The test had returned, and its locals were being released.
 - **The cause:** every sign matches `DEFERRED` 104. `Engine::~Engine()` sets the plain `bool finished` and then walks
   a two-party barrier. The engine's one worker thread, reading `finished` at its loop head first, has already left,
-  so the destructor waits forever. The row records the race four times: P5.3c's canary and one of its campaign
+  so the destructor waits forever. The row recorded the race four times: P5.3c's canary and one of its campaign
   workers (2026-09-29 and 2026-09-30), and P9.1's evaluate stage (2026-11-05 and 2026-11-06). This is an occurrence
-  in the test suite. `CityFlow/` is frozen, and the row is not this task's to edit.
+  in the test suite. `CityFlow/` is frozen. The row records this occurrence as its fifth since the paper master's
+  point 7 (2026-12-13), which replaced this packet's "the row is not this task's to edit".
 - **The pin is not involved.** `DEFERRED` 41's pin governs the OpenMP and MKL thread pools. The engine's worker is a
   `std::thread` that the pin does not govern, so this stall bears neither for nor against section 14's statement.
 - **Stopped:** with SIGTERM at 12:51:14Z, from outside the sandbox, 31 minutes after the log's last write. pytest
@@ -3046,6 +3053,418 @@ claude_guard.sh --frozen-only exit=0
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again
 before the ceiling commit and before this one. It was not followed (`CLAUDE.md` §4b).
 
+### The corrections of 2026-12-13, before the merge
+
+**The brief.** "EVIDENCE INVENTORY, STEP 2: THE PAPER MASTER'S CORRECTIONS OF 2026-12-13, BEFORE THE MERGE." The paper
+master accepted step 2 on 2026-12-13 and ruled on its open points (points 3–14). This round carries out points 3, 4,
+5, 7, 8, 10, 11 and 12, in four commits:
+
+| commit | what |
+|---|---|
+| a, `a1f124d` | the generator's per-file R7 record and its checks, with 32 tests |
+| b, `fbf8547` | the R7 records, ten checked and 29 not, with a pin test; no class changes |
+| c, `5afa76b` | part F's classes, derived again (point 3), with the tests that pin them |
+| d, this commit | the declaration's texts (points 4, 5 and 10), `DEFERRED` 104 (point 7), this record, the AI-assistance record (point 11), the scripts (point 12) and the plan's revision 15.8 |
+
+Not this round's:
+- point 6: the `paper_register` sentence in `ci_baseline.json` stays as it is;
+- point 9: accepted, and nothing changes;
+- point 13: `docs/returns/P8.4b.md` stays unchanged;
+- point 14: Dependabot, at task 1.6;
+- the `PROJECT_PLAN` tick, at the merge.
+
+**R7 changes no class, on the session's reading of three files.** Of the ten files R7 can lower, four started from
+another worktree and six did not. Each keeps its class, and `p7_3c_finetune.json` takes the P(a) that point 3 grants
+on this check. **Three answers rest on less than a printed command,** and each record's `basis` says so in its first
+word. If the master reads one of them as not settled by its packet, that file goes to S. The merge rule then sends the
+report to the paper master before the merge.
+- `p5_2_spatial_footprint.json` and `p5_3b_nortg.json` are INFERRED. No command line or capture of the run survives.
+  The packet says the file was generated from a clean tree at the recorded commit, and the run's own record gives the
+  working directory's HEAD as that commit: a task-branch commit (`886df0f`, `82a4128`) that was never `main`'s tip
+  (`git rev-list --first-parent main`). So the working directory was a tree checked out at it, and nothing records a
+  `PYTHONPATH` that points elsewhere.
+- `p7_3b_anchor_training.json` is SETTLED BY RECORDS UNDER `output/`, which the review names, not by a packet line: the
+  launcher `output/p7_3b_runs/train_anchor.sh` sets `WORK_TREE`, exports it as `PYTHONPATH`, changes into it and
+  refuses a dirty tree, and the capture prints the commit and the copy into that worktree's `docs/data`.
+
+**R7, file by file (point 8).** The rule: if the run did not start from a worktree other than the process's working
+directory, the class stays and stops being provisional; if it did, the code root's commit is recorded from the packet
+(R7 (a)), and the file takes the class that a record made at the time gives, or S. Each record is in the declaration's
+`r7.files` and in the inventory's Markdown section "R7, file by file"; every cited line is checked: a line in the
+working tree by `check`, a line at a commit through the history file's `r7_lines`, and a line under `output/` by the
+gated `campaign_output` test.
+
+| file | class R7 gives | from another worktree | working directory | code root | code root's commit | where the run started (`path:line`) | the code root's commit from the packet | the record made at the time |
+|---|---|---|---|---|---|---|---|---|
+| `p5_2b_iql_correction.json` | P(a) | yes | `/home/filip/rltraffic` | `/home/filip/rltraffic-p52b-run` | `4e849fa` | `offline/campaigns/p5_2b_correction.sh@4e849fa:57`, `offline/campaigns/p5_2b_correction.sh@4e849fa:74`, `offline/campaigns/p5_2b_correction.sh@4e849fa:111`, `offline/campaigns/p5_2b_correction.sh@4e849fa:116`, `docs/data/p5_2b_iql_correction.json:309` | `docs/returns/P5.2b.md:92` | `docs/data/p5_2b_iql_correction.json:310`, `docs/data/p5_2b_iql_correction.json:311`, `offline/iql_correction.py@4e849fa:1891`, `offline/compute_latency.py@4e849fa:198`, `offline/compute_latency.py@4e849fa:771`, `output/p5_2b_runs/correction_capture.txt:42` (sha256 `0b205123f70e…`) |
+| `p5_3c_context_sweep.json` | P(a) | yes | `/home/filip/rltraffic` | `/home/filip/rltraffic-p53c-run` | `9c4603c` | `offline/campaigns/p5_3c_eval.sh@9c4603c:89`, `offline/campaigns/p5_3c_eval.sh@9c4603c:91`, `offline/campaigns/p5_3c_eval.sh@9c4603c:160`, `offline/campaigns/p5_3c_eval.sh@9c4603c:394`, `docs/returns/P5.3c.md:167`, `docs/returns/P5.3c.md:174` | `docs/returns/P5.3c.md:183`, `docs/returns/P5.3c.md:192` | `docs/data/p5_3c_context_sweep.json:7107`, `docs/data/p5_3c_context_sweep.json:7108`, `offline/context_sweep.py@9c4603c:280`, `offline/context_sweep.py@9c4603c:284`, `docs/returns/P5.3c.md:220` |
+| `p7_3c_finetune.json` | P(a) | yes | `/home/filip/rltraffic` | `/home/filip/rltraffic-p73c-run` | `4211955` | `offline/campaigns/p7_3c_finetune.sh@4211955:68`, `offline/campaigns/p7_3c_finetune.sh@4211955:70`, `offline/campaigns/p7_3c_finetune.sh@4211955:136`, `offline/campaigns/p7_3c_finetune.sh@4211955:301`, `docs/returns/P7.3c.md:1572` | `docs/returns/P7.3c.md:397`, `docs/returns/P7.3c.md:1333` | `docs/inventory/r6_output_records.json:270`, `docs/inventory/r6_output_records.json:278`, `offline/few_shot.py@4211955:305`, `offline/few_shot.py@4211955:314`, `offline/few_shot.py@4211955:320` |
+| `p8_4a_admission.json` | P(a) | yes | `/home/filip/rltraffic` | `/home/filip/rltraffic-p84a` | `cf569af` | `docs/data/p8_4a_admission.json:44564`, `docs/data/p8_4a_admission.json:44558`, `docs/data/p8_4a_admission.json:44563`, `offline/admission_probe.py@cf569af:1563`, `docs/returns/P8.4a.md:502`, `docs/reviews/P8.4a.md:52` | `docs/returns/P8.4a.md:531` | `docs/data/p8_4a_admission.json:44557`, `docs/data/p8_4a_admission.json:44559`, `docs/data/p8_4a_admission.json:44560` |
+| `p5_2_spatial_footprint.json` | P(a) | no | `/home/filip/rltraffic-p54` | `/home/filip/rltraffic-p54` | `886df0f` | `docs/returns/P5.4.md:171`, `docs/briefs/BRIEF_40_p5.4_spatial_footprint.md:3`, `docs/reviews/P5.4.md:49`, `docs/data/p5_2_spatial_footprint.json:3972`, `docs/data/p5_2_spatial_footprint.json:3973` | - | - |
+| `p5_3b_decomposition.json` | P(a) | no | `/home/filip/rltraffic-p53b` | `/home/filip/rltraffic-p53b` | `570f460` | `docs/returns/P5.3b-fix.md:3`, `docs/returns/P5.3b-fix.md:443`, `docs/reviews/P5.3b-fix-preflight.md:13`, `offline/campaigns/p5_3b_decomp.sh@570f460:69`, `offline/campaigns/p5_3b_decomp.sh@570f460:97`, `offline/campaigns/p5_3b_decomp.sh@570f460:100`, `docs/data/p5_3b_decomposition.json:168246` | - | - |
+| `p5_3b_nortg.json` | P(a) | no | `/home/filip/rltraffic-p53b` | `/home/filip/rltraffic-p53b` | `82a4128` | `docs/returns/P5.3b-fix.md:3`, `docs/returns/P5.3b-fix.md:521`, `offline/campaigns/p5_3b_decomp.sh@570f460:250`, `offline/campaigns/p5_3b_decomp.sh@570f460:252`, `docs/data/p5_3b_nortg.json:41071`, `docs/data/p5_3b_nortg.json:41072` | - | - |
+| `p5_3c_train.json` | P(a+b) | no | `/home/filip/rltraffic-p53c-run` | `/home/filip/rltraffic-p53c-run` | `1f446f2` | `offline/campaigns/p5_3c_train.sh@1f446f2:93`, `offline/campaigns/p5_3c_train.sh@1f446f2:157`, `offline/campaigns/p5_3c_train.sh@1f446f2:333`, `output/p5_3c_runs/train_capture.txt:1` (sha256 `ca280f358ee9…`), `output/p5_3c_runs/train_capture.txt:8` (sha256 `ca280f358ee9…`), `docs/returns/P5.3c.md:143`, `docs/briefs/BRIEF_42_p5.3c_context_length.md:442` | - | - |
+| `p7_3b_anchor_training.json` | P(a) | no | `/home/filip/rltraffic-p73b` | `/home/filip/rltraffic-p73b` | `b35216c` | `output/p7_3b_runs/train_anchor.sh:36` (sha256 `fe30f8a2864e…`), `output/p7_3b_runs/train_anchor.sh:46` (sha256 `fe30f8a2864e…`), `output/p7_3b_runs/train_anchor.sh:52` (sha256 `fe30f8a2864e…`), `output/p7_3b_runs/train_anchor.sh:61` (sha256 `fe30f8a2864e…`), `output/p7_3b_runs/train_capture.txt:3` (sha256 `83a7e43e29d8…`), `output/p7_3b_runs/train_capture.txt:25` (sha256 `83a7e43e29d8…`), `docs/returns/P7.3b.md:141`, `docs/reviews/P7.3b.md:94` | - | - |
+| `p8_4b_g0_reference.json` | P(a) | no | `/home/filip/rltraffic-p84b-g0` | `/home/filip/rltraffic-p84b-g0` | `e4ba53c` | `docs/data/p8_4b_g0_reference.json:1840`, `docs/data/p8_4b_g0_reference.json:1834`, `docs/data/p8_4b_g0_reference.json:1839`, `offline/admission_probe.py@e4ba53c:1563`, `docs/returns/P8.4b.md:9`, `docs/plans/p8.4b-g0.md:9`, `docs/briefs/BRIEF_32_p8.4b_gate0_engine_att_reference.md:417`, `docs/reviews/P8.4b.md:130` | - | - |
+
+Not checked, class S or N (29): `p4_3_p4_gate_effect_sizes.json`, `p4_3_probe.json`, `p4_3_rtg.json`, `p4_4_baselines.json`, `p4_4_training.json`, `p4_5_baselines.json`, `p4_5_selection.json`, `p4_6_declaration.json`, `p4_6_grid.json`, `p4_6_selection_diagnostics.json`, `p4_6_training.json`, `p4_7_declaration.json`, `p4_7_selection_diagnostics.json`, `p4_7_training.json`, `p4_dt_config.json`, `p4_gate.json`, `p4_heldout_thresholds.json`, `p4_k20_att_engine_rows.json`, `p4_secondary_training_draws.json`, `p4_training.json`, `p5_1_declaration.json`, `p5_1_grid.json`, `p5_2_declaration.json`, `p5_2_declaration_fixedtime.json`, `p5_2_declaration_mappo1000.json`, `p5_2_declaration_maxpressure.json`, `p5_2_declaration_random.json`, `p5_3a_rtg_probe.json`, `p8_4a_admission_escalated.json`.
+
+The four from another worktree each have a helper that reads the code root, never the process's working directory:
+`compute_latency._git_provenance` (`git -C` the module's root) for `p5_2b_iql_correction`,
+`context_sweep._code_provenance` for `p5_3c_context_sweep`, `few_shot._code_commit` and `_code_tree_dirty` for
+`p7_3c_finetune` (its thirty records are in `docs/inventory/r6_output_records.json` since part F), and
+`admission_probe.code_provenance`, which records the working directory and the code root apart, for `p8_4a_admission`.
+That is exactly what section 2.2's P(a) asks for.
+
+**Part F's classes (point 3).** Option (ii) of revision 15.5: gap R6 landed in part F, so the classes are derived
+again under section 2.2.
+
+| | P(d) | P(g) | P(a) | P(a+b) | S | N |
+|---|---|---|---|---|---|---|
+| before (the brief of 2026-12-09) | 1 | 2 | 35 | 1 | 39 | 16 |
+| after (point 3) | 1 | 7 | 36 | 1 | 33 | 16 |
+
+- the five `p9_1_*` files ("S R6; rebuild P(g)" at the tag) take P(g), the gated rebuild that their `ruling_c` names;
+- `p7_3c_finetune.json` takes P(a), on point 8's check, which it passes;
+- `p9_2_stage2_iql_t_pins.json` stays at S under R4 and R8;
+- the register rows in the repository: 5, 8, 11, 22, 25, 27 and 31 (before: 8, 11, 25, 27 and 31). Rows 5 and 22
+  were held only by R6. The set is derived by `_provenance`, and it equals the ruling's.
+
+**The texts (points 4, 5 and 10).**
+- Q-C1 (point 4): the "Review of 2026-10-03" that row 28 cites is the paper track's "reviewer 2" review, written by a
+  Claude session (`claude/recenzja_reviewer2_rltraffic_2026-10-03.md` in the paper project, with sections 4.x). It
+  stays outside the repository, as FACTS.md does (R5 (c)). The declaration records it as a source of the paper track
+  outside the repository and as an AI review, not an independent one. Row 28 claims nothing, so nothing is blocked.
+  The source's note is replaced and its ruling is recorded. **One test changes with it, as the ruled change:**
+  `tests/test_evidence_inventory.py` asserted that the source had no ruling (`... ["ruling"] is None`); it now asserts
+  that the ruling is Q-C1's of 2026-12-13.
+- The declaration's `assembled` text (point 5) now names the lost scripts (`step2/phase2/build_declaration.py`, with
+  `extra_blocks.py` and `decl_h.py`), says that "reviewed" means checked by an AI session, the implementing Claude Code
+  session, not by a person, names part F's `apply_f.py`, and states the rule of 2026-12-13: the declaration is
+  changed only by a committed script or by a manual edit, each with the tests passing. Every change of this round to
+  the declaration was a manual edit, with the Edit tool, checked afterwards for the file's canonical form (sorted
+  keys, one-space indent) and by the tests.
+- Row 28's route (point 10): "the ruling's text of 2026-12-08, repeated on 2026-12-09, names all of them but row 8".
+  The route itself is unchanged.
+
+**`DEFERRED` 104 (point 7).** The row's Item cell, where its occurrences are recorded, gets a fifth: 2026-12-12, the
+second whole-suite run at `53160b2`, stalled after
+`tests/test_engine_att_reference.py::test_first_seen_is_start_time_plus_one_interval_on_a_synthetic_flow`, stopped
+with SIGTERM after 31 minutes, pytest exit 143, with a reference to this packet's section "Step 7 (2026-12-12): the
+two whole-suite runs at `53160b2`". The row's other columns are unchanged. That section's sentence "the row is not
+this task's to edit" is replaced, as the ruling says.
+
+**The AI-assistance record (point 11).** All thirteen "Human verification performed" points now state only what the
+author did himself, or "none recorded". The masters' checks are in a separate sentence, each marked "(an AI chat)";
+the first point's "advisor" is the experiments master. The session's checks stay the session's. "The author and the
+experiments master check the commits on GitHub before the run" is replaced by what happened. The author's push and his
+application of the patch stay as actions, not as verification. The author's own check before the merge is recorded
+when he has made it.
+
+**The scratchpad scripts (point 12).**
+- **The copies were not made.** `mkdir /home/filip/rltraffic/output/ci_runs/evidence_inventory` failed in the sandbox
+  with "Read-only file system", so, as the brief says, nothing was worked around and the commands are below for the
+  author. The directory does not exist.
+- **The five, all still in the scratchpad** (`/tmp/claude-1000/s/495875670845/scratchpad/`):
+
+  | file | bytes | sha256 |
+  |---|---|---|
+  | `ceiling/build_ceiling_inv.py` | 18304 | `ef9f697604a89ca6e169e816fbddbd1b8b4ea1a8b02e3007d54531a535d80de5` |
+  | `green/check_609.py` | 3816 | `7ee380407ec343b660a69f9fdae3b674fbdfaa4cdf605fa42d80848d778c1b52` |
+  | `scripts610/check_610.py` | 6976 | `3416fc4a0afb03cda1d7e532ab52826beeda9d1c9c8053ff07c293db2231c2da` |
+  | `gates.sh` | 3617 | `4a6b1f628271fcde21cfd17b209b562fa7bc9bd0166543d0b747c3b8e438f949` |
+  | `step7/stall_diagnostics.txt` | 1213 | `d29d313fb5bf21476fd0a39d66c5e7ec0d56a1423223ff5e5af153d9850af830` |
+
+- **The commands for the author,** from his own terminal, outside the sandbox, before the machine restarts (a restart
+  clears `/tmp`). `mkdir` refuses an existing directory, `cp -n` never overwrites, and nothing is moved:
+  ```bash
+  (
+  set -eu
+  S=/tmp/claude-1000/s/495875670845/scratchpad
+  D=/home/filip/rltraffic/output/ci_runs/evidence_inventory
+  if [ -e "$D" ]; then echo "REFUSING: $D already exists"; exit 1; fi
+  mkdir "$D"
+  cp -n "$S/ceiling/build_ceiling_inv.py" "$S/green/check_609.py" "$S/scripts610/check_610.py" "$S/gates.sh" \
+        "$S/step7/stall_diagnostics.txt" "$D/"
+  cd "$D"
+  sha256sum -c <<'EOF'
+  ef9f697604a89ca6e169e816fbddbd1b8b4ea1a8b02e3007d54531a535d80de5  build_ceiling_inv.py
+  7ee380407ec343b660a69f9fdae3b674fbdfaa4cdf605fa42d80848d778c1b52  check_609.py
+  3416fc4a0afb03cda1d7e532ab52826beeda9d1c9c8053ff07c293db2231c2da  check_610.py
+  4a6b1f628271fcde21cfd17b209b562fa7bc9bd0166543d0b747c3b8e438f949  gates.sh
+  d29d313fb5bf21476fd0a39d66c5e7ec0d56a1423223ff5e5af153d9850af830  stall_diagnostics.txt
+  EOF
+  ls -la "$D"
+  )
+  ```
+  Expected: five lines ending `OK`, then the five files. It takes seconds.
+- **Lost, not recreated:** `build_declaration.py`, `extra_blocks.py` and `decl_h.py` (the declaration's builder), step
+  1's survey scripts (the plan's section 10), `build_result.py` and `gates_p1.sh`. The shutdown of 2026-12-12 cleared
+  the scratchpad. What they produced is committed, and checked:
+  - the declaration, by `tests/test_evidence_inventory.py`, which re-checks every structured fact in it against the
+    repository;
+  - the plan's tables at the tag, from the survey: the facts the declaration took from them are re-checked the same way;
+  - `docs/inventory/p8_4b_remeasure_result.json` (`build_result.py`), by `tests/test_p8_4b_remeasure_result.py`: one
+    ungated test against the declaration, the committed audit and this packet, and four gated tests that recompute it
+    from `output/`;
+  - the gate transcripts that `gates_p1.sh` printed, from phase 1 to part D, are records of runs in this packet; CI runs
+    the same three guards on every push.
+- **Other scratchpad scripts that wrote committed content,** named and not copied:
+
+  | script | sha256 | what it wrote |
+  |---|---|---|
+  | `step2/f/apply_f.py` | `86d04a048265bf1460252cb7b0fd68d10a6ab52c28792d4960b1b5ae522f9b81` | part F (`d33abbb`): the two gap-record tests, `check_gap_records` and its wiring, and the declaration's gap R6 record and state |
+  | `step2/h/apply_h.py` | `5847c3f393db23752f5d3631af3f8387565883e678e19133c2e85ef4cc1593ff` | part H (`df11d6c`): the `PROJECT_PLAN` item, its version line and its Decisions-Log row |
+  | `green/apply_green.py` | `dbfea1d6ca16fa38aceda7091ac9112c79f24f546c2e0fa31ce3bc84d476e245` | `250c110`: this packet's record of runs #608 and #609 |
+
+  `ceiling/build_ceiling_inv.py`, one of the five, wrote `f3e0b0e`'s two files. The rest write no committed content:
+  the gate, mutation and red-run helpers restore what they change or write into the scratchpad, and
+  `step2/f/r6_output_records.py` and `test_r6_output_records.py` are drafts byte-identical to the committed files.
+
+**The merge rule (the paper master's, 2026-12-13).** The experiments master merges without another report to the
+paper master only when all of these hold: R7 changes no class; no gated test is added (the ceiling stays 511); CI is
+green at the tip; the author's own check gives five identical files and "0 problems". If R7 changes a class, the
+report goes to the paper master before the merge. **The first two hold:** R7 changes no class, on the session's
+reading of the three answers above, and no gated test is added. The other two wait for the push.
+
+**What CI should observe at the tip:** on both legs, 5,017 collected, 4,506 passed, 511 skipped and 0 failed. That is
+run #610's 4,983, 4,472 and 511 with this round's 34 new tests, all ungated: 32 in a, 1 in b and 1 in c. The ceiling
+gate should print "511 (0 to spare)", the English guard 4 against 4 and the hygiene guard 16 against 16.
+
+**The checks at the tip.** This task's test files, with `output/` and as in CI, `offline.reproduce --out-root` into a
+temporary directory with a byte comparison of its five files, and the whole suite once run at the tip, after this
+commit. Their results are in the session's report of 2026-12-13 to the author. The packet records them with the
+author's own check, before the merge.
+
+**The author's check at the tip** (the brief's "one check that the author makes himself"):
+It takes about two minutes and needs no break. It writes only into two new directories under `/tmp`, and deletes and
+moves nothing.
+```bash
+(
+set -eu
+C=/tmp/ei-check-clone-20261213
+O=/tmp/ei-check-out-20261213
+if [ -e "$C" ] || [ -e "$O" ]; then echo "REFUSING: $C or $O already exists"; exit 1; fi
+TIP=$(git -C /home/filip/rltraffic rev-parse origin/task/evidence-inventory)
+echo "the pushed tip: $TIP"
+git clone --quiet --no-local --branch task/evidence-inventory /home/filip/rltraffic "$C"
+cd "$C"
+if [ "$(git rev-parse HEAD)" != "$TIP" ]; then echo "REFUSING: the clone's HEAD is not the pushed tip"; exit 1; fi
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+PY=/home/filip/rltraffic/.venv/bin/python
+"$PY" -c 'import offline; print("offline is imported from", offline.__file__)'
+mkdir "$O"
+"$PY" -m offline.reproduce --out-root "$O"
+for f in docs/data/p8_1_final_statistic.json docs/inventory/register_check.json docs/data/p5_2_declaration.json \
+         docs/data/p7_1_canonical_order.json docs/data/p7_1_paired_scenarios.json; do
+  if cmp "$O/$f" "$f"; then echo "identical: $f"; else echo "DIFFERS: $f"; fi
+done
+"$PY" -m offline.evidence_inventory check
+git status --porcelain
+)
+```
+Expected:
+- `offline` imported from `/tmp/ei-check-clone-20261213/offline/__init__.py`;
+- five `identical:` lines and `0 problems`;
+- nothing from `git status --porcelain`.
+
+### Commits a to d (the corrections of 2026-12-13)
+
+Every run below set `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`, and every run of the English guard set
+`LC_ALL=C.UTF-8`. The gates are `gates.sh` in the scratchpad, as `ci.yml` runs them; at each commit `python -m
+offline.evidence_inventory check` printed `0 problems`. The test counts are of the two inventory test files,
+`tests/test_evidence_inventory.py` and `tests/test_evidence_inventory_gated.py`, with `output/` and the paper directory
+present.
+
+**Commit a, `a1f124d` (feat, tests): the generator's per-file R7 record.**
+```
+ docs/inventory/evidence_inventory.json         | 102 +++++++++++++++++++++++++++-
+ docs/inventory/evidence_inventory.md           |  11 ++-
+ docs/inventory/evidence_inventory_history.json |   5 +-
+ offline/evidence_inventory.py                  | 198 ++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ tests/test_evidence_inventory.py               | 235 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 543 insertions(+), 8 deletions(-)
+```
+- **Red first,** against a signature-only skeleton of the new functions: `26 failed`. By their tracebacks:
+  - 24 on `NotImplementedError`;
+  - 1 on `KeyError: 'r7'`, the inventory's file row without its record;
+  - 1 on the missing problem "an R7 candidate without a record", since `ungated_problems` did not yet run `check_r7`.
+
+  A first red run had failures for a wrong reason: the tests' helper that finds a cited line by its text found the
+  text on two lines of `docs/returns/P8.4a.md` (531 and 532). The cited text was made unique and the red run repeated.
+- **Green:** `85 passed`. After the green run, the record's positive controls were split so that each asserts its own
+  branch's message, which took the R7 tests from 26 to 32. All mutations ran against the final tests.
+- **35 mutations of the R7 code, all killed:** each citation kind and its checks; the line key; the history's lines,
+  read off by one, for every kind, or with git's failure ignored; each key, root and empty-string check; the commit
+  from the packet; the class a record made at the time gives, and the move to S; the class against the file's; the
+  code root's commit against the file's commits; the coverage in both directions; the history's extra lines; each
+  output check; and the wiring of the output check and of `check_r7` itself.
+- **Gates:** two runs. The first ran the whole-tree hygiene check, `findings=16 baseline=16`. Its English steps ran
+  while a mutation was in place, so they are not counted. The second ran on the final bytes:
+  ```
+  $ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+  $ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+  check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+  $ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+  ## guard gate: english
+  findings=4 baseline=4
+  OK guard-gate[english]: findings=4, no regression against baseline
+  ci_gate.py guard-gate --name english exit=0
+  $ bash scripts/check_english.sh offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md
+  check_english.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh offline/evidence_inventory.py tests/test_evidence_inventory.py docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md
+  check_test_hygiene.sh (the commit's files) exit=0
+  whole-tree hygiene gate: not run in this run (WHOLE=no)
+  $ bash scripts/claude_guard.sh --frozen-only
+  claude_guard.sh --frozen-only exit=0
+  ```
+
+**Commit b, `fbf8547` (docs, tests): the R7 records.**
+```
+ docs/inventory/evidence_inventory.json             | 894 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ docs/inventory/evidence_inventory.md               | 122 ++++++++-
+ docs/inventory/evidence_inventory_declaration.json | 847 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ docs/inventory/evidence_inventory_history.json     |  33 ++-
+ tests/test_evidence_inventory.py                   |  34 +++
+ 5 files changed, 1875 insertions(+), 55 deletions(-)
+```
+- **The records** are manual edits of the declaration with the Edit tool. The file is still in its canonical form,
+  `json.dumps(indent=1, ensure_ascii=False, sort_keys=True)` plus a newline. A separate check re-read the 88
+  citations: 0 missing.
+- **The history** was regenerated with the committed generator: 30 lines at commits in `r7_lines`, none unreadable.
+- **One pin test,** `test_r7_the_ten_answers_change_no_class`. It pins the ten classes and flags and the 29 unchecked
+  records, and checks each class against the tag's text by a second route. 4 of 4 one-string mutations of the
+  declaration made it fail.
+- **9 mutations of the code that only a record makes visible, all killed:** the history's lines, the file row, the
+  counts, the Markdown's rows, citations and unchecked list, and the top level. One mutation was first written so
+  that the module no longer compiled, and its "kill" meant nothing. It was replaced by a valid one, which a test
+  caught. The harness now refuses a mutation that does not compile, and all 44 of sets A and B compile.
+- **Green,** on commit b's exact content: `86 passed`.
+- **Gates:** the first run's whole-tree hygiene check gave `findings=16 baseline=16`, with the frozen guard at exit 0.
+  Its English steps overlapped the mutation run and are not counted. The second ran on the final bytes:
+  ```
+  $ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+  $ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+  check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+  $ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+  ## guard gate: english
+  findings=4 baseline=4
+  OK guard-gate[english]: findings=4, no regression against baseline
+  ci_gate.py guard-gate --name english exit=0
+  $ bash scripts/check_english.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md tests/test_evidence_inventory.py
+  check_english.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory_history.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md tests/test_evidence_inventory.py
+  check_test_hygiene.sh (the commit's files) exit=0
+  whole-tree hygiene gate: not run in this run (WHOLE=no)
+  $ bash scripts/claude_guard.sh --frozen-only
+  claude_guard.sh --frozen-only exit=0
+  ```
+
+**Commit c, `5afa76b` (docs, tests): part F's classes.**
+```
+ docs/inventory/evidence_inventory.json             | 219 ++++++++++++++++++++++---------------------------------------
+ docs/inventory/evidence_inventory.md               |  52 +++++++--------
+ docs/inventory/evidence_inventory_declaration.json |  61 +++++++----------
+ tests/test_evidence_inventory.py                   |  36 ++++++++--
+ 4 files changed, 161 insertions(+), 207 deletions(-)
+```
+- **Which tests encode the old classes:** the unchanged tests, run on the new declaration, gave `2 failed, 84
+  passed`. The two failures were the counts' pin and the rows' pin: P(g) 7 against 2, P(a) 36 against 35, S 33
+  against 39, and the rows' list.
+- **The ruled pins and one new test,** `test_point_3_derives_part_f_classes_again`:
+  - red against commit b's declaration, `3 failed`;
+  - green against commit c's, `3 passed`;
+  - both files `87 passed`.
+
+  Changing the two pins is the ruling (point 3), not a test made to pass.
+- **5 of 5 one-string mutations of the declaration** made the new test fail: a `p9_1_*` file back to S; P(g) for
+  `p7_3c_finetune`; R6 kept on `p9_2_stage2_iql_t_pins`; a ruling that does not name point 3; and the R7 record's
+  class.
+- **Gates,** with the whole-tree hygiene check, since `tests/` changed. The declaration's edits for commit d began
+  about a minute after this run's English steps, so the English guard was run again on commit c's staged bytes
+  (exit 0, and a positive control with one Polish letter exits 1). The whole-tree hygiene check read commit c's
+  exact test file, unchanged since before the run:
+  ```
+  $ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+  $ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+  check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+  $ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+  ## guard gate: english
+  findings=4 baseline=4
+  OK guard-gate[english]: findings=4, no regression against baseline
+  ci_gate.py guard-gate --name english exit=0
+  $ bash scripts/check_english.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md tests/test_evidence_inventory.py
+  check_english.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md tests/test_evidence_inventory.py
+  check_test_hygiene.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+  check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+  ## guard gate: hygiene
+  findings=16 baseline=16
+  OK guard-gate[hygiene]: findings=16, no regression against baseline
+  ci_gate.py guard-gate --name hygiene exit=0
+  $ bash scripts/claude_guard.sh --frozen-only
+  claude_guard.sh --frozen-only exit=0
+  ```
+
+**Commit d, this commit (docs, tests): the texts, `DEFERRED` 104, this record and revision 15.8.**
+```
+ docs/inventory/evidence_inventory.json             |   8 +-
+ docs/inventory/evidence_inventory.md               |   4 +-
+ docs/inventory/evidence_inventory_declaration.json |   8 +-
+ docs/notes/DEFERRED.md                             |   2 +-
+ docs/plans/evidence_inventory.md                   |  89 +++++++++++
+ docs/returns/EVIDENCE_INVENTORY.md                 | 515 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ tests/test_evidence_inventory.py                   |   7 +-
+ 7 files changed, 590 insertions(+), 43 deletions(-)
+```
+- **The ruled change (point 4).** The unchanged tests on commit d's declaration gave `1 failed, 86 passed`. The one
+  failure is the assertion that row 28's source had no ruling. It now asserts Q-C1's ruling of 2026-12-13 and the
+  record point 4 asks for: outside the repository, an AI review and not an independent one, no gap. Against commit c's
+  inventory it fails (`AssertionError: None`). Against this commit's, both inventory test files give `87 passed`.
+- **5 of 5 mutations** of row 28's source record in the inventory made it fail: the note's "an AI review, not an
+  independent one", its "outside the repository", the ruling's date, a gap, and `in_repository`.
+- `tests/test_p8_4b_remeasure_result.py`, the one test that reads this packet: `5 passed`, on the packet with this record in it.
+- **Gates,** twice. The first run, below, includes the whole-tree hygiene check, since `tests/` changed; it ran
+  before this transcript and the stat were written into the packet. The second ran the English, file and frozen
+  guards on the final bytes and printed the same lines for them:
+  ```
+  $ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 LC_ALL=C.UTF-8   # DEFERRED 41, as ci.yml sets them; the locale, as the brief asks
+  $ bash scripts/check_english.sh > english.out 2>&1; code=$?      # ci.yml "Guard 2 of 3", whole tree
+  check_english.sh (whole tree, as CI) exit=1; output lines: 8, of which 'code point value ... too large': 0
+  $ python .github/ci/ci_gate.py guard-gate --name english --output english.out --guard-exit "$code" --baseline .github/ci/ci_baseline.json
+  ## guard gate: english
+  findings=4 baseline=4
+  OK guard-gate[english]: findings=4, no regression against baseline
+  ci_gate.py guard-gate --name english exit=0
+  $ bash scripts/check_english.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/notes/DEFERRED.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md tests/test_evidence_inventory.py
+  check_english.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh docs/inventory/evidence_inventory_declaration.json docs/inventory/evidence_inventory.json docs/inventory/evidence_inventory.md docs/notes/DEFERRED.md docs/plans/evidence_inventory.md docs/returns/EVIDENCE_INVENTORY.md tests/test_evidence_inventory.py
+  check_test_hygiene.sh (the commit's files) exit=0
+  $ bash scripts/check_test_hygiene.sh > hygiene.out 2>&1; code=$?   # ci.yml "Guard 3 of 3", whole tree
+  check_test_hygiene.sh (whole tree, as CI) exit=1; output lines: 40
+  ## guard gate: hygiene
+  findings=16 baseline=16
+  OK guard-gate[hygiene]: findings=16, no regression against baseline
+  ci_gate.py guard-gate --name hygiene exit=0
+  $ bash scripts/claude_guard.sh --frozen-only
+  claude_guard.sh --frozen-only exit=0
+  ```
+
+**Self-review for the four commits** (Y/N):
+- R7 changes no class? Y, on the session's reading of the three answers flagged above.
+- No gated test added, so the ceiling stays 511? Y: every new test runs in CI.
+- `docs/inventory/` rebuilt only with the committed generator? Y.
+- Every change to the declaration a manual edit, with the tests passing? Y.
+- A test changed to make it pass? N. The two pins of c and the Q-C1 assertion of d change as the rulings (points 3
+  and 4) say, and each was shown failing against the old state first.
+- Nothing under `docs/data`, `scripts/`, `.claude/`, `.github/`, `paper/` or `output/` changed, and
+  `PREREGISTRATION.md` and the plan's tagged text are unchanged? Y.
+- Anything pushed, tagged or merged by the session? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
+this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits carries one.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -3061,6 +3480,7 @@ before the ceiling commit and before this one. It was not followed (`CLAUDE.md` 
   - For phase 1 of step 2, on 2026-12-08 (the survey behind findings F1–F3, and the stop) and on 2026-12-09 (its
     five commits), the same model, with no subagent.
   - For phase 2 of step 2, from 2026-12-09, the same model, with no subagent.
+  - For the corrections of 2026-12-13, the same model, with no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -3113,9 +3533,19 @@ before the ceiling commit and before this one. It was not followed (`CLAUDE.md` 
     `build_ceiling_p81.py`); every count in them was read from runs #608, #607 and #600. `scripts/check_english.sh` at
     `288f97d` is the author's application of the AI-authored patch. The record of runs #608 and #609, and the status
     of step 2, phase 2, are AI-authored.
-- **Human verification performed:** none recorded yet. The author pushed `7465012`, and the paper master reads the plan
-  on GitHub. The advisor's review of `7465012`, relayed by the author, found two wrong numbers; the second commit
-  corrects them. The session cross-checked its own counts:
+  - The corrections of 2026-12-13:
+    - AI-authored: the R7 code in `offline/evidence_inventory.py`, the 34 new tests in
+      `tests/test_evidence_inventory.py`, commit c's two changed pins and d's changed assertion (each as its ruling
+      says), the plan's revision 15.8 and this packet's section "The corrections of 2026-12-13".
+    - AI-edited, by manual edits: the declaration's R7 records, part F's classes and the texts of points 4, 5 and 10.
+      What they record is the paper master's rulings and the packets' lines.
+    - AI-edited: in `docs/notes/DEFERRED.md`, row 104's Item cell, which gains the fifth occurrence from the facts the
+      brief gives; the rest of the row is unchanged.
+    - The generator's output: the history file, the JSON and the Markdown.
+- **Human verification performed:** none recorded. The author pushed `7465012`, an action and not a check. The
+  experiments master (an AI chat), the brief's "advisor", reviewed `7465012` and found two wrong numbers, which the
+  author relayed and the second commit corrects. The paper master (an AI chat) read the plan on GitHub. The session
+  cross-checked its own counts:
   - seeds by two routes;
   - the commit counts reconciled with the advisor's survey;
   - the citation-rule error in the first closure computation found and corrected.
@@ -3129,8 +3559,8 @@ before the ceiling commit and before this one. It was not followed (`CLAUDE.md` 
 
   For the fourth commit the session checked, by scripts, table H's counts, the classes, the cut list's counts, every
   quotation in the plan, and the twenty gated rebuilds' records. No human verification of the addendum's or the
-  fourth commit's content is recorded. The rulings of 2026-12-08 come from the paper master's reading of the plan at
-  `3285c43` on GitHub, relayed by the author.
+  fourth commit's content is recorded. The rulings of 2026-12-08 come from the paper master's (an AI chat) reading of
+  the plan at `3285c43` on GitHub, relayed by the author.
 - **Who made the research decisions:**
   - None was made in this step.
   - Scope, deliverables and the four statuses come from the paper master's brief of 2026-12-06.
@@ -3188,17 +3618,24 @@ before the ceiling commit and before this one. It was not followed (`CLAUDE.md` 
     2026-12-12. The new ceiling is the count run #608 observed, as the baseline's `re_measure_required_at` requires.
     The sentence added to the `paper_register` entry is the session's, for the master to keep or strike. The session
     made no research decision.
-- **Human verification performed in step 2:** none recorded yet. The session ran A's tests red and green, both
-  mutations and the gates, and re-checked the D9 subagent's load-bearing claims. It also checked:
+  - The corrections of 2026-12-13: every ruling is the paper master's, points 3–14 of 2026-12-13 as the brief quotes
+    them, and so is the merge rule. The ten R7 answers are the session's readings of the packets and records under
+    point 8's rule. Three of them rest on less than a printed command and say so, for the master to check. The
+    session made no research decision.
+- **Human verification performed in step 2:** none recorded. The experiments master (an AI chat) checked the branch's
+  state on GitHub on 2026-12-08, and the paper master (an AI chat) accepted part A and both reports of part B that
+  day, with one correction of fact to B.1. The session ran A's tests red and green, both mutations and the gates, and
+  re-checked the D9 subagent's load-bearing claims. It also checked:
   - every P8.4b cell, for its reproduction fields;
   - the 33,700 committed `p9_1_*` records, against the cells under `==`;
   - the 500 K = 20 rows, against their cells' sha256 and values.
-- **Human verification performed in step 2, phase 1:** none recorded yet. The paper master accepted F1–F3 on
-  2026-12-09; the master's own check of them is not recorded here. The session checked the correction's points 1–3
+- **Human verification performed in step 2, phase 1:** none recorded. The paper master (an AI chat) accepted F1–F3 on
+  2026-12-09; its own check of them is not recorded here. The session checked the correction's points 1–3
   against the repository, and re-checked every fact of F1–F3 and of the directory survey with read-only commands on
   2026-12-09 before this commit.
-- **Human verification performed in step 2, phase 1, commits 2 to 5:** none recorded yet. The author and the
-  experiments master check the commits on GitHub before the run. The session ran, on 2026-12-09:
+- **Human verification performed in step 2, phase 1, commits 2 to 5:** none recorded. The experiments master (an AI
+  chat) checked the five commits on GitHub on 2026-12-09, and the author pushed them (`413f376`). The session ran, on
+  2026-12-09:
   - the 46 tests red against the skeleton (46 failed, every one on `NotImplementedError`) and green against the module
     (46 passed);
   - 36 mutations of the module, all killed, and 3 of the committed declaration's copies, each caught by 2 of the
@@ -3206,35 +3643,51 @@ before the ceiling commit and before this one. It was not followed (`CLAUDE.md` 
   - the 50 new tests with `cityflow`, `moss` and `libsumo` unimportable, as in CI: 50 passed;
   - the dry runs on real data and the run's preflight at `8cf7af6`, all read only;
   - the gates at every commit.
-- **Human verification performed in step 2, phase 2:** the author ran, on 2026-12-09, from his own terminal and
-  outside the sandbox, the re-roll of the 20,300 listed cells at `8cf7af6` and the demand-shift audit at `bdf07ac5`,
-  with `status`, `compare` and `compare-audit`, by the packet's commands, and reported their output (section "Step 2,
-  phase 2"). The session re-ran `compare` and `compare-audit` read only, and both wrote files byte-identical to the
-  author's. It ran the new tests with `output/` present (5 passed) and as in CI (1 passed, 4 skipped), and a mutation
-  check of the record (each of 5 mutations caught).
-- **Human verification performed in step 2, phase 2, part C:** none recorded yet. The session ran the tests red and
+- **Human verification performed in step 2, phase 2:** on 2026-12-09, from his own terminal and outside the sandbox,
+  the author checked his run with `status`, `compare` and `compare-audit`, by the packet's commands, and reported
+  their output (section "Step 2, phase 2"). The run itself was his action: the re-roll of the 20,300 listed cells at
+  `8cf7af6` and the demand-shift audit at `bdf07ac5`. The session re-ran `compare` and `compare-audit` read only,
+  and both wrote files byte-identical to the author's. It ran the new tests with `output/` present (5 passed) and
+  as in CI (1 passed, 4 skipped), and a mutation check of the record (each of 5 mutations caught).
+- **Human verification performed in step 2, phase 2, part C:** none recorded. The session ran the tests red and
   green, 26 mutations of the module (all killed), the CI emulation in a shallow clone, and the gates.
-- **Human verification performed in step 2, phase 2, part D:** none recorded yet. The session compared the 37 keys with
+- **Human verification performed in step 2, phase 2, part D:** none recorded. The session compared the 37 keys with
   the paper track's file, ran the tests red and green, 25 mutations (24 killed, the survivor shown equivalent on the
   committed inputs), the CI emulation in a shallow clone, and the gates.
-- **Human verification performed in step 2, phase 2, part E:** none recorded yet. The session ran the tests red and
+- **Human verification performed in step 2, phase 2, part E:** none recorded. The session ran the tests red and
   green and 13 mutations (all killed). It ran the command in this worktree and in a fresh shallow clone, each followed
   by a clean `git diff --exit-code`, then the CI emulation and the gates.
-- **Human verification performed in step 2, phase 2, part F:** none recorded yet. The session ran the tests red and
+- **Human verification performed in step 2, phase 2, part F:** none recorded. The session ran the tests red and
   green, 26 mutations (all killed), the CI emulation in a shallow clone, and the gates.
-- **Human verification performed in step 2, phase 2, part G:** none recorded yet; the author applies the patch. The
-  session ran the seven cases on a scratch copy of the guard, `git apply --check`, and the gates.
-- **Human verification performed in step 2, phase 2, part H:** none recorded yet. The session ran the gates, and the
+- **Human verification performed in step 2, phase 2, part G:** none recorded. The author's application of the patch
+  (`288f97d`) is an action, recorded under "after the push". The session ran the seven cases on a scratch copy of
+  the guard, `git apply --check`, and the gates.
+- **Human verification performed in step 2, phase 2, part H:** none recorded. The session ran the gates, and the
   generator's `check` ("0 problems") on the edited `PROJECT_PLAN.md`.
-- **Human verification performed in step 7:** none recorded yet. The session ran the whole suite at `df11d6c`, found
+- **Human verification performed in step 7:** none recorded. The session ran the whole suite at `df11d6c`, found
   the failure, and ran the failing test red and green and the module's tests. At `53160b2` it ran the whole suite
   twice, diagnosed and stopped the stalled attempt, ran the three tmux tests outside the sandbox, and emulated CI on
   this task's nine test files.
-- **Human verification performed after the push:** the author applied the D15 patch with the README's command
-  (`288f97d`), ran the guard under `LC_ALL=C` (the baseline's four findings, `exit=1`) and pushed `288f97d` and
-  `f3e0b0e`, as the instructions of 2026-12-12 report. The experiments master's checks of the nine commits of phase 2
-  are reported in the first of those instructions and not recorded here. The session checked `288f97d` against the
+- **Human verification performed after the push:** the author ran the patched guard under `LC_ALL=C` and saw the
+  baseline's four findings and `exit=1`, as the instructions of 2026-12-12 report. His actions, which are not checks:
+  he applied the D15 patch with the README's command (`288f97d`), and he pushed `7a012e8`, then `288f97d` and
+  `f3e0b0e`, then `250c110`. The experiments master (an AI chat) checked the nine commits of phase 2 on GitHub: files
+  as reported, no trailers, `main` unchanged, nothing under `docs/data`, `scripts/` or `.github/` changed. It also ran
+  `git apply --check` on the D15 patch at `7a012e8`. In another environment it regenerated `register_check`, the
+  final statistic (with torch stubbed) and the two alignment tables byte-identically, ran `check` ("0 problems"), and
+  ran five of the new test files without `output/` (66 passed, 6 skipped). The session checked `288f97d` against the
   patch by two routes, read runs #608 and #609 with their artifacts and logs, ran the builder with its two refusal
   controls and its proof, and ran the gates.
+- **Human verification performed in the corrections of 2026-12-13:** none recorded. The paper master (an AI chat)
+  accepted step 2 on 2026-12-13 and ruled on its open points. The author's own check before the merge is recorded
+  when he has made it: a fresh clone at the pushed tip, `offline.reproduce --out-root` into a new directory, `cmp` of
+  the five files, and `check`. The session read run #610 at `250c110`: green on both legs, with #609's counts and
+  skips. For commits a to d it ran:
+  - the tests red and green;
+  - 35 + 9 mutations of the R7 code and 4 + 5 of the declaration, all killed;
+  - the separate check of the 88 citations;
+  - the gates at every commit.
+
+  The checks at the tip follow this commit.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.

@@ -397,7 +397,12 @@ def test_a_row_that_cites_other_rows_inherits_their_provenance() -> None:
     assert rows["28"]["files"] == [] and rows["28"]["provenance"]["in_the_repository"] is False
     assert rows["28"]["provenance"]["rows_not_in_the_repository"] == ["1", "2", "3", "4", "12", "16"]
     assert [s["source"] for s in rows["28"]["other_sources"]] == ["Review of 2026-10-03"]
-    assert rows["28"]["other_sources"][0]["in_repository"] is False and rows["28"]["other_sources"][0]["ruling"] is None
+    # Q-C1 (the paper master's point 4, 2026-12-13): the paper track's "reviewer 2" review, an AI review outside the
+    # repository; it does not come in, as FACTS.md does not (R5 (c)), and row 28, which claims nothing, is not blocked.
+    source = rows["28"]["other_sources"][0]
+    assert source["in_repository"] is False and source["gap"] is None
+    assert (source["ruling"] or "").startswith("Q-C1, 2026-12-13 (the paper master's point 4)"), source["ruling"]
+    assert "outside the repository" in source["note"] and "an AI review, not an independent one" in source["note"]
     # By a second route: a row is in the repository iff its files are P, its sources are in, and so are its rows.
     proof = {"P(d)", "P(g)", "P(a)", "P(a+b)"}
 
