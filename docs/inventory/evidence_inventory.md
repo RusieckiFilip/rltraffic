@@ -8,7 +8,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | input | path or version | sha256 |
 |---|---|---|
-| declaration | docs/inventory/evidence_inventory_declaration.json | 6d390614811e24454b417497d3a7a1a9aa1f6de6517b5f90785fec1e6dfebad4 |
+| declaration | docs/inventory/evidence_inventory_declaration.json | cf0cff3560f73e4b0f7551cb5dbe6f67e1496fa0b1aba003f721bd2914c78ea2 |
 | history | docs/inventory/evidence_inventory_history.json | 2354909b53d0db9acc97f9c4d6e7e7b377d669ffc873222fe44b18d509938427 |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
@@ -17,10 +17,10 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | what | count |
 |---|---|
-| files under docs/data, by class (task 1.4) | P(d) 1, P(g) 2, P(a) 35, P(a+b) 1, S 39, N 16 |
+| files under docs/data, by class (task 1.4) | P(d) 1, P(g) 7, P(a) 36, P(a+b) 1, S 33, N 16 |
 | H rows, by status (task 1.1) | confirmed 13, refuted 5, inconclusive 6, withdrawn 1, not computed 5 |
 | Not rows | 8 |
-| register rows (results) | 31; in the repository: 5 |
+| register rows (results) | 31; in the repository: 7 |
 | rests on creation-clock values of the P8.4b cells | files 11, register rows 17 |
 | R7, file by file (the paper master's point 8, 2026-12-13) | candidates 39; checked 10; not checked (class S or N) 29; from another worktree 4 |
 | baselines (task 1.3) | 9 |
@@ -78,36 +78,36 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | row | label | H rows | files | other sources | in the repository | gaps | rests on P8.4b cells |
 |---|---|---|---|---|---|---|---|
-| 1 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (S), p9_1_mixture.json (S), p9_1_random_fresh.json (S) | register_check.py, Table R1 | no | R5 R6 | no |
+| 1 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (P(g)), p9_1_mixture.json (P(g)), p9_1_random_fresh.json (P(g)) | register_check.py, Table R1 | no | R5 | no |
 | 2 | registered test | G-P4.4, F-A6 | p4_4_baselines.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S) | register_check.py, Table R1 | no | R3 R4 R5 | yes |
-| 3 | registered test | - | p4_4_baselines.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S), p9_1_iql_targets.json (S) | register_check.py, Table R1 | no | R3 R4 R5 R6 | yes |
+| 3 | registered test | - | p4_4_baselines.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S), p9_1_iql_targets.json (P(g)) | register_check.py, Table R1 | no | R3 R4 R5 | yes |
 | 4 | exploratory | - | p4_4_baselines.json (S), p4_5_baselines.json (S) | register_check.py, Table R1 | no | R4 R5 | no |
-| 5 | exploratory | H1.2 | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S), p9_1_random_fresh.json (S), p9_3_hz4x4.json (P(a)) | register_check.py | no | R6 | yes |
-| 6 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_random_fresh.json (S) | register_check.py, Table R2, DTLight PDF (2312.07795v1) | no | R5 R6 | yes |
-| 7 | exploratory | - | p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S), p9_3_hz4x4.json (P(a)) | register_check.py, Table R4 | no | R5 R6 | yes |
+| 5 | exploratory | H1.2 | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (P(g)), p9_1_iql_targets.json (P(g)), p9_1_random_fresh.json (P(g)), p9_3_hz4x4.json (P(a)) | register_check.py | yes | - | yes |
+| 6 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (P(g)), p9_1_random_fresh.json (P(g)) | register_check.py, Table R2, DTLight PDF (2312.07795v1) | no | R5 | yes |
+| 7 | exploratory | - | p9_1_exposure_parity.json (P(g)), p9_1_iql_targets.json (P(g)), p9_3_hz4x4.json (P(a)) | register_check.py, Table R4 | no | R5 | yes |
 | 8 | registered test | H4, G-A26c, E-A26e-mappo1000, E-A26e-mix50 | p5_3c_context_sweep.json (P(a)), p8_1_final_statistic.json (P(d)) | none | yes | - | no |
-| 9 | registered test (the DT from the best tier) | H3.1-hz1x1 | p7_3a_zero_shot.json (P(a)), p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (S), p9_2_sumo_anchors.json (P(g)), p9_4_cityflow.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, docs/returns/P9.4.md, Table R7 | no | R5 R6 | no |
+| 9 | registered test (the DT from the best tier) | H3.1-hz1x1 | p7_3a_zero_shot.json (P(a)), p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (P(g)), p9_2_sumo_anchors.json (P(g)), p9_4_cityflow.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, docs/returns/P9.4.md, Table R7 | no | R5 | no |
 | 10 | registered test (the author's decision of 2026-11-17, option (a)) | H3.1-grid | p7_3d_grid4x4.json (P(a)), p8_1_final_statistic.json (P(d)), p9_2_sumo_anchors.json (P(g)) | register_check.py, Table R7 | no | R5 | no |
 | 11 | exploratory | - | p7_3a_zero_shot.json (P(a)), p9_4_zero_shot.json (P(a)) | register_check.py, paper-module computation, docs/returns/P9.4.md | yes | - | no |
-| 12 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S), p9_1_iql_targets.json (S) | register_check.py, Table R2 | no | R5 R6 | yes |
+| 12 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (P(g)), p9_1_iql_targets.json (P(g)) | register_check.py, Table R2 | no | R5 | yes |
 | 13 | registered test | G-P4.2 | p4_gate.json (S), p8_1_final_statistic.json (P(d)), p8_4b_rederivation.json (S) | register_check.py, Table R1 | no | R3 R4 R5 | yes |
 | 14 | exploratory | H3.2-hz1x1, H3.2-grid | p7_3a_zero_shot.json (P(a)), p7_3d_grid4x4.json (P(a)), p9_2_sumo_anchors.json (P(g)), p9_4_zero_shot.json (P(a)) | register_check.py, Table R7 | no | R5 | no |
 | 15 | exploratory | H3.3-grid, E-A24e-total, E-A24e-adapt | p7_3c_grid4x4.json (P(a)), p9_2_sumo_anchors.json (P(g)) | Table R7 | no | R5 | no |
 | 16 | exploratory | E-A22 | p5_2_spatial_footprint.json (P(a)), p5_2_statements.json (P(a)), p8_1_final_statistic.json (P(d)) | register_check.py, Table R2 | no | R5 | yes |
-| 17 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (S) | register_check.json, docs/returns/P5.1-gate2.md, Table R2 | no | R5 R6 | yes |
-| 18 | exploratory | - | p5_3b_decomposition.json (P(a)), p5_3b_nortg.json (P(a)), p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (S), p9_3_hz4x4.json (P(a)) | register_check.json, Table R3 | no | R5 R6 | yes |
-| 19 | exploratory, added after results | P-A27d-P3a | p5_3b_nortg.json (P(a)), p9_1_random_fresh.json (S) | Table R5 | no | R5 R6 | yes |
-| 20 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_1_random_fresh.json (S) | register_check.py, Table R5 | no | R5 R6 | yes |
-| 21 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p8_3_gates.json (S), p9_1_iql_targets.json (S) | register_check.py, Table R6 | no | R4 R5 R6 | yes |
-| 22 | registered test (problem 19) | P-A27g-mappo1000, P-A27g-mix50 | p9_1_budget.json (S) | none | no | R6 | no |
+| 17 | exploratory | - | p8_1_final_statistic.json (P(d)), p9_1_exposure_parity.json (P(g)) | register_check.json, docs/returns/P5.1-gate2.md, Table R2 | no | R5 | yes |
+| 18 | exploratory | - | p5_3b_decomposition.json (P(a)), p5_3b_nortg.json (P(a)), p8_1_final_statistic.json (P(d)), p9_1_iql_targets.json (P(g)), p9_3_hz4x4.json (P(a)) | register_check.json, Table R3 | no | R5 | yes |
+| 19 | exploratory, added after results | P-A27d-P3a | p5_3b_nortg.json (P(a)), p9_1_random_fresh.json (P(g)) | Table R5 | no | R5 | yes |
+| 20 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_1_random_fresh.json (P(g)) | register_check.py, Table R5 | no | R5 | yes |
+| 21 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p8_3_gates.json (S), p9_1_iql_targets.json (P(g)) | register_check.py, Table R6 | no | R4 R5 | yes |
+| 22 | registered test (problem 19) | P-A27g-mappo1000, P-A27g-mix50 | p9_1_budget.json (P(g)) | none | yes | - | no |
 | 23 | exploratory, added after results | - | p8_1_final_statistic.json (P(d)), p9_3_hz4x4.json (P(a)) | register_check.py, Table R3 | no | R5 | no |
 | 24 | exploratory, added after results | - | p9_2_demand_shift.json (P(g)) | register_check.py, Table R8 | no | R5 | no |
 | 25 | exploratory (descriptive) | - | p8_2_compute.json (P(a)) | register_check.py | yes | - | no |
 | 26 | exploratory (descriptive) | H1.1 | none | Table R1, Table R2, register_check.py | no | R5 | yes |
 | 27 | exploratory | - | p5_3b_nortg.json (P(a)), p8_1_final_statistic.json (P(d)) | none | yes | - | yes |
-| 28 | not claimed | - | none | Review of 2026-10-03 | no | R3 R4 R5 R6 | yes |
+| 28 | not claimed | - | none | Review of 2026-10-03 | no | R3 R4 R5 | yes |
 | 29 | not claimed | H2 | p9_2_demand_shift.json (P(g)) | register_check.py | no | R5 | no |
-| 30 | exploratory | - | p7_3a_zero_shot.json (P(a)), p7_3b_anchor.json (P(a)), p9_2_sumo_anchors.json (P(g)), p9_4_zero_shot.json (P(a)) | Table R7 | no | R5 R6 | no |
+| 30 | exploratory | - | p7_3a_zero_shot.json (P(a)), p7_3b_anchor.json (P(a)), p9_2_sumo_anchors.json (P(g)), p9_4_zero_shot.json (P(a)) | Table R7 | no | R5 | no |
 | 31 | exploratory (descriptive) | H1.2 | p8_1_final_statistic.json (P(d)) | register_check.json | yes | - | yes |
 
 ### Routes and notes, by row
@@ -242,7 +242,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | p7_3a_zero_shot_stage1.json | P(a) | offline/transfer_curve.py | 8bf7eae77322 (ancestor) | /canary/git_dirty false; /cells/*/git_dirty false; /git_dirty false | 0 | N-output | no | - | - |
 | p7_3b_anchor.json | P(a) | offline/transfer_curve.py | f13358eb14d3 (ancestor) | /canary/git_dirty false; /cells/*/git_dirty false; /git_dirty false | 3 | N-output | no | 30 | - |
 | p7_3b_anchor_training.json | P(a) | offline/anchor_training.py | b35216ca7973 (ancestor) | /runtime/git_dirty false | 0 | N-train | no | - | - |
-| p7_3c_finetune.json | S R6 | offline/few_shot.py | 42119554ba69 (ancestor) | none | 1 | N-train | no | - | - |
+| p7_3c_finetune.json | P(a) | offline/few_shot.py | 42119554ba69 (ancestor) | none | 1 | N-train | no | - | - |
 | p7_3c_grid4x4.json | P(a) | offline/transfer_curve.py | bddcb2c30351 (ancestor) | /canary/git_dirty false; /cells/*/git_dirty false; /git_dirty false | 4 | N-output | no | 15 | E-A24e-adapt, E-A24e-total, H3.3-grid |
 | p7_3d_calibration.json | P(a) | offline/transfer_calibration.py | 01bb0c5836ea (ancestor) | /git_dirty false | 0 | N-output | no | - | - |
 | p7_3d_cap_e.json | P(a) | offline/materialise_draws.py | 73bf6378b7ef (ancestor) | /git_dirty false | 0 | N-local | no | - | - |
@@ -258,14 +258,14 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | p8_4b_g0_reference.json | P(a) | offline/engine_att_reference.py | e4ba53cb1eec (ancestor) | /provenance/code_provenance/code_dirty false; /provenance/code_provenance/git_dirty false | 0 | N-output | no | - | - |
 | p8_4b_rederivation.json | S R3 | offline/att_rederivation.py | 3f8d0490f880 (ancestor) | /provenance/code_provenance/code_dirty true; /provenance/code_provenance/git_dirty true | 0 | N-output | yes | 2, 3, 13 | G-P4.2, G-P4.4 |
 | p8_4b_rederivation_preflight.json | N R1 R4 | offline/att_rederivation.py | none recorded | none | 0 | N-output | no | - | - |
-| p9_1_budget.json | S R6 | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | no | 22 | P-A27g-mappo1000, P-A27g-mix50 |
-| p9_1_exposure_parity.json | S R6 | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 5, 6, 7, 12, 17 | H1.2 |
-| p9_1_iql_targets.json | S R6 | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 1, 3, 5, 7, 9, 12, 18, 21 | H1.2 |
-| p9_1_mixture.json | S R6 | offline/corrective_report.py | 140149e (ancestor), 23e18b8f9f90 (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /declaration/p4_6_format_declaration/runtime/git_dirty false; /git/dirty false | 2 | N-output | no | 1 | P-A27e-1, P-A27e-2, P-A27e-3, P-A27e-4, P-A27e-5s |
-| p9_1_random_fresh.json | S R6 | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 1, 5, 6, 19, 20 | H1.2, P-A27d-P3a |
+| p9_1_budget.json | P(g) | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | no | 22 | P-A27g-mappo1000, P-A27g-mix50 |
+| p9_1_exposure_parity.json | P(g) | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 5, 6, 7, 12, 17 | H1.2 |
+| p9_1_iql_targets.json | P(g) | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 1, 3, 5, 7, 9, 12, 18, 21 | H1.2 |
+| p9_1_mixture.json | P(g) | offline/corrective_report.py | 140149e (ancestor), 23e18b8f9f90 (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /declaration/p4_6_format_declaration/runtime/git_dirty false; /git/dirty false | 2 | N-output | no | 1 | P-A27e-1, P-A27e-2, P-A27e-3, P-A27e-4, P-A27e-5s |
+| p9_1_random_fresh.json | P(g) | offline/corrective_report.py | 140149e (ancestor), 9bda19f66b5c (ancestor), c58afb8 (ancestor), cb61ee7 (ancestor) | /git/dirty false | 2 | N-output | yes | 1, 5, 6, 19, 20 | H1.2, P-A27d-P3a |
 | p9_2_demand_shift.json | P(g) | offline/demand_shift.py | bdf07ac55276 (ancestor), dafa3ebcc120 (ancestor) | /audit/record/git_dirty true; /cells/*/git_dirty false; /git_dirty false; /guard/cells/*/record/git_dirty false; /guard/git_dirty false | 1 | N-output | no | 24, 29 | - |
 | p9_2_demand_shift_audit.json | S R3 | offline/demand_shift.py | bdf07ac55276 (ancestor) | /git_dirty true | 0 | N-local | no | - | - |
-| p9_2_stage2_iql_t_pins.json | S R4 R6 R8 | named from the packet (R8 (a)) | c58afb8 (ancestor), c58afb881253 (ancestor) | none | 0 | N-output | no | - | - |
+| p9_2_stage2_iql_t_pins.json | S R4 R8 | named from the packet (R8 (a)) | c58afb8 (ancestor), c58afb881253 (ancestor) | none | 0 | N-output | no | - | - |
 | p9_2_sumo_anchors.json | P(g) | offline/sumo_anchor_rescore.py | 03b722cf4d36 (ancestor) | /git_dirty false; /inputs/replica_gate/git_dirty false | 1 | N-output | yes | 9, 10, 14, 15, 30 | H3.1-hz1x1, H3.2-grid, H3.3-grid |
 | p9_3_corpus_verify.json | P(a) | offline/hz4x4_ladder.py | 5918dadc0543 (ancestor), d96ba6b90cf5 (ancestor) | /git/dirty false | 0 | N-corpus | no | - | - |
 | p9_3_corpus_verify_fixedtime.json | P(a) | offline/hz4x4_ladder.py | 0426a73662fd (ancestor), e3ccce1bbba4 (ancestor) | /git/dirty false | 0 | N-corpus | no | - | - |
@@ -449,7 +449,7 @@ Not checked, class S or N (29): `p4_3_p4_gate_effect_sizes.json`, `p4_3_probe.js
 | R3 | a dirty tree recorded (5 files, 6 flags at the tag) | D, R3, 2026-12-08, with the rulings R3 and D9 of 2026-12-08 and 2026-12-09: classes are about the moment of a file's own writing ((r2) rejected); p8_4a_admission_escalated.json and p9_2_demand_shift_audit.json (c), as their writers define the flags; p9_2_demand_shift.json P(g); p4_k20_att_engine_rows.json: gate G-A26c reproduced its 500 K = 20 rows under == behind the clean-tree guard; p8_4b_rederivation.json: the cells re-rolled (p84b_measurement) | every action of the ruling has landed: the re-roll and the audit re-run of 2026-12-09 |
 | R4 | no clean-tree evidence | D, R4 (a), 2026-12-08: the commit plus the review, as support. The P4-era files were written before the flag existed: dt_gate's git_dirty was added on 2026-08-28 (BRIEF_30 C2) | - |
 | R5 | numbers computed outside the repository | D, R5 (a) and (a'), 2026-12-08: register_check.py becomes a module under offline/ and its JSON goes under docs/inventory/, with an ungated byte-for-byte test, problems 22 and 24 added to it (step 2, part D); the results check's tables and FACTS.md: (c), the paper track replaces those references | (a) and (a') landed in step 2, part D (2026-12-09): offline/register_check.py and docs/inventory/register_check.json, problems 22 and 24 under their own keys; the results check's tables R1-R8 and FACTS.md stay (c), for the paper track to replace |
-| R6 | a source that exists only under output/ | D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet | (a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5) |
+| R6 | a source that exists only under output/ | D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet | (a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5). The paper master's point 3 (2026-12-13) answers it with option (ii): the classes are derived again, so the five p9_1_* files take P(g), p7_3c_finetune.json takes P(a) on point 8's R7 check, which it passes, and p9_2_stage2_iql_t_pins.json stays S under R4 and R8; rows 5 and 22, whose only gap was R6, join the rows in the repository (revision 15.8) |
 | R7 | a commit read from the working directory rather than the code root | D, R7 (a), 2026-12-08: the code root's commit is recorded beside it, from the packet, as support | checked file by file in the r7 block's files (the paper master's point 8, 2026-12-13): of the ten candidates R7 can lower, four started from another worktree, each with the code root's commit from its packet and the run's own record of it, and six did not; R7 changes no class. The 29 candidates of class S or N are not checked. |
 | R8 | writer unidentified | D, R8 (a), 2026-12-08: the writer is named from the packet | named in each file's writer entry |
 

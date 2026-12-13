@@ -817,11 +817,11 @@
   "baselines": 9,
   "classes": {
    "N": 16,
-   "P(a)": 35,
+   "P(a)": 36,
    "P(a+b)": 1,
    "P(d)": 1,
-   "P(g)": 2,
-   "S": 39
+   "P(g)": 7,
+   "S": 33
   },
   "cut_reasons": {
    "nothing was owed": 1,
@@ -844,7 +844,7 @@
    "register_rows": 17
   },
   "results": 31,
-  "results_in_the_repository": 5,
+  "results_in_the_repository": 7,
   "statuses": {
    "confirmed": 13,
    "inconclusive": 6,
@@ -9460,11 +9460,9 @@
    },
    "bytes": 39573,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(a)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): its clean flags and the commits recorded at the time, the thirty checkpoints' provenance blocks, are in docs/inventory/r6_output_records.json since part F (R6 (a)), and it passes point 8's R7 check (r7.files: a run from another worktree, with few_shot's own record of the code root's commit and clean flag): S -> P(a)",
     "text_at_tag": "S R6"
    },
    "clean_tree": {
@@ -12111,11 +12109,9 @@
    },
    "bytes": 4705905,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(g)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): gap R6 landed in part F (the P9.1 commit-capture lines and the records' provenance blocks in docs/inventory/r6_output_records.json, checked against output/ by the gated campaign_output test), so the class is derived again under section 2.2 and ruling C: S -> P(g), the gated rebuild that ruling_c names",
     "text_at_tag": "S R6; rebuild P(g)"
    },
    "clean_tree": {
@@ -12388,11 +12384,9 @@
    },
    "bytes": 12654295,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(g)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): gap R6 landed in part F (the P9.1 commit-capture lines and the records' provenance blocks in docs/inventory/r6_output_records.json, checked against output/ by the gated campaign_output test), so the class is derived again under section 2.2 and ruling C: S -> P(g), the gated rebuild that ruling_c names",
     "text_at_tag": "S R6; rebuild P(g)"
    },
    "clean_tree": {
@@ -12700,11 +12694,9 @@
    },
    "bytes": 22272179,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(g)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): gap R6 landed in part F (the P9.1 commit-capture lines and the records' provenance blocks in docs/inventory/r6_output_records.json, checked against output/ by the gated campaign_output test), so the class is derived again under section 2.2 and ruling C: S -> P(g), the gated rebuild that ruling_c names",
     "text_at_tag": "S R6; rebuild P(g)"
    },
    "clean_tree": {
@@ -13028,11 +13020,9 @@
    },
    "bytes": 3883251,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(g)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): gap R6 landed in part F (the P9.1 commit-capture lines and the records' provenance blocks in docs/inventory/r6_output_records.json, checked against output/ by the gated campaign_output test), so the class is derived again under section 2.2 and ruling C: S -> P(g), the gated rebuild that ruling_c names",
     "text_at_tag": "S R6; rebuild P(g)"
    },
    "clean_tree": {
@@ -13318,11 +13308,9 @@
    },
    "bytes": 9140947,
    "class": {
-    "class": "S",
-    "gaps": [
-     "R6"
-    ],
-    "ruling": null,
+    "class": "P(g)",
+    "gaps": [],
+    "ruling": "point 3, 2026-12-13 (option (ii) of revision 15.5): gap R6 landed in part F (the P9.1 commit-capture lines and the records' provenance blocks in docs/inventory/r6_output_records.json, checked against output/ by the gated campaign_output test), so the class is derived again under section 2.2 and ruling C: S -> P(g), the gated rebuild that ruling_c names",
     "text_at_tag": "S R6; rebuild P(g)"
    },
    "clean_tree": {
@@ -13878,10 +13866,9 @@
     "class": "S",
     "gaps": [
      "R4",
-     "R6",
      "R8"
     ],
-    "ruling": null,
+    "ruling": "point 3, 2026-12-13: gap R6 landed in part F; the file stays S under R4 and R8",
     "text_at_tag": "S R4 R6 R8"
    },
    "clean_tree": {
@@ -16168,7 +16155,7 @@
    ],
    "record": "docs/inventory/r6_output_records.json",
    "ruling": "D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet",
-   "state": "(a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5)",
+   "state": "(a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5). The paper master's point 3 (2026-12-13) answers it with option (ii): the classes are derived again, so the five p9_1_* files take P(g), p7_3c_finetune.json takes P(a) on point 8's R7 check, which it passes, and p9_2_stage2_iql_t_pins.json stays S under R4 and R8; rows 5 and 22, whose only gap was R6, join the rows in the repository (revision 15.8)",
    "what": "a source that exists only under output/"
   },
   "R7": {
@@ -17403,7 +17390,7 @@
  "inputs": {
   "declaration": {
    "path": "docs/inventory/evidence_inventory_declaration.json",
-   "sha256": "6d390614811e24454b417497d3a7a1a9aa1f6de6517b5f90785fec1e6dfebad4"
+   "sha256": "cf0cff3560f73e4b0f7551cb5dbe6f67e1496fa0b1aba003f721bd2914c78ea2"
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",
@@ -17626,9 +17613,9 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_iql_targets.json": "S",
-    "docs/data/p9_1_mixture.json": "S",
-    "docs/data/p9_1_random_fresh.json": "S"
+    "docs/data/p9_1_iql_targets.json": "P(g)",
+    "docs/data/p9_1_mixture.json": "P(g)",
+    "docs/data/p9_1_random_fresh.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -17670,14 +17657,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_iql_targets.json",
-     "docs/data/p9_1_mixture.json",
-     "docs/data/p9_1_random_fresh.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -17805,7 +17787,7 @@
     "docs/data/p4_4_baselines.json": "S",
     "docs/data/p8_1_final_statistic.json": "P(d)",
     "docs/data/p8_4b_rederivation.json": "S",
-    "docs/data/p9_1_iql_targets.json": "S"
+    "docs/data/p9_1_iql_targets.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -17859,14 +17841,12 @@
    "provenance": {
     "files_not_proof": [
      "docs/data/p4_4_baselines.json",
-     "docs/data/p8_4b_rederivation.json",
-     "docs/data/p9_1_iql_targets.json"
+     "docs/data/p8_4b_rederivation.json"
     ],
     "gaps": [
      "R3",
      "R4",
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -17971,9 +17951,9 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_exposure_parity.json": "S",
-    "docs/data/p9_1_iql_targets.json": "S",
-    "docs/data/p9_1_random_fresh.json": "S",
+    "docs/data/p9_1_exposure_parity.json": "P(g)",
+    "docs/data/p9_1_iql_targets.json": "P(g)",
+    "docs/data/p9_1_random_fresh.json": "P(g)",
     "docs/data/p9_3_hz4x4.json": "P(a)"
    },
    "commits": [
@@ -18019,15 +17999,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_exposure_parity.json",
-     "docs/data/p9_1_iql_targets.json",
-     "docs/data/p9_1_random_fresh.json"
-    ],
-    "gaps": [
-     "R6"
-    ],
-    "in_the_repository": false,
+    "files_not_proof": [],
+    "gaps": [],
+    "in_the_repository": true,
     "rows_not_in_the_repository": [],
     "sources_not_in_the_repository": []
    },
@@ -18063,8 +18037,8 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_exposure_parity.json": "S",
-    "docs/data/p9_1_random_fresh.json": "S"
+    "docs/data/p9_1_exposure_parity.json": "P(g)",
+    "docs/data/p9_1_random_fresh.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -18115,13 +18089,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_exposure_parity.json",
-     "docs/data/p9_1_random_fresh.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -18152,8 +18122,8 @@
   },
   {
    "classes": {
-    "docs/data/p9_1_exposure_parity.json": "S",
-    "docs/data/p9_1_iql_targets.json": "S",
+    "docs/data/p9_1_exposure_parity.json": "P(g)",
+    "docs/data/p9_1_iql_targets.json": "P(g)",
     "docs/data/p9_3_hz4x4.json": "P(a)"
    },
    "commits": [
@@ -18199,13 +18169,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_exposure_parity.json",
-     "docs/data/p9_1_iql_targets.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -18288,7 +18254,7 @@
    "classes": {
     "docs/data/p7_3a_zero_shot.json": "P(a)",
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_iql_targets.json": "S",
+    "docs/data/p9_1_iql_targets.json": "P(g)",
     "docs/data/p9_2_sumo_anchors.json": "P(g)",
     "docs/data/p9_4_cityflow.json": "P(a)",
     "docs/data/p9_4_zero_shot.json": "P(a)"
@@ -18351,12 +18317,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_iql_targets.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -18553,8 +18516,8 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_exposure_parity.json": "S",
-    "docs/data/p9_1_iql_targets.json": "S"
+    "docs/data/p9_1_exposure_parity.json": "P(g)",
+    "docs/data/p9_1_iql_targets.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -18599,13 +18562,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_exposure_parity.json",
-     "docs/data/p9_1_iql_targets.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -18950,7 +18909,7 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_exposure_parity.json": "S"
+    "docs/data/p9_1_exposure_parity.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -19007,12 +18966,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_exposure_parity.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -19042,7 +18998,7 @@
     "docs/data/p5_3b_decomposition.json": "P(a)",
     "docs/data/p5_3b_nortg.json": "P(a)",
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_iql_targets.json": "S",
+    "docs/data/p9_1_iql_targets.json": "P(g)",
     "docs/data/p9_3_hz4x4.json": "P(a)"
    },
    "commits": [
@@ -19097,12 +19053,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_iql_targets.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -19142,7 +19095,7 @@
   {
    "classes": {
     "docs/data/p5_3b_nortg.json": "P(a)",
-    "docs/data/p9_1_random_fresh.json": "S"
+    "docs/data/p9_1_random_fresh.json": "P(g)"
    },
    "commits": [
     "140149e",
@@ -19180,12 +19133,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_random_fresh.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -19213,7 +19163,7 @@
   {
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
-    "docs/data/p9_1_random_fresh.json": "S"
+    "docs/data/p9_1_random_fresh.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -19257,12 +19207,9 @@
     }
    ],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_random_fresh.json"
-    ],
+    "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -19291,7 +19238,7 @@
    "classes": {
     "docs/data/p8_1_final_statistic.json": "P(d)",
     "docs/data/p8_3_gates.json": "S",
-    "docs/data/p9_1_iql_targets.json": "S"
+    "docs/data/p9_1_iql_targets.json": "P(g)"
    },
    "commits": [
     "0f7e2f94ad52a6011ca457104dc874fb313961eb",
@@ -19338,13 +19285,11 @@
    ],
    "provenance": {
     "files_not_proof": [
-     "docs/data/p8_3_gates.json",
-     "docs/data/p9_1_iql_targets.json"
+     "docs/data/p8_3_gates.json"
     ],
     "gaps": [
      "R4",
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [],
@@ -19375,7 +19320,7 @@
   },
   {
    "classes": {
-    "docs/data/p9_1_budget.json": "S"
+    "docs/data/p9_1_budget.json": "P(g)"
    },
    "commits": [
     "140149e",
@@ -19397,13 +19342,9 @@
    "notes": [],
    "other_sources": [],
    "provenance": {
-    "files_not_proof": [
-     "docs/data/p9_1_budget.json"
-    ],
-    "gaps": [
-     "R6"
-    ],
-    "in_the_repository": false,
+    "files_not_proof": [],
+    "gaps": [],
+    "in_the_repository": true,
     "rows_not_in_the_repository": [],
     "sources_not_in_the_repository": []
    },
@@ -19737,8 +19678,7 @@
     "gaps": [
      "R3",
      "R4",
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [
@@ -19866,8 +19806,7 @@
    "provenance": {
     "files_not_proof": [],
     "gaps": [
-     "R5",
-     "R6"
+     "R5"
     ],
     "in_the_repository": false,
     "rows_not_in_the_repository": [
@@ -19964,11 +19903,11 @@
  "rulings": {
   "classes": {
    "N": 16,
-   "P(a)": 35,
+   "P(a)": 36,
    "P(a+b)": 1,
    "P(d)": 1,
-   "P(g)": 2,
-   "S": 39
+   "P(g)": 7,
+   "S": 33
   },
   "cuts": {
    "deviations from the registration": 3,
@@ -19981,7 +19920,7 @@
    "registered": 33
   },
   "ruling_c": "Ruling C stands as written (the master's addition 1, 2026-12-08): the five elements of a P(g) packet (the test's node, the commit, the date, the thread pinning and the result line) are for the same run; \"one thread\" counts as pinning; readings B1, B2 and B3 are rejected; a file takes its strongest class, and an R3 or R6 gap holds it at S until step 2 resolves the gap.",
-  "source": "the paper master's rulings of 2026-12-08 (A-I, and R3, D9), of 2026-12-09, and the additions of 2026-12-08, as the briefs of 2026-12-08 and 2026-12-09 quote them (docs/returns/EVIDENCE_INVENTORY.md)",
+  "source": "the paper master's rulings of 2026-12-08 (A-I, and R3, D9), of 2026-12-09, and the additions of 2026-12-08, as the briefs of 2026-12-08 and 2026-12-09 quote them, and the corrections of 2026-12-13 (point 3 derives part F's classes again: P(g) 2 -> 7, P(a) 35 -> 36, S 39 -> 33), as the brief of 2026-12-13 quotes them (docs/returns/EVIDENCE_INVENTORY.md)",
   "statuses": {
    "confirmed": 13,
    "inconclusive": 6,

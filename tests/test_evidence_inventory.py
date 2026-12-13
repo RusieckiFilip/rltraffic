@@ -30,8 +30,9 @@ HISTORY = json.loads((REPO / ei.HISTORY_PATH).read_text(encoding="utf-8"))
 INVENTORY = json.loads((REPO / ei.JSON_PATH).read_text(encoding="utf-8"))
 REGISTRATION = (REPO / ei.REGISTRATION_PATH).read_text(encoding="utf-8")
 
-# The rulings, as the briefs state them (2026-12-08: A, C, G; 2026-12-09: D9 applied to the re-roll's result).
-RULED_CLASSES = {"P(d)": 1, "P(g)": 2, "P(a)": 35, "P(a+b)": 1, "S": 39, "N": 16}
+# The rulings, as the briefs state them (2026-12-08: A, C, G; 2026-12-09: D9 applied to the re-roll's result;
+# 2026-12-13: point 3 derives part F's classes again, so P(g) 2 -> 7, P(a) 35 -> 36 and S 39 -> 33).
+RULED_CLASSES = {"P(d)": 1, "P(g)": 7, "P(a)": 36, "P(a+b)": 1, "S": 33, "N": 16}
 RULED_STATUSES = {"confirmed": 13, "refuted": 5, "inconclusive": 6, "withdrawn": 1, "not computed": 5}
 RULED_REASON_KINDS = {"recorded at the time": 34, "recorded after the fact (2026-12-08)": 10, "nothing was owed": 1,
                       "open, not a cut": 1}
@@ -424,10 +425,11 @@ def test_an_other_source_in_the_repository_names_its_tracked_files() -> None:
     assert all("paths" not in s for s in sources.values() if s["in_repository"] is not True)
     assert INVENTORY["gaps"]["R5"] == DECLARATION["gaps"]["R5"]
     assert "part D" in DECLARATION["gaps"]["R5"]["state"] and "(c)" in DECLARATION["gaps"]["R5"]["state"]
-    # What it moves: rows 11 (problem 24), 25 and 31 (the thesis number) join rows 8 and 27 in the repository.
+    # What it moves: rows 11 (problem 24), 25 and 31 (the thesis number) join rows 8 and 27 in the repository; point 3
+    # (2026-12-13) then adds rows 5 and 22, whose only gap was R6.
     rows = {r["id"]: r for r in INVENTORY["results"]}
     assert sorted((i for i, r in rows.items() if r["provenance"]["in_the_repository"]), key=int) == [
-        "8", "11", "25", "27", "31"]
+        "5", "8", "11", "22", "25", "27", "31"]
 
 
 @pytest.mark.parametrize("change", ["an untracked file", "no file", "a file named by a source outside"])
@@ -772,3 +774,29 @@ def test_r7_the_ten_answers_change_no_class() -> None:
                if r["checked"] and r["basis"].split(" ")[0] in ("INFERRED", "SETTLED")}
     assert flagged == {"p5_2_spatial_footprint": "INFERRED", "p5_3b_nortg": "INFERRED",
                        "p7_3b_anchor_training": "SETTLED"}
+
+
+# Point 3 (2026-12-13), option (ii) of revision 15.5: gap R6 landed in part F, so part F's classes are derived again.
+POINT_3 = {"p9_1_budget": ("P(g)", []), "p9_1_exposure_parity": ("P(g)", []), "p9_1_iql_targets": ("P(g)", []),
+           "p9_1_mixture": ("P(g)", []), "p9_1_random_fresh": ("P(g)", []), "p7_3c_finetune": ("P(a)", []),
+           "p9_2_stage2_iql_t_pins": ("S", ["R4", "R8"])}
+
+
+def test_point_3_derives_part_f_classes_again() -> None:
+    files = DECLARATION["files"]
+    moved = {Path(p).stem: (f["class"]["class"], f["class"]["gaps"]) for p, f in files.items() if Path(p).stem in POINT_3}
+    assert moved == POINT_3
+    # By a second route, the tag's text and the gap records: each of the seven carried R6 at the tag, the ruling that
+    # moved it is point 3's, and no file and no other source carries R6 any more.
+    for stem in POINT_3:
+        c = files[f"docs/data/{stem}.json"]["class"]
+        assert "R6" in c["text_at_tag"].split(";")[0].split() and c["ruling"].startswith("point 3, 2026-12-13"), stem
+    assert {Path(p).stem for p in DECLARATION["gaps"]["R6"]["files"]} == set(POINT_3)
+    assert not any("R6" in f["class"]["gaps"] for f in files.values())
+    assert not any(s.get("gap") == "R6" for s in DECLARATION["register"]["other_sources"].values())
+    # Each P(g) is the gated rebuild its ruling_c names, with no element missing; the P(a) is the R7 check's.
+    for stem, (cls, _) in POINT_3.items():
+        f = files[f"docs/data/{stem}.json"]
+        if cls == "P(g)":
+            assert f["ruling_c"]["rebuild_class"] == "P(g)" and f["ruling_c"]["missing_element"].startswith("none"), stem
+    assert DECLARATION["r7"]["files"]["docs/data/p7_3c_finetune.json"]["class"] == "P(a)"
