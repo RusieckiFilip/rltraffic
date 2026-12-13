@@ -8,8 +8,8 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | input | path or version | sha256 |
 |---|---|---|
-| declaration | docs/inventory/evidence_inventory_declaration.json | 499f9c47fc059caa1719a35d52918dbbaa30a3e2c0fe14107f8ea462a2b31b1f |
-| history | docs/inventory/evidence_inventory_history.json | 77e252a6f746cdd70011a61d9cb99a139b981ff710ae24c5cb3443dae4ba4f47 |
+| declaration | docs/inventory/evidence_inventory_declaration.json | 6d390614811e24454b417497d3a7a1a9aa1f6de6517b5f90785fec1e6dfebad4 |
+| history | docs/inventory/evidence_inventory_history.json | 2354909b53d0db9acc97f9c4d6e7e7b377d669ffc873222fe44b18d509938427 |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
 
@@ -22,7 +22,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | Not rows | 8 |
 | register rows (results) | 31; in the repository: 5 |
 | rests on creation-clock values of the P8.4b cells | files 11, register rows 17 |
-| R7, file by file (the paper master's point 8, 2026-12-13) | candidates 39; checked 0; not checked (class S or N) 0; from another worktree 0 |
+| R7, file by file (the paper master's point 8, 2026-12-13) | candidates 39; checked 10; not checked (class S or N) 29; from another worktree 4 |
 | baselines (task 1.3) | 9 |
 | cut list (task 1.5), by reason | recorded at the time 34, recorded after the fact (2026-12-08) 10, nothing was owed 1, open, not a cut 1 |
 
@@ -324,11 +324,121 @@ The campaign recorded no commit; att_ours was reproduced in every cell under ==;
 
 ## R7, file by file (the paper master's point 8, 2026-12-13)
 
-candidates flagged by writer only; the per-file check of each run's packet (did it start from a run worktree, and which code root's commit) is not done in this commit
+checked file by file (the paper master's point 8, 2026-12-13): the ten candidates whose class R7 can lower (the eight P(a) files, p5_3c_train.json at P(a+b) and p7_3c_finetune.json, which point 3 makes P(a) on this check) each carry a record in files, from its packet: four started from another worktree and six did not, and R7 changes no class. The other 29 candidates are S or N, which R7 cannot lower, and read "not checked: class S or N".
 
 | file | class R7 gives | run | from another worktree | working directory | code root | code root's commit | answer |
 |---|---|---|---|---|---|---|---|
+| p5_2_spatial_footprint.json | P(a) | the artifact's generation by offline/spatial_footprint.py at 886df0f (P5.4, BRIEF_40) | no | /home/filip/rltraffic-p54 | /home/filip/rltraffic-p54 | 886df0f77a1e | the same tree, inferred: the class stays P(a) and is no longer provisional |
+| p5_2b_iql_correction.json | P(a) | P5.2b's correction campaign, run 20261007T152900Z, through offline/campaigns/p5_2b_correction.sh at 4e849fa | yes | /home/filip/rltraffic | /home/filip/rltraffic-p52b-run | 4e849fa47825 | another worktree: the code root's commit 4e849fa is recorded beside it, and the run's own record gives P(a), which stays |
+| p5_3b_decomposition.json | P(a) | P5.3b-fix's 3,000-episode decomposition, through offline/campaigns/p5_3b_decomp.sh at 570f460 | no | /home/filip/rltraffic-p53b | /home/filip/rltraffic-p53b | 570f46050a6a | the same tree: the class stays P(a) and is no longer provisional |
+| p5_3b_nortg.json | P(a) | the regeneration by offline.nortg_campaign report at 82a41286 (P5.3b-fix, section 13.3) | no | /home/filip/rltraffic-p53b | /home/filip/rltraffic-p53b | 82a41286b66a | the same tree, inferred: the class stays P(a) and is no longer provisional |
+| p5_3c_context_sweep.json | P(a) | P5.3c's evaluation campaign, start 3 (2026-09-30 23:42 to 2026-10-01 00:50), through offline/campaigns/p5_3c_eval.sh at 9c4603c; its report stage wrote the artifact | yes | /home/filip/rltraffic | /home/filip/rltraffic-p53c-run | 9c4603ca960e | another worktree: the code root's commit 9c4603c is recorded beside it, and the run's own report_code block gives P(a), which stays |
+| p5_3c_train.json | P(a+b) | P5.3c's sixty trainings (start 20260929T134954Z), through offline/campaigns/p5_3c_train.sh at 1f446f2 | no | /home/filip/rltraffic-p53c-run | /home/filip/rltraffic-p53c-run | 1f446f236309 | the same tree: the class stays P(a+b) and is no longer provisional |
+| p7_3b_anchor_training.json | P(a) | P7.3b's anchor training (five seeds x 40,000 steps), started 2026-09-18T21:10:58+02:00 by output/p7_3b_runs/train_anchor.sh | no | /home/filip/rltraffic-p73b | /home/filip/rltraffic-p73b | b35216ca7973 | the same tree: the class stays P(a) and is no longer provisional |
+| p7_3c_finetune.json | P(a) | P7.3c's thirty warm-start fine-tunes, through offline/campaigns/p7_3c_finetune.sh at 4211955 | yes | /home/filip/rltraffic | /home/filip/rltraffic-p73c-run | 42119554ba69 | another worktree: the code root's commit 4211955 is recorded beside it, and the runs' own records give P(a), the class of point 3 |
+| p8_4a_admission.json | P(a) | the regeneration of P8.4a's two artifacts after BL-2, with code_provenance added | yes | /home/filip/rltraffic | /home/filip/rltraffic-p84a | cf569af49966 | another worktree: the code root's commit cf569af is recorded beside it, and the run's own code_provenance block gives P(a), which stays |
+| p8_4b_g0_reference.json | P(a) | P8.4b's gate 0, the engine-ATT reference at e4ba53c (BRIEF_32) | no | /home/filip/rltraffic-p84b-g0 | /home/filip/rltraffic-p84b-g0 | e4ba53cb1eec | the same tree: the class stays P(a) and is no longer provisional |
 
+- `docs/data/p5_2_spatial_footprint.json`: INFERRED from the packet and the run's own record; no command line or capture of the generating run survives (output/p5_4_runs holds only coord_verify/independent_r_seed101.txt). The packet says the artifact was generated from a clean tree at 886df0f, and the run's runtime block records the working directory's HEAD as 886df0f with git_dirty false. 886df0f is the task branch's feat commit that added offline/spatial_footprint.py and was never main's tip (git rev-list --first-parent main), so the working directory was a tree checked out at that commit: the task's worktree /home/filip/rltraffic-p54, which the brief and the review name. Nothing records a PYTHONPATH that points elsewhere.
+  - where the run started: docs/returns/P5.4.md:171 `` generated from a clean tree at `886df0f` ``
+  - where the run started: docs/briefs/BRIEF_40_p5.4_spatial_footprint.md:3 `` worktree `/home/filip/rltraffic-p54` ``
+  - where the run started: docs/reviews/P5.4.md:49 `` (worktree /home/filip/rltraffic-p54) ``
+  - where the run started: docs/data/p5_2_spatial_footprint.json:3972 `` "git_commit": "886df0f77a1eb39a836e232f846ac98cbecfb257" ``
+  - where the run started: docs/data/p5_2_spatial_footprint.json:3973 `` "git_dirty": false ``
+- `docs/data/p5_2b_iql_correction.json`: The driver changes to the main tree and imports the code from its own worktree. The report's git block (code root, commit, dirty flag) is written by compute_latency._git_provenance, which runs git -C the module's own root, never the process's working directory; the driver's token line, captured at the time, names the same root and commit. The committed file is the run's artifact byte for byte (output/p5_2b/artifacts/p5_2b_correction.json). Its other commit, 9460800, is the original checkpoints' (hyperparameters_of_the_originals), not this run's.
+  - where the run started: offline/campaigns/p5_2b_correction.sh@4e849fa47825:57 `` MAIN=/home/filip/rltraffic ``
+  - where the run started: offline/campaigns/p5_2b_correction.sh@4e849fa47825:74 `` WORK_TREE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd) ``
+  - where the run started: offline/campaigns/p5_2b_correction.sh@4e849fa47825:111 `` cd "$MAIN" ``
+  - where the run started: offline/campaigns/p5_2b_correction.sh@4e849fa47825:116 `` PYTHONPATH=$WORK_TREE "$PY" -P -m offline.iql_correction ``
+  - where the run started: docs/data/p5_2b_iql_correction.json:309 `` "code_root": "/home/filip/rltraffic-p52b-run" ``
+  - the code root's commit: docs/returns/P5.2b.md:92 `` /home/filip/rltraffic-p52b-run at 4e849fa47825e551c86fa7769497abe44a1554a0 ``
+  - the record made at the time: docs/data/p5_2b_iql_correction.json:310 `` "commit": "4e849fa47825e551c86fa7769497abe44a1554a0" ``
+  - the record made at the time: docs/data/p5_2b_iql_correction.json:311 `` "dirty": false ``
+  - the record made at the time: offline/iql_correction.py@4e849fa47825:1891 `` git=_git_provenance() ``
+  - the record made at the time: offline/compute_latency.py@4e849fa47825:198 `` _MODULE_ROOT = Path(__file__).resolve().parent.parent ``
+  - the record made at the time: offline/compute_latency.py@4e849fa47825:771 `` ["git", "-C", str(_MODULE_ROOT), *args] ``
+  - the record made at the time: output/p5_2b_runs/correction_capture.txt:42 (sha256 0b205123f70e) `` token consumed; run 20261007T152900Z from /home/filip/rltraffic-p52b-run at 4e849fa47825e551c86fa7769497abe44a1554a0 ``
+- `docs/data/p5_3b_decomposition.json`: The author started the driver from the worktree, as the pre-flight review prescribes. The driver at the recorded commit 570f460 changes to its WORK_TREE, /home/filip/rltraffic-p53b, and refuses to start unless offline.nortg_decomposition imports from that directory, so the working directory and the code root were one tree, and the run's own record (git_commit 570f460, git_dirty false) reads it.
+  - where the run started: docs/returns/P5.3b-fix.md:3 `` **Worktree:** `/home/filip/rltraffic-p53b` ``
+  - where the run started: docs/returns/P5.3b-fix.md:443 `` the **author** started the 3,000-episode run in `tmux` ``
+  - where the run started: docs/reviews/P5.3b-fix-preflight.md:13 `` Start the driver from the worktree: `cd /home/filip/rltraffic-p53b` ``
+  - where the run started: offline/campaigns/p5_3b_decomp.sh@570f46050a6a:69 `` WORK_TREE=/home/filip/rltraffic-p53b ``
+  - where the run started: offline/campaigns/p5_3b_decomp.sh@570f46050a6a:97 `` cd "$WORK_TREE" ``
+  - where the run started: offline/campaigns/p5_3b_decomp.sh@570f46050a6a:100 `` REFUSING TO START: cannot import offline.nortg_decomposition from $PWD ``
+  - where the run started: docs/data/p5_3b_decomposition.json:168246 `` "git_commit": "570f46050a6a6d1beeeae561aa94bb117ba0ad1e" ``
+- `docs/data/p5_3b_nortg.json`: INFERRED from the packet and the run's own record; no command line or capture of the regeneration survives. The packet's worktree is /home/filip/rltraffic-p53b, on task/p5.3b-fix-round, and it says the file was regenerated from a clean tree at 82a41286; the run's runtime block records the working directory's HEAD as 82a41286 with git_dirty false. 82a41286 is a commit of that branch and was never main's tip (git rev-list --first-parent main), so the working directory was a tree checked out at it. The decomposition driver's next steps prescribe the regeneration from the now-clean worktree, into <worktree>/docs/data. Nothing records a PYTHONPATH that points elsewhere.
+  - where the run started: docs/returns/P5.3b-fix.md:3 `` **Worktree:** `/home/filip/rltraffic-p53b` ``
+  - where the run started: docs/returns/P5.3b-fix.md:521 `` Regenerated from a **clean** tree at `82a41286` ``
+  - where the run started: offline/campaigns/p5_3b_decomp.sh@570f46050a6a:250 `` 2. From the now-CLEAN tree, regenerate the campaign artifact: ``
+  - where the run started: offline/campaigns/p5_3b_decomp.sh@570f46050a6a:252 `` --out-dir <worktree>/docs/data report ``
+  - where the run started: docs/data/p5_3b_nortg.json:41071 `` "git_commit": "82a41286b66a94487c927258cb2b614825ad342d" ``
+  - where the run started: docs/data/p5_3b_nortg.json:41072 `` "git_dirty": false ``
+- `docs/data/p5_3c_context_sweep.json`: The driver changes to the main tree and imports the code from its own worktree: the run worktree that amendment D.3 re-created at 9c4603c, whose path the driver's header prints (the packet quotes it from start 2, which ran in the same worktree). Start 3 ran at 9c4603c, completed, and wrote the report. Its report_code block (code commit, clean flag) is written by context_sweep._code_provenance, which runs git in the module's own directory, never the process's working directory.
+  - where the run started: offline/campaigns/p5_3c_eval.sh@9c4603ca960e:89 `` MAIN=/home/filip/rltraffic ``
+  - where the run started: offline/campaigns/p5_3c_eval.sh@9c4603ca960e:91 `` WORK_TREE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) ``
+  - where the run started: offline/campaigns/p5_3c_eval.sh@9c4603ca960e:160 `` cd "$MAIN" ``
+  - where the run started: offline/campaigns/p5_3c_eval.sh@9c4603ca960e:394 `` PYTHONPATH=$WORK_TREE "$PY" -P -m offline.context_sweep report ``
+  - where the run started: docs/returns/P5.3c.md:167 `` the run worktree Amendment D.3 re-created at `9c4603c` ``
+  - where the run started: docs/returns/P5.3c.md:174 `` WORK_TREE /home/filip/rltraffic-p53c-run ``
+  - the code root's commit: docs/returns/P5.3c.md:183 `` It ran at `9c4603c` ``
+  - the code root's commit: docs/returns/P5.3c.md:192 `` commit       9c4603ca960e7338da9b8c5c2a3677a1b0185524 ``
+  - the record made at the time: docs/data/p5_3c_context_sweep.json:7107 `` "code_commit": "9c4603ca960e7338da9b8c5c2a3677a1b0185524" ``
+  - the record made at the time: docs/data/p5_3c_context_sweep.json:7108 `` "code_dirty": false ``
+  - the record made at the time: offline/context_sweep.py@9c4603ca960e:280 `` never the process CWD ``
+  - the record made at the time: offline/context_sweep.py@9c4603ca960e:284 `` cwd=str(Path(__file__).resolve().parent), ``
+  - the record made at the time: docs/returns/P5.3c.md:220 `` Its `report_code` block (`9c4603c ``
+- `docs/data/p5_3c_train.json`: The training driver derives its WORK_TREE from its own location, changes to it and imports the code from it, so the working directory and the code root were one tree. Its header, captured at the time, prints that tree, /home/filip/rltraffic-p53c-run, and the commit 1f446f2 that every run record carries. The file's other commit, 8327128c, is the fenced timing run's record (P5.3c-C2.1), not a training run's.
+  - where the run started: offline/campaigns/p5_3c_train.sh@1f446f236309:93 `` WORK_TREE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) ``
+  - where the run started: offline/campaigns/p5_3c_train.sh@1f446f236309:157 `` cd "$WORK_TREE" ``
+  - where the run started: offline/campaigns/p5_3c_train.sh@1f446f236309:333 `` PYTHONPATH=$WORK_TREE "$PY" -P -m offline.context_sweep train ``
+  - where the run started: output/p5_3c_runs/train_capture.txt:1 (sha256 ca280f358ee9) `` === P5.3c training driver (train): WORK_TREE /home/filip/rltraffic-p53c-run ``
+  - where the run started: output/p5_3c_runs/train_capture.txt:8 (sha256 ca280f358ee9) `` commit       1f446f2363092673dc5cf6d3ad95c59ed678276d ``
+  - where the run started: docs/returns/P5.3c.md:143 `` | the sixty trainings (start `20260929T134954Z`) | `1f446f2` | ``
+  - where the run started: docs/briefs/BRIEF_42_p5.3c_context_length.md:442 `` `WORK_TREE /home/filip/rltraffic-p53c-run` ``
+- `docs/data/p7_3b_anchor_training.json`: SETTLED BY RECORDS UNDER output/, which the review names, and not by a packet line. The launcher (last modified 2026-09-18 21:01:38 +02:00, before the run started at 21:10:58) sets WORK_TREE=/home/filip/rltraffic-p73b, exports PYTHONPATH=$WORK_TREE, changes to it, refuses a dirty worktree and prints its commit; the capture holds that commit line and the copy of the artifact into that worktree's docs/data. The packet's run table gives the same start and commit.
+  - where the run started: output/p7_3b_runs/train_anchor.sh:36 (sha256 fe30f8a2864e) `` WORK_TREE=/home/filip/rltraffic-p73b ``
+  - where the run started: output/p7_3b_runs/train_anchor.sh:46 (sha256 fe30f8a2864e) `` export PYTHONPATH=$WORK_TREE ``
+  - where the run started: output/p7_3b_runs/train_anchor.sh:52 (sha256 fe30f8a2864e) `` cd "$WORK_TREE" ``
+  - where the run started: output/p7_3b_runs/train_anchor.sh:61 (sha256 fe30f8a2864e) `` REFUSING TO START: the worktree $WORK_TREE is DIRTY ``
+  - where the run started: output/p7_3b_runs/train_capture.txt:3 (sha256 83a7e43e29d8) `` === commit b35216ca79737ed945b24655d0e19652708e00ab  started 2026-09-18T21:10:58+02:00 ``
+  - where the run started: output/p7_3b_runs/train_capture.txt:25 (sha256 83a7e43e29d8) `` /home/filip/rltraffic-p73b/docs/data/ ``
+  - where the run started: docs/returns/P7.3b.md:141 `` 2026-09-18T21:10:58+02:00 | `b35216c` ``
+  - where the run started: docs/reviews/P7.3b.md:94 `` /home/filip/rltraffic/output/p7_3b_runs/train_anchor.sh ``
+- `docs/data/p7_3c_finetune.json`: The driver changes to the main tree and imports the code from its own worktree. Each run's checkpoint records the code root's commit and dirty flag through few_shot._code_commit and _code_tree_dirty, which run git in the module's own directory, never the process's working directory. The thirty checkpoints' provenance blocks, each with git_commit 4211955 and git_dirty false, are copied into docs/inventory/r6_output_records.json (R6 (a)); the first is cited. offline/few_shot.py is flagged by the r7 block's grep only through a docstring that names runtime_provenance; it does not call it.
+  - where the run started: offline/campaigns/p7_3c_finetune.sh@42119554ba69:68 `` MAIN=/home/filip/rltraffic ``
+  - where the run started: offline/campaigns/p7_3c_finetune.sh@42119554ba69:70 `` WORK_TREE=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P) ``
+  - where the run started: offline/campaigns/p7_3c_finetune.sh@42119554ba69:136 `` cd "$MAIN" ``
+  - where the run started: offline/campaigns/p7_3c_finetune.sh@42119554ba69:301 `` PYTHONPATH=$WORK_TREE "$PY" -P -m offline.few_shot train ``
+  - where the run started: docs/returns/P7.3c.md:1572 `` from the run worktree `/home/filip/rltraffic-p73c-run` ``
+  - the code root's commit: docs/returns/P7.3c.md:397 `` the run worktree at `42119554ba69` ``
+  - the code root's commit: docs/returns/P7.3c.md:1333 `` all thirty runs are at commit `4211955` ``
+  - the record made at the time: docs/inventory/r6_output_records.json:270 `` "git_commit": "42119554ba696f37022752d499acca90c22017cb" ``
+  - the record made at the time: docs/inventory/r6_output_records.json:278 `` "git_dirty": false ``
+  - the record made at the time: offline/few_shot.py@42119554ba69:305 `` never the process cwd: the driver's cwd is the MAIN tree ``
+  - the record made at the time: offline/few_shot.py@42119554ba69:314 `` result = _git("rev-parse", "HEAD") ``
+  - the record made at the time: offline/few_shot.py@42119554ba69:320 `` result = _git("status", "--porcelain") ``
+- `docs/data/p8_4a_admission.json`: BRIEF_31's amendment A2 sent the working directory to the main tree, so the runtime block's git_commit (53e995d) is the main tree's HEAD, another task's branch (BL-2). The regeneration added code_provenance, which records the working directory and the code root apart, with the code root's commit cf569af and clean flags (offline/admission_probe.py at cf569af); the packet prints that commit and those flags.
+  - where the run started: docs/data/p8_4a_admission.json:44564 `` "working_directory": "/home/filip/rltraffic" ``
+  - where the run started: docs/data/p8_4a_admission.json:44558 `` "code_root": "/home/filip/rltraffic-p84a" ``
+  - where the run started: docs/data/p8_4a_admission.json:44563 `` "pythonpath": "/home/filip/rltraffic-p84a" ``
+  - where the run started: offline/admission_probe.py@cf569af49966:1563 `` "working_directory": str( ``
+  - where the run started: docs/returns/P8.4a.md:502 `` another task's branch, containing none of this code ``
+  - where the run started: docs/reviews/P8.4a.md:52 `` deliberately sent the CWD ``
+  - the code root's commit: docs/returns/P8.4a.md:531 `` code_provenance.git_commit cf569af49966  git_dirty False ``
+  - the record made at the time: docs/data/p8_4a_admission.json:44557 `` "code_dirty": false ``
+  - the record made at the time: docs/data/p8_4a_admission.json:44559 `` "git_commit": "cf569af499668180eda010b92c13c336036b4a36" ``
+  - the record made at the time: docs/data/p8_4a_admission.json:44560 `` "git_dirty": false ``
+- `docs/data/p8_4b_g0_reference.json`: The run's own code_provenance block records the working directory and the code root as the same tree, /home/filip/rltraffic-p84b-g0, with an empty PYTHONPATH, at e4ba53c with clean flags (offline/admission_probe.py at e4ba53c records the working directory apart from the code root). The plan and the brief put the work in that worktree, not in the main tree.
+  - where the run started: docs/data/p8_4b_g0_reference.json:1840 `` "working_directory": "/home/filip/rltraffic-p84b-g0" ``
+  - where the run started: docs/data/p8_4b_g0_reference.json:1834 `` "code_root": "/home/filip/rltraffic-p84b-g0" ``
+  - where the run started: docs/data/p8_4b_g0_reference.json:1839 `` "pythonpath": "" ``
+  - where the run started: offline/admission_probe.py@e4ba53cb1eec:1563 `` "working_directory": str( ``
+  - where the run started: docs/returns/P8.4b.md:9 `` `task/p8.4b-g0-engine-att-reference` ``
+  - where the run started: docs/plans/p8.4b-g0.md:9 `` **Working tree:** `/home/filip/rltraffic-p84b-g0` ``
+  - where the run started: docs/briefs/BRIEF_32_p8.4b_gate0_engine_att_reference.md:417 `` not in the main tree ``
+  - where the run started: docs/reviews/P8.4b.md:130 `` The gate artifact is clean: `code_dirty: false` at `e4ba53c`. ``
+
+Not checked, class S or N (29): `p4_3_p4_gate_effect_sizes.json`, `p4_3_probe.json`, `p4_3_rtg.json`, `p4_4_baselines.json`, `p4_4_training.json`, `p4_5_baselines.json`, `p4_5_selection.json`, `p4_6_declaration.json`, `p4_6_grid.json`, `p4_6_selection_diagnostics.json`, `p4_6_training.json`, `p4_7_declaration.json`, `p4_7_selection_diagnostics.json`, `p4_7_training.json`, `p4_dt_config.json`, `p4_gate.json`, `p4_heldout_thresholds.json`, `p4_k20_att_engine_rows.json`, `p4_secondary_training_draws.json`, `p4_training.json`, `p5_1_declaration.json`, `p5_1_grid.json`, `p5_2_declaration.json`, `p5_2_declaration_fixedtime.json`, `p5_2_declaration_mappo1000.json`, `p5_2_declaration_maxpressure.json`, `p5_2_declaration_random.json`, `p5_3a_rtg_probe.json`, `p8_4a_admission_escalated.json`.
 
 ## Gaps R1-R8 (section 6, as ruled)
 
@@ -340,7 +450,7 @@ candidates flagged by writer only; the per-file check of each run's packet (did 
 | R4 | no clean-tree evidence | D, R4 (a), 2026-12-08: the commit plus the review, as support. The P4-era files were written before the flag existed: dt_gate's git_dirty was added on 2026-08-28 (BRIEF_30 C2) | - |
 | R5 | numbers computed outside the repository | D, R5 (a) and (a'), 2026-12-08: register_check.py becomes a module under offline/ and its JSON goes under docs/inventory/, with an ungated byte-for-byte test, problems 22 and 24 added to it (step 2, part D); the results check's tables and FACTS.md: (c), the paper track replaces those references | (a) and (a') landed in step 2, part D (2026-12-09): offline/register_check.py and docs/inventory/register_check.json, problems 22 and 24 under their own keys; the results check's tables R1-R8 and FACTS.md stay (c), for the paper track to replace |
 | R6 | a source that exists only under output/ | D, R6 (a), 2026-12-08: the P9.1 commit-capture lines and the records' provenance blocks go into docs/inventory/ (step 2, part F); row 17: (c), with a note that its numbers come from the packet | (a) landed in step 2, part F (2026-12-12): docs/inventory/r6_output_records.json holds the commit-capture lines of the five P9.1 capture files (14 lines, 87 citations), the provenance blocks of p7_3c_finetune.json's 30 checkpoints, and the code commit and dirty flag of the 2,500 cells behind p8_1_context_sweep_cells.json, as a tally; P8.4b's cells are settled by the re-rolls (p84b_measurement); row 17 stays (c). No class moves in this commit: part C's packet says part F raises the question rather than moving a class (revision 15.5) |
-| R7 | a commit read from the working directory rather than the code root | D, R7 (a), 2026-12-08: the code root's commit is recorded beside it, from the packet, as support | candidates flagged by writer (the r7 block); the per-file check of each run's packet is not done in this commit |
+| R7 | a commit read from the working directory rather than the code root | D, R7 (a), 2026-12-08: the code root's commit is recorded beside it, from the packet, as support | checked file by file in the r7 block's files (the paper master's point 8, 2026-12-13): of the ten candidates R7 can lower, four started from another worktree, each with the code root's commit from its packet and the run's own record of it, and six did not; R7 changes no class. The 29 candidates of class S or N are not checked. |
 | R8 | writer unidentified | D, R8 (a), 2026-12-08: the writer is named from the packet | named in each file's writer entry |
 
 ## Task 1.3: the baselines (9)

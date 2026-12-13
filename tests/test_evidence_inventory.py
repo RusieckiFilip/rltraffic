@@ -738,3 +738,37 @@ def test_r7_the_inventory_carries_each_record_and_the_markdown_lists_the_checked
 def test_r7_the_check_command_runs_the_r7_check() -> None:
     problems = ei.ungated_problems(_repo(), _declaration_with({}), HISTORY, INVENTORY)
     assert f"{P84A}: an R7 candidate without a record" in problems
+
+
+# The ten answers of point 8 (2026-12-13), pinned: the class R7 gives each file it can lower, and whether its run
+# started from a worktree other than the process's working directory.
+R7_TEN = {
+    "p5_2_spatial_footprint": ("P(a)", False), "p5_2b_iql_correction": ("P(a)", True),
+    "p5_3b_decomposition": ("P(a)", False), "p5_3b_nortg": ("P(a)", False), "p5_3c_context_sweep": ("P(a)", True),
+    "p5_3c_train": ("P(a+b)", False), "p7_3b_anchor_training": ("P(a)", False), "p7_3c_finetune": ("P(a)", True),
+    "p8_4a_admission": ("P(a)", True), "p8_4b_g0_reference": ("P(a)", False),
+}
+
+
+def test_r7_the_ten_answers_change_no_class() -> None:
+    records = DECLARATION["r7"]["files"]
+    checked = {Path(p).stem: (r["class"], r["started_from_another_worktree"]) for p, r in records.items()
+               if r["checked"]}
+    assert checked == R7_TEN
+    assert sum(r == ei.R7_NOT_CHECKED for r in records.values()) == 29
+    # By a second route, the tag's own text: R7 gives each file that was P at the tag the class it had there, and gives
+    # p7_3c_finetune.json ("S R6" at the tag, held there only by gap R6) the P(a) that point 3 grants on this check.
+    for path, r in records.items():
+        if r["checked"]:
+            at_tag = DECLARATION["files"][path]["class"]["text_at_tag"]
+            assert r["class"] == (at_tag if at_tag.startswith("P") else "P(a)"), path
+            assert at_tag.startswith("P") or at_tag == "S R6", path
+    # The four from another worktree carry the code root's commit from the packet and a record made at the time; the
+    # three answers that rest on less than a printed command say so first in their basis.
+    for path, r in records.items():
+        if r["checked"] and r["started_from_another_worktree"]:
+            assert r["code_root_commit_source"] and r["at_the_time_record"], path
+    flagged = {Path(p).stem: r["basis"].split(" ")[0] for p, r in records.items()
+               if r["checked"] and r["basis"].split(" ")[0] in ("INFERRED", "SETTLED")}
+    assert flagged == {"p5_2_spatial_footprint": "INFERRED", "p5_3b_nortg": "INFERRED",
+                       "p7_3b_anchor_training": "SETTLED"}
