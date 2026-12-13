@@ -17031,7 +17031,12 @@
    ],
    "hypothesis": "H4",
    "id": "H4",
-   "note": null,
+   "note": {
+    "anchors": [
+     "A26(d)"
+    ],
+    "text": "The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say \"confirmatory\", while the paper calls this test a \"registered test\" (the paper track's labels; its R2 gate note of 2026-12-13); docs/data is frozen, so the artifact keeps its key."
+   },
    "reason": {
     "anchors": [
      "A26(d)"
@@ -17390,7 +17395,7 @@
  "inputs": {
   "declaration": {
    "path": "docs/inventory/evidence_inventory_declaration.json",
-   "sha256": "3b0ec8c2f3004e2ee4427211c26017c28527cac62c4e45a8ebb77a226616a846"
+   "sha256": "1b64a9f2105307c7d57749dfce57dc0f2a7311cd85c900643f79c0378e13c103"
   },
   "history": {
    "path": "docs/inventory/evidence_inventory_history.json",

@@ -8,7 +8,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 
 | input | path or version | sha256 |
 |---|---|---|
-| declaration | docs/inventory/evidence_inventory_declaration.json | 3b0ec8c2f3004e2ee4427211c26017c28527cac62c4e45a8ebb77a226616a846 |
+| declaration | docs/inventory/evidence_inventory_declaration.json | 1b64a9f2105307c7d57749dfce57dc0f2a7311cd85c900643f79c0378e13c103 |
 | history | docs/inventory/evidence_inventory_history.json | 2354909b53d0db9acc97f9c4d6e7e7b377d669ffc873222fe44b18d509938427 |
 | registration | PREREGISTRATION.md | 5381dd9c732159c0b588f3d2982d2339862e6f81924e10c05224f646d64a8518 |
 | claims register (`LOGIC_M2.md`, read through `RLTRAFFIC_PAPER_DIR`) | 2.21 | 2aa3ef49cff1d7ee777e8ec8d1e9ca11fefa9be8a11c53b53c1f02ed7126c68c |
@@ -51,7 +51,7 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | H3.2-hz1x1 | H3 | section 1, H3, clause 2, 'worse than MaxPressure' | registered direction (register row 14) | **refuted** | A19(a): clause 2 REFUTED. | - | p7_3a_zero_shot.json | 14 |
 | H3.3-grid | H3 | section 1, H3, clause 3; A24(d), (f) | exploratory (A24(f)) | **confirmed** | A24(d) criterion (i) MET. | p7_3d_grid4x4.json /h3/clause_3 says "void (A19)"; it was written before A24, which names P7.3c's criterion. | p7_3c_grid4x4.json, p7_3d_grid4x4.json (beside: p9_2_sumo_anchors.json) | 15 |
 | H3.3-hz1x1 | H3 | section 1, H3, clause 3, 'closes substantially by k = 100' | declared VOID (A19(a)) | **not computed** | VOID (A19(a)), deferred and not cancelled: by A24(h) the hz1x1 few-shot curve is registered, deferred and not cancelled (ruling A4, 2026-12-08). | - | p7_3a_zero_shot.json | - |
-| H4 | H4 | section 1, H4; section 2; A26(d) | confirmatory | **refuted** | A26(d) outcome (iii), "H4 FAILS". | - | p5_3c_context_sweep.json, p5_3c_train.json, p8_1_context_sweep_cells.json | 8 |
+| H4 | H4 | section 1, H4; section 2; A26(d) | confirmatory | **refuted** | A26(d) outcome (iii), "H4 FAILS". | The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say "confirmatory", while the paper calls this test a "registered test" (the paper track's labels; its R2 gate note of 2026-12-13); docs/data is frozen, so the artifact keeps its key. | p5_3c_context_sweep.json, p5_3c_train.json, p8_1_context_sweep_cells.json | 8 |
 | P-A27d-P3a | - | A27(d), P3a | prediction | **confirmed** | HELD on both networks. | - | p9_1_random_fresh.json | 19 |
 | P-A27e-1 | - | A27(e), the order contrast bc_top10 < bc (hz1x1, mix_m1000_m500) | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - |
 | P-A27e-2 | - | A27(e), bc_top10 < iql | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (ruling A8, 2026-12-08). | - | p9_1_mixture.json | - |

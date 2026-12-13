@@ -1,6 +1,6 @@
 {
  "alignment": "Every row is keyed by a stable id: an H row by its id (H3.2-grid), a register row by the register's own row id, a file by its path under docs/data. No row is keyed by a line or by its position.",
- "assembled": "Assembled by a script in the session's scratchpad (step2/phase2/build_declaration.py, with extra_blocks.py and decl_h.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how, and the packet records the declaration as rebuilt in parts D and E. \"Reviewed\" means checked by an AI session, the implementing Claude Code session, not by a person (the paper master's point 5, 2026-12-13). The script was lost when the shutdown of 2026-12-12 cleared the scratchpad; what it produced is committed here and checked by the tests. Part F's change, gap R6's record and state, was written by another scratchpad script (step2/f/apply_f.py), which the packet names with its sha256. From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests passing; the changes of 2026-12-13 (the R7 records, part F's classes and these texts) are manual edits. tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
+ "assembled": "Assembled by a script in the session's scratchpad (step2/phase2/build_declaration.py, with extra_blocks.py and decl_h.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how, and the packet records the declaration as rebuilt in parts D and E. \"Reviewed\" means checked by an AI session, the implementing Claude Code session, not by a person (the paper master's point 5, 2026-12-13). The script was lost when the shutdown of 2026-12-12 cleared the scratchpad; what it produced is committed here and checked by the tests. Part F's change, gap R6's record and state, was written by another scratchpad script (step2/f/apply_f.py), which the packet names with its sha256. From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests passing; the changes of 2026-12-13 (the R7 records, part F's classes and these texts, and after the merge H4's note) are manual edits. tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
  "baselines": [
   {
    "added_last_changed_at_tag": "`dt_gate.py` 290bb41 (2026-08-07) / d114850 (2026-09-16); `DTAgent.py` 290bb41 / 12f31e1 (2026-08-25); `p4_dt_config.json` 29b4a9a (2026-08-08), unchanged since",
@@ -9132,7 +9132,12 @@
    ],
    "hypothesis": "H4",
    "id": "H4",
-   "note": null,
+   "note": {
+    "anchors": [
+     "A26(d)"
+    ],
+    "text": "The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say \"confirmatory\", while the paper calls this test a \"registered test\" (the paper track's labels; its R2 gate note of 2026-12-13); docs/data is frozen, so the artifact keeps its key."
+   },
    "reason": {
     "anchors": [
      "A26(d)"
