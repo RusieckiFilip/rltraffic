@@ -2200,3 +2200,59 @@ inventory); and c (the packet, `PROJECT_PLAN` and this revision).
    - a report after the merge.
 
    Had the interval not rounded to [0.31, 0.87], the report would have gone to the paper master before the merge.
+
+### 15.10 2026-12-14: round R1.2, table H accounts for the whole registration; `REPRODUCIBILITY.md` and `ARCHITECTURE.md`
+
+Gate R1 was run on 2026-12-13 by two fresh sessions at `3b4af76`. R1.1 passed in both, and R1.2 failed in both,
+because table H did not cover every item of the registration. The paper master set round R1.2 on this branch. It
+accepted the round's brief on 2026-12-14 and answered phase 1's questions the same day; the author gave the reason
+for cut 47. Four commits:
+- a, `c043901`: the code changes and their tests;
+- c, `77bf57b`: the declaration's new rows, the rebuilt inventory and the pins;
+- d, `1bdcf05`: the two documents and their test;
+- e: the packet, this revision and `PROJECT_PLAN`.
+
+There is no b: no status needed a record from `output/`.
+
+1. **Table H accounts for the registration** (section 4, extended; ruling A5 applied to stop rules). Table H gains 52
+   rows:
+   - part A, 7 rows:
+     - H3 on kn-hz, qc-yn and sb-sx, not computed, cut 47;
+     - H3 on cologne1 and cologne3, withdrawn through A15(f), cut 28;
+     - DataLight's hypothesis, not computed, "no registered test";
+     - A22(d)'s second part, refuted;
+   - part B, 30 registered gates and stop rules;
+   - part C, 7 items whose reason stood only on the cut list;
+   - part D, 8 rows, from the sweep and the answers.
+
+   The Not rows gain 16. A stop rule's row states the condition under which the work goes on: confirmed means it held
+   and did not stop the work; refuted means it fired, and the reason says what happened then.
+
+   The counts: H rows 82 (46 confirmed, 10 refuted, 6 inconclusive, 6 withdrawn, 14 not computed), Not rows 24, cuts
+   47. No class changes, and every existing row keeps its id, status and reason. The three H3 rows on hz1x1 gain the
+   pair's name in their notes.
+2. **Cut 47** (section 11's cut list; ruling G's after-the-fact rule): H3 on the three hz1x1 pairs, with the author's
+   reason, recorded after the fact on 2026-12-14. It has a new reason kind, "recorded after the fact (2026-12-14)".
+3. **The generator** (sections 7 and 13.1).
+   - Two new kinds of status source: a quotation from a tracked file, and a pointer into a tracked JSON file under
+     `docs/inventory/`.
+   - A `cuts` field on H rows and Not rows, checked against the cut list.
+   - The Markdown shows the record each status comes from, and each row's cuts.
+   - Check 8 (R1.2) now covers every H row, not only H1–H4 (Q-code). A row passes by a tracked `docs/data` file, a
+     quoted tracked record or a `docs/inventory` record, or as not computed or withdrawn with a reason.
+
+   Every existing check keeps its behaviour on the existing rows.
+4. **`REPRODUCIBILITY.md` and `ARCHITECTURE.md`** (the round's part E; section 13.2's R1.1). They stand at the
+   repository root, for an outside reader, each kept in step by an ungated test (`tests/test_outside_reader_docs.py`).
+   The fresh session's R1.1 follows `REPRODUCIBILITY.md`.
+5. **The coverage map** (Q-D7) is in the packet's section "Round R1.2 (2026-12-14)", subsection "The coverage map
+   (round R1.2)".
+6. **The skip count.** No gated test is added or changed. The ceiling stays 511, and CI's counts change only by the
+   45 new ungated tests: expected, 5,067 collected, 4,556 passed and 511 skipped.
+7. **The merge rule for this round** (the paper master's, 2026-12-13):
+   - green CI at the tip;
+   - no new gated test;
+   - the author's own check at the tip, giving five identical files and "0 problems";
+   - the report goes to the paper master before the merge, and the author fast-forwards `main` only after the
+     master's answer;
+   - after the merge, a fresh session runs gate R1 again.

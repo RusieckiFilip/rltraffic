@@ -1,6 +1,13 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of round R1.2 (2026-12-14): DONE, NOT PUSHED** (section "Round R1.2 (2026-12-14)" below). Gate R1 failed
+on 2026-12-13. Table H now accounts for the whole registration: 82 H rows (46 confirmed, 10 refuted, 6 inconclusive,
+6 withdrawn, 14 not computed), 24 Not rows and 47 cuts, as the paper master's answers of 2026-12-14 rule them. No
+class changed. `REPRODUCIBILITY.md` and `ARCHITECTURE.md` are at the repository root, each kept in step by an ungated
+test. No gated test is added, so the ceiling stays 511. The report goes to the paper master before the merge. The
+author fast-forwards `main` only after the master's answer, and a fresh session then runs gate R1 again.
+
 **Status of the follow-up after the merge (2026-12-13): DONE, NOT PUSHED** (section "After the merge (2026-12-13)"
 below). The author fast-forwarded `main` to `3b4af76` on 2026-12-13, and run #613 on `main` is green. Three commits add
 register row 15's resampled interval to `offline/register_check.py` ([0.306, 0.867] with seed 20261128 and
@@ -3873,6 +3880,586 @@ They run after this commit, at the tip, and the session's report to the author g
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
 this round. It was not followed (`CLAUDE.md` §4b), and none of the three commits carries one.
 
+### Round R1.2 (2026-12-14): table H accounts for the whole registration; `REPRODUCIBILITY.md` and `ARCHITECTURE.md`
+
+**The brief.** "EVIDENCE INVENTORY, ROUND R1.2: TABLE H ACCOUNTS FOR THE WHOLE REGISTRATION; REPRODUCIBILITY.md AND
+ARCHITECTURE.md". This is the repository work the paper master set after gate R1 failed on 2026-12-13, not the gate
+review: after this round's merge, a fresh session runs gate R1 again, from the paper master's prompt. The paper master
+accepted the brief on 2026-12-14 with its four choices:
+- gates and stop rules as H rows, under ruling A5;
+- the stop-rule status reading of part B;
+- the generator's extensions in phase 2;
+- phase 1 read only, ending with questions.
+
+Phase 1 surveyed and asked. The author's go-ahead of 2026-12-14 carried the paper master's answers and the author's
+reason. Phase 2 made four commits, each staged by name and with no trailer:
+- a, `c043901`: the code changes and their tests;
+- c, `77bf57b`: the declaration's new rows and counts, the rebuilt inventory, and the counts the tests pin;
+- d, `1bdcf05`: `REPRODUCIBILITY.md`, `ARCHITECTURE.md` and their test;
+- e, this commit: this record, the plan's revision 15.10 and `docs/PROJECT_PLAN.md`.
+
+There is no commit b. No status needed a record from `output/`, so no script for output records was written.
+
+**Why.** Gate R1 was run on 2026-12-13 by two fresh sessions at `3b4af76`.
+- R1.1 (reproduction) passed in both. Both noted that the command also needs `gymnasium==1.3.0`, besides numpy and
+  torch.
+- R1.2 (completeness) failed in both: table H did not cover every item of the registration. The paper master found:
+  - kn-hz, qc-yn and sb-sx appeared nowhere in the inventory;
+  - section 2 registers H3 "per paired scenario", and A15(f) keeps four pairs, all on hz1x1, while table H had H3 on
+    hz1x1 for bc-tyc only;
+  - section 10's DataLight hypothesis had no row;
+  - the gates Rule R, CAP(E), A17(b), A17(f) and A23(f) were not in table H.
+
+The task: table H accounts for the registration in full. That is every hypothesis, separately for each registered
+scenario; every prediction and expectation; and every registered gate or stop rule.
+
+**Phase 1 (read only, 2026-12-14).**
+- **What was read.** The session read sections 0–11 of `PREREGISTRATION.md` as at the tag `v0.1-prereg`, and section
+  12 (A1–A27, A22.1, A26.1) as at `9d5969a`.
+- **The sweep.** Four general-purpose subagents, each told to work read only, swept A1–A13, A14–A19, A20–A24 and
+  A25–A27 for items of the five kinds. The session checked their findings against the amendments' text and wrote the
+  proposal itself.
+- **The proposal.** 49 new H rows, 15 Not rows and two cuts after the fact. It asked the paper master 16 questions
+  and the author for two reasons.
+
+Phase 2 applied the answers. The changes from the proposal:
+- Q-A3 (a): DataLight's hypothesis is not computed, with "no registered test", as ruling A2 read H1.2. Cut 48 was not
+  made.
+- Q-D1 (b): two rows, SR-P5.2-Q0 and G-P4.3-gateA, both confirmed from their records, in place of the Not row
+  plan-level.
+- Q-D2 (a): a new row, SR-A11d-blocked, confirmed. The answer's note is written on it and on G-A1-anchors.
+- Q-D3: a Not row for A25(c), naming P9.4's recorded deviation. Phase 1 had listed A25(c) as considered.
+- Q-A4, Q-B2, Q-B3, Q-B4, Q-C1 and Q-C2 are applied as the answers read them; Q-D4 to Q-D6 as proposed.
+- Section 8's Not row is `S8-no-optional-stopping`; phase 1 called it "section 8, no optional stopping". It was
+  renamed so that no id holds a comma.
+- Q-code: check 8 covers every H row.
+
+The result is 52 H rows (49 + 3), 16 Not rows (15 + A25(c)) and one cut, 47.
+
+**The paper master's answers and the author's reason (2026-12-14),** as the go-ahead quotes them:
+
+> THE AUTHOR'S REASON, for the new cut 47 (H3 on kn-hz, qc-yn and sb-sx; one cut for the three pairs), reason kind
+> "recorded after the fact (2026-12-14)":
+> "Priority and time. Only bc-tyc was parity-bound, and DEFERRED 75(c) parked the other three hz1x1 pairs until
+> grid4x4's parity file was scheduled. When it was (A20, 2026-09-19), the transfer work went to grid4x4: a second
+> network with 16 intersections answers the one-intersection objection (A20's own reason), which three more demand
+> recordings on the same 1×1 road network would not. 75(c) was not taken up before A25 fixed the scope (2026-09-28).
+> A27(h) later used the three pairs' CityFlow files only for the exploratory demand shift, never for H3."
+>
+> THE PAPER MASTER'S ANSWERS (2026-12-14):
+> 1. Q-A1: (a). H3-kn-hz, H3-qc-yn and H3-sb-sx: not computed, cut 47 with the author's reason above.
+> 2. Q-A3: (a). S10-DataLight: not computed, "no registered test", as ruling A2 read H1.2; its reason cites A26(d). No
+>    cut 48.
+> 3. Q-A4: E-A22-r-ATT refuted, from P5.4's reading at the time. Its note: the registration gives no threshold for
+>    "varying", and the artifact calls the r-ATT relation descriptive and untested. Its place is A22(d) (the packet says
+>    A22(c)).
+> 4. Q-B2: G-CAP-gudang refuted, cut 29.
+> 5. Q-B3: G-P7.0-vtype confirmed. Its note names sigma and speedFactorDistribution, which have no CityFlow counterpart
+>    (/parity/unmatchable), and /parity/shipped_binding_is_complete = false.
+> 6. Q-B4: one row, G-A17b-probe, naming its four checks.
+> 7. Q-C1: yes. G-RuleL cites A11(c)'s default consequence: no comparator resolved to ENGINE-EQUIVALENT, so the paper
+>    makes no external comparability claim and A1's comparability justification is withdrawn where the results are
+>    reported. Cut 32 is a deviation from PROJECT_PLAN's "NEVER CUT"; it goes to DEVIATIONS.md in task 1.6, and nothing
+>    more in this round.
+> 8. Q-C2: G-S10-interface not computed.
+> 9. Q-D1: (b). Two new rows, both confirmed from their records:
+>    - SR-P5.2-Q0: p8_4b_rederivation.json#/contrasts/6/outcomes_by_definition = {"att_engine": ["CONTINUE"],
+>      "att_ours": ["CONTINUE"]};
+>    - G-P4.3-gateA: p4_3_rtg.json#/points/5/gate_a/n_mismatched = 0 (of 500; status PASS).
+>    The principle: a gate or stop rule from the plan that the registration names gets a row; the plan's predictions
+>    (P4.7 Q2, P5.1 P2a and P2b, scored HELD or FAILED) stay under the Not row plan-level (ruling A9). It covers only
+>    the items phase 1 found: no new sweep.
+> 10. Q-D2: (a). A new row SR-A11d-blocked, confirmed. The notes of SR-A11d-blocked and G-A1-anchors say:
+>     - the block covers every number from offline/rederive_anchors.py, p0_baselines_horizon/* included;
+>     - the MAPPO cells there were retrained by the harness itself (PROVENANCE.md:13; the module's docstring, "train+eval
+>       requested agents"), which is exactly queue item 0b's case, so those numbers settle nothing;
+>     - A2's anchors are Random and MaxPressure only: no checkpoint, they reproduce the 2026-07-09 anchors bit for bit,
+>       and A2 used them on 2026-08-06, before A11, to correct A1's illustrative figures;
+>     - nothing after A11 rests on these files.
+> 11. Q-D3: a Not row for A25(c), naming P9.4's recorded deviation; the deviation itself goes to DEVIATIONS.md in task
+>     1.6.
+> 12. Q-D4, Q-D5, Q-D6: Not rows A5(3), section 8 and A24(e)-attribution, as proposed.
+> 13. Q-D7: the principle is accepted. The coverage map (section 1, "Already covered" and "Considered" of phase 1's
+>     table) goes into the packet in commit e, and your report gives its path in the repository: the paper master's
+>     prompt for the gate R1 rerun points the reviewers to it.
+> 14. Q-code: yes. Check 8 covers every H row: a tracked docs/data file, a quoted tracked record, a docs/inventory
+>     record, or not computed or withdrawn with a reason. First show that every existing row passes it unchanged. Its
+>     test is written red first, with a negative control: a row with no file, no quotation and no reason fails.
+> Also accepted: section 6's sentence for the note of the three H3 rows on hz1x1, and the copy of skips.py into
+> output/ci_runs/evidence_inventory/ (a new file, no overwrite).
+>
+> EXPECTED COUNTS after phase 2: H rows 82 (confirmed 46, refuted 10, inconclusive 6, withdrawn 6, not computed 14); Not
+> rows 24; cuts 47. Any other count, or any file's class changing: stop and report.
+
+The counts after phase 2 are exactly these, and no file's class changed.
+
+**Phase 1's table, as finally applied.** One line per new row, by part.
+- **How it was made.** A scratchpad script, `r12/p2/e/render_applied.py` (sha256 `fe205749…`), rendered it from the
+  declaration committed in c. The script asserts that the four parts hold exactly the rows this round added. Section 7
+  of phase 1's own table was a proposal; this rendering is what was applied.
+- **Where the rest is.** Table H of `docs/inventory/evidence_inventory.md` gives each row's full reason and note, and
+  every status source with its expected value. Check 2 holds each source against the file, quotation or record it
+  names.
+- **What is shortened here.** A value longer than 60 characters is shown by its pointer only. Where a row has more
+  than two pointers into one file, only their number is shown. For a row with no status source, the column gives the
+  first sentence of its reason.
+
+**Part A: hypotheses** (7 H rows)
+
+| row | registered in | standing | status | cuts (reason kind) | the status's source |
+|---|---|---|---|---|---|
+| `H3-kn-hz` | section 1, H3; section 2, per paired scenario: hangzhou_1x1_kn-hz_18041608_1h, one of the 4 pairs A15(f) keeps | confirmatory | not computed | 47 (recorded after the fact (2026-12-14)) | none; reason: H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). |
+| `H3-qc-yn` | section 1, H3; section 2, per paired scenario: hangzhou_1x1_qc-yn_18041608_1h, one of the 4 pairs A15(f) keeps | confirmatory | not computed | 47 (recorded after the fact (2026-12-14)) | none; reason: H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). |
+| `H3-sb-sx` | section 1, H3; section 2, per paired scenario: hangzhou_1x1_sb-sx_18041607_1h, one of the 4 pairs A15(f) keeps | confirmatory | not computed | 47 (recorded after the fact (2026-12-14)) | none; reason: H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). |
+| `H3-cologne1` | section 1, H3; section 2, per paired scenario; section 4: cologne1, one of the 6 registered pairs | confirmatory, withdrawn (A15(f)) | withdrawn | 28 (recorded at the time) | `p7_1_paired_scenarios.json#/rows/7/sumocfg` = `"scenarios/cologne1/cologne1.sumocfg"`; `p7_1_paired_scenarios.json#/rows/7/status` = `"paired but NOT alignable as the files stand"` |
+| `H3-cologne3` | section 1, H3; section 2, per paired scenario; section 4: cologne3, one of the 6 registered pairs | confirmatory, withdrawn (A15(f)) | withdrawn | 28 (recorded at the time) | `p7_1_paired_scenarios.json#/rows/9/sumocfg` = `"scenarios/cologne3/cologne3.sumocfg"`; `p7_1_paired_scenarios.json#/rows/9/status` = `"paired but NOT alignable as the files stand"` |
+| `S10-DataLight` | section 10, the fairness commitment: DataLight's diagnosis "that mixing trajectories from multiple agents may confuse a DT" is "a hypothesis our per-intersection sequence design tests" | no registered test | not computed | - | none; reason: No registered test (the paper master's answer Q-A3 (a), 2026-12-14, as ruling A2 read H1.2): no arm builds sequences from mixed multi-agent trajectories, since every DT arm builds per-intersection sequences, and A26(d) tests DataLight's context lengths only: "their multi-agent data are not ours, and no sentence above speaks of them". |
+| `E-A22-r-ATT` | A22(d), the expectation's second part: "with r varying across the five seeds in step with their ATT" (E-A22 holds its first part) | expectation | refuted | - | `docs/returns/P5.4.md`: "A22's companion expectation also fails"; `docs/returns/P5.4.md`: "It does not vary: r spans 0.06306–0.06411" |
+
+**Part B: registered gates and stop rules** (30 H rows)
+
+| row | registered in | standing | status | cuts (reason kind) | the status's source |
+|---|---|---|---|---|---|
+| `G-RuleR-hz1x1` | A11(c), Rule R per scenario: the engine-semantics gate on hz1x1 (criterion (3) replaced by A12; (3a) re-scored by A13) | gate | confirmed | - | `p8_4b_g0_reference.json#/criteria/hz1x1/passed` = `true`; `p8_4b_g0_reference.json#/criteria/hz1x1/c3a_passed_running_reading` = `false` |
+| `G-RuleR-grid4x4` | A11(c), Rule R per scenario: the engine-semantics gate on grid4x4 (criterion (3) replaced by A12; (3a) re-scored by A13) | gate | confirmed | - | `p8_4b_g0_reference.json#/criteria/grid4x4/passed` = `true`; `p8_4b_g0_reference.json#/criteria/grid4x4/c3a_passed_running_reading` = `false` |
+| `G-RuleR-hz4x4` | A11(c), Rule R per scenario: the engine-semantics gate on hz4x4, run under A27(i) | gate | refuted | - | `p9_3_engine_att_gate.json`, 3 pointers |
+| `G-RuleR-cologne3` | A11(c), Rule R per scenario: the engine-semantics gate on cologne3 | gate | not computed | 36 (recorded at the time) | none; reason: Never run: Rule R's gate on cologne3 "remains ungated" (cut 36, recorded at the time; BRIEF_32: "only 11 draws are materialised and it is absent from" the admission data). |
+| `G-CAP-bc-tyc` | A14(b), the conversion audit protocol (CAP), applied by A15(g): hangzhou_1x1 bc-tyc | gate | confirmed | - | `PREREGISTRATION.md`: "hangzhou_1x1 bc-tyc — ADMITTED." |
+| `G-CAP-grid4x4` | A14(c), CAP, applied by A15(g) to grid4x4 (admitted conditionally), with CAP(E) re-run under A20(f) | gate | confirmed | - | `p7_3d_cap_e.json#/condition_met` = `true`; `PREREGISTRATION.md`: "grid4x4 — ADMITTED CONDITIONALLY." |
+| `G-CAP-gudang` | A14(b), CAP, applied by A15(g): hangzhou_4x4 gudang | gate | refuted | 29 (recorded at the time) | `PREREGISTRATION.md`: "hangzhou_4x4 gudang — audited, NOT a target:" |
+| `G-A17b-band` | A17(b): the probe band is "usable only after 100/100 of the regenerated CityFlow draws reproduce P4.3's recorded per-draw returns" | gate | confirmed | - | `docs/returns/P7.2a.md`: "P4.3 probe reproduction: 100/100 draws reproduce every recorded number" |
+| `G-A17b-probe` | A17(b): the target-domain probe's four checks (two routes, teleports, vehicle type, disjointness) | gate | confirmed | - | `p7_2b_calibration.json#/disjointness/disjoint` = `true`; `docs/returns/P7.2b.md`: "100/100 two-route equality, 0 teleports, `cf_parity` from the engine, disjointness against both" |
+| `SR-A17f-hz1x1` | A17(f): per draw, the logged episode's return must equal P7.2b's probe return bit for bit, and "a mismatch stops P7.3" | stop rule | confirmed | - | `docs/returns/P7.3a-3.5b-3.6.md`: "n_checked: 100, n_matching: 100, all_match: true" |
+| `SR-A24b-grid4x4` | A24(b): A17(f)'s gate per intersection on grid4x4, with zero teleports and collisions; "a mismatch or an event stops P7.3c before any training runs" | stop rule | confirmed | - | `p7_3c_grid4x4.json#/in_support/ranges_from/corpus`; `docs/returns/P7.3c.md`: "the gate record has 100 rows, draws 201–300, **each 16/16 MATCH** (`n_matching` 16 on all 100), 1,600 checked"; `docs/returns/P7.3c.md`: "every draw's `sumo_draws` entry has **0 teleports and 0 collisions**, counted every simulated second" |
+| `SR-A23f` | A23(f): attempt 1's 698 valid cells must reproduce under == in attempt 2; otherwise the coordinator stops | stop rule | confirmed | - | `docs/returns/P7.3d.md`: "its outcomes are bit-identical to attempt 1's on the 698 shared cells (G6(0), D-1)" |
+| `SR-A24c-stage1` | A24(c), stage 1: P7.3d's 700 declared cells, re-rolled, must reproduce the committed record; "If any does not, the campaign STOPS before any few-shot cell runs" | stop rule | confirmed | - | `p7_3c_grid4x4.json#/stage1_reproduction/line` = `"stage1_check REPRODUCED 700/700"` |
+| `SR-A23c-P7.3d` | A23(c): the cell rule for every SUMO evaluation cell, on P7.3d's cells (a teleport or vanished vehicle not party to a collision refuses the cell; a collision is recorded and its cell kept) | stop rule | confirmed | - | `p7_3d_grid4x4.json`, 5 pointers |
+| `SR-A24c-P7.3c` | A24(c): A23's cell rule governs every cell of P7.3c; "an A23 refusal stops the campaign and is a finding resolved by amendment before any few-shot outcome is read" | stop rule | confirmed | - | `p7_3c_grid4x4.json`, 13 pointers |
+| `G-A23d-clause1` | A23(d): the secondary robustness check of clause 1 on grid4x4, recomputed without draws 1020 and 1042 | gate | confirmed | - | `docs/returns/P7.3d.md`: "The robustness check agrees with the primary on A23(d)'s three criteria:" |
+| `G-A23d-clause3` | A24(d): A23(d)'s robustness check applied to clause 3 on grid4x4 | gate | confirmed | - | `p7_3c_grid4x4.json#/clause_3/robustness/outcome_differs` = `false`; `p7_3c_grid4x4.json#/clause_3/robustness/att_env/outcome_differs` = `false` |
+| `SR-A20d-halting` | A20(d): the halting cross-check on every cell of draw 1000 (P7.3a C2's convention), on P7.3d's cells | stop rule | confirmed | - | `p7_3d_grid4x4.json`, 7 pointers |
+| `SR-A24c-halting` | A24(c): "the halting cross-check runs on every cell of draw 1000", on P7.3c's cells | stop rule | confirmed | - | `p7_3c_grid4x4.json`, 47 pointers |
+| `G-A21c-reference` | A21(c): the six reference cells, P7.3d's instrument-regeneration check | gate | confirmed | - | `p7_3d_grid4x4.json#/reference_cells/all_reproduce` = `true`; `p7_3d_grid4x4.json#/reference_cells/n_checked` = `6` |
+| `SR-A22b` | A22(b): the exact-zero defect check | stop rule | withdrawn | - | none; reason: Withdrawn by A22.1, which corrected A22(b)'s exact-zero defect check before any trained-model influence was computed; A22.1(b)'s check replaces it (SR-A22.1b). |
+| `SR-A22.1b` | A22.1(b): the support check on every trained checkpoint; a violation stops the task | stop rule | confirmed | - | `p5_2_spatial_footprint.json`, 10 pointers |
+| `SR-A26c-complete` | A26(c): every cell of the context sweep; "a refused cell stops the campaign and is resolved by amendment." | stop rule | confirmed | - | `p5_3c_context_sweep.json#/n_cells` = `7000` |
+| `G-A27d-hz1x1` | A27(d): the random_fresh tier is refused unless it holds 200 distinct per-intersection action sequences, on hz1x1 | gate | confirmed | - | `p9_1_random_fresh.json#/declarations/hz1x1/distinct_schedules/per_intersection_distinct/intersection_1_1` = `200` |
+| `G-A27d-grid4x4` | A27(d): the random_fresh tier is refused unless it holds 200 distinct per-intersection action sequences, on grid4x4 | gate | confirmed | - | `p9_1_random_fresh.json`, 16 pointers |
+| `G-A27f-hz1x1` | A27(f): on hz1x1 the aligned reference arm maxpressure_1to1 must reproduce the registered CityFlow MaxPressure cells under == | gate | confirmed | - | `p9_2_sumo_anchors.json#/anchors/cityflow/cityflow1x1/identity_with_registered_maxpressure/n_identical` = `100`; `p9_2_sumo_anchors.json#/anchors/cityflow/cityflow1x1/identity_with_registered_maxpressure/n_draws` = `100` |
+| `G-A27h-audit` | A27(h): the three pairs' CityFlow files receive bc-tyc's flow audit before any draw is materialised | gate | confirmed | - | `p9_2_demand_shift_audit.json#/passed` = `true` |
+| `SR-A27i-hardstop` | A27(i), A27(a): point 8's hard stop of 2026-10-23 ("not merged by then, dropped, a named limitation.") | stop rule | refuted | - | `docs/notes/A27_DEVIATIONS.md`: "Point 8 was not merged by 2026-10-23"; `docs/notes/A27_DEVIATIONS.md`: "There is no hard stop any more: the 7 Nov date is withdrawn; record it as a deviation." |
+| `SR-A27i-mappo1000` | A27(i): the reduction that drops "the `mappo1000` tier if its teacher cannot be trained within a day" | stop rule | confirmed | - | `p9_3_hz4x4.json#/training/rows/50/tier` = `"mappo1000"` |
+| `G-P7.0-vtype` | section 9, the P7.0 gate's precondition: vType bound and effective vehicle parameters verified equal across backends before the gate is run | gate | confirmed | - | `p7_0_gate.json`, 4 pointers |
+
+**Part C: items whose reason stood only on the cut list** (7 H rows)
+
+| row | registered in | standing | status | cuts (reason kind) | the status's source |
+|---|---|---|---|---|---|
+| `G-S3.1-validity` | section 3.1: a comparison is invalid if the entered-vehicle counts differ by more than 5 % | gate | withdrawn | 13 (recorded at the time) | none; reason: A5(2) withdrew section 3.1's validity condition (a comparison is invalid "if their entered-vehicle counts differ by more than 5%"): "The >5 % invalidation applied to it is withdrawn." vehicle_count stays co-reported unconditionally (A5(1)). |
+| `SR-S3.3-latch` | section 3.3: the reward safety latch, "registered as a reversal rule rather than an expectation" | stop rule | not computed | 11 (recorded after the fact (2026-12-08)) | none; reason: Never run: the reward safety latch (P2.3) was not run, cut 11 (recorded after the fact, 2026-12-08, with the author's reason). |
+| `G-A3` | A3: the MAPPO convergence criterion behind the "converged" label, with one raise of B | gate | refuted | 7 (recorded at the time) | `docs/notes/DEFERRED.md`: "Declined 2026-08-06: the criterion failed at B=1000 and the label buys nothing C1 needs, since tiers are by measured return." |
+| `G-S10-interface` | section 10's outcome row for H3: the zero-shot gap indistinguishable from the interface control (P7.4, A16(g)) | outcome row of section 10 | not computed | 3 (recorded at the time) | none; reason: P7.4, the interface control, was not run (A25(b)), so section 10's second trigger, the gap indistinguishable from the interface control, "is UNDECIDED, because only P7.4 could decide it" (cut 3, recorded at the time; the paper master's answer Q-C2, 2026-12-14). |
+| `G-RuleL` | A11(c), Rule L: the external comparability read, per comparator paper, from source code | gate | not computed | 32 (recorded after the fact (2026-12-08)) | none; reason: The comparator source read was not run (cut 32, recorded after the fact, 2026-12-08). |
+| `G-A11c3` | A11(c), Rule R's criterion (3): discriminating power, as a positive control | gate | withdrawn | 31 (recorded at the time) | none; reason: A12 replaced criterion (3) before any gate number existed: "A11's engine-semantics gate criterion (3) is UNSATISFIABLE BY CONSTRUCTION and is REPLACED, before any gate number exists." Cut 31, recorded at the time. |
+| `G-S11.7-licence` | section 11.7: the public dataset release is claimed only after the P2.3 audit confirms redistribution rights for the Cologne and Hangzhou source scenarios | gate | not computed | 14 (open, not a cut) | none; reason: Open, not a cut: the P2.3 licence audit has not run, and the public release of the data waits for it (P10.0; the paper plan's module 12; cut 14). |
+
+**Part D: the sweep, and the rows the answers added** (8 H rows)
+
+| row | registered in | standing | status | cuts (reason kind) | the status's source |
+|---|---|---|---|---|---|
+| `G-A27a-reroll` | A27(a): a value re-rolled through P8.4b's route is used only after its committed att_ours is reproduced under == | gate | confirmed | - | `p9_1_iql_targets.json#/p1_rescore/p4_6/original_reproduces_committed_att_ours` = `true`; `p9_1_iql_targets.json#/p1_rescore/p4_7/original_reproduces_committed_att_ours` = `true`; `docs/inventory/p8_4b_remeasure_declaration.json#/check_a/n_left_out` = `18200`; `docs/inventory/p8_4b_remeasure_declaration.json#/check_a/exceptions` = `[]` |
+| `SR-A27a-cutorder` | A27(a): "If time runs short the cut order is: point 4, then point 7, then point 6" | stop rule | confirmed | - | `p9_1_mixture.json#/registered_in` = `"A27(e), PREREGISTRATION.md A27 (tag v2.8-prereg-a27)"`; `p9_1_budget.json#/registered_in` = `"A27(g), PREREGISTRATION.md A27 (tag v2.8-prereg-a27)"`; `p9_2_demand_shift.json#/registered_in` |
+| `G-A1-anchors` | A1: the sanity anchors "must be re-derived under this definition before being used as a sanity anchor for any reported result" | gate | confirmed | - | `PREREGISTRATION.md`: "Source: P8.0 re-derivation (`docs/data/p0_baselines_horizon/`), merged `2153e2a`." |
+| `SR-A8b-reduction` | A8(b): the budget-sensitivity ablation reduces to madt and bc_top10 only if compute forces it, declared before it runs | stop rule | confirmed | - | `p9_1_budget.json#/tiers/mappo1000/arms` = `["dt", "bc", "bc_top10", "iql"]`; `p9_1_budget.json#/tiers/mix50/arms` = `["dt", "bc", "bc_top10", "iql"]` |
+| `G-A18a-disjoint` | A18(a): the anchor corpus's draws are disjoint from the subjects' training draws and the held-out pool, "asserted by `assert_probe_draws_disjoint` before the first episode" | gate | confirmed | - | `p7_3b_anchor_training.json#/disjointness/disjoint` = `true` |
+| `SR-P5.2-Q0` | A11(d)(5): P5.2's Q0 stop rule (offline/tier_sweep.py), re-evaluated under both definitions | stop rule | confirmed | - | `p8_4b_rederivation.json#/contrasts/6/name`; `p8_4b_rederivation.json#/contrasts/6/outcomes_by_definition` = `{"att_engine": ["CONTINUE"], "att_ours": ["CONTINUE"]}` |
+| `G-P4.3-gateA` | A11(d): P4.3's Gate A (offline/rtg_calibration.py), "a per-episode reproduction identity against committed records and not an ATT comparison" | gate | confirmed | - | `p4_3_rtg.json`, 3 pointers |
+| `SR-A11d-blocked` | A11(d): "BLOCKED rather than in or out: offline/rederive_anchors.py, from which no number may settle anything until queue item 0b's policy_source mechanism lands" | stop rule | confirmed | - | `p9_1_random_fresh.json#/declarations/grid4x4/p5_2_format_declaration/ladder_att_source`; `docs/returns/P5.2.md`: "The nominal draw-0 comparison and anything from `rederive_anchors.py` remain blocked." |
+
+**Not rows, part C** (4)
+
+| row | anchors | cuts | what |
+|---|---|---|---|
+| `A18(d)` | A18(d), A24(h), `PREREGISTRATION.md`: "A budget-sensitivity ablation is registered as a SECONDARY, exploratory" | 25 | the hz1x1 few-shot curve and its budget secondary B in {1,000, 16,000}: a measurement and a secondary with no direction; deferred, not cancelled (cut 25); its expectation is E-A19b |
+| `A24(g)(i)` | A24(g)(i), A18(a), `PREREGISTRATION.md`: "stays hz1x1-only" | 22 | the k = 200 anchor on grid4x4: an arm, no direction; it stays hz1x1-only (cut 22) |
+| `A24(g)(ii)` | A24(g)(ii), A20(b), A21(b) | 23 | on grid4x4 the naive arm, the random anchor, b_max and Rule A: arms, no direction (cut 23) |
+| `A24(g)(iii)` | A24(g)(iii), A20(a) | 24 | a second subject on grid4x4: an arm, no direction (cut 24) |
+
+**Not rows, part D** (12)
+
+| row | anchors | cuts | what |
+|---|---|---|---|
+| `A11-understated` | A11, `PREREGISTRATION.md`: "so their advantage is **understated** under our definition and would widen too." | - | the Reason column's expectation that the learned policies' advantage is understated under the definition: an expectation with no test |
+| `A24(c)(iii)` | A24(c)(iii), `PREREGISTRATION.md`: "the budget sensitivity, A18(d)'s secondary AS REGISTERED" | - | the grid4x4 budget secondary, B in {1,000, 16,000} at k = 100: run (arms ft_k100_b1000, ft_k100_b16000) and reported apart; no direction |
+| `A26(b)` | A26(b), `PREREGISTRATION.md`: "The equal-supervision secondary (exploratory), `mappo1000` only:", `PREREGISTRATION.md`: "The K = 20 reproduction is a MEASUREMENT, not a gate:" | - | the equal-supervision secondary (exploratory, mappo1000 only): no direction; and the K = 20 reproduction, 'a MEASUREMENT, not a gate' (its expectation is E-A26.1a) |
+| `A27(b)` | A27(b), `PREREGISTRATION.md`: "[survives / does not survive]" | - | point 1, grid4x4 exposure parity: a re-scoring under the registered rule with a pre-written sentence whose slot holds both outcomes; no direction |
+| `A27(c)` | A27(c), `PREREGISTRATION.md`: "[no registered verdict moves / these registered verdicts move:" | - | point 2, IQL targets without dropout: a bug fix with results before and after; its sentence's slot holds both outcomes; no direction |
+| `A24(e)-attribution` | A24(e), `PREREGISTRATION.md`: "If the from-scratch model at the same budget closes as much, the paper does not attribute clause 3's closure to transfer, and says so." | - | the attribution reading, Delta_transfer = +0.5088 [+0.4708, +0.5467] (p7_3c_grid4x4.json#/transfer), reported with clause 3's verdict: a reading with a reporting consequence and no threshold (the paper master's answer Q-D6, 2026-12-14) |
+| `A5(3)` | A5(3), `PREREGISTRATION.md`: "A comparison that cannot be made over shared draws is **void**", `docs/returns/P2.6.md`: "pairs with no shared draws are **VOID**; partial overlaps are surfaced, never pooled", `docs/returns/P4.3.md`: "A5's shared-draw requirement satisfied by construction", `docs/returns/P4.6.md`: "comparison `PREREGISTRATION` A5 makes **void**, which is exactly the defect `BRIEF_18` F2 found in" | - | the shared-draws rule: every reported comparison over shared draw ids, or void; enforced in code (P2.6) and by construction (P4.3); applied in P4.6, where the tier label was marked 'not a comparator' (BRIEF_18 F2) (the paper master's answer Q-D4, 2026-12-14) |
+| `A16(c)-(e)` | A16(c), A16(d), A16(e), `PREREGISTRATION.md`: "a unique match or a refusal", `PREREGISTRATION.md`: "any other shape is REFUSED as design work, never defaulted" | - | the alignment's code refusals (a unique lane match or a refusal; other phase shapes refused; the adapter's input guards): implementation contracts; A16(c)'s refusal is the one that removed cologne1 and cologne3 (H3-cologne1, H3-cologne3) |
+| `never-a-gate` | A14(b), A15(e), A17(d), `PREREGISTRATION.md`: "is REPORTED with every pair and is NEVER a gate on C3", `PREREGISTRATION.md`: "reported per episode and never a gate", `PREREGISTRATION.md`: "is reported as the in-support diagnostic and NEVER selects" | - | three checks the registration declares are never gates: CAP(G)'s measured residual, a non-zero SUMO cadence value, and the in-support diagnostic |
+| `A16(f)` | A16(f), `PREREGISTRATION.md`: "THE EVIDENCE — and it is the independent recomputation P7.0's fenced numbers required" | - | the independent recomputation of P7.0's fenced feature table (every row equal under ==; p7_0_gate.json per_feature): a check whose requirement was set outside the registration (A14's results-seen column), reported with its result |
+| `S8-no-optional-stopping` | PREREGISTRATION section 8, `PREREGISTRATION.md`: "Replicate counts are fixed before results are seen." | - | section 8's "No optional stopping": a procedure binding every cell (replicate counts fixed before results; an enlargement for every method, recorded as an amendment), with no outcome of its own (the paper master's answer Q-D5, 2026-12-14) |
+| `A25(c)` | A25(c), `PREREGISTRATION.md`: "any further experiment is a new registration row", `docs/PROJECT_PLAN.md`: "an EXPLORATORY deviation from A25(c) as amended by A27, added AFTER the results", `docs/returns/P9.4.md` | - | the scope freeze ("any further experiment is a new registration row"): a scope rule with no outcome of its own. P9.4 ran as "an EXPLORATORY deviation from A25(c) as amended by A27, added AFTER the results" (PROJECT_PLAN's Decisions Log, 2026-11-17; docs/returns/P9.4.md); the deviation goes to DEVIATIONS.md in task 1.6 (the paper master's answer Q-D3, 2026-12-14) |
+
+The notes of H3.1-hz1x1, H3.2-hz1x1 and H3.3-hz1x1 gained the pair's name, with phase 1's section 6 sentence: "On
+hz1x1 H3 was tested on one pair, hangzhou_1x1 bc-tyc, the one pair CAP admitted (A15(g)); the other three hz1x1 pairs
+are H3-kn-hz, H3-qc-yn and H3-sb-sx." Their ids, statuses and reasons are unchanged.
+
+#### The coverage map (round R1.2)
+
+How each item of the reviewers' list, and each item the sweep found, is covered in table H and its Not rows. The paper
+master's prompt for the gate R1 rerun points the reviewers here. This is phase 1's section 1, "Already covered" and
+"Considered", with the answers of 2026-12-14 applied. Parts A and C are given item by item in the table above.
+
+**The reviewers' list, item by item** (part B):
+
+| item | its gate or stop-rule part | row |
+|---|---|---|
+| Rule R per scenario (A11(c), A12, A13; A27(i); cut 36) | the engine-semantics gate on each scenario | G-RuleR-hz1x1, G-RuleR-grid4x4 (confirmed), G-RuleR-hz4x4 (refuted), G-RuleR-cologne3 (not computed, cut 36) |
+| CAP admission (A14, A15(g)); CAP(E) (A20(f)) | the admission verdict per pair | G-CAP-bc-tyc and G-CAP-grid4x4 (confirmed; CAP(E) is among G-CAP-grid4x4's sources), G-CAP-gudang (refuted, cut 29; Q-B2); kn-hz, qc-yn and sb-sx were never audited (H3-kn-hz, H3-qc-yn, H3-sb-sx: not computed, cut 47) |
+| A17(b) | the band gate (100/100) and the four per-episode checks | G-A17b-band; G-A17b-probe, one row naming its four checks (Q-B4) |
+| A17(f), A24(b) | "a mismatch stops P7.3"; per intersection on grid4x4, plus zero events | SR-A17f-hz1x1, SR-A24b-grid4x4 |
+| A23(f) | the 698 shared cells | SR-A23f |
+| A24(c) | stage 1's reproduction; A23 governs every cell; the halting check on draw 1000 | SR-A24c-stage1, SR-A24c-P7.3c, SR-A24c-halting; its (iii) is the Not row A24(c)(iii) |
+| A5(3) | "A comparison that cannot be made over shared draws is **void**": a rule on how every comparison is built | the Not row A5(3) (Q-D4) |
+| A11(d)(3)-(5) | none of A11(d)'s own ("both verdicts are reported whether or not they agree"); it names plan-level rules: (3) P4.7's Q2, (4) P5.1's P2a and P2b, (5) P5.2's Q0 stop rule | (3) and (4): the Not row plan-level (ruling A9); (5): SR-P5.2-Q0 (Q-D1 (b)); the re-evaluation is recorded (`p8_4b_rederivation.json#/n_definition_dependent` = 0) |
+| P4.3's Gate A | A11(d) names it only to put it outside the re-evaluation: "a per-episode reproduction identity against committed records and not an ATT comparison" | G-P4.3-gateA (Q-D1 (b)) |
+| A20(d) | the halting cross-check on draw 1000 | SR-A20d-halting |
+| A21(c) | the six reference cells | G-A21c-reference |
+| A22(b), A22.1(b) | the exact-zero defect check, corrected by A22.1 | SR-A22b (withdrawn), SR-A22.1b (confirmed) |
+| A23(c), A23(d) | the cell refusal; the robustness check | SR-A23c-P7.3d; G-A23d-clause1, G-A23d-clause3 |
+| A24(e) | none beyond its two expectations: the attribution reading has no threshold | E-A24e-total, E-A24e-adapt (existing); the Not row A24(e)-attribution (Q-D6) |
+| A26(b) | none: "The K = 20 reproduction is a MEASUREMENT, not a gate:" and "Nothing stops." | E-A26.1a (existing); the Not row A26(b), for its equal-supervision secondary |
+| A26(c) | the reference gate; the completeness rule | G-A26c (existing); SR-A26c-complete |
+| A27(b), A27(c) | none: re-scorings whose pre-written sentences hold both outcomes in a slot | the Not rows A27(b) and A27(c) |
+| A27(d) | the tier refusal (200 distinct per-intersection sequences) | G-A27d-hz1x1, G-A27d-grid4x4 (P-A27d-P3a and the Not row A27(d)-P3b stay) |
+| A27(f) | hz1x1's identity with the registered MaxPressure cells | G-A27f-hz1x1 |
+| A27(h) | the flow audit before any draw | G-A27h-audit (the Not row A27(h) stays) |
+| A27(i) | Rule R on hz4x4; the hard stop; the mappo1000 reduction | G-RuleR-hz4x4, SR-A27i-hardstop (refuted: it fired, then was withdrawn as a deviation), SR-A27i-mappo1000 |
+| P7.0's precondition (section 9) | the vType binding before the gate | G-P7.0-vtype (confirmed; Q-B3) |
+
+**Covered by rows that already existed** (three entries now point at rows the answers added, marked "new"):
+
+| place | the item | covered by |
+|---|---|---|
+| A11(d) | a reporting requirement, no gate: each of six rules re-evaluated under both definitions, both verdicts reported; `/n_definition_dependent` = 0 in `p8_4b_rederivation.json` | (1) G-P4.2; (2) G-P4.4, F-A6; (3), (4) the Not row plan-level; (5) SR-P5.2-Q0 (new; Q-D1 (b)); (6) G-P7.0 |
+| A11(d), Gate A | named only to put it outside the re-evaluation's scope | G-P4.3-gateA (new; Q-D1 (b)) |
+| A11(d), BLOCKED | a block on `offline/rederive_anchors.py` until queue item 0b lands | SR-A11d-blocked (new; Q-D2 (a)), with G-A1-anchors' note |
+| A15(d) | P7.0's criteria re-scored (A4, B4, A1/B1, A2) | G-P7.0 |
+| A15(f), fallback | C3 a single-intersection study if (g) fails | G-CAP-grid4x4 (its note) |
+| A17(a) | Rule A, P4.3's plan prediction | the Not row plan-level |
+| A17(c), A18(e), A19(a) | H3's confirmatory arm and test on hz1x1 | H3.1-hz1x1, H3.2-hz1x1, H3.3-hz1x1 |
+| A17(d) | the direction calibrated >= naive | the Not row E-A17d |
+| A19(b) | the monotone expectation on hz1x1 | E-A19b |
+| A19(c) | C3's outcome sentence (reporting) | H3.1-hz1x1, H3.2-hz1x1, H3.3-hz1x1 |
+| A22(c), A22(d) | the decision rule and the expectation NON-TRIVIAL | E-A22; A22(d)'s second part is the new row E-A22-r-ATT (part A) |
+| A24(e) | the two expectations | E-A24e-total, E-A24e-adapt |
+| A26(c) | the reference gate and its precondition (the rows committed before training) | G-A26c |
+| A7(i) | "the DT exceeds the policy whose data it learned from", stated with its result | G-P4.2 |
+| section 10 | the outcome rows of H1-H4 | H1.1, H1.2, H2, the H3 rows, H4 |
+| section 10, MADT collapses on grid4x4 | an expectation without a test | the Not row S10-collapse |
+
+**Considered, and not items of the five kinds:**
+
+| place | why |
+|---|---|
+| A15(a) | a measured threat (the anchor spread), no rule |
+| A17(e) | a design requirement (per-intersection targets), met by P7.3d's Rule B per intersection (P7.3d packet, section 28.6) |
+| A24(b) | code assertions and RUN-ONCE: procedures (its stop rule is SR-A24b-grid4x4) |
+| A24(f) | no whole-H3 verdict: a reporting rule |
+| A25(c) | the scope freeze, a scope rule with no outcome of its own: the Not row A25(c) records it with P9.4's recorded deviation (Q-D3); the deviation itself goes to `DEVIATIONS.md` in task 1.6 |
+| A27(a) | the flag-default rule, acceptance and tagging: procedures (its gate and stop rule are G-A27a-reroll and SR-A27a-cutorder) |
+| A27(i) | random_fresh's sequencing: a procedure |
+| A27(j) | the docs/data-only rule: a procedure |
+| A10 | a disclosure |
+
+**What the sweep added beyond the reviewers' list:**
+- **H rows:**
+  - G-A27a-reroll and SR-A27a-cutorder (A27(a));
+  - G-A1-anchors (A1, A2);
+  - SR-A8b-reduction (A8(b));
+  - G-A18a-disjoint (A18(a));
+  - SR-A11d-blocked (A11(d)'s BLOCKED clause; Q-D2 (a));
+  - parts of listed amendments that the list did not name: G-A17b-probe, SR-A24c-P7.3c, SR-A24c-halting,
+    G-CAP-gudang, G-A23d-clause3 and SR-A27i-mappo1000.
+- **Not rows:** A11-understated, A24(c)(iii), A26(b)'s equal-supervision secondary, A16(c)-(e), never-a-gate
+  (A14(b)(G), A15(e), A17(d)'s diagnostic), A16(f), S8-no-optional-stopping (section 8) and A25(c) (Q-D3).
+
+The principle (Q-D7, accepted) is that a gate or stop rule from the plan that the registration names gets a row. The
+plan's predictions (P4.7 Q2, P5.1 P2a and P2b) stay under the Not row plan-level (ruling A9). It covers only the items
+phase 1 found: there was no new sweep.
+
+**The counts, before and after.**
+
+| count | `9d5969a` | this round's tip | pinned in `tests/test_evidence_inventory.py` |
+|---|---|---|---|
+| H rows | 30 | 82 (+52: part A 7, B 30, C 7, D 8) | the ruled counts |
+| confirmed / refuted / inconclusive / withdrawn / not computed | 13 / 5 / 6 / 1 / 5 | 46 / 10 / 6 / 6 / 14 | `RULED_STATUSES` |
+| H rows by hypothesis (H1, H2, H3, H4; none) | 2, 1, 6, 1; 20 | 2, 1, 11, 1; 67 | check 8 |
+| check 8's ways (a tracked `docs/data` file / a quoted or `docs/inventory` record / a reasoned not computed or withdrawn) | H1–H4 rows only | 64 / 3 / 15 | check 8 |
+| Not rows | 8 | 24 (+16: part C 4, D 12) | the ruled counts |
+| cuts | 46 | 47 | check 10 |
+| cuts by reason kind (at the time / after the fact 2026-12-08 / after the fact 2026-12-14 / nothing owed / open) | 34 / 10 / 0 / 1 / 1 | 34 / 10 / 1 / 1 / 1 | `RULED_REASON_KINDS`, `AFTER_THE_FACT` |
+| cuts of registered / planned items | 33 / 13 | 34 / 13 | - |
+| files cited by an R or H row | 30 | 40 | check 7 |
+| input closure | 63 | 70 | check 7 |
+| cited by none | 31 | 24 | check 7 |
+| status sources: `docs/data` pointers / quotations / `docs/inventory` records | 52 / 0 / 0 | 193 / 17 / 2 | check 2's second route |
+| register rows, files, baselines | 31, 94, 9 | unchanged | - |
+| classes: P(d), P(g), P(a), P(a+b), S, N | 1, 7, 36, 1, 33, 16 | unchanged | - |
+
+Seven files left the cited-by-none list because the new rows cite them or their inputs:
+- `p0_baselines_horizon/results.json`;
+- `p7_1_conversion_audit.json`, `p7_1_metric_freeze.json` and `p7_1_paired_scenarios.json`;
+- `p7_3d_cap_e.json`;
+- `p8_4a_admission.json`;
+- `p9_2_demand_shift_audit.json`.
+
+The rebuilt inventory was compared field by field with `9d5969a`'s:
+- every existing H row, Not row, cut and register row keeps its id, status and reason;
+- the only changes to existing rows are the three hz1x1 notes;
+- 23 file records change only in their `h_rows`;
+- no class changes.
+
+**The code changes (commit a, `offline/evidence_inventory.py` and `tests/test_evidence_inventory.py`):**
+1. **Two new kinds of status source.** A status may now also come from:
+   - a quotation `{document, text}` from a tracked file, checked by `quote_problem` as the cut list's quotations are;
+   - a pointer `{record, pointer, expected}` into a tracked JSON file under `docs/inventory/`.
+
+   The `docs/data` pointer is unchanged and keeps its messages. A source of any other shape is a problem.
+2. **The cuts field.** An H row or a Not row may name cuts by their ids. `check_cut_references`, which `check` runs,
+   reports an id the cut list does not hold, and a cuts field that is not a list of ids. The JSON carries `cuts` on
+   every row, `[]` when it has none.
+3. **The Markdown.** For every H row it shows the records outside `docs/data` that the row's status comes from: a
+   "status record" column, and a section that quotes each record. It also shows each row's cuts, and the Not rows'
+   table shows theirs.
+4. **The reason kind "recorded after the fact (2026-12-14)".** It comes with the author's reason for cut 47,
+   verbatim, beside the reason of 2026-12-08 (`AUTHOR_REASONS`). A reason kind that no cut has and that the rulings do
+   not state is not compared.
+5. **Check 8 (R1.2) over every H row** (Q-code). A row passes by a tracked `docs/data` file, a quoted tracked record or
+   a `docs/inventory` record, or as not computed or withdrawn with a reason. It was shown first on the 30 existing
+   rows: 27 pass by a tracked `docs/data` file and 3 by a reasoned not computed or withdrawn. A second route pins this.
+
+**Their tests.** The tests were written first: 28 new tests.
+- **Red.** Against the unchanged code 24 of them failed, each for the missing feature:
+  - `KeyError: 'artifact'` on the new kinds of source: 10;
+  - no `check_cut_references`: 4;
+  - check 8 returning `[]`: 5;
+  - the reason kind refused: 3;
+  - no cuts in the JSON: 1;
+  - no status record in the Markdown: 1.
+
+  The other 4 passed: they are positive controls and the kept `docs/data` messages.
+- **The negative controls.** Each new rule has them:
+  - for a quotation: a changed word, and an untracked document;
+  - for a record: outside `docs/inventory`, untracked, a pointer that does not resolve, a value or a type that
+    differs;
+  - a source of no known kind;
+  - for cuts: an H row and a Not row naming no such cut, and a cuts field that is not a list;
+  - for the reason kind: no reason, and the reason of 2026-12-08;
+  - for check 8: a row with no file, no quotation and no reason, the go-ahead's own control. Also a confirmed row with
+    only a reason, a quotation its document does not hold, a reason with an anchor that is not there, and a record
+    outside `docs/inventory`.
+- **Green.** With the code, `tests/test_evidence_inventory.py` gave 111 passed.
+- **Changed tests.** Two existing tests now read every kind of source (check 2's second route) and pin check 8's ways.
+  No assertion was weakened.
+- **No mutation run.** No mutation of the code was run: the brief asks for red-first tests with negative controls.
+- **The rebuild.** The inventory's JSON and Markdown were rebuilt by the generator. The changes are rendering only:
+  cuts on every row, the new kind at 0, two columns and the status-record section.
+
+**The declaration (commit c).**
+- **How it was changed.** By manual edits (the Edit tool), with the tests passing, as the rule of 2026-12-13
+  requires. The inventory was rebuilt by `python -m offline.evidence_inventory build`. The rulings' counts change only
+  by the new rows, and `rulings.source` says so.
+- **The pins that moved.** Each value was first recomputed by a second route:
+  - `RULED_STATUSES`;
+  - `RULED_REASON_KINDS`, which gains the kind of 2026-12-14 at 1;
+  - `AFTER_THE_FACT`, which gains 47;
+  - check 2's second route (artifact 52 → 193, quotation 17, record 2);
+  - check 7 (cited 30 → 40, reach 63 → 70, cited by none 31 → 24);
+  - check 8 (H3 6 → 11; ways 64 / 3 / 15);
+  - check 10 (47 cuts);
+  - the ruled counts (82 H rows, 24 Not rows).
+- **One test changed beyond a number:** `test_r12_the_reason_kind_of_2026_12_14_and_the_authors_reason`. Commit a
+  wrote it against a declaration with no cut of the new kind. It now deletes the ruled key from its copy, so that it
+  still tests the "None in the rulings" case. It also checks a wrong count and the rows' own count. No assertion was
+  weakened.
+
+**The documents for an outside reader (commit d).**
+- **`REPRODUCIBILITY.md`**, at the repository root, is the procedure from a fresh clone:
+  - Python 3.12;
+  - `numpy==2.5.1` and `gymnasium==1.3.0`, then `torch==2.11.0` from the CPU index;
+  - `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`;
+  - `python -m offline.reproduce --out-root` into `mktemp -d`;
+  - `cmp` of the five files, and their sha256;
+  - `python -m offline.evidence_inventory check` and its "0 problems";
+  - `git status --porcelain`, empty.
+
+  Its section 2 gives the five files' sizes and sums (`register_check.json`: 60,869 bytes, `21c2916d…`, unchanged in
+  this round) and how each is made. Section 3 lists the 90 files the command does not regenerate, each with the
+  inventory's class and reason, in its order. Section 4 says what `check` checks. It names no path under a home
+  directory: the virtual environment sits beside the clone.
+- **`ARCHITECTURE.md`** gives the platform's packages and the offline pipeline's stages. It has one row per writer
+  module, with what the module does and the result files under `docs/data/` whose writer the inventory says it is. That
+  is 34 modules, plus one row for the 3 files with no recorded writer. It points to
+  `docs/inventory/evidence_inventory.md`.
+- **The test.** `tests/test_outside_reader_docs.py` is ungated: it reads only tracked files and `git ls-files`. It
+  checks that:
+  - `REPRODUCIBILITY.md`'s sums and sizes are the committed files';
+  - its list is the inventory's, file for file and in order;
+  - its pins are `requirements-frozen.txt`'s;
+  - its procedure names the five files;
+  - it names no home directory;
+  - every repository path `ARCHITECTURE.md` names exists;
+  - every `docs/data` file sits there once, under its inventory writer.
+
+  Negative controls mutate a copy of the real text, 10 for one document and 5 for the other. Written first: 17
+  failed, each with `FileNotFoundError` on the missing document (11 and 6); with the documents, 17 passed.
+- **How the documents were made.** Scratchpad scripts assembled them, from hand-written prose and two tables read from
+  the repository:
+  - `r12/p2/d/assemble_repro.py` (sha256 `6c4c56a2…`), from `REPRODUCIBILITY.template.md` (`dd829dde…`). The
+    template's one timing sentence is the script's fourth argument.
+  - `r12/p2/d/assemble_arch.py` (`fd288551…`), from `ARCHITECTURE.template.md` (`74636955…`). The one-line
+    description of each writer module is written by hand in the script.
+
+  Before this commit both were run again, and both reproduced the committed documents byte for byte.
+- **The procedure was run** at `77bf57b`, before commit d. The run was:
+  - in a fresh clone of the local repository: the commits are not pushed, so GitHub does not have them;
+  - in a new virtual environment that the sandbox could install: Python 3.12.13, numpy 2.5.1, gymnasium 1.3.0, torch
+    2.11.0+cpu.
+
+  `offline.reproduce` took 44 s and the five files were identical. `check` printed "0 problems" in 13 s, and
+  `git status` showed nothing but the sandbox's placeholder files. The procedure runs again at the tip, and the
+  session's report gives that run.
+
+**The row-15 round, after its merge.**
+- **The merge.** The author fast-forwarded `main` on GitHub on 2026-12-14 from `3b4af76` to `9d5969a`, with
+  `git push origin 9d5969a0c8eaf2a061d97bd73909b75eb01401d3:refs/heads/main`. That push started run #615 at
+  17:53:38Z. The session checked, read only, at the start of phase 2 and again before this commit:
+  - `origin/main` and `origin/task/evidence-inventory` are both `9d5969a`;
+  - `3b4af76..9d5969a` holds 3 commits, all on the first-parent line, with no merge commit and no trailer line;
+  - origin holds 35 tags, none of them on `9d5969a`.
+
+  The local `main` branch stays at `d5a489d`: the session does not move it. The experiments master (an AI chat)
+  checked the merge and sent the report after it to the paper master.
+- **CI runs #614 and #615,** read by the session, read only, as it read #612 and #613:
+
+  | | #614 | #615 |
+  |---|---|---|
+  | id | `49340785243` | `49353368882` |
+  | commit, branch | `9d5969a`, `task/evidence-inventory` | `9d5969a`, `main` (the fast-forward's push) |
+  | from – to (UTC) | 16:54:13Z – 17:45:23Z | 17:53:38Z – 18:32:39Z |
+  | collected, each leg | 5,022 | 5,022 |
+  | passed / skipped / failed / errors, each leg | 4,511 / 511 / 0 / 0 | 4,511 / 511 / 0 / 0 |
+  | ceiling gate | "skip ceiling 511 (0 to spare)" | the same |
+  | English / hygiene guard | 4 against 4 / 16 against 16 | the same |
+  | skips | identical to #613's | identical to #614's |
+  | collected tests | #613's, except the row-15 round's declared set (5 tests added and 1 renamed: 6 names added, 1 removed) | identical to #614's |
+
+  - **Both runs** were pushes and concluded success. The two suite legs and `libc-matrix` (C libraries 2.35 and 2.39)
+    passed with no failed step, and the wheel gate passed on both legs.
+  - **The legs** of each run are identical to each other, by skip message (127 distinct texts), by skipped test and
+    by collected test.
+  - **pytest's wall time:** #614, 1,259.82 s on ubuntu-22.04 and 1,203.54 s on ubuntu-24.04; #615, 1,052.21 s and
+    785.74 s.
+  - **How:** from the API's metadata, both legs' artifacts and each job's raw log, by `check_614.py` and
+    `check_615.py`, adapted from `check_613.py`. Each ends with `CONDITIONS: ALL HOLD`, exit 0.
+  - **The negative controls.** For each run, seven altered copies each made the check fail for its own reason. The
+    harness is `scripts614/negctl.py`, sha256 `a1920916…`, the same file for both. The alterations:
+    - a count off by one in `pytest.txt`;
+    - the ceiling line in a job log;
+    - one skip message in `junit.xml`;
+    - the hygiene line;
+    - a test case outside the declared set removed from `junit.xml`;
+    - one of the declared tests removed;
+    - the run's branch in its metadata.
+- **The author's own check at `9d5969a`,** on 2026-12-14, from his own terminal and outside the sandbox, in
+  `/tmp/ei-check-clone-row15` and `/tmp/ei-check-out-row15`, as the author reported it:
+  - the pushed tip was `9d5969a0c8eaf2a061d97bd73909b75eb01401d3`;
+  - `offline` was imported from the clone;
+  - the five sums were OK;
+  - `python -m offline.reproduce --out-root` regenerated the five files and listed the other 90 with their classes,
+    and all five were identical under `cmp`;
+  - `check` printed "0 problems";
+  - `git status` printed nothing.
+- **The check scripts' copies.** On 2026-12-14 at 21:27 the author copied `check_614.py` (9,207 bytes, sha256
+  `a1bd74ec…`) and `check_615.py` (8,244 bytes, `ddd97594…`) into
+  `/home/filip/rltraffic/output/ci_runs/evidence_inventory/`. `sha256sum -c` printed "OK" for both. The session then
+  checked the directory read only: it is flat and holds ten files, and both copies are byte-identical to their
+  scratchpad sources.
+- **`skips.py`.** All eight archived Python scripts import `legs` from `skips`: `check_609.py` to `check_615.py` and
+  `build_ceiling_inv.py`.
+  - **One version.** Each script calls it a verbatim copy of `/home/filip/rltraffic/output/ci_runs/skips.py`
+    (2,564 bytes, sha256 `1e0a66a2…`, last modified on 2026-09-19). The scratchpad copy they ran with is
+    byte-identical to it. There is one version, so one copy serves every archived script.
+  - **How each finds it.** `build_ceiling_inv.py` puts its own directory first on `sys.path`. The seven check scripts
+    put the scratchpad's absolute path first. They find a copy beside them only through Python's own entry for the
+    script's directory, which `python <script>` adds and `python -I` does not.
+  - **The probe.** This was shown on probe copies in the scratchpad, with the scratchpad path replaced by a missing
+    one. With `python`, all eight import it and then stop at their missing arguments. With `python -I`, the seven
+    check scripts do not find it.
+  - **The copy.** The command is in the session's report, and making the copy is the author's action.
+
+**Runs skipped under the author's speed-up of 2026-12-14.**
+1. The whole-tree hygiene gate did not run at commits a, c and d. It runs once, at the tip. Each commit's own files
+   went through the hygiene guard, and the English gate (`LC_ALL=C.UTF-8`), the frozen-files guard and `check` ran at
+   every commit.
+2. There is no local whole-suite run at the tip: CI runs the suite on both legs. At the tip the session runs:
+   - this round's test files, and every test file that reads the inventory, its declaration, the plan,
+     `PROJECT_PLAN` or this packet, with `output/` present and again as in CI;
+   - `offline.reproduce --out-root`, with `cmp` of the five files.
+
+**Tests and gates at each commit.**
+- **a:** the red and green runs above. `check` gave "0 problems". English 4 against 4; the commit's files exit 0 on
+  both guards; the frozen guard exit 0.
+- **c:** `tests/test_evidence_inventory.py`, 111 passed. The gated file and the other readers of the inventory
+  (`tests/test_evidence_inventory_gated.py`, `tests/test_p8_4b_remeasure_declaration.py`,
+  `tests/test_p8_4b_remeasure_result.py`, `tests/test_r6_output_records.py`, `tests/test_register_check.py` and
+  `tests/test_reproduce.py`), with `output/` present: 34 passed, 2 skipped. `check` gave "0 problems". The gates as
+  at a.
+- **d:** the red and green runs above. `check` gave "0 problems". The gates as at a.
+- **e:** on this commit's three files, before it was made:
+  - the English gate, 4 against 4; both guards on the three files, exit 0; the frozen guard, exit 0;
+  - `check`, "0 problems"; the plan's text at the tag is still a byte prefix of the plan;
+  - `tests/test_p8_4b_remeasure_result.py`, which opens this packet, with `tests/test_evidence_inventory.py` and
+    `tests/test_outside_reader_docs.py`: 133 passed.
+
+  After this list was written in, the gates and `check` ran again on the final bytes, with the same results.
+
+**The CI counts expected at this round's tip.**
+- **The count.** In a CI-like collection (the engines unimportable, no `output/`, no paper directory), `9d5969a`
+  collects 5,022 tests, which is #614's and #615's count. Commit d collects 5,067: 45 added, none removed. Of those,
+  28 are in `tests/test_evidence_inventory.py` and 17 in `tests/test_outside_reader_docs.py`. Commit e adds no test.
+- **Expected:** 5,067 collected, 4,556 passed, 511 skipped and 0 failed on each leg, with the ceiling gate printing
+  "511 (0 to spare)". No gated test was added or changed.
+
+**The checks at the tip:**
+- this round's test files and the readers, with `output/` and the paper directory, and again as in CI (a shallow clone
+  without `output/` or the paper directory);
+- `python -m offline.reproduce --out-root` into a new temporary directory, with `cmp` of its five files;
+- `REPRODUCIBILITY.md`'s procedure, from a fresh clone, in a new virtual environment;
+- the whole-tree hygiene gate.
+
+They run after this commit, and the session's report to the author gives their results.
+
+**Self-review for this round** (Y/N):
+- Nothing under `docs/data`, `scripts/`, `.claude/`, `.github/`, `paper/` or `output/` changed, and
+  `PREREGISTRATION.md` is unchanged? Y.
+- The plan's tagged text is unchanged, and its record is a new dated revision, 15.10? Y.
+- No gated test added or changed, so the ceiling stays 511? Y.
+- The declaration changed only by manual edits, with the tests passing, and the inventory only by the committed
+  generator? Y.
+- Every existing H row, Not row, cut and register row keeps its id, status and reason, and only the three hz1x1 notes
+  gained the pair's name? Y.
+- No file's class changed? Y.
+- `check` gives "0 problems" at every commit? Y.
+- `REPRODUCIBILITY.md` names no path under a home directory? Y (its test checks this).
+- Anything pushed, tagged or merged by the session, or the local `main` moved? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
+this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits carries one.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -3891,6 +4478,11 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the three commit
   - For the corrections of 2026-12-13, the same model, with no subagent.
   - For the last commit before the merge, 2026-12-13, the same model, with no subagent.
   - For the follow-up after the merge, 2026-12-13, the same model, with no subagent.
+  - For round R1.2, 2026-12-14, the same model. In phase 1, from 18:30:47Z to 18:51:07Z, four general-purpose
+    subagents ran on it, each told to work read only; each one's own transcript records `claude-opus-5-5`. They swept
+    A1–A13, A14–A19, A20–A24 and A25–A27 for registered items. Their transcripts show no Write or Edit call, and
+    their shell commands only read. The files written in the scratchpad while they ran are the main session's own.
+    Phase 2 used no subagent.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -3967,6 +4559,27 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the three commit
     - The modules' output: `docs/inventory/register_check.json`, and the inventory's JSON and Markdown.
     - The facts of the merge, of the copies of the check scripts and of the R1 correction are the brief's, as the
       author and the paper master reported them.
+  - Round R1.2:
+    - AI-authored:
+      - commit a's changes to `offline/evidence_inventory.py`, and its 28 new tests in
+        `tests/test_evidence_inventory.py`;
+      - commit c's moved pins and its restructured test;
+      - `tests/test_outside_reader_docs.py`;
+      - the prose of `REPRODUCIBILITY.md` and `ARCHITECTURE.md` (their templates) and the one-line module
+        descriptions;
+      - this packet's status line of round R1.2, its section "Round R1.2 (2026-12-14)" and this round's lines in
+        this record;
+      - the plan's revision 15.10;
+      - in `docs/PROJECT_PLAN.md`, the version line, the Decisions-Log row and the item's clause.
+    - AI-edited, by manual edits, in the declaration: the 52 H rows, the 16 Not rows, cut 47, the three hz1x1 notes,
+      the counts, the cited-by-none list, `rulings.source` and the `assembled` text. What they record is the paper
+      master's answers and the author's reason of 2026-12-14 (cut 47's reason verbatim), and the registration's and
+      the packets' own text.
+    - Assembled by scratchpad scripts from the repository:
+      - the two tables of `REPRODUCIBILITY.md` and the writer table of `ARCHITECTURE.md`, by the scripts named in the
+        section "Round R1.2 (2026-12-14)", which reproduce both documents byte for byte;
+      - this packet's table of the applied rows.
+    - The generator's output: the inventory's JSON and Markdown.
 - **Human verification performed:** none recorded. The author pushed `7465012`, an action and not a check. The
   experiments master (an AI chat), the brief's "advisor", reviewed `7465012` and found two wrong numbers, which the
   author relayed and the second commit corrects. The paper master (an AI chat) read the plan on GitHub. The session
@@ -4055,6 +4668,20 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the three commit
     merge rule are the paper master's, of the same day, as the brief quotes them. The session's choices, for the master
     to check: "a recomputed G" read as G recomputed in each replicate; the key's place, last in the file; the unchanged
     format version; and the `assembled` text naming H4's note. The session made no research decision.
+  - Round R1.2:
+    - The scope, the four parts, the after-the-fact rule and the status reading for gates and stop rules are the
+      paper master's brief, accepted on 2026-12-14 with its four choices.
+    - Every status, cut and Not row of the round comes from the paper master's answers of 2026-12-14 (Q-A1 to
+      Q-code) or the author's reason for cut 47, as the go-ahead quotes them.
+    - The session's own choices, for the master to check:
+      - phase 1's readings, where the answers kept them: the parts, the ids, the registration places, the pointers
+        each status rests on, and the wording of each reason and note;
+      - the id `S8-no-optional-stopping`;
+      - the restructured test of commit c;
+      - what `REPRODUCIBILITY.md` and `ARCHITECTURE.md` say beyond the brief's list: the order of the steps, the
+        `mktemp -d` output and the module descriptions;
+      - the clause added to the task's item in `PROJECT_PLAN`.
+    - The session made no research decision.
 - **Human verification performed in step 2:** none recorded. The experiments master (an AI chat) checked the branch's
   state on GitHub on 2026-12-08, and the paper master (an AI chat) accepted part A and both reports of part B that
   day, with one correction of fact to B.1. The session ran A's tests red and green, both mutations and the gates, and
@@ -4146,5 +4773,24 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the three commit
   - 20 mutations of the key, all killed against both the committed and the regenerated output;
   - the rebuilt inventory's comparison, leaf by leaf, with the committed one;
   - `check` and the gates at every commit.
+- **Human verification performed after the merge, completed on 2026-12-14:** the author's own check at `9d5969a`,
+  from his own terminal and outside the sandbox:
+  - in a fresh clone of the pushed tip, with `offline` imported from the clone, the five sums were OK;
+  - `python -m offline.reproduce --out-root` regenerated the five files, each identical under `cmp`;
+  - `check` printed "0 problems", and `git status` printed nothing.
+
+  He also checked his copies of `check_614.py` and `check_615.py` with `sha256sum -c`, which printed "OK" for both.
+  Making the copies and fast-forwarding `main` to `9d5969a` were his actions, not checks. The section "Round R1.2
+  (2026-12-14)" records all of this as he reported it. The experiments master (an AI chat) checked the fast-forward.
+- **Human verification performed in round R1.2:** none recorded yet. The author's own check at this round's tip, which
+  follows `REPRODUCIBILITY.md` step by step in a new virtual environment, is recorded when he has made it. The paper
+  master (an AI chat) accepted the brief and answered phase 1's sixteen questions on 2026-12-14. The session ran:
+  - the red and green runs of commits a and d;
+  - the second routes behind every moved pin;
+  - the field-by-field comparison of the rebuilt inventory with `9d5969a`'s;
+  - `check` and the gates at every commit;
+  - `REPRODUCIBILITY.md`'s procedure in a new virtual environment;
+  - the reassembly of both documents;
+  - the reads of runs #614 and #615, with seven altered copies each.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
