@@ -33,10 +33,10 @@ REGISTRATION = (REPO / ei.REGISTRATION_PATH).read_text(encoding="utf-8")
 # The rulings, as the briefs state them (2026-12-08: A, C, G; 2026-12-09: D9 applied to the re-roll's result;
 # 2026-12-13: point 3 derives part F's classes again, so P(g) 2 -> 7, P(a) 35 -> 36 and S 39 -> 33).
 RULED_CLASSES = {"P(d)": 1, "P(g)": 7, "P(a)": 36, "P(a+b)": 1, "S": 33, "N": 16}
-RULED_STATUSES = {"confirmed": 13, "refuted": 5, "inconclusive": 6, "withdrawn": 1, "not computed": 5}
-RULED_REASON_KINDS = {"recorded at the time": 34, "recorded after the fact (2026-12-08)": 10, "nothing was owed": 1,
-                      "open, not a cut": 1}
-AFTER_THE_FACT = {"4", "6", "8", "9", "10", "11", "12", "21", "32", "45"}
+RULED_STATUSES = {"confirmed": 46, "refuted": 10, "inconclusive": 6, "withdrawn": 6, "not computed": 14}
+RULED_REASON_KINDS = {"recorded at the time": 34, "recorded after the fact (2026-12-08)": 10,
+                      "recorded after the fact (2026-12-14)": 1, "nothing was owed": 1, "open, not a cut": 1}
+AFTER_THE_FACT = {"4", "6", "8", "9", "10", "11", "12", "21", "32", "45", "47"}
 DEVIATIONS = {"2", "4", "32"}
 TREE_NOTE_RULING = "R3.3"
 NINE_ROWS = ("9", "10", "14", "15", "18", "19", "22", "23", "30")
@@ -105,7 +105,7 @@ def test_check_2_every_status_source_resolves_by_a_second_route() -> None:
                 flat = " ".join((REPO / source["document"]).read_text(encoding="utf-8").split())
                 assert " ".join(source["text"].split()) in flat, (row["id"], source)
                 n["quotation"] += 1
-    assert n == Counter({"artifact": 52})
+    assert n == Counter({"artifact": 193, "quotation": 17, "record": 2})
 
 
 def test_check_2_positive_controls_a_changed_value_and_a_not_row_without_a_source() -> None:
@@ -227,16 +227,16 @@ def test_check_7_every_file_is_in_the_input_closure_or_cited_by_none() -> None:
     rows = {r["path"]: r for r in INVENTORY["files"]}
     cited = {p for r in DECLARATION["register"]["rows"] for p in r["files"]}
     cited |= {"docs/data/" + f for h in DECLARATION["hypotheses"] for f in h["files"] + h["beside"]}
-    assert len(cited) == 30
+    assert len(cited) == 40
     reach, todo = set(), sorted(cited)
     while todo:
         p = todo.pop()
         if p not in reach:
             reach.add(p)
             todo += DECLARATION["files"][p]["inputs"]
-    assert len(reach) == 63
+    assert len(reach) == 70
     assert sorted(set(rows) - reach) == sorted(DECLARATION["cited_by_none"])
-    assert len(DECLARATION["cited_by_none"]) == 31
+    assert len(DECLARATION["cited_by_none"]) == 24
 
 
 def test_check_7_positive_controls() -> None:
@@ -253,7 +253,7 @@ def test_check_8_r1_2_every_registered_hypothesis_has_a_results_file_or_a_reason
     assert ei.registered_hypotheses(REGISTRATION) == ["H1", "H2", "H3", "H4"]
     assert ei.check_completeness(_repo(), DECLARATION) == []
     by = {h: [r for r in DECLARATION["hypotheses"] if r["hypothesis"] == h] for h in ("H1", "H2", "H3", "H4")}
-    assert {h: len(rows) for h, rows in by.items()} == {"H1": 2, "H2": 1, "H3": 6, "H4": 1}
+    assert {h: len(rows) for h, rows in by.items()} == {"H1": 2, "H2": 1, "H3": 11, "H4": 1}
     # Q-code (the paper master's answer 14, 2026-12-14): check 8 covers every H row, not only H1-H4's. By a second
     # route, which of the four ways each row passes by: a tracked docs/data file, a quoted tracked record, a
     # docs/inventory record, or not computed or withdrawn with a reason.
@@ -269,7 +269,8 @@ def test_check_8_r1_2_every_registered_hypothesis_has_a_results_file_or_a_reason
             assert row["status"] in ("not computed", "withdrawn") and row["reason"]["text"].strip(), row["id"]
             assert row["reason"]["anchors"], row["id"]
             ways["a reasoned not computed or withdrawn"] += 1
-    assert ways == Counter({"a tracked docs/data file": 27, "a reasoned not computed or withdrawn": 3})
+    assert ways == Counter({"a tracked docs/data file": 64, "a quoted or docs/inventory record": 3,
+                            "a reasoned not computed or withdrawn": 15})
     assert _row(DECLARATION["hypotheses"], "id", "H2")["status"] == "withdrawn"
     assert "A25(a)" in _row(DECLARATION["hypotheses"], "id", "H2")["reason"]["anchors"]
 
@@ -317,7 +318,7 @@ def test_check_9_positive_controls_a_missing_node_and_an_undefined_subcommand() 
 # ------------------------------------------------------------------------------------------------------ check 10
 def test_check_10_baselines_and_cuts_hold_against_the_repository() -> None:
     assert ei.check_baselines_and_cuts(_repo(), DECLARATION) == []
-    assert len(DECLARATION["baselines"]) == 9 and len(DECLARATION["cuts"]) == 46
+    assert len(DECLARATION["baselines"]) == 9 and len(DECLARATION["cuts"]) == 47
     kinds = Counter(c["reason_kind"] for c in DECLARATION["cuts"])
     assert kinds == Counter(RULED_REASON_KINDS)
     assert {c["id"] for c in DECLARATION["cuts"] if c["reason_kind"].startswith("recorded after")} == AFTER_THE_FACT
@@ -353,8 +354,8 @@ def test_the_ruled_counts_hold_by_a_second_route() -> None:
     assert ei.check_counts(DECLARATION) == []
     assert Counter(r["class"]["class"] for r in INVENTORY["files"]) == Counter(RULED_CLASSES)
     assert Counter(r["status"] for r in INVENTORY["hypotheses"]) == Counter(RULED_STATUSES)
-    assert len(INVENTORY["hypotheses"]) == 30 and len(INVENTORY["results"]) == 31
-    assert len(INVENTORY["not_rows"]) == 8
+    assert len(INVENTORY["hypotheses"]) == 82 and len(INVENTORY["results"]) == 31
+    assert len(INVENTORY["not_rows"]) == 24
 
 
 def test_ruling_d9_and_the_r3_flags_are_recorded_as_ruled() -> None:
@@ -985,10 +986,15 @@ def test_r12_the_reason_kind_of_2026_12_14_and_the_authors_reason() -> None:
                                                                "author_reason": AUTHOR_REASON_2026_12_14}
     mutated["cuts"].append(cut)
     assert ei.check_baselines_and_cuts(_repo(), mutated) == []
-    # The ruled counts must state the new kind once a cut has it; with no such cut and no ruling, nothing is compared.
-    problem = f"cuts: {NEW_KIND} is 1 in the rows and None in the rulings"
-    assert problem in ei.check_counts(mutated)
+    # The ruled counts must state the new kind once a cut has it. Since commit c of round R1.2 cut 47 has it and the
+    # rulings state it (1), so the copy with cut 99 has 2: without the ruled key the check reports None, with a wrong
+    # count it reports the count, and with the rows' count it reports nothing.
+    assert NEW_KIND in DECLARATION["rulings"]["cuts"] and DECLARATION["rulings"]["cuts"][NEW_KIND] == 1
+    del mutated["rulings"]["cuts"][NEW_KIND]
+    assert f"cuts: {NEW_KIND} is 2 in the rows and None in the rulings" in ei.check_counts(mutated)
     mutated["rulings"]["cuts"][NEW_KIND] = 1
+    assert f"cuts: {NEW_KIND} is 2 in the rows and 1 in the rulings" in ei.check_counts(mutated)
+    mutated["rulings"]["cuts"][NEW_KIND] = 2
     assert not any(NEW_KIND in p for p in ei.check_counts(mutated))
     assert ei.check_counts(DECLARATION) == []
 

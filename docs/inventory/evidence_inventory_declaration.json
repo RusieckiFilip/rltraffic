@@ -1,6 +1,6 @@
 {
  "alignment": "Every row is keyed by a stable id: an H row by its id (H3.2-grid), a register row by the register's own row id, a file by its path under docs/data. No row is keyed by a line or by its position.",
- "assembled": "Assembled by a script in the session's scratchpad (step2/phase2/build_declaration.py, with extra_blocks.py and decl_h.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how, and the packet records the declaration as rebuilt in parts D and E. \"Reviewed\" means checked by an AI session, the implementing Claude Code session, not by a person (the paper master's point 5, 2026-12-13). The script was lost when the shutdown of 2026-12-12 cleared the scratchpad; what it produced is committed here and checked by the tests. Part F's change, gap R6's record and state, was written by another scratchpad script (step2/f/apply_f.py), which the packet names with its sha256. From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests passing; the changes of 2026-12-13 (the R7 records, part F's classes and these texts, and after the merge H4's note) are manual edits. tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
+ "assembled": "Assembled by a script in the session's scratchpad (step2/phase2/build_declaration.py, with extra_blocks.py and decl_h.py) from the plan at the tag evidence-inventory-plan (tables H, R, F, 5.2, 11.1, 12.1-12.3) and the survey behind table F, with the rulings of 2026-12-08 and 2026-12-09 applied, then reviewed; the plan's section 15.2 records how, and the packet records the declaration as rebuilt in parts D and E. \"Reviewed\" means checked by an AI session, the implementing Claude Code session, not by a person (the paper master's point 5, 2026-12-13). The script was lost when the shutdown of 2026-12-12 cleared the scratchpad; what it produced is committed here and checked by the tests. Part F's change, gap R6's record and state, was written by another scratchpad script (step2/f/apply_f.py), which the packet names with its sha256. From 2026-12-13 the declaration is changed only by a committed script or by a manual edit, each with the tests passing; the changes of 2026-12-13 (the R7 records, part F's classes and these texts, and after the merge H4's note) are manual edits, and so are round R1.2's (2026-12-14: 52 H rows, 16 Not rows, cut 47, the pair's name in the notes of the three H3 rows on hz1x1, the counts and the cited-by-none list). tests/test_evidence_inventory.py re-checks every structured fact against the repository.",
  "baselines": [
   {
    "added_last_changed_at_tag": "`dt_gate.py` 290bb41 (2026-08-07) / d114850 (2026-09-16); `DTAgent.py` 290bb41 / 12f31e1 (2026-08-25); `p4_dt_config.json` 29b4a9a (2026-08-08), unchanged since",
@@ -479,7 +479,6 @@
   "docs/data/p0_baselines/results.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p0_baselines/summary.csv": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p0_baselines_horizon/PROVENANCE.md": "cited by no register row and no H row, and named as an input by no file those rows cite (a reference)",
-  "docs/data/p0_baselines_horizon/results.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p0_baselines_horizon/summary.csv": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p4_3_p4_gate_effect_sizes.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p4_6_selection_diagnostics.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a diagnostic)",
@@ -488,14 +487,8 @@
   "docs/data/p4_secondary_training_draws.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a diagnostic)",
   "docs/data/p5_2_declaration.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a declaration)",
   "docs/data/p7_1_canonical_order.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a reference)",
-  "docs/data/p7_1_conversion_audit.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
-  "docs/data/p7_1_metric_freeze.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a reference)",
-  "docs/data/p7_1_paired_scenarios.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a reference)",
   "docs/data/p7_3a_zero_shot_stage1.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
-  "docs/data/p7_3d_cap_e.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a reference)",
-  "docs/data/p8_4a_admission.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a result)",
   "docs/data/p8_4b_rederivation_preflight.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
-  "docs/data/p9_2_demand_shift_audit.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
   "docs/data/p9_2_stage2_iql_t_pins.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
   "docs/data/p9_3_corpus_verify.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
   "docs/data/p9_3_corpus_verify_fixedtime.json": "cited by no register row and no H row, and named as an input by no file those rows cite (a audit)",
@@ -2047,6 +2040,47 @@
    "scope": "planned",
    "source": "`docs/returns/P7.3b.md`",
    "state": "not run"
+  },
+  {
+   "anchors": [
+    {
+     "kind": "registration_section",
+     "section": "2"
+    },
+    {
+     "amendment": "A15",
+     "kind": "amendment",
+     "parts": [
+      "f"
+     ]
+    },
+    {
+     "kind": "deferred_row",
+     "row": "75"
+    }
+   ],
+   "author_reason": "Priority and time. Only bc-tyc was parity-bound, and DEFERRED 75(c) parked the other three hz1x1 pairs until grid4x4's parity file was scheduled. When it was (A20, 2026-09-19), the transfer work went to grid4x4: a second network with 16 intersections answers the one-intersection objection (A20's own reason), which three more demand recordings on the same 1×1 road network would not. 75(c) was not taken up before A25 fixed the scope (2026-09-28). A27(h) later used the three pairs' CityFlow files only for the exploratory demand shift, never for H3.",
+   "deviation_from_the_registration": false,
+   "docs_data": [],
+   "id": "47",
+   "item": "H3 on hangzhou_1x1 kn-hz, qc-yn and sb-sx (three of the four pairs A15(f) keeps)",
+   "quotes": [
+    {
+     "document": "docs/notes/DEFERRED.md",
+     "in_a_cited_document": true,
+     "text": "only `bc-tyc` is parity-bound"
+    },
+    {
+     "document": "docs/notes/DEFERRED.md",
+     "in_a_cited_document": true,
+     "text": "(c) and (d) stay parked until grid4x4's parity file is scheduled."
+    }
+   ],
+   "reason_kind": "recorded after the fact (2026-12-14)",
+   "recorded_reason": "**recorded after the fact** (Q-A1 (a), 2026-12-14): the author's reason of 2026-12-14",
+   "scope": "registered",
+   "source": "section 2 (H3, per paired scenario); A15(f); DEFERRED 75(c)",
+   "state": "not run; recorded as cut (the author, 2026-12-14)"
   }
  ],
  "cuts_not_fired": [
@@ -8898,7 +8932,12 @@
    ],
    "hypothesis": "H3",
    "id": "H3.1-hz1x1",
-   "note": null,
+   "note": {
+    "anchors": [
+     "A15(g)"
+    ],
+    "text": "On hz1x1 H3 was tested on one pair, hangzhou_1x1 bc-tyc, the one pair CAP admitted (A15(g)); the other three hz1x1 pairs are H3-kn-hz, H3-qc-yn and H3-sb-sx."
+   },
    "reason": {
     "anchors": [
      "A19(a)"
@@ -8979,7 +9018,12 @@
    ],
    "hypothesis": "H3",
    "id": "H3.2-hz1x1",
-   "note": null,
+   "note": {
+    "anchors": [
+     "A15(g)"
+    ],
+    "text": "On hz1x1 H3 was tested on one pair, hangzhou_1x1 bc-tyc, the one pair CAP admitted (A15(g)); the other three hz1x1 pairs are H3-kn-hz, H3-qc-yn and H3-sb-sx."
+   },
    "reason": {
     "anchors": [
      "A19(a)"
@@ -9066,7 +9110,12 @@
    ],
    "hypothesis": "H3",
    "id": "H3.3-hz1x1",
-   "note": null,
+   "note": {
+    "anchors": [
+     "A15(g)"
+    ],
+    "text": "On hz1x1 H3 was tested on one pair, hangzhou_1x1 bc-tyc, the one pair CAP admitted (A15(g)); the other three hz1x1 pairs are H3-kn-hz, H3-qc-yn and H3-sb-sx."
+   },
    "reason": {
     "anchors": [
      "A19(a)",
@@ -9769,6 +9818,2394 @@
      "pointer": "/tiers/mix50/concordance/att_engine/verdict"
     }
    ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "47"
+   ],
+   "files": [],
+   "hypothesis": "H3",
+   "id": "H3-kn-hz",
+   "note": {
+    "anchors": [
+     "A27(h)"
+    ],
+    "text": "A27(h) used the pair's CityFlow files only for the exploratory demand shift, never for H3."
+   },
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 2",
+     "A15(f)",
+     "DEFERRED 75",
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "only `bc-tyc` is parity-bound"
+     },
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "(c) and (d) stay parked until grid4x4's parity file is scheduled."
+     }
+    ],
+    "text": "H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). A15(f) keeps the pair in the registered set; DEFERRED 75(c) parked its parity work (\"only `bc-tyc` is parity-bound\"; \"(c) and (d) stay parked until grid4x4's parity file is scheduled.\"), and no record made at the time decides that H3 is not tested on it."
+   },
+   "registered_in": "section 1, H3; section 2, per paired scenario: hangzhou_1x1_kn-hz_18041608_1h, one of the 4 pairs A15(f) keeps",
+   "seeds_draws": "-",
+   "standing": "confirmatory",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "47"
+   ],
+   "files": [],
+   "hypothesis": "H3",
+   "id": "H3-qc-yn",
+   "note": {
+    "anchors": [
+     "A27(h)"
+    ],
+    "text": "A27(h) used the pair's CityFlow files only for the exploratory demand shift, never for H3."
+   },
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 2",
+     "A15(f)",
+     "DEFERRED 75",
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "only `bc-tyc` is parity-bound"
+     },
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "(c) and (d) stay parked until grid4x4's parity file is scheduled."
+     }
+    ],
+    "text": "H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). A15(f) keeps the pair in the registered set; DEFERRED 75(c) parked its parity work (\"only `bc-tyc` is parity-bound\"; \"(c) and (d) stay parked until grid4x4's parity file is scheduled.\"), and no record made at the time decides that H3 is not tested on it."
+   },
+   "registered_in": "section 1, H3; section 2, per paired scenario: hangzhou_1x1_qc-yn_18041608_1h, one of the 4 pairs A15(f) keeps",
+   "seeds_draws": "-",
+   "standing": "confirmatory",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "47"
+   ],
+   "files": [],
+   "hypothesis": "H3",
+   "id": "H3-sb-sx",
+   "note": {
+    "anchors": [
+     "A27(h)"
+    ],
+    "text": "A27(h) used the pair's CityFlow files only for the exploratory demand shift, never for H3."
+   },
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 2",
+     "A15(f)",
+     "DEFERRED 75",
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "only `bc-tyc` is parity-bound"
+     },
+     {
+      "document": "docs/notes/DEFERRED.md",
+      "kind": "document_text",
+      "text": "(c) and (d) stay parked until grid4x4's parity file is scheduled."
+     }
+    ],
+    "text": "H3 was not tested on this pair: cut 47, recorded after the fact on 2026-12-14 with the author's reason (the paper master's answer Q-A1 (a), 2026-12-14). A15(f) keeps the pair in the registered set; DEFERRED 75(c) parked its parity work (\"only `bc-tyc` is parity-bound\"; \"(c) and (d) stay parked until grid4x4's parity file is scheduled.\"), and no record made at the time decides that H3 is not tested on it."
+   },
+   "registered_in": "section 1, H3; section 2, per paired scenario: hangzhou_1x1_sb-sx_18041607_1h, one of the 4 pairs A15(f) keeps",
+   "seeds_draws": "-",
+   "standing": "confirmatory",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "28"
+   ],
+   "files": [
+    "p7_1_paired_scenarios.json"
+   ],
+   "hypothesis": "H3",
+   "id": "H3-cologne1",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 4",
+     "A15(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "4 of the 6 registered pairs survive, and all four are the same hangzhou 1×1 network under four demand days."
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the CAP audit is structural, and (f) and (g) rest on files alone"
+     }
+    ],
+    "text": "Withdrawn through A15(f) (2026-09-12), which changed the registered pair set itself (the paper master's ruling of 2026-12-14): the lane alignment RAISES on cologne1 (1 of 1 intersections) and on cologne3 (3 of 3), so \"4 of the 6 registered pairs survive, and all four are the same hangzhou 1×1 network under four demand days.\" No result on these pairs existed when A15 was written (its results-seen column: \"the CAP audit is structural, and (f) and (g) rest on files alone\"). Cut 28, recorded at the time."
+   },
+   "registered_in": "section 1, H3; section 2, per paired scenario; section 4: cologne1, one of the 6 registered pairs",
+   "seeds_draws": "-",
+   "standing": "confirmatory, withdrawn (A15(f))",
+   "status": "withdrawn",
+   "status_source": [
+    {
+     "artifact": "p7_1_paired_scenarios.json",
+     "expected": "scenarios/cologne1/cologne1.sumocfg",
+     "pointer": "/rows/7/sumocfg"
+    },
+    {
+     "artifact": "p7_1_paired_scenarios.json",
+     "expected": "paired but NOT alignable as the files stand",
+     "pointer": "/rows/7/status"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "28"
+   ],
+   "files": [
+    "p7_1_paired_scenarios.json"
+   ],
+   "hypothesis": "H3",
+   "id": "H3-cologne3",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 4",
+     "A15(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "4 of the 6 registered pairs survive, and all four are the same hangzhou 1×1 network under four demand days."
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the CAP audit is structural, and (f) and (g) rest on files alone"
+     }
+    ],
+    "text": "Withdrawn through A15(f) (2026-09-12), which changed the registered pair set itself (the paper master's ruling of 2026-12-14): the lane alignment RAISES on cologne3 (3 of 3 intersections) and on cologne1 (1 of 1), so \"4 of the 6 registered pairs survive, and all four are the same hangzhou 1×1 network under four demand days.\" No result on these pairs existed when A15 was written (its results-seen column: \"the CAP audit is structural, and (f) and (g) rest on files alone\"). Cut 28, recorded at the time."
+   },
+   "registered_in": "section 1, H3; section 2, per paired scenario; section 4: cologne3, one of the 6 registered pairs",
+   "seeds_draws": "-",
+   "standing": "confirmatory, withdrawn (A15(f))",
+   "status": "withdrawn",
+   "status_source": [
+    {
+     "artifact": "p7_1_paired_scenarios.json",
+     "expected": "scenarios/cologne3/cologne3.sumocfg",
+     "pointer": "/rows/9/sumocfg"
+    },
+    {
+     "artifact": "p7_1_paired_scenarios.json",
+     "expected": "paired but NOT alignable as the files stand",
+     "pointer": "/rows/9/status"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [],
+   "hypothesis": null,
+   "id": "S10-DataLight",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 10",
+     "A26(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "that mixing trajectories from multiple agents may confuse a DT, is treated as a hypothesis"
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "their multi-agent data are not ours, and no sentence above speaks of them"
+     }
+    ],
+    "text": "No registered test (the paper master's answer Q-A3 (a), 2026-12-14, as ruling A2 read H1.2): no arm builds sequences from mixed multi-agent trajectories, since every DT arm builds per-intersection sequences, and A26(d) tests DataLight's context lengths only: \"their multi-agent data are not ours, and no sentence above speaks of them\"."
+   },
+   "registered_in": "section 10, the fairness commitment: DataLight's diagnosis \"that mixing trajectories from multiple agents may confuse a DT\" is \"a hypothesis our per-intersection sequence design tests\"",
+   "seeds_draws": "-",
+   "standing": "no registered test",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "files": [
+    "p5_2_spatial_footprint.json"
+   ],
+   "hypothesis": null,
+   "id": "E-A22-r-ATT",
+   "note": {
+    "anchors": [
+     "A22(d)",
+     {
+      "document": "docs/data/p5_2_spatial_footprint.json",
+      "kind": "document_text",
+      "text": "n = 5 for any relation between r and ATT, which is descriptive and untested"
+     }
+    ],
+    "text": "The registration gives no threshold for \"varying\", and the artifact calls the r-ATT relation descriptive and untested (p5_2_spatial_footprint.json /what_this_does_not_say/6). The expectation's place is A22(d); the P5.4 packet says A22(c) (the paper master's answer Q-A4, 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A22(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "with r varying across the five seeds in step with their ATT"
+     }
+    ],
+    "text": "Refuted, from P5.4's reading at the time (the paper master's answer Q-A4, 2026-12-14): \"A22's companion expectation also fails\"; r spans 0.06306-0.06411 (sd 0.000495, 1.65 % of its mean) while the same five models' ATT spans 159.59-204.89."
+   },
+   "registered_in": "A22(d), the expectation's second part: \"with r varying across the five seeds in step with their ATT\" (E-A22 holds its first part)",
+   "seeds_draws": "5 seeds",
+   "standing": "expectation",
+   "status": "refuted",
+   "status_source": [
+    {
+     "document": "docs/returns/P5.4.md",
+     "text": "A22's companion expectation also fails"
+    },
+    {
+     "document": "docs/returns/P5.4.md",
+     "text": "It does not vary: r spans 0.06306–0.06411"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p8_4b_g0_reference.json"
+   ],
+   "hypothesis": null,
+   "id": "G-RuleR-hz1x1",
+   "note": {
+    "anchors": [
+     "A13",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "So this amendment is written with full knowledge that it converts a FAIL into a PASS, and that fact is stated here rather than left for a reader to derive."
+     }
+    ],
+    "text": "A13 re-scored criterion (3a) on the population reading with Gate 0's numbers seen, and says that it \"converts a FAIL into a PASS\": (3a) fails as registered at 0.7380 on hz1x1 and passes at 0.0 under the population reading. Both readings were scored in the same run; the admission-clock reading is kept beside (/criteria/hz1x1/c3a_passed_running_reading = false)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     "A12",
+     "A13"
+    ],
+    "text": "Rule R's engine-semantics gate passed on hz1x1 (Gate 0), with criterion (3) as A12 replaced it and A13 re-scored it, so att_engine is the primary metric for every claim on hz1x1 (A11(c))."
+   },
+   "registered_in": "A11(c), Rule R per scenario: the engine-semantics gate on hz1x1 (criterion (3) replaced by A12; (3a) re-scored by A13)",
+   "seeds_draws": "7 tiers, at least 3 draws each, with both entered_fraction extremes (criterion 4)",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p8_4b_g0_reference.json",
+     "expected": true,
+     "pointer": "/criteria/hz1x1/passed"
+    },
+    {
+     "artifact": "p8_4b_g0_reference.json",
+     "expected": false,
+     "pointer": "/criteria/hz1x1/c3a_passed_running_reading"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p8_4b_g0_reference.json"
+   ],
+   "hypothesis": null,
+   "id": "G-RuleR-grid4x4",
+   "note": {
+    "anchors": [
+     "A13",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "So this amendment is written with full knowledge that it converts a FAIL into a PASS, and that fact is stated here rather than left for a reader to derive."
+     }
+    ],
+    "text": "A13 re-scored criterion (3a) on the population reading with Gate 0's numbers seen, and says that it \"converts a FAIL into a PASS\": (3a) fails as registered at 0.0975 on grid4x4 and passes at 0.0 under the population reading. Both readings were scored in the same run; the admission-clock reading is kept beside (/criteria/grid4x4/c3a_passed_running_reading = false)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     "A12",
+     "A13"
+    ],
+    "text": "Rule R's engine-semantics gate passed on grid4x4 (Gate 0), with criterion (3) as A12 replaced it and A13 re-scored it, so att_engine is the primary metric for every claim on grid4x4 (A11(c))."
+   },
+   "registered_in": "A11(c), Rule R per scenario: the engine-semantics gate on grid4x4 (criterion (3) replaced by A12; (3a) re-scored by A13)",
+   "seeds_draws": "7 tiers, at least 3 draws each, with both entered_fraction extremes (criterion 4)",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p8_4b_g0_reference.json",
+     "expected": true,
+     "pointer": "/criteria/grid4x4/passed"
+    },
+    {
+     "artifact": "p8_4b_g0_reference.json",
+     "expected": false,
+     "pointer": "/criteria/grid4x4/c3a_passed_running_reading"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_3_engine_att_gate.json"
+   ],
+   "hypothesis": null,
+   "id": "G-RuleR-hz4x4",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     "A27(i)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "if it fails, both definitions are reported and no single-definition claim is made"
+     }
+    ],
+    "text": "The gate failed on hz4x4 on criterion c4 alone (coverage: 4 tiers with at least 3 draws each, against the 7 tiers criterion 4 requires). A27(i)'s consequence applies: both definitions are reported and no single-definition claim is made on hz4x4."
+   },
+   "registered_in": "A11(c), Rule R per scenario: the engine-semantics gate on hz4x4, run under A27(i)",
+   "seeds_draws": "4 tiers, at least 3 draws each (criterion 4 requires 7 tiers)",
+   "standing": "gate",
+   "status": "refuted",
+   "status_source": [
+    {
+     "artifact": "p9_3_engine_att_gate.json",
+     "expected": false,
+     "pointer": "/outcome/passed"
+    },
+    {
+     "artifact": "p9_3_engine_att_gate.json",
+     "expected": [
+      "c4"
+     ],
+     "pointer": "/outcome/failed_criteria"
+    },
+    {
+     "artifact": "p9_3_engine_att_gate.json",
+     "expected": 4,
+     "pointer": "/criteria/c4_n_tiers"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "36"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-RuleR-cologne3",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     {
+      "brief": "32",
+      "kind": "brief"
+     },
+     {
+      "document": "docs/PROJECT_PLAN.md",
+      "kind": "document_text",
+      "text": "remains ungated"
+     },
+     {
+      "document": "docs/briefs/BRIEF_32_p8.4b_gate0_engine_att_reference.md",
+      "kind": "document_text",
+      "text": "only 11 draws are materialised and it is absent from"
+     }
+    ],
+    "text": "Never run: Rule R's gate on cologne3 \"remains ungated\" (cut 36, recorded at the time; BRIEF_32: \"only 11 draws are materialised and it is absent from\" the admission data). Under A11(c), on a scenario where the gate is NOT RUN no claim rests on either definition alone."
+   },
+   "registered_in": "A11(c), Rule R per scenario: the engine-semantics gate on cologne3",
+   "seeds_draws": "-",
+   "standing": "gate",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_1_conversion_audit.json"
+   ],
+   "hypothesis": null,
+   "id": "G-CAP-bc-tyc",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A14(b)",
+     "A15(g)",
+     {
+      "document": "docs/data/p7_1_conversion_audit.json",
+      "kind": "document_text",
+      "text": "It issues NO admissibility verdict"
+     }
+    ],
+    "text": "CAP admitted hangzhou_1x1 bc-tyc (A15(g)): A, C, D and E exact, B enumerated, F recorded. The verdict is the coordinator's, recorded in A15(g); the audit file \"issues NO admissibility verdict\"."
+   },
+   "registered_in": "A14(b), the conversion audit protocol (CAP), applied by A15(g): hangzhou_1x1 bc-tyc",
+   "seeds_draws": "no learner (a structural audit)",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "PREREGISTRATION.md",
+     "text": "hangzhou_1x1 bc-tyc — ADMITTED."
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_1_conversion_audit.json",
+    "p7_3d_cap_e.json"
+   ],
+   "hypothesis": null,
+   "id": "G-CAP-grid4x4",
+   "note": {
+    "anchors": [
+     "A15(f)"
+    ],
+    "text": "A15(f)'s fallback (C3 a single-intersection study if (g)'s condition is not met) therefore did not apply."
+   },
+   "reason": {
+    "anchors": [
+     "A14(c)",
+     "A15(g)",
+     "A20(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "passes on all 200 draws"
+     }
+    ],
+    "text": "A15(g) admitted grid4x4 conditionally, on CAP(E) being re-run against its parity route file and teleport-free .sumocfg; A20(f) records the condition met: CAP(E) \"passes on all 200 draws\"."
+   },
+   "registered_in": "A14(c), CAP, applied by A15(g) to grid4x4 (admitted conditionally), with CAP(E) re-run under A20(f)",
+   "seeds_draws": "200 draws (CAP(E))",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "PREREGISTRATION.md",
+     "text": "grid4x4 — ADMITTED CONDITIONALLY."
+    },
+    {
+     "artifact": "p7_3d_cap_e.json",
+     "expected": true,
+     "pointer": "/condition_met"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "29"
+   ],
+   "files": [
+    "p7_1_conversion_audit.json"
+   ],
+   "hypothesis": null,
+   "id": "G-CAP-gudang",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A14(b)",
+     "A15(g)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "and no parity file"
+     }
+    ],
+    "text": "CAP did not admit hangzhou_4x4 gudang (A15(g)): \"audited, NOT a target\"; E is multiset-exact with the record order differing (1 of 2983 index-aligned), \"and no parity file\" (cut 29, recorded at the time; the paper master's answer Q-B2, 2026-12-14)."
+   },
+   "registered_in": "A14(b), CAP, applied by A15(g): hangzhou_4x4 gudang",
+   "seeds_draws": "no learner (a structural audit)",
+   "standing": "gate",
+   "status": "refuted",
+   "status_source": [
+    {
+     "document": "PREREGISTRATION.md",
+     "text": "hangzhou_4x4 gudang — audited, NOT a target:"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-A17b-band",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A17(b)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "usable only after 100/100 of the regenerated CityFlow draws reproduce P4.3's recorded per-draw returns"
+     }
+    ],
+    "text": "The probe band is usable: 100 of 100 regenerated CityFlow draws reproduce P4.3's recorded per-draw returns (the P7.2a packet, section 9.4)."
+   },
+   "registered_in": "A17(b): the probe band is \"usable only after 100/100 of the regenerated CityFlow draws reproduce P4.3's recorded per-draw returns\"",
+   "seeds_draws": "100 draws",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "docs/returns/P7.2a.md",
+     "text": "P4.3 probe reproduction: 100/100 draws reproduce every recorded number"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_2b_calibration.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A17b-probe",
+   "note": {
+    "anchors": [
+     "A17(b)"
+    ],
+    "text": "One row for A17(b)'s four checks (the paper master's answer Q-B4, 2026-12-14). Every probe row of p7_2b_calibration.json carries n_teleports 0 and vehicle_types_seen [\"cf_parity\"] (100 of 100); its disjointness sources are both subjects' training draws, P4.7's mix50 training draws and the held-out pool, each with 0 overlap."
+   },
+   "reason": {
+    "anchors": [
+     "A17(b)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "`assert_probe_draws_disjoint` runs against BOTH subjects' training draws and the held-out pool 1000–1099"
+     }
+    ],
+    "text": "A17(b)'s four checks held on the 100 probe episodes: the return computed by two routes equal under == (100/100), n_teleports = 0, the effective vehicle type cf_parity read from the engine, and the probe draws disjoint from both subjects' training draws and the held-out pool."
+   },
+   "registered_in": "A17(b): the target-domain probe's four checks (two routes, teleports, vehicle type, disjointness)",
+   "seeds_draws": "100 probe episodes",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "docs/returns/P7.2b.md",
+     "text": "100/100 two-route equality, 0 teleports, `cf_parity` from the engine, disjointness against both"
+    },
+    {
+     "artifact": "p7_2b_calibration.json",
+     "expected": true,
+     "pointer": "/disjointness/disjoint"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [],
+   "hypothesis": null,
+   "id": "SR-A17f-hz1x1",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A17(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "a mismatch stops P7.3"
+     }
+    ],
+    "text": "No mismatch: 100 of 100 match (the P7.3a packet, section 19.3), so A17(f) did not stop P7.3."
+   },
+   "registered_in": "A17(f): per draw, the logged episode's return must equal P7.2b's probe return bit for bit, and \"a mismatch stops P7.3\"",
+   "seeds_draws": "100 draws",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "docs/returns/P7.3a-3.5b-3.6.md",
+     "text": "n_checked: 100, n_matching: 100, all_match: true"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3c_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A24b-grid4x4",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A24(b)",
+     "A17(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "a mismatch or an event stops P7.3c before any training runs"
+     }
+    ],
+    "text": "1,600 of 1,600 per-intersection returns equal (draws 201-300, each 16 of 16), with 0 teleports and 0 collisions counted every simulated second, so P7.3c's training was not stopped (the P7.3c packet, section 20.4)."
+   },
+   "registered_in": "A24(b): A17(f)'s gate per intersection on grid4x4, with zero teleports and collisions; \"a mismatch or an event stops P7.3c before any training runs\"",
+   "seeds_draws": "100 draws x 16 intersections",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": "p7_3d_calibration.json: probe_returns.sumo over each budget's draw_ids (Q13; A17(f)'s gate proved them equal to the corpus on all 1,600)",
+     "pointer": "/in_support/ranges_from/corpus"
+    },
+    {
+     "document": "docs/returns/P7.3c.md",
+     "text": "the gate record has 100 rows, draws 201–300, **each 16/16 MATCH** (`n_matching` 16 on all 100), 1,600 checked"
+    },
+    {
+     "document": "docs/returns/P7.3c.md",
+     "text": "every draw's `sumo_draws` entry has **0 teleports and 0 collisions**, counted every simulated second"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3d_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A23f",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A23(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "Otherwise the coordinator stops, no outcome of either attempt is read, and a further amendment decides."
+     }
+    ],
+    "text": "Attempt 2 reproduced attempt 1 bit for bit on the 698 shared cells, so the coordinator did not stop (the P7.3d packet, section 28.12)."
+   },
+   "registered_in": "A23(f): attempt 1's 698 valid cells must reproduce under == in attempt 2; otherwise the coordinator stops",
+   "seeds_draws": "698 cells",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "docs/returns/P7.3d.md",
+     "text": "its outcomes are bit-identical to attempt 1's on the 698 shared cells (G6(0), D-1)"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3c_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A24c-stage1",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A24(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "If any does not, the campaign STOPS before any few-shot cell runs"
+     }
+    ],
+    "text": "Stage 1 reproduced 700 of 700 cells, so the campaign did not stop."
+   },
+   "registered_in": "A24(c), stage 1: P7.3d's 700 declared cells, re-rolled, must reproduce the committed record; \"If any does not, the campaign STOPS before any few-shot cell runs\"",
+   "seeds_draws": "700 cells",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": "stage1_check REPRODUCED 700/700",
+     "pointer": "/stage1_reproduction/line"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3d_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A23c-P7.3d",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A23(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "still REFUSES the cell"
+     }
+    ],
+    "text": "No cell was refused: the artifact keeps all 700 declared cells (b_mean_k100 500, fixedtime 100, maxpressure 100), and its 2 collisions are recorded with their cells kept, as A23(c)(ii) requires."
+   },
+   "registered_in": "A23(c): the cell rule for every SUMO evaluation cell, on P7.3d's cells (a teleport or vanished vehicle not party to a collision refuses the cell; a collision is recorded and its cell kept)",
+   "seeds_draws": "700 cells",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 700,
+     "pointer": "/n_cells_declared"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/b_mean_k100/n_cells"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 100,
+     "pointer": "/collisions/per_arm/fixedtime/n_cells"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 100,
+     "pointer": "/collisions/per_arm/maxpressure/n_cells"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 2,
+     "pointer": "/collisions/n_events"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3c_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A24c-P7.3c",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A24(c)",
+     "A23(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "an A23 refusal stops the campaign and is a finding resolved by amendment before any few-shot outcome is read"
+     }
+    ],
+    "text": "No cell was refused: the artifact keeps all 4,700 declared cells (11 arms), and its 6 collisions are recorded with their cells kept."
+   },
+   "registered_in": "A24(c): A23's cell rule governs every cell of P7.3c; \"an A23 refusal stops the campaign and is a finding resolved by amendment before any few-shot outcome is read\"",
+   "seeds_draws": "4,700 cells",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 4700,
+     "pointer": "/n_cells_declared"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 6,
+     "pointer": "/collisions/n_events"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 100,
+     "pointer": "/collisions/per_arm/fixedtime/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/ft_k100/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/ft_k100_b1000/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/ft_k100_b16000/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/ft_k20/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/ft_k5/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 100,
+     "pointer": "/collisions/per_arm/maxpressure/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/scratch_k100/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/zs_k100/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/zs_k20/n_cells"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 500,
+     "pointer": "/collisions/per_arm/zs_k5/n_cells"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3d_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A23d-clause1",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A23(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "If it differs from the primary on the sign of mean ρ, on whether the 95 % CI excludes 0, or on §8's Wilcoxon–Holm decision, the paper says so in the sentence that states clause 1's verdict."
+     }
+    ],
+    "text": "The robustness check without draws 1020 and 1042 agrees with clause 1's primary on A23(d)'s three criteria (the sign of mean rho, whether the 95 % CI excludes 0, and section 8's Wilcoxon-Holm decision), so A23(d)'s reporting consequence does not arise (the P7.3d packet)."
+   },
+   "registered_in": "A23(d): the secondary robustness check of clause 1 on grid4x4, recomputed without draws 1020 and 1042",
+   "seeds_draws": "5 x 98",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "docs/returns/P7.3d.md",
+     "text": "The robustness check agrees with the primary on A23(d)'s three criteria:"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3c_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A23d-clause3",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A24(d)",
+     "A23(d)"
+    ],
+    "text": "Clause 3's robustness check agrees with its primary, on E_sumo and on att_env."
+   },
+   "registered_in": "A24(d): A23(d)'s robustness check applied to clause 3 on grid4x4",
+   "seeds_draws": "5 x 98",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": false,
+     "pointer": "/clause_3/robustness/outcome_differs"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": false,
+     "pointer": "/clause_3/robustness/att_env/outcome_differs"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3d_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A20d-halting",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A20(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the halting cross-check on every cell of draw 1000 (P7.3a C2's convention)"
+     },
+     {
+      "brief": "37",
+      "kind": "brief"
+     },
+     {
+      "document": "docs/briefs/BRIEF_37_p7.3a_zero_shot.md",
+      "kind": "document_text",
+      "text": "a recorder disagreement is a finding that stops the campaign, exactly as a teleport does."
+     }
+    ],
+    "text": "The halting cross-check ran on the 7 cells of draw 1000 with 0 disagreeing lane-seconds on each, so it did not stop the campaign (BRIEF_37: \"a recorder disagreement is a finding that stops the campaign, exactly as a teleport does.\")."
+   },
+   "registered_in": "A20(d): the halting cross-check on every cell of draw 1000 (P7.3a C2's convention), on P7.3d's cells",
+   "seeds_draws": "7 cells (draw 1000)",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/0/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/600/halting_n_disagreeing_lane_seconds"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3c_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A24c-halting",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A24(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the halting cross-check runs on every cell of draw 1000"
+     }
+    ],
+    "text": "The halting cross-check ran on the 47 cells of draw 1000 with 0 disagreeing lane-seconds on each, so it did not stop the campaign."
+   },
+   "registered_in": "A24(c): \"the halting cross-check runs on every cell of draw 1000\", on P7.3c's cells",
+   "seeds_draws": "47 cells (draw 1000)",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/0/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/600/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/700/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/800/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/900/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1000/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1600/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1700/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1800/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/1900/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2000/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2600/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2700/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2800/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/2900/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3000/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3600/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3700/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3800/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/3900/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4000/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4100/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4200/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4300/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4400/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4500/halting_n_disagreeing_lane_seconds"
+    },
+    {
+     "artifact": "p7_3c_grid4x4.json",
+     "expected": 0,
+     "pointer": "/cells/4600/halting_n_disagreeing_lane_seconds"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3d_grid4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A21c-reference",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A21(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the six reference cells (P7.3d's instrument-regeneration check)"
+     }
+    ],
+    "text": "The six reference cells (the campaign's six anchor chunks on draws 1000-1002) reproduce the values C4 froze, under == on every field both records carry (6 of 6)."
+   },
+   "registered_in": "A21(c): the six reference cells, P7.3d's instrument-regeneration check",
+   "seeds_draws": "6 cells",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": true,
+     "pointer": "/reference_cells/all_reproduce"
+    },
+    {
+     "artifact": "p7_3d_grid4x4.json",
+     "expected": 6,
+     "pointer": "/reference_cells/n_checked"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [],
+   "hypothesis": null,
+   "id": "SR-A22b",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A22(b)",
+     "A22.1",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "A22(b)'s exact-zero defect check is CORRECTED before any trained-model influence is computed"
+     }
+    ],
+    "text": "Withdrawn by A22.1, which corrected A22(b)'s exact-zero defect check before any trained-model influence was computed; A22.1(b)'s check replaces it (SR-A22.1b)."
+   },
+   "registered_in": "A22(b): the exact-zero defect check",
+   "seeds_draws": "-",
+   "standing": "stop rule",
+   "status": "withdrawn",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "files": [
+    "p5_2_spatial_footprint.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A22.1b",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A22.1(b)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "A violation there is a defect in the mask's application to trained models and stops the task (channel (c)), as before."
+     }
+    ],
+    "text": "The support check passed on all 10 trained checkpoints, so the task did not stop."
+   },
+   "registered_in": "A22.1(b): the support check on every trained checkpoint; a violation stops the task",
+   "seeds_draws": "10 checkpoints",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/0/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/1/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/2/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/3/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/4/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/5/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/6/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/7/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/8/support_check/passed"
+    },
+    {
+     "artifact": "p5_2_spatial_footprint.json",
+     "expected": true,
+     "pointer": "/checkpoints/9/support_check/passed"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p5_3c_context_sweep.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A26c-complete",
+   "note": {
+    "anchors": [
+     "A26(c)"
+    ],
+    "text": "A26(c)'s reference gate is G-A26c."
+   },
+   "reason": {
+    "anchors": [
+     "A26(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "a refused cell stops the campaign and is resolved by amendment."
+     }
+    ],
+    "text": "No refused cell stopped the campaign: 7,000 cells, 3,500 on mappo1000, 2,500 on mix50 and 1,000 reference cells."
+   },
+   "registered_in": "A26(c): every cell of the context sweep; \"a refused cell stops the campaign and is resolved by amendment.\"",
+   "seeds_draws": "7,000 cells",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p5_3c_context_sweep.json",
+     "expected": 7000,
+     "pointer": "/n_cells"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_random_fresh.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A27d-hz1x1",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the tier is refused unless it holds 200 distinct per-intersection action sequences (a registered check, run before any training)"
+     }
+    ],
+    "text": "The random_fresh tier holds 200 distinct per-intersection action sequences at hz1x1's intersection, so it was not refused."
+   },
+   "registered_in": "A27(d): the random_fresh tier is refused unless it holds 200 distinct per-intersection action sequences, on hz1x1",
+   "seeds_draws": "200 sequences",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/hz1x1/distinct_schedules/per_intersection_distinct/intersection_1_1"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_random_fresh.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A27d-grid4x4",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the tier is refused unless it holds 200 distinct per-intersection action sequences (a registered check, run before any training)"
+     }
+    ],
+    "text": "The random_fresh tier holds 200 distinct per-intersection action sequences at each of grid4x4's 16 intersections, so it was not refused."
+   },
+   "registered_in": "A27(d): the random_fresh tier is refused unless it holds 200 distinct per-intersection action sequences, on grid4x4",
+   "seeds_draws": "200 sequences x 16 intersections",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/A0"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/A1"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/A2"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/A3"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/B0"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/B1"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/B2"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/B3"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/C0"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/C1"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/C2"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/C3"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/D0"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/D1"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/D2"
+    },
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": 200,
+     "pointer": "/declarations/grid4x4/distinct_schedules/per_intersection_distinct/D3"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_2_sumo_anchors.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A27f-hz1x1",
+   "note": {
+    "anchors": [
+     "A27(f)"
+    ],
+    "text": "On grid4x4 maxpressure_1to1 differs on both backends and both values are reported, as A27(f) registers: there is no gate there."
+   },
+   "reason": {
+    "anchors": [
+     "A27(f)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "on hz1x1 it must reproduce the registered CityFlow MaxPressure cells under `==` (multiplicities 1 — the load-bearing test)"
+     }
+    ],
+    "text": "maxpressure_1to1 reproduced the registered CityFlow MaxPressure cells under == on 100 of 100 draws."
+   },
+   "registered_in": "A27(f): on hz1x1 the aligned reference arm maxpressure_1to1 must reproduce the registered CityFlow MaxPressure cells under ==",
+   "seeds_draws": "100 draws",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_2_sumo_anchors.json",
+     "expected": 100,
+     "pointer": "/anchors/cityflow/cityflow1x1/identity_with_registered_maxpressure/n_identical"
+    },
+    {
+     "artifact": "p9_2_sumo_anchors.json",
+     "expected": 100,
+     "pointer": "/anchors/cityflow/cityflow1x1/identity_with_registered_maxpressure/n_draws"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_2_demand_shift_audit.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A27h-audit",
+   "note": {
+    "anchors": [
+     "A27(h)"
+    ],
+    "text": "The file's class stays S: its git_dirty flag is true (reading (c), ruling D9 of 2026-12-08)."
+   },
+   "reason": {
+    "anchors": [
+     "A27(h)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the three files receive bc-tyc's flow audit (they were never audited) before any draw is materialised"
+     }
+    ],
+    "text": "The three files passed bc-tyc's flow audit before any draw was materialised."
+   },
+   "registered_in": "A27(h): the three pairs' CityFlow files receive bc-tyc's flow audit before any draw is materialised",
+   "seeds_draws": "no learner (an audit of three files)",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_2_demand_shift_audit.json",
+     "expected": true,
+     "pointer": "/passed"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_3_hz4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A27i-hardstop",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(i)",
+     "A27(a)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "not merged by then, dropped, a named limitation."
+     },
+     {
+      "document": "docs/notes/A27_DEVIATIONS.md",
+      "kind": "document_text",
+      "text": "| D7 | DEVIATION (supersedes D2) |"
+     },
+     {
+      "document": "docs/notes/A27_DEVIATIONS.md",
+      "kind": "document_text",
+      "text": "| D8 | DEVIATION (supersedes D7's date) |"
+     }
+    ],
+    "text": "The rule fired: point 8 was not merged by 2026-10-23, and on 2026-10-27 the coordinator applied the stop. The author ruled the same day that point 8 is not dropped (a deviation, A27_DEVIATIONS D7, with a new hard stop of 2026-11-07) and on 2026-10-28 withdrew the hard stop (D8); P9.3 then ran and was merged."
+   },
+   "registered_in": "A27(i), A27(a): point 8's hard stop of 2026-10-23 (\"not merged by then, dropped, a named limitation.\")",
+   "seeds_draws": "-",
+   "standing": "stop rule",
+   "status": "refuted",
+   "status_source": [
+    {
+     "document": "docs/notes/A27_DEVIATIONS.md",
+     "text": "Point 8 was not merged by 2026-10-23"
+    },
+    {
+     "document": "docs/notes/A27_DEVIATIONS.md",
+     "text": "There is no hard stop any more: the 7 Nov date is withdrawn; record it as a deviation."
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_3_hz4x4.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A27i-mappo1000",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(i)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "the `mappo1000` tier if its teacher cannot be trained within a day"
+     }
+    ],
+    "text": "Did not fire: the mappo1000 tier was trained (25 training rows, as for fixedtime, maxpressure and random_fresh)."
+   },
+   "registered_in": "A27(i): the reduction that drops \"the `mappo1000` tier if its teacher cannot be trained within a day\"",
+   "seeds_draws": "25 training rows",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_3_hz4x4.json",
+     "expected": "mappo1000",
+     "pointer": "/training/rows/50/tier"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_0_gate.json"
+   ],
+   "hypothesis": null,
+   "id": "G-P7.0-vtype",
+   "note": {
+    "anchors": [
+     "PREREGISTRATION section 9"
+    ],
+    "text": "Two SUMO parameters have no CityFlow counterpart and are listed as unmatchable: sigma and speedFactorDistribution (/parity/unmatchable, which also lists CityFlow's usualPosAcc and usualNegAcc, with no SUMO counterpart). The shipped files are not bound (/parity/shipped_binding_is_complete = false); the parity files are (the paper master's answer Q-B3, 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 9",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "vType must be bound and effective vehicle parameters verified equal"
+     }
+    ],
+    "text": "The parity binding is complete (/parity/parity_binding_is_complete = true), so the precondition held before the P7.0 gate ran."
+   },
+   "registered_in": "section 9, the P7.0 gate's precondition: vType bound and effective vehicle parameters verified equal across backends before the gate is run",
+   "seeds_draws": "no learner",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_0_gate.json",
+     "expected": true,
+     "pointer": "/parity/parity_binding_is_complete"
+    },
+    {
+     "artifact": "p7_0_gate.json",
+     "expected": false,
+     "pointer": "/parity/shipped_binding_is_complete"
+    },
+    {
+     "artifact": "p7_0_gate.json",
+     "expected": "sigma",
+     "pointer": "/parity/unmatchable/0/parameter"
+    },
+    {
+     "artifact": "p7_0_gate.json",
+     "expected": "speedFactorDistribution",
+     "pointer": "/parity/unmatchable/1/parameter"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "13"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-S3.1-validity",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 3.1",
+     "A5(2)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "if their entered-vehicle counts differ by more than 5%"
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "The >5 % invalidation applied to it is withdrawn."
+     }
+    ],
+    "text": "A5(2) withdrew section 3.1's validity condition (a comparison is invalid \"if their entered-vehicle counts differ by more than 5%\"): \"The >5 % invalidation applied to it is withdrawn.\" vehicle_count stays co-reported unconditionally (A5(1)). Cut 13, recorded at the time."
+   },
+   "registered_in": "section 3.1: a comparison is invalid if the entered-vehicle counts differ by more than 5 %",
+   "seeds_draws": "-",
+   "standing": "gate",
+   "status": "withdrawn",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "11"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "SR-S3.3-latch",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 3.3",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "registered as a reversal rule rather than an expectation"
+     }
+    ],
+    "text": "Never run: the reward safety latch (P2.3) was not run, cut 11 (recorded after the fact, 2026-12-08, with the author's reason)."
+   },
+   "registered_in": "section 3.3: the reward safety latch, \"registered as a reversal rule rather than an expectation\"",
+   "seeds_draws": "-",
+   "standing": "stop rule",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "7"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-A3",
+   "note": {
+    "anchors": [
+     "A3"
+    ],
+    "text": "A3's once-only raise held: the second raise was declined, not taken."
+   },
+   "reason": {
+    "anchors": [
+     "A3",
+     "DEFERRED 14",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "Per §4 the raise happens once and only once; a second raise requires coming back."
+     }
+    ],
+    "text": "The convergence criterion failed at B = 500 (cf_cologne3 0/5 seeds, cf_grid4x4 0/5, cf_hz1x1 4/5) and, after the one raise A3 allows, at B = 1000; the second raise was declined on 2026-08-06 (DEFERRED 14), so no MAPPO checkpoint is labelled converged (cut 7, recorded at the time)."
+   },
+   "registered_in": "A3: the MAPPO convergence criterion behind the \"converged\" label, with one raise of B",
+   "seeds_draws": "5 seeds per scenario",
+   "standing": "gate",
+   "status": "refuted",
+   "status_source": [
+    {
+     "document": "docs/notes/DEFERRED.md",
+     "text": "Declined 2026-08-06: the criterion failed at B=1000 and the label buys nothing C1 needs, since tiers are by measured return."
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "3"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-S10-interface",
+   "note": {
+    "anchors": [
+     "A25(b)"
+    ],
+    "text": "The row's first trigger (H3 fails) did not arise: clause 1 held on both scenarios (A25(b))."
+   },
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 10",
+     "A16(g)",
+     "A25(b)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "is UNDECIDED, because only P7.4 could decide it"
+     }
+    ],
+    "text": "P7.4, the interface control, was not run (A25(b)), so section 10's second trigger, the gap indistinguishable from the interface control, \"is UNDECIDED, because only P7.4 could decide it\" (cut 3, recorded at the time; the paper master's answer Q-C2, 2026-12-14)."
+   },
+   "registered_in": "section 10's outcome row for H3: the zero-shot gap indistinguishable from the interface control (P7.4, A16(g))",
+   "seeds_draws": "-",
+   "standing": "outcome row of section 10",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "32"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-RuleL",
+   "note": {
+    "anchors": [
+     "A11(c)"
+    ],
+    "text": "Cut 32 is a deviation from PROJECT_PLAN's \"NEVER CUT\"; it goes to DEVIATIONS.md in task 1.6 (the paper master's answer Q-C1, 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "if no comparator resolves to ENGINE-EQUIVALENT, the paper makes NO external comparability claim and A1's comparability justification is explicitly withdrawn where the results are reported."
+     }
+    ],
+    "text": "The comparator source read was not run (cut 32, recorded after the fact, 2026-12-08). No comparator resolved to ENGINE-EQUIVALENT, so A11(c)'s default consequence applies: the paper makes no external comparability claim, and A1's comparability justification is withdrawn where the results are reported (the paper master's answer Q-C1, 2026-12-14). Rule R is unaffected (A11(c))."
+   },
+   "registered_in": "A11(c), Rule L: the external comparability read, per comparator paper, from source code",
+   "seeds_draws": "-",
+   "standing": "gate",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "31"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-A11c3",
+   "note": {
+    "anchors": [
+     "A12",
+     "A13"
+    ],
+    "text": "Its replacement is scored in G-RuleR-hz1x1 and G-RuleR-grid4x4."
+   },
+   "reason": {
+    "anchors": [
+     "A11(c)",
+     "A12",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "A11's engine-semantics gate criterion (3) is UNSATISFIABLE BY CONSTRUCTION and is REPLACED, before any gate number exists."
+     }
+    ],
+    "text": "A12 replaced criterion (3) before any gate number existed: \"A11's engine-semantics gate criterion (3) is UNSATISFIABLE BY CONSTRUCTION and is REPLACED, before any gate number exists.\" Cut 31, recorded at the time."
+   },
+   "registered_in": "A11(c), Rule R's criterion (3): discriminating power, as a positive control",
+   "seeds_draws": "-",
+   "standing": "gate",
+   "status": "withdrawn",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "cuts": [
+    "14"
+   ],
+   "files": [],
+   "hypothesis": null,
+   "id": "G-S11.7-licence",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "PREREGISTRATION section 11.7",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "The public dataset release is claimed only after the P2.3 audit confirms"
+     }
+    ],
+    "text": "Open, not a cut: the P2.3 licence audit has not run, and the public release of the data waits for it (P10.0; the paper plan's module 12; cut 14)."
+   },
+   "registered_in": "section 11.7: the public dataset release is claimed only after the P2.3 audit confirms redistribution rights for the Cologne and Hangzhou source scenarios",
+   "seeds_draws": "-",
+   "standing": "gate",
+   "status": "not computed",
+   "status_source": []
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_iql_targets.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A27a-reroll",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(a)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "re-rolled through P8.4b's route with the committed `att_ours` reproduced under `==` (its `reproduces_committed` check) before the value is used"
+     }
+    ],
+    "text": "Every value P9.1 re-rolled reproduced its committed att_ours before use (P1's re-score of P4.6 and P4.7), and the 18,200 re-rolls are equal to their campaign cells on every field but the seconds (the inventory's check of 2026-12-09)."
+   },
+   "registered_in": "A27(a): a value re-rolled through P8.4b's route is used only after its committed att_ours is reproduced under ==",
+   "seeds_draws": "18,200 cells",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "expected": 18200,
+     "pointer": "/check_a/n_left_out",
+     "record": "docs/inventory/p8_4b_remeasure_declaration.json"
+    },
+    {
+     "expected": [],
+     "pointer": "/check_a/exceptions",
+     "record": "docs/inventory/p8_4b_remeasure_declaration.json"
+    },
+    {
+     "artifact": "p9_1_iql_targets.json",
+     "expected": true,
+     "pointer": "/p1_rescore/p4_6/original_reproduces_committed_att_ours"
+    },
+    {
+     "artifact": "p9_1_iql_targets.json",
+     "expected": true,
+     "pointer": "/p1_rescore/p4_7/original_reproduces_committed_att_ours"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_mixture.json",
+    "p9_1_budget.json",
+    "p9_2_demand_shift.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A27a-cutorder",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A27(a)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "If time runs short the cut order is: point 4, then point 7, then point 6"
+     }
+    ],
+    "text": "Did not fire: points 4 (A27(e), the overlap mixture), 6 (A27(g), the budget ablation) and 7 (A27(h), the demand shift) all ran, and their artifacts are committed."
+   },
+   "registered_in": "A27(a): \"If time runs short the cut order is: point 4, then point 7, then point 6\"",
+   "seeds_draws": "-",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_1_mixture.json",
+     "expected": "A27(e), PREREGISTRATION.md A27 (tag v2.8-prereg-a27)",
+     "pointer": "/registered_in"
+    },
+    {
+     "artifact": "p9_1_budget.json",
+     "expected": "A27(g), PREREGISTRATION.md A27 (tag v2.8-prereg-a27)",
+     "pointer": "/registered_in"
+    },
+    {
+     "artifact": "p9_2_demand_shift.json",
+     "expected": "PREREGISTRATION A27(a) item 7 and A27(h); tag v2.8-prereg-a27; BRIEF_47 section 3.4",
+     "pointer": "/registered_in"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p0_baselines_horizon/results.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A1-anchors",
+   "note": {
+    "anchors": [
+     "A11(d)",
+     "A2",
+     {
+      "document": "docs/data/p0_baselines_horizon/PROVENANCE.md",
+      "kind": "document_text",
+      "text": "MAPPO training runs in the user's tmux session"
+     },
+     {
+      "document": "offline/rederive_anchors.py",
+      "kind": "code_text",
+      "text": "train+eval requested agents"
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "which reproduce the committed 2026-07-09 anchor **bit-exactly**"
+     }
+    ],
+    "text": "A11(d)'s block covers every number from offline/rederive_anchors.py, p0_baselines_horizon/* included. The MAPPO cells there were retrained by the harness itself (p0_baselines_horizon/PROVENANCE.md:13; the module's docstring, \"train+eval requested agents\"), which is exactly queue item 0b's case, so those numbers settle nothing. A2's anchors are Random and MaxPressure only: no checkpoint; they reproduce the 2026-07-09 anchors bit for bit, and A2 used them on 2026-08-06, before A11, to correct A1's illustrative figures. Nothing after A11 rests on these files (the paper master's answer Q-D2 (a), 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A1",
+     "A2",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "must be re-derived under this definition before being used as a sanity anchor for any reported result"
+     }
+    ],
+    "text": "The anchors were re-derived under A1's definition before use: A2 (2026-08-06) corrected A1's illustrative figures to the canonical values of the P8.0 re-derivation (docs/data/p0_baselines_horizon/)."
+   },
+   "registered_in": "A1: the sanity anchors \"must be re-derived under this definition before being used as a sanity anchor for any reported result\"",
+   "seeds_draws": "3 seeds x 2 scenarios",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "document": "PREREGISTRATION.md",
+     "text": "Source: P8.0 re-derivation (`docs/data/p0_baselines_horizon/`), merged `2153e2a`."
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_budget.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A8b-reduction",
+   "note": {
+    "anchors": [
+     "A8(b)"
+    ],
+    "text": "The Not row A8(b) stays, for the secondary's missing direction."
+   },
+   "reason": {
+    "anchors": [
+     "A8(b)",
+     "A27(g)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "If compute forces a reduction it reduces to the two arms whose comparison is load-bearing (`madt`, `bc_top10`), and the reduction is declared before it runs."
+     }
+    ],
+    "text": "Did not fire: all four arms ran at A27(g)'s single 100,000-step ceiling, on mappo1000 (A8(b)'s tier) and on mix50 (an exploratory extension)."
+   },
+   "registered_in": "A8(b): the budget-sensitivity ablation reduces to madt and bc_top10 only if compute forces it, declared before it runs",
+   "seeds_draws": "5 seeds per arm and tier",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_1_budget.json",
+     "expected": [
+      "dt",
+      "bc",
+      "bc_top10",
+      "iql"
+     ],
+     "pointer": "/tiers/mappo1000/arms"
+    },
+    {
+     "artifact": "p9_1_budget.json",
+     "expected": [
+      "dt",
+      "bc",
+      "bc_top10",
+      "iql"
+     ],
+     "pointer": "/tiers/mix50/arms"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p7_3b_anchor_training.json"
+   ],
+   "hypothesis": null,
+   "id": "G-A18a-disjoint",
+   "note": null,
+   "reason": {
+    "anchors": [
+     "A18(a)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "asserted by `assert_probe_draws_disjoint` before the first episode"
+     }
+    ],
+    "text": "The anchor corpus's draws 201-400 are disjoint from both subjects' training draws and from the held-out pool, asserted before the first episode."
+   },
+   "registered_in": "A18(a): the anchor corpus's draws are disjoint from the subjects' training draws and the held-out pool, \"asserted by `assert_probe_draws_disjoint` before the first episode\"",
+   "seeds_draws": "200 draws",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p7_3b_anchor_training.json",
+     "expected": true,
+     "pointer": "/disjointness/disjoint"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p8_4b_rederivation.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-P5.2-Q0",
+   "note": {
+    "anchors": [
+     "A11(d)"
+    ],
+    "text": "A gate or stop rule of the plan that the registration names gets a row; the plan's predictions stay under the Not row plan-level (ruling A9) (the paper master's answer Q-D1 (b), 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(d)(5)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "P5.2's Q0 stop rule"
+     }
+    ],
+    "text": "The Q0 stop rule (STOP iff the CI of the four-head ATT difference lies entirely below zero) gives CONTINUE under both definitions, so P5.2 was not stopped; A11(d) required both verdicts."
+   },
+   "registered_in": "A11(d)(5): P5.2's Q0 stop rule (offline/tier_sweep.py), re-evaluated under both definitions",
+   "seeds_draws": "500 paired episodes (grid4x4, mappo1000)",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p8_4b_rederivation.json",
+     "expected": "P5.2 Q0 stop rule: d4 = ATT(dt_spatial_h4) - ATT(dt_nomix_h4), CI entirely below 0",
+     "pointer": "/contrasts/6/name"
+    },
+    {
+     "artifact": "p8_4b_rederivation.json",
+     "expected": {
+      "att_engine": [
+       "CONTINUE"
+      ],
+      "att_ours": [
+       "CONTINUE"
+      ]
+     },
+     "pointer": "/contrasts/6/outcomes_by_definition"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p4_3_rtg.json"
+   ],
+   "hypothesis": null,
+   "id": "G-P4.3-gateA",
+   "note": {
+    "anchors": [
+     "A11(d)"
+    ],
+    "text": "A gate or stop rule of the plan that the registration names gets a row; the plan's predictions stay under the Not row plan-level (ruling A9) (the paper master's answer Q-D1 (b), 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "Gate A, which is a per-episode reproduction identity against committed records and not an ATT comparison"
+     }
+    ],
+    "text": "Gate A passed: 500 of 500 episodes reproduce the committed records (0 mismatched; status PASS)."
+   },
+   "registered_in": "A11(d): P4.3's Gate A (offline/rtg_calibration.py), \"a per-episode reproduction identity against committed records and not an ATT comparison\"",
+   "seeds_draws": "500 episodes",
+   "standing": "gate",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p4_3_rtg.json",
+     "expected": 0,
+     "pointer": "/points/5/gate_a/n_mismatched"
+    },
+    {
+     "artifact": "p4_3_rtg.json",
+     "expected": 500,
+     "pointer": "/points/5/gate_a/n_compared"
+    },
+    {
+     "artifact": "p4_3_rtg.json",
+     "expected": "PASS",
+     "pointer": "/points/5/gate_a/status"
+    }
+   ]
+  },
+  {
+   "beside": [],
+   "files": [
+    "p9_1_random_fresh.json"
+   ],
+   "hypothesis": null,
+   "id": "SR-A11d-blocked",
+   "note": {
+    "anchors": [
+     "A11(d)",
+     "A2",
+     {
+      "document": "docs/data/p0_baselines_horizon/PROVENANCE.md",
+      "kind": "document_text",
+      "text": "MAPPO training runs in the user's tmux session"
+     },
+     {
+      "document": "offline/rederive_anchors.py",
+      "kind": "code_text",
+      "text": "train+eval requested agents"
+     },
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "which reproduce the committed 2026-07-09 anchor **bit-exactly**"
+     }
+    ],
+    "text": "A11(d)'s block covers every number from offline/rederive_anchors.py, p0_baselines_horizon/* included. The MAPPO cells there were retrained by the harness itself (p0_baselines_horizon/PROVENANCE.md:13; the module's docstring, \"train+eval requested agents\"), which is exactly queue item 0b's case, so those numbers settle nothing. A2's anchors are Random and MaxPressure only: no checkpoint; they reproduce the 2026-07-09 anchors bit for bit, and A2 used them on 2026-08-06, before A11, to correct A1's illustrative figures. Nothing after A11 rests on these files (the paper master's answer Q-D2 (a), 2026-12-14)."
+   },
+   "reason": {
+    "anchors": [
+     "A11(d)",
+     {
+      "document": "PREREGISTRATION.md",
+      "kind": "document_text",
+      "text": "BLOCKED rather than in or out: `offline/rederive_anchors.py`, from which no number may settle anything until queue item 0b's `policy_source` mechanism lands."
+     }
+    ],
+    "text": "The block held: no number from offline/rederive_anchors.py settled anything after A11. Queue item 0b's block is recorded before A11 (P5.2's packet, 2026-08-23) and after it (P9.1's random_fresh declaration: \"anything from rederive_anchors.py stay blocked\")."
+   },
+   "registered_in": "A11(d): \"BLOCKED rather than in or out: offline/rederive_anchors.py, from which no number may settle anything until queue item 0b's policy_source mechanism lands\"",
+   "seeds_draws": "-",
+   "standing": "stop rule",
+   "status": "confirmed",
+   "status_source": [
+    {
+     "artifact": "p9_1_random_fresh.json",
+     "expected": "docs/data/att_ladder_v11.json, randomised draws 1-200. PROJECT_PLAN section 10 item 0 discharges this ladder for figures and for the prediction rule's T(t) term; the nominal draw-0 comparison and anything from rederive_anchors.py stay blocked. DEFERRED 27: the ladder tool's JSON-writing path has zero tests, so the artifact's CONTENT is verified and the PATH that wrote it is not. Corroboration: P5.1's two anchors landed 0.0540 and 2.6276 ATT (0.03 % and 1.0 %) from these values on independently rolled held-out draws",
+     "pointer": "/declarations/grid4x4/p5_2_format_declaration/ladder_att_source"
+    },
+    {
+     "document": "docs/returns/P5.2.md",
+     "text": "The nominal draw-0 comparison and anything from `rederive_anchors.py` remain blocked."
+    }
+   ]
   }
  ],
  "not_rows": [
@@ -9827,6 +12264,253 @@
    ],
    "id": "S10-collapse",
    "what": "section 10's outcome row 'MADT collapses on grid4x4', the expected hard case: an expectation without a test or a threshold (register row 6; p9_1_exposure_parity.json, p9_1_random_fresh.json; ruling A6, 2026-12-08)"
+  },
+  {
+   "anchors": [
+    "A18(d)",
+    "A24(h)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "A budget-sensitivity ablation is registered as a SECONDARY, exploratory"
+    }
+   ],
+   "cuts": [
+    "25"
+   ],
+   "id": "A18(d)",
+   "what": "the hz1x1 few-shot curve and its budget secondary B in {1,000, 16,000}: a measurement and a secondary with no direction; deferred, not cancelled (cut 25); its expectation is E-A19b"
+  },
+  {
+   "anchors": [
+    "A24(g)(i)",
+    "A18(a)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "stays hz1x1-only"
+    }
+   ],
+   "cuts": [
+    "22"
+   ],
+   "id": "A24(g)(i)",
+   "what": "the k = 200 anchor on grid4x4: an arm, no direction; it stays hz1x1-only (cut 22)"
+  },
+  {
+   "anchors": [
+    "A24(g)(ii)",
+    "A20(b)",
+    "A21(b)"
+   ],
+   "cuts": [
+    "23"
+   ],
+   "id": "A24(g)(ii)",
+   "what": "on grid4x4 the naive arm, the random anchor, b_max and Rule A: arms, no direction (cut 23)"
+  },
+  {
+   "anchors": [
+    "A24(g)(iii)",
+    "A20(a)"
+   ],
+   "cuts": [
+    "24"
+   ],
+   "id": "A24(g)(iii)",
+   "what": "a second subject on grid4x4: an arm, no direction (cut 24)"
+  },
+  {
+   "anchors": [
+    "A11",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "so their advantage is **understated** under our definition and would widen too."
+    }
+   ],
+   "id": "A11-understated",
+   "what": "the Reason column's expectation that the learned policies' advantage is understated under the definition: an expectation with no test"
+  },
+  {
+   "anchors": [
+    "A24(c)(iii)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "the budget sensitivity, A18(d)'s secondary AS REGISTERED"
+    }
+   ],
+   "id": "A24(c)(iii)",
+   "what": "the grid4x4 budget secondary, B in {1,000, 16,000} at k = 100: run (arms ft_k100_b1000, ft_k100_b16000) and reported apart; no direction"
+  },
+  {
+   "anchors": [
+    "A26(b)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "The equal-supervision secondary (exploratory), `mappo1000` only:"
+    },
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "The K = 20 reproduction is a MEASUREMENT, not a gate:"
+    }
+   ],
+   "id": "A26(b)",
+   "what": "the equal-supervision secondary (exploratory, mappo1000 only): no direction; and the K = 20 reproduction, 'a MEASUREMENT, not a gate' (its expectation is E-A26.1a)"
+  },
+  {
+   "anchors": [
+    "A27(b)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "[survives / does not survive]"
+    }
+   ],
+   "id": "A27(b)",
+   "what": "point 1, grid4x4 exposure parity: a re-scoring under the registered rule with a pre-written sentence whose slot holds both outcomes; no direction"
+  },
+  {
+   "anchors": [
+    "A27(c)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "[no registered verdict moves / these registered verdicts move:"
+    }
+   ],
+   "id": "A27(c)",
+   "what": "point 2, IQL targets without dropout: a bug fix with results before and after; its sentence's slot holds both outcomes; no direction"
+  },
+  {
+   "anchors": [
+    "A24(e)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "If the from-scratch model at the same budget closes as much, the paper does not attribute clause 3's closure to transfer, and says so."
+    }
+   ],
+   "id": "A24(e)-attribution",
+   "what": "the attribution reading, Delta_transfer = +0.5088 [+0.4708, +0.5467] (p7_3c_grid4x4.json#/transfer), reported with clause 3's verdict: a reading with a reporting consequence and no threshold (the paper master's answer Q-D6, 2026-12-14)"
+  },
+  {
+   "anchors": [
+    "A5(3)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "A comparison that cannot be made over shared draws is **void**"
+    },
+    {
+     "document": "docs/returns/P2.6.md",
+     "kind": "document_text",
+     "text": "pairs with no shared draws are **VOID**; partial overlaps are surfaced, never pooled"
+    },
+    {
+     "document": "docs/returns/P4.3.md",
+     "kind": "document_text",
+     "text": "A5's shared-draw requirement satisfied by construction"
+    },
+    {
+     "document": "docs/returns/P4.6.md",
+     "kind": "document_text",
+     "text": "comparison `PREREGISTRATION` A5 makes **void**, which is exactly the defect `BRIEF_18` F2 found in"
+    }
+   ],
+   "id": "A5(3)",
+   "what": "the shared-draws rule: every reported comparison over shared draw ids, or void; enforced in code (P2.6) and by construction (P4.3); applied in P4.6, where the tier label was marked 'not a comparator' (BRIEF_18 F2) (the paper master's answer Q-D4, 2026-12-14)"
+  },
+  {
+   "anchors": [
+    "A16(c)",
+    "A16(d)",
+    "A16(e)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "a unique match or a refusal"
+    },
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "any other shape is REFUSED as design work, never defaulted"
+    }
+   ],
+   "id": "A16(c)-(e)",
+   "what": "the alignment's code refusals (a unique lane match or a refusal; other phase shapes refused; the adapter's input guards): implementation contracts; A16(c)'s refusal is the one that removed cologne1 and cologne3 (H3-cologne1, H3-cologne3)"
+  },
+  {
+   "anchors": [
+    "A14(b)",
+    "A15(e)",
+    "A17(d)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "is REPORTED with every pair and is NEVER a gate on C3"
+    },
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "reported per episode and never a gate"
+    },
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "is reported as the in-support diagnostic and NEVER selects"
+    }
+   ],
+   "id": "never-a-gate",
+   "what": "three checks the registration declares are never gates: CAP(G)'s measured residual, a non-zero SUMO cadence value, and the in-support diagnostic"
+  },
+  {
+   "anchors": [
+    "A16(f)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "THE EVIDENCE — and it is the independent recomputation P7.0's fenced numbers required"
+    }
+   ],
+   "id": "A16(f)",
+   "what": "the independent recomputation of P7.0's fenced feature table (every row equal under ==; p7_0_gate.json per_feature): a check whose requirement was set outside the registration (A14's results-seen column), reported with its result"
+  },
+  {
+   "anchors": [
+    "PREREGISTRATION section 8",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "Replicate counts are fixed before results are seen."
+    }
+   ],
+   "id": "S8-no-optional-stopping",
+   "what": "section 8's \"No optional stopping\": a procedure binding every cell (replicate counts fixed before results; an enlargement for every method, recorded as an amendment), with no outcome of its own (the paper master's answer Q-D5, 2026-12-14)"
+  },
+  {
+   "anchors": [
+    "A25(c)",
+    {
+     "document": "PREREGISTRATION.md",
+     "kind": "document_text",
+     "text": "any further experiment is a new registration row"
+    },
+    {
+     "document": "docs/PROJECT_PLAN.md",
+     "kind": "document_text",
+     "text": "an EXPLORATORY deviation from A25(c) as amended by A27, added AFTER the results"
+    },
+    {
+     "document": "docs/returns/P9.4.md",
+     "kind": "document"
+    }
+   ],
+   "id": "A25(c)",
+   "what": "the scope freeze (\"any further experiment is a new registration row\"): a scope rule with no outcome of its own. P9.4 ran as \"an EXPLORATORY deviation from A25(c) as amended by A27, added AFTER the results\" (PROJECT_PLAN's Decisions Log, 2026-11-17; docs/returns/P9.4.md); the deviation goes to DEVIATIONS.md in task 1.6 (the paper master's answer Q-D3, 2026-12-14)"
   }
  ],
  "output_facts": {
@@ -11796,22 +14480,23 @@
   },
   "cuts": {
    "deviations from the registration": 3,
-   "items": 46,
+   "items": 47,
    "nothing was owed": 1,
    "open, not a cut": 1,
    "planned": 13,
    "recorded after the fact (2026-12-08)": 10,
+   "recorded after the fact (2026-12-14)": 1,
    "recorded at the time": 34,
-   "registered": 33
+   "registered": 34
   },
   "ruling_c": "Ruling C stands as written (the master's addition 1, 2026-12-08): the five elements of a P(g) packet (the test's node, the commit, the date, the thread pinning and the result line) are for the same run; \"one thread\" counts as pinning; readings B1, B2 and B3 are rejected; a file takes its strongest class, and an R3 or R6 gap holds it at S until step 2 resolves the gap.",
-  "source": "the paper master's rulings of 2026-12-08 (A-I, and R3, D9), of 2026-12-09, and the additions of 2026-12-08, as the briefs of 2026-12-08 and 2026-12-09 quote them, and the corrections of 2026-12-13 (point 3 derives part F's classes again: P(g) 2 -> 7, P(a) 35 -> 36, S 39 -> 33), as the brief of 2026-12-13 quotes them (docs/returns/EVIDENCE_INVENTORY.md)",
+  "source": "the paper master's rulings of 2026-12-08 (A-I, and R3, D9), of 2026-12-09, and the additions of 2026-12-08, as the briefs of 2026-12-08 and 2026-12-09 quote them, and the corrections of 2026-12-13 (point 3 derives part F's classes again: P(g) 2 -> 7, P(a) 35 -> 36, S 39 -> 33), as the brief of 2026-12-13 quotes them; and round R1.2 (2026-12-14), whose counts change only by its new rows: the statuses by the 52 new H rows (30 -> 82: confirmed 13 -> 46, refuted 5 -> 10, inconclusive 6, withdrawn 1 -> 6, not computed 5 -> 14) and the cuts by cut 47 (46 -> 47), with no class changed, as the go-ahead of 2026-12-14 quotes the paper master's answers and the author's reason (docs/returns/EVIDENCE_INVENTORY.md)",
   "statuses": {
-   "confirmed": 13,
+   "confirmed": 46,
    "inconclusive": 6,
-   "not computed": 5,
-   "refuted": 5,
-   "withdrawn": 1
+   "not computed": 14,
+   "refuted": 10,
+   "withdrawn": 6
   }
  },
  "statuses": [
