@@ -19,7 +19,9 @@ Format ``evidence-inventory/1.0``. The plan is ``docs/plans/evidence_inventory.m
 **Alignment convention.** Every row is keyed by a stable id: an H row by its id (``H3.2-grid``), a register row by the
 register's own row id (1-31), a file by its path under ``docs/data``, a cut by its row number in the plan's section 12.
 No row is keyed by a line or by its position. Commit pointers are JSON pointers with ``*`` for every list index, so one
-pointer stands for every element of a list; status-source pointers are exact RFC 6901 pointers.
+pointer stands for every element of a list; status-source pointers are exact RFC 6901 pointers. A status source is a
+pointer into a tracked file under ``docs/data``, a quotation from a tracked file, or a pointer into a tracked JSON file
+under ``docs/inventory`` (round R1.2, 2026-12-14); an H row or a Not row may name cuts by their ids.
 
 **Determinism.** ``json.dumps(sort_keys=True, indent=1, ensure_ascii=False)`` plus a final newline, UTF-8, LF. Rows are
 sorted by id; no float is computed (values are copied); no ``dict`` order is relied on; ``build`` reads no environment
@@ -64,10 +66,23 @@ CLASSES = ("P(d)", "P(g)", "P(a)", "P(a+b)", "S", "N")
 PROOF = ("P(d)", "P(g)", "P(a)", "P(a+b)")
 #: Task 1.3's three sources, as the paper plan words it after ruling F (2026-12-08).
 SOURCE_CLASSES = ("the literature", "a recorded tuning budget", "untuned by a recorded decision")
-#: Task 1.5's reason kinds (ruling G, 2026-12-08).
-REASON_KINDS = ("recorded at the time", "recorded after the fact (2026-12-08)", "nothing was owed", "open, not a cut")
+#: Task 1.5's reason kinds (ruling G, 2026-12-08; the kind of 2026-12-14 is cut 47's after-the-fact date, round R1.2).
+REASON_KINDS = ("recorded at the time", "recorded after the fact (2026-12-08)", "recorded after the fact (2026-12-14)",
+                "nothing was owed", "open, not a cut")
 #: The author's reason of 2026-12-08 for the cuts recorded after the fact (ruling G).
 AUTHOR_REASON = "Not run within the scope and time of the first paper; reason recorded after the fact, 2026-12-08."
+#: The author's reason of 2026-12-14 for cut 47 (H3 on kn-hz, qc-yn and sb-sx), verbatim from round R1.2's go-ahead.
+AUTHOR_REASON_2026_12_14 = (
+    "Priority and time. Only bc-tyc was parity-bound, and DEFERRED 75(c) parked the other three hz1x1 pairs until "
+    "grid4x4's parity file was scheduled. When it was (A20, 2026-09-19), the transfer work went to grid4x4: a second "
+    "network with 16 intersections answers the one-intersection objection (A20's own reason), which three more demand "
+    "recordings on the same 1×1 road network would not. 75(c) was not taken up before A25 fixed the scope "
+    "(2026-09-28). A27(h) later used the three pairs' CityFlow files only for the exploratory demand shift, never "
+    "for H3.")
+#: Each after-the-fact reason kind with the author's reason a cut of that kind must carry.
+AUTHOR_REASONS = {REASON_KINDS[1]: AUTHOR_REASON, REASON_KINDS[2]: AUTHOR_REASON_2026_12_14}
+#: Round R1.2 (2026-12-14): the directory a status source of kind ``record`` points into.
+INVENTORY_DIR = "docs/inventory"
 #: Table F's regeneration classes (plan section 13.1).
 REGENERATION_CLASSES = ("Y-CI", "Y-cmd", "N-output", "N-corpus", "N-train", "N-ckpt", "N-local", "N-sim", "N-hand",
                         "N-prov")
@@ -664,6 +679,7 @@ def build_inventory(repo: Repo, declaration: dict[str, Any], history: dict[str, 
             "register_rows": sorted(set(h_reg.get(row["id"], [])), key=int),
             "register_status": (f"{declaration['register']['version']}, {row['hypothesis']}"
                                 if row["hypothesis"] in status_of else "not covered"),
+            "cuts": list(row.get("cuts", [])),
         })
     results = []
     sources = declaration["register"]["other_sources"]
@@ -717,7 +733,9 @@ def build_inventory(repo: Repo, declaration: dict[str, Any], history: dict[str, 
             "plan": declaration["plan"],
         },
         "rulings": declaration["rulings"], "counts": counts,
-        "hypotheses": hypotheses, "not_rows": sorted(declaration["not_rows"], key=lambda r: r["id"]),
+        "hypotheses": hypotheses,
+        "not_rows": sorted((n | {"cuts": list(n.get("cuts", []))} for n in declaration["not_rows"]),
+                           key=lambda r: r["id"]),
         "results": results, "files": files, "baselines": baselines, "baselines_notes": declaration["baselines_notes"],
         "cuts": sorted(declaration["cuts"], key=lambda c: int(c["id"])), "cuts_not_fired": declaration["cuts_not_fired"],
         "register_status_table": declaration["register"]["status_table"],
@@ -752,6 +770,28 @@ def _r7_cite(c: dict[str, Any]) -> str:
     else:
         place = f"{c.get('path')}:{c.get('line')}"
     return f"{place} `` {c.get('text')} ``"
+
+
+def _status_records(row: dict[str, Any]) -> str:
+    """The records outside docs/data a row's status comes from (round R1.2): each quoted document and docs/inventory
+    record once, in the order the row gives them."""
+    out = []
+    for s in row["status_source"]:
+        kind = status_source_kind(s)
+        if kind == "quotation":
+            out.append(f"{s['document']} (quotation)")
+        elif kind == "record":
+            out.append(f"{s['record']} (record)")
+    return ", ".join(dict.fromkeys(out))
+
+
+def _anchor_label(anchor: str | dict[str, Any]) -> str:
+    """An anchor as a reader cites it: a string as it is; a quotation anchor as its document and words."""
+    if isinstance(anchor, str):
+        return anchor
+    if anchor.get("kind") in ("document_text", "code_text"):
+        return f'{anchor["document"]}: "{anchor["text"]}"'
+    return json.dumps(anchor, sort_keys=True, ensure_ascii=False)
 
 
 def render_markdown(inventory: dict[str, Any]) -> str:
@@ -790,16 +830,28 @@ def render_markdown(inventory: dict[str, Any]) -> str:
         ["baselines (task 1.3)", counts["baselines"]],
         ["cut list (task 1.5), by reason", ", ".join(f"{k} {v}" for k, v in counts["cut_reasons"].items())],
     ])
-    out += ["", f"## Table H: hypotheses, predictions, expectations and gates ({len(inventory['hypotheses'])})", ""]
+    out += ["", f"## Table H: hypotheses, predictions, expectations, gates and stop rules "
+                f"({len(inventory['hypotheses'])})", ""]
     out += _table(["id", "hypothesis", "registered in", "standing", "status", "reason", "note", "files",
-                   "register rows"],
+                   "register rows", "status record", "cuts"],
                   [[h["id"], h["hypothesis"] or "-", h["registered_in"], h["standing"], f"**{h['status']}**",
                     (h["reason"] or {}).get("text", ""), (h["note"] or {}).get("text", ""),
                     ", ".join(h["files"]) + (f" (beside: {', '.join(h['beside'])})" if h["beside"] else ""),
-                    ", ".join(h["register_rows"])] for h in inventory["hypotheses"]])
+                    ", ".join(h["register_rows"]), _status_records(h), ", ".join(h["cuts"])]
+                   for h in inventory["hypotheses"]])
+    recorded = [h for h in inventory["hypotheses"]
+                if any(status_source_kind(s) in ("quotation", "record") for s in h["status_source"])]
+    out += ["", f"### Status records outside docs/data, by row ({len(recorded)})", ""]
+    for h in recorded:
+        for s in h["status_source"]:
+            if status_source_kind(s) == "quotation":
+                out.append(f'- **{h["id"]}.** `{s["document"]}`: "{_cell(s["text"])}"')
+            elif status_source_kind(s) == "record":
+                out.append(f'- **{h["id"]}.** `{s["record"]}#{s["pointer"]}` = {_cell(s["expected"])}')
     out += ["", f"### Not rows ({len(inventory['not_rows'])})", ""]
-    out += _table(["id", "what", "source"], [[n["id"], n["what"], ", ".join(map(str, n["anchors"]))]
-                                            for n in inventory["not_rows"]])
+    out += _table(["id", "what", "source", "cuts"],
+                  [[n["id"], n["what"], ", ".join(map(_anchor_label, n["anchors"])), ", ".join(n["cuts"])]
+                   for n in inventory["not_rows"]])
     out += ["", f"## Table R: the claims register's rows ({len(inventory['results'])})", ""]
     out += _table(["row", "label", "H rows", "files", "other sources", "in the repository", "gaps",
                    "rests on P8.4b cells"],
@@ -898,37 +950,67 @@ def check_counts(declaration: dict[str, Any]) -> list[str]:
            "planned": sum(c["scope"] == "planned" for c in cuts),
            "deviations from the registration": sum(c["deviation_from_the_registration"] for c in cuts)}
     got |= {k: sum(c["reason_kind"] == k for c in cuts) for k in REASON_KINDS}
+    # A reason kind that no cut has and the rulings do not state is not compared (the kind of 2026-12-14 before cut 47).
     problems += [f"cuts: {k} is {v} in the rows and {r['cuts'].get(k)} in the rulings" for k, v in got.items()
-                 if r["cuts"].get(k) != v]
+                 if r["cuts"].get(k) != v and (v or k in r["cuts"])]
     return problems
 
 
-def _artifact(repo: Repo, cache: dict[str, Any], name: str) -> Any:
-    path = f"{DATA_DIR}/{name}"
+def status_source_kind(source: dict[str, Any]) -> str:
+    """A status source's kind, by its keys (round R1.2, 2026-12-14): ``artifact`` (a pointer into a tracked file under
+    docs/data, as before), ``quotation`` (a quotation from a tracked file, checked as the cut list's quotations are) or
+    ``record`` (a pointer into a tracked JSON file under docs/inventory/); ``unknown`` for any other set of keys."""
+    keys = set(source)
+    if keys == {"artifact", "pointer", "expected"}:
+        return "artifact"
+    if keys == {"document", "text"}:
+        return "quotation"
+    if keys == {"record", "pointer", "expected"}:
+        return "record"
+    return "unknown"
+
+
+def status_source_problem(repo: Repo, cache: dict[str, Any], source: dict[str, Any]) -> str | None:
+    """``None`` when the status source holds; otherwise what does not. The docs/data messages are the ones check 2 has
+    always given."""
+    kind = status_source_kind(source)
+    if kind == "quotation":
+        return quote_problem(repo, source)
+    if kind == "unknown":
+        return f"a status source of unknown kind, with the keys {sorted(source)}"
+    if kind == "artifact":
+        path = f"{DATA_DIR}/{source['artifact']}"
+    else:
+        path = source["record"]
+        if not path.startswith(INVENTORY_DIR + "/"):
+            return f"the record {path} is not under {INVENTORY_DIR}/"
+        if not path.endswith(".json"):
+            return f"the record {path} is not a JSON file"
+    if not repo.is_tracked(path):
+        return f"{path} is not tracked"
     if path not in cache:
         cache[path] = json.loads(repo.read_text(path))
-    return cache[path]
+    try:
+        value = pointer_get(cache[path], source["pointer"])
+    except KeyError:
+        return f"{path}#{source['pointer']} does not resolve"
+    if not _same(value, source["expected"]):
+        return f"{path}#{source['pointer']} holds {value!r}, declared {source['expected']!r}"
+    return None
 
 
 def check_status_sources(repo: Repo, declaration: dict[str, Any]) -> list[str]:
-    """Check 2: every H row's status source resolves to its declared value; every Not row names its source."""
+    """Check 2: every H row's status source resolves to its declared value or quotation; every Not row names its
+    source."""
     problems: list[str] = []
     cache: dict[str, Any] = {}
     for row in declaration["hypotheses"]:
         if row["status"] not in ("not computed", "withdrawn") and not row["status_source"]:
             problems.append(f"{row['id']}: a {row['status']} row with no status source")
         for s in row["status_source"]:
-            path = f"{DATA_DIR}/{s['artifact']}"
-            if not repo.is_tracked(path):
-                problems.append(f"{row['id']}: {path} is not tracked")
-                continue
-            try:
-                value = pointer_get(_artifact(repo, cache, s["artifact"]), s["pointer"])
-            except KeyError:
-                problems.append(f"{row['id']}: {path}#{s['pointer']} does not resolve")
-                continue
-            if not _same(value, s["expected"]):
-                problems.append(f"{row['id']}: {path}#{s['pointer']} holds {value!r}, declared {s['expected']!r}")
+            p = status_source_problem(repo, cache, s)
+            if p:
+                problems.append(f"{row['id']}: {p}")
     for n in declaration["not_rows"]:
         if not n["anchors"]:
             problems.append(f"Not row {n['id']}: names no source")
@@ -1169,21 +1251,41 @@ def check_closure(repo: Repo, declaration: dict[str, Any]) -> list[str]:
 
 
 def check_completeness(repo: Repo, declaration: dict[str, Any]) -> list[str]:
-    """Check 8, R1.2: every registered hypothesis has a results file, or not computed or withdrawn with a reason."""
+    """Check 8, R1.2: every registered hypothesis has an H row, and every H row (all of them since the paper master's
+    answer Q-code of 2026-12-14, not only H1-H4's) has a tracked results file under docs/data, a quoted tracked record,
+    a docs/inventory record, or is not computed or withdrawn with a reason."""
     problems = []
     for hid in registered_hypotheses(repo.read_text(REGISTRATION_PATH)):
-        rows = [r for r in declaration["hypotheses"] if r["hypothesis"] == hid]
-        if not rows:
+        if not any(r["hypothesis"] == hid for r in declaration["hypotheses"]):
             problems.append(f"{hid}: registered, and no H row")
+    cache: dict[str, Any] = {}
+    for row in declaration["hypotheses"]:
+        has_files = bool(row["files"]) and all(repo.is_tracked(f"{DATA_DIR}/{f}") for f in row["files"])
+        has_record = any(status_source_kind(s) in ("quotation", "record")
+                         and status_source_problem(repo, cache, s) is None for s in row["status_source"])
+        reason = row.get("reason") or {}
+        has_reason = (row["status"] in ("not computed", "withdrawn") and str(reason.get("text", "")).strip() != ""
+                      and bool(reason.get("anchors"))
+                      and all(anchor_problem(repo, a) is None for a in reason["anchors"]))
+        if not (has_files or has_record or has_reason):
+            label = f"{row['id']} ({row['hypothesis']})" if row["hypothesis"] else row["id"]
+            problems.append(f"{label}: neither a tracked results file, a quoted tracked record, a docs/inventory "
+                            f"record nor a reasoned not computed or withdrawn")
+    return problems
+
+
+def check_cut_references(repo: Repo, declaration: dict[str, Any]) -> list[str]:
+    """Round R1.2 (2026-12-14): an H row or a Not row may name cuts by their ids; each must be on the cut list."""
+    ids = {c["id"] for c in declaration["cuts"]}
+    problems = []
+    for prefix, rows in (("", declaration["hypotheses"]), ("Not row ", declaration["not_rows"])):
         for row in rows:
-            has_files = bool(row["files"]) and all(repo.is_tracked(f"{DATA_DIR}/{f}") for f in row["files"])
-            reason = row.get("reason") or {}
-            has_reason = (row["status"] in ("not computed", "withdrawn") and str(reason.get("text", "")).strip() != ""
-                          and bool(reason.get("anchors"))
-                          and all(anchor_problem(repo, a) is None for a in reason["anchors"]))
-            if not (has_files or has_reason):
-                problems.append(f"{row['id']} ({hid}): neither a tracked results file nor a reasoned "
-                                f"not computed or withdrawn")
+            cuts = row.get("cuts", [])
+            if not isinstance(cuts, list) or not all(isinstance(c, str) for c in cuts):
+                problems.append(f"{prefix}{row['id']}: its cuts are not a list of cut ids")
+                continue
+            problems += [f"{prefix}{row['id']}: names cut {c!r}, which the cut list does not hold"
+                         for c in cuts if c not in ids]
     return problems
 
 
@@ -1248,8 +1350,10 @@ def check_baselines_and_cuts(repo: Repo, declaration: dict[str, Any]) -> list[st
             problems.append(f"{tag}: no recorded reason")
         if c["reason_kind"] not in REASON_KINDS:
             problems.append(f"{tag}: reason kind {c['reason_kind']!r} is none of {REASON_KINDS}")
-        if c["reason_kind"] == REASON_KINDS[1] and c.get("author_reason") != AUTHOR_REASON:
-            problems.append(f"{tag}: recorded after the fact, without the author's reason of 2026-12-08")
+        required = AUTHOR_REASONS.get(c["reason_kind"])
+        if required is not None and c.get("author_reason") != required:
+            date = c["reason_kind"][c["reason_kind"].index("(") + 1:-1]
+            problems.append(f"{tag}: recorded after the fact, without the author's reason of {date}")
         if not c["anchors"]:
             problems.append(f"{tag}: its source has no anchor")
         problems += [f"{tag}: {p}" for p in (anchor_problem(repo, a) for a in c["anchors"]) if p]
@@ -1420,7 +1524,7 @@ def ungated_problems(repo: Repo, declaration: dict[str, Any], history: dict[str,
     for check in (check_counts,):
         problems += check(declaration)
     for check2 in (check_status_sources, check_statuses, check_closure, check_completeness, check_regeneration,
-                   check_baselines_and_cuts, check_flags, check_other_sources, check_gap_records):
+                   check_baselines_and_cuts, check_flags, check_other_sources, check_gap_records, check_cut_references):
         problems += check2(repo, declaration)
     problems += check_digests(repo, inventory)
     problems += check_commit_scan(repo, declaration, history)

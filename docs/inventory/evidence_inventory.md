@@ -24,55 +24,58 @@ Rows are keyed by stable ids: H rows by id, results by the register's row id, fi
 | rests on creation-clock values of the P8.4b cells | files 11, register rows 17 |
 | R7, file by file (the paper master's point 8, 2026-12-13) | candidates 39; checked 10; not checked (class S or N) 29; from another worktree 4 |
 | baselines (task 1.3) | 9 |
-| cut list (task 1.5), by reason | recorded at the time 34, recorded after the fact (2026-12-08) 10, nothing was owed 1, open, not a cut 1 |
+| cut list (task 1.5), by reason | recorded at the time 34, recorded after the fact (2026-12-08) 10, recorded after the fact (2026-12-14) 0, nothing was owed 1, open, not a cut 1 |
 
-## Table H: hypotheses, predictions, expectations and gates (30)
+## Table H: hypotheses, predictions, expectations, gates and stop rules (30)
 
-| id | hypothesis | registered in | standing | status | reason | note | files | register rows |
-|---|---|---|---|---|---|---|---|---|
-| E-A19b | - | A19(b): rho degrades monotonically with k on hz1x1 | expectation, exploratory | **not computed** | A24(h): the hz1x1 few-shot curve was not run; no artifact exists. | - | - | - |
-| E-A22 | - | A22(d): the expectation on record is NON-TRIVIAL | expectation | **refuted** | The verdict TRIVIAL against A22(d)'s expectation. | - | p5_2_spatial_footprint.json | 16 |
-| E-A24e-adapt | - | A24(e): the adaptation effect is non-decreasing across 5, 20, 100 | expectation with a refutation-only rule | **inconclusive** | The registered rule can only refute, and it did not refute (ruling A7, 2026-12-08). | - | p7_3c_grid4x4.json | 15 |
-| E-A24e-total | - | A24(e): the total effect is non-decreasing across 0, 5, 20, 100 | expectation, exploratory | **refuted** | The step total 0->5 is refuted. | - | p7_3c_grid4x4.json | 15 |
-| E-A26.1a | - | A26.1(a): equality of the sweep's K = 20 arm with P4's checkpoints is likely | expectation | **confirmed** | 5 of 5 seeds equal, both subjects. | - | p5_3c_train.json | - |
-| E-A26e-mappo1000 | - | A26(e): outcome (ii) expected; refuted iff T2 and T3 both reject | expectation with a refutation-only rule | **inconclusive** | The registered rule can only refute, and it did not refute (ruling A7, 2026-12-08). | Observed outcome (iii); (ii) was expected (ruling A7). | p5_3c_context_sweep.json | 8 |
-| E-A26e-mix50 | - | A26(e): K in {1, 2} materially below K = 20 | expectation, exploratory | **refuted** | Refuted under A26(e)'s rule. | - | p5_3c_context_sweep.json | 8 |
-| F-A6 | - | A6, the forecast that BC lands within delta of the DT on the paired held-out mean | forecast | **confirmed** | The registered forecast held. | - | p4_4_baselines.json | 2 |
-| G-A26c | - | A26(c): the reference gate (the K = 20 rows equal under ==) | gate | **confirmed** | 500 compared, 0 differing. | - | p5_3c_context_sweep.json, p4_k20_att_engine_rows.json | 8 |
-| G-P4.2 | - | section 9, the P4.2 gate | gate | **confirmed** | A7(i): the gate passes under both readings of ATT_best_online; beside, p8_4b_rederivation.json's V1 is PASS under both definitions. | - | p4_gate.json, p8_4b_rederivation.json | 13 |
-| G-P4.4 | - | section 9, the P4.4 gate; A6's decision rule | gate | **confirmed** | A6's decision rule: "matches"; beside, p8_4b_rederivation.json's V2 is within_delta under both definitions. | - | p4_4_baselines.json, p8_4b_rederivation.json | 2 |
-| G-P7.0 | - | section 9, the P7.0 gate | gate (it stays in table H, A5) | **inconclusive** | The gate returned branch C, "unclear", with criteria A2 and A4 not met (ruling A5, 2026-12-08: a gate that returns an unclear result is inconclusive). | - | p7_0_gate.json | - |
-| H1.1 | H1 | section 1, H1, first clause; section 2: Spearman per headline scenario | confirmatory | **not computed** | No artifact under docs/data carries the registered test (rule 2 of the plan's section 4.1). The only Spearman under docs/data is a different statistic: a selection diagnostic in p4_6_grid.json and p4_6_selection_diagnostics.json. A25(e) lists H1 among the families that are tested; it is read as the list of the families whose specification stands, with no new amendment (Q12 (a); A9, 2026-12-08). The cut list records the test as cut, with the author's reason recorded after the fact (cut 9). | - | - | 26 |
-| H1.2 | H1 | section 1, H1, second clause ('stitching') | no registered test | **not computed** | No registered test (ruling A2, 2026-12-08). Described in register rows 5 and 31, descriptively only. | - | p9_1_exposure_parity.json, p9_1_random_fresh.json, p9_1_iql_targets.json, p9_3_hz4x4.json | 5, 31 |
-| H2 | H2 | section 1, H2; section 2 (the 2x2 interaction) | confirmatory, withdrawn | **withdrawn** | A25(a): "H2 is WITHDRAWN FROM THIS PAPER'S CONFIRMATORY SET"; its rows are retained as the specification of the test that was not run. R1.2 accepts the row through this reason (ruling H, 2026-12-08). | - | - | 29 |
-| H3.1-grid | H3 | section 1, H3, clause 1; A20(e) | confirmatory on this scenario | **confirmed** | A20(e) makes clause 1 confirmatory on grid4x4; A24 restates it. | - | p7_3d_grid4x4.json | 10 |
-| H3.1-hz1x1 | H3 | section 1, H3, clause 1; section 2, per paired scenario | confirmatory | **confirmed** | A19(a): clause 1 HOLDS. | - | p7_3a_zero_shot.json (beside: p9_2_sumo_anchors.json) | 9 |
-| H3.2-grid | H3 | section 1, H3, clause 2, on grid4x4 | reported as the inequality it is (A20(e)); not scored | **not computed** | A20(e): "clause 2 is reported as the inequality it is"; the artifact records it as not scored (p7_3d_grid4x4.json, /h3/clauses/2/status). Ruling A3, 2026-12-08; A20(e)'s words and the artifact's "not scored" each carry their own source (the master's addition 4). | A24 says the inequality holds; beside it (A27(f)), p9_2_sumo_anchors.json /h3_summary/cityflow_grid4x4 is HELD under the registered and mpperlink pairs and FAILED under both mp1to1 pairs. | p7_3d_grid4x4.json, p9_2_sumo_anchors.json | 14 |
-| H3.2-hz1x1 | H3 | section 1, H3, clause 2, 'worse than MaxPressure' | registered direction (register row 14) | **refuted** | A19(a): clause 2 REFUTED. | - | p7_3a_zero_shot.json | 14 |
-| H3.3-grid | H3 | section 1, H3, clause 3; A24(d), (f) | exploratory (A24(f)) | **confirmed** | A24(d) criterion (i) MET. | p7_3d_grid4x4.json /h3/clause_3 says "void (A19)"; it was written before A24, which names P7.3c's criterion. | p7_3c_grid4x4.json, p7_3d_grid4x4.json (beside: p9_2_sumo_anchors.json) | 15 |
-| H3.3-hz1x1 | H3 | section 1, H3, clause 3, 'closes substantially by k = 100' | declared VOID (A19(a)) | **not computed** | VOID (A19(a)), deferred and not cancelled: by A24(h) the hz1x1 few-shot curve is registered, deferred and not cancelled (ruling A4, 2026-12-08). | - | p7_3a_zero_shot.json | - |
-| H4 | H4 | section 1, H4; section 2; A26(d) | confirmatory | **refuted** | A26(d) outcome (iii), "H4 FAILS". | The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say "confirmatory", while the paper calls this test a "registered test" (the paper track's labels; its R2 gate note of 2026-12-13); docs/data is frozen, so the artifact keeps its key. | p5_3c_context_sweep.json, p5_3c_train.json, p8_1_context_sweep_cells.json | 8 |
-| P-A27d-P3a | - | A27(d), P3a | prediction | **confirmed** | HELD on both networks. | - | p9_1_random_fresh.json | 19 |
-| P-A27e-1 | - | A27(e), the order contrast bc_top10 < bc (hz1x1, mix_m1000_m500) | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - |
-| P-A27e-2 | - | A27(e), bc_top10 < iql | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (ruling A8, 2026-12-08). | - | p9_1_mixture.json | - |
-| P-A27e-3 | - | A27(e), iql < dt | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - |
-| P-A27e-4 | - | A27(e), dt < bc | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (ruling A8, 2026-12-08). | - | p9_1_mixture.json | - |
-| P-A27e-5s | - | A27(e): every arm within 5 s of bc_top10 | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - |
-| P-A27g-mappo1000 | - | A27(g): the 40,000-step order holds at 100,000 steps (six pairs) | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (dt-bc NOT RESOLVED; five pairs HELD; ruling A8, 2026-12-08). | - | p9_1_budget.json | 22 |
-| P-A27g-mix50 | - | A27(g) on mix50, an exploratory extension | prediction | **confirmed** | HELD. | - | p9_1_budget.json | 22 |
+| id | hypothesis | registered in | standing | status | reason | note | files | register rows | status record | cuts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E-A19b | - | A19(b): rho degrades monotonically with k on hz1x1 | expectation, exploratory | **not computed** | A24(h): the hz1x1 few-shot curve was not run; no artifact exists. | - | - | - | - | - |
+| E-A22 | - | A22(d): the expectation on record is NON-TRIVIAL | expectation | **refuted** | The verdict TRIVIAL against A22(d)'s expectation. | - | p5_2_spatial_footprint.json | 16 | - | - |
+| E-A24e-adapt | - | A24(e): the adaptation effect is non-decreasing across 5, 20, 100 | expectation with a refutation-only rule | **inconclusive** | The registered rule can only refute, and it did not refute (ruling A7, 2026-12-08). | - | p7_3c_grid4x4.json | 15 | - | - |
+| E-A24e-total | - | A24(e): the total effect is non-decreasing across 0, 5, 20, 100 | expectation, exploratory | **refuted** | The step total 0->5 is refuted. | - | p7_3c_grid4x4.json | 15 | - | - |
+| E-A26.1a | - | A26.1(a): equality of the sweep's K = 20 arm with P4's checkpoints is likely | expectation | **confirmed** | 5 of 5 seeds equal, both subjects. | - | p5_3c_train.json | - | - | - |
+| E-A26e-mappo1000 | - | A26(e): outcome (ii) expected; refuted iff T2 and T3 both reject | expectation with a refutation-only rule | **inconclusive** | The registered rule can only refute, and it did not refute (ruling A7, 2026-12-08). | Observed outcome (iii); (ii) was expected (ruling A7). | p5_3c_context_sweep.json | 8 | - | - |
+| E-A26e-mix50 | - | A26(e): K in {1, 2} materially below K = 20 | expectation, exploratory | **refuted** | Refuted under A26(e)'s rule. | - | p5_3c_context_sweep.json | 8 | - | - |
+| F-A6 | - | A6, the forecast that BC lands within delta of the DT on the paired held-out mean | forecast | **confirmed** | The registered forecast held. | - | p4_4_baselines.json | 2 | - | - |
+| G-A26c | - | A26(c): the reference gate (the K = 20 rows equal under ==) | gate | **confirmed** | 500 compared, 0 differing. | - | p5_3c_context_sweep.json, p4_k20_att_engine_rows.json | 8 | - | - |
+| G-P4.2 | - | section 9, the P4.2 gate | gate | **confirmed** | A7(i): the gate passes under both readings of ATT_best_online; beside, p8_4b_rederivation.json's V1 is PASS under both definitions. | - | p4_gate.json, p8_4b_rederivation.json | 13 | - | - |
+| G-P4.4 | - | section 9, the P4.4 gate; A6's decision rule | gate | **confirmed** | A6's decision rule: "matches"; beside, p8_4b_rederivation.json's V2 is within_delta under both definitions. | - | p4_4_baselines.json, p8_4b_rederivation.json | 2 | - | - |
+| G-P7.0 | - | section 9, the P7.0 gate | gate (it stays in table H, A5) | **inconclusive** | The gate returned branch C, "unclear", with criteria A2 and A4 not met (ruling A5, 2026-12-08: a gate that returns an unclear result is inconclusive). | - | p7_0_gate.json | - | - | - |
+| H1.1 | H1 | section 1, H1, first clause; section 2: Spearman per headline scenario | confirmatory | **not computed** | No artifact under docs/data carries the registered test (rule 2 of the plan's section 4.1). The only Spearman under docs/data is a different statistic: a selection diagnostic in p4_6_grid.json and p4_6_selection_diagnostics.json. A25(e) lists H1 among the families that are tested; it is read as the list of the families whose specification stands, with no new amendment (Q12 (a); A9, 2026-12-08). The cut list records the test as cut, with the author's reason recorded after the fact (cut 9). | - | - | 26 | - | - |
+| H1.2 | H1 | section 1, H1, second clause ('stitching') | no registered test | **not computed** | No registered test (ruling A2, 2026-12-08). Described in register rows 5 and 31, descriptively only. | - | p9_1_exposure_parity.json, p9_1_random_fresh.json, p9_1_iql_targets.json, p9_3_hz4x4.json | 5, 31 | - | - |
+| H2 | H2 | section 1, H2; section 2 (the 2x2 interaction) | confirmatory, withdrawn | **withdrawn** | A25(a): "H2 is WITHDRAWN FROM THIS PAPER'S CONFIRMATORY SET"; its rows are retained as the specification of the test that was not run. R1.2 accepts the row through this reason (ruling H, 2026-12-08). | - | - | 29 | - | - |
+| H3.1-grid | H3 | section 1, H3, clause 1; A20(e) | confirmatory on this scenario | **confirmed** | A20(e) makes clause 1 confirmatory on grid4x4; A24 restates it. | - | p7_3d_grid4x4.json | 10 | - | - |
+| H3.1-hz1x1 | H3 | section 1, H3, clause 1; section 2, per paired scenario | confirmatory | **confirmed** | A19(a): clause 1 HOLDS. | - | p7_3a_zero_shot.json (beside: p9_2_sumo_anchors.json) | 9 | - | - |
+| H3.2-grid | H3 | section 1, H3, clause 2, on grid4x4 | reported as the inequality it is (A20(e)); not scored | **not computed** | A20(e): "clause 2 is reported as the inequality it is"; the artifact records it as not scored (p7_3d_grid4x4.json, /h3/clauses/2/status). Ruling A3, 2026-12-08; A20(e)'s words and the artifact's "not scored" each carry their own source (the master's addition 4). | A24 says the inequality holds; beside it (A27(f)), p9_2_sumo_anchors.json /h3_summary/cityflow_grid4x4 is HELD under the registered and mpperlink pairs and FAILED under both mp1to1 pairs. | p7_3d_grid4x4.json, p9_2_sumo_anchors.json | 14 | - | - |
+| H3.2-hz1x1 | H3 | section 1, H3, clause 2, 'worse than MaxPressure' | registered direction (register row 14) | **refuted** | A19(a): clause 2 REFUTED. | - | p7_3a_zero_shot.json | 14 | - | - |
+| H3.3-grid | H3 | section 1, H3, clause 3; A24(d), (f) | exploratory (A24(f)) | **confirmed** | A24(d) criterion (i) MET. | p7_3d_grid4x4.json /h3/clause_3 says "void (A19)"; it was written before A24, which names P7.3c's criterion. | p7_3c_grid4x4.json, p7_3d_grid4x4.json (beside: p9_2_sumo_anchors.json) | 15 | - | - |
+| H3.3-hz1x1 | H3 | section 1, H3, clause 3, 'closes substantially by k = 100' | declared VOID (A19(a)) | **not computed** | VOID (A19(a)), deferred and not cancelled: by A24(h) the hz1x1 few-shot curve is registered, deferred and not cancelled (ruling A4, 2026-12-08). | - | p7_3a_zero_shot.json | - | - | - |
+| H4 | H4 | section 1, H4; section 2; A26(d) | confirmatory | **refuted** | A26(d) outcome (iii), "H4 FAILS". | The artifact's key (p5_3c_context_sweep.json /confirmatory) and the registration (A26(d)) say "confirmatory", while the paper calls this test a "registered test" (the paper track's labels; its R2 gate note of 2026-12-13); docs/data is frozen, so the artifact keeps its key. | p5_3c_context_sweep.json, p5_3c_train.json, p8_1_context_sweep_cells.json | 8 | - | - |
+| P-A27d-P3a | - | A27(d), P3a | prediction | **confirmed** | HELD on both networks. | - | p9_1_random_fresh.json | 19 | - | - |
+| P-A27e-1 | - | A27(e), the order contrast bc_top10 < bc (hz1x1, mix_m1000_m500) | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - | - | - |
+| P-A27e-2 | - | A27(e), bc_top10 < iql | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (ruling A8, 2026-12-08). | - | p9_1_mixture.json | - | - | - |
+| P-A27e-3 | - | A27(e), iql < dt | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - | - | - |
+| P-A27e-4 | - | A27(e), dt < bc | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (ruling A8, 2026-12-08). | - | p9_1_mixture.json | - | - | - |
+| P-A27e-5s | - | A27(e): every arm within 5 s of bc_top10 | prediction | **confirmed** | HELD. | - | p9_1_mixture.json | - | - | - |
+| P-A27g-mappo1000 | - | A27(g): the 40,000-step order holds at 100,000 steps (six pairs) | prediction | **inconclusive** | NOT RESOLVED, P5.2c's rule under A27(a): the interval spans zero (dt-bc NOT RESOLVED; five pairs HELD; ruling A8, 2026-12-08). | - | p9_1_budget.json | 22 | - | - |
+| P-A27g-mix50 | - | A27(g) on mix50, an exploratory extension | prediction | **confirmed** | HELD. | - | p9_1_budget.json | 22 | - | - |
+
+### Status records outside docs/data, by row (0)
+
 
 ### Not rows (8)
 
-| id | what | source |
-|---|---|---|
-| A27(d)-P3b | P3b: "no directional expectation" | A27(d) |
-| A27(h) | the demand shift, exploratory, with no prediction; its registered sentence has a slot with two alternatives, which BRIEF_47 Amendment J filled under A27_DEVIATIONS R6; a slot is not a prediction | A27(h) |
-| A7(ii) | the branch name baseline_genuinely_better: a branch, not a prediction | A7(ii) |
-| A8(b) | a secondary with no direction (register row 22) | A8(b) |
-| E-A17d | A17(d)'s direction, calibrated >= naive and the difference larger on mix50 than on mappo1000, for a contrast A17(d) does not promote; p7_3a_zero_shot.json stores the differences and no verdict (register row 11; ruling A6, 2026-12-08) | A17(d) |
-| E-A22.1 | influence at two and three hops is expected and reported descriptively, per hop, with no threshold and no verdict (p5_2_spatial_footprint.json; register row 16; ruling A6, 2026-12-08) | A22.1 |
-| S10-collapse | section 10's outcome row 'MADT collapses on grid4x4', the expected hard case: an expectation without a test or a threshold (register row 6; p9_1_exposure_parity.json, p9_1_random_fresh.json; ruling A6, 2026-12-08) | PREREGISTRATION section 10 |
-| plan-level | predictions registered in docs/plans/ and not in PREREGISTRATION.md (Q10 (a); A9, 2026-12-08); they stay visible through table R | plan: ### 4.3 Questions for the master |
+| id | what | source | cuts |
+|---|---|---|---|
+| A27(d)-P3b | P3b: "no directional expectation" | A27(d) | - |
+| A27(h) | the demand shift, exploratory, with no prediction; its registered sentence has a slot with two alternatives, which BRIEF_47 Amendment J filled under A27_DEVIATIONS R6; a slot is not a prediction | A27(h) | - |
+| A7(ii) | the branch name baseline_genuinely_better: a branch, not a prediction | A7(ii) | - |
+| A8(b) | a secondary with no direction (register row 22) | A8(b) | - |
+| E-A17d | A17(d)'s direction, calibrated >= naive and the difference larger on mix50 than on mappo1000, for a contrast A17(d) does not promote; p7_3a_zero_shot.json stores the differences and no verdict (register row 11; ruling A6, 2026-12-08) | A17(d) | - |
+| E-A22.1 | influence at two and three hops is expected and reported descriptively, per hop, with no threshold and no verdict (p5_2_spatial_footprint.json; register row 16; ruling A6, 2026-12-08) | A22.1 | - |
+| S10-collapse | section 10's outcome row 'MADT collapses on grid4x4', the expected hard case: an expectation without a test or a threshold (register row 6; p9_1_exposure_parity.json, p9_1_random_fresh.json; ruling A6, 2026-12-08) | PREREGISTRATION section 10 | - |
+| plan-level | predictions registered in docs/plans/ and not in PREREGISTRATION.md (Q10 (a); A9, 2026-12-08); they stay visible through table R | plan: ### 4.3 Questions for the master | - |
 
 ## Table R: the claims register's rows (31)
 

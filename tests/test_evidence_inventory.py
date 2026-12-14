@@ -87,15 +87,25 @@ def _walk(doc, pointer: str):
 
 
 def test_check_2_every_status_source_resolves_by_a_second_route() -> None:
+    """Round R1.2 (2026-12-14) adds two kinds of status source beside the docs/data pointer: a quotation from a tracked
+    file and a pointer into a tracked JSON file under docs/inventory/. Each kind is resolved here by its own route."""
     assert ei.check_status_sources(_repo(), DECLARATION) == []
-    n = 0
+    n: Counter = Counter()
     for row in DECLARATION["hypotheses"]:
         for source in row["status_source"]:
-            value = _walk(json.loads((REPO / "docs/data" / source["artifact"]).read_text(encoding="utf-8")),
-                          source["pointer"])
-            assert value == source["expected"] and type(value) is type(source["expected"]), (row["id"], source)
-            n += 1
-    assert n == 52
+            if "artifact" in source or "record" in source:
+                path = REPO / "docs/data" / source["artifact"] if "artifact" in source else REPO / source["record"]
+                if "record" in source:
+                    assert source["record"].startswith("docs/inventory/"), (row["id"], source)
+                value = _walk(json.loads(path.read_text(encoding="utf-8")), source["pointer"])
+                assert value == source["expected"] and type(value) is type(source["expected"]), (row["id"], source)
+                n["artifact" if "artifact" in source else "record"] += 1
+            else:
+                assert set(source) == {"document", "text"}, (row["id"], source)
+                flat = " ".join((REPO / source["document"]).read_text(encoding="utf-8").split())
+                assert " ".join(source["text"].split()) in flat, (row["id"], source)
+                n["quotation"] += 1
+    assert n == Counter({"artifact": 52})
 
 
 def test_check_2_positive_controls_a_changed_value_and_a_not_row_without_a_source() -> None:
@@ -244,6 +254,22 @@ def test_check_8_r1_2_every_registered_hypothesis_has_a_results_file_or_a_reason
     assert ei.check_completeness(_repo(), DECLARATION) == []
     by = {h: [r for r in DECLARATION["hypotheses"] if r["hypothesis"] == h] for h in ("H1", "H2", "H3", "H4")}
     assert {h: len(rows) for h, rows in by.items()} == {"H1": 2, "H2": 1, "H3": 6, "H4": 1}
+    # Q-code (the paper master's answer 14, 2026-12-14): check 8 covers every H row, not only H1-H4's. By a second
+    # route, which of the four ways each row passes by: a tracked docs/data file, a quoted tracked record, a
+    # docs/inventory record, or not computed or withdrawn with a reason.
+    tracked = set(subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], check=True,
+                                 capture_output=True).stdout.decode().split("\0"))
+    ways: Counter = Counter()
+    for row in DECLARATION["hypotheses"]:
+        if row["files"] and all(f"docs/data/{f}" in tracked for f in row["files"]):
+            ways["a tracked docs/data file"] += 1
+        elif any("document" in s or "record" in s for s in row["status_source"]):
+            ways["a quoted or docs/inventory record"] += 1
+        else:
+            assert row["status"] in ("not computed", "withdrawn") and row["reason"]["text"].strip(), row["id"]
+            assert row["reason"]["anchors"], row["id"]
+            ways["a reasoned not computed or withdrawn"] += 1
+    assert ways == Counter({"a tracked docs/data file": 27, "a reasoned not computed or withdrawn": 3})
     assert _row(DECLARATION["hypotheses"], "id", "H2")["status"] == "withdrawn"
     assert "A25(a)" in _row(DECLARATION["hypotheses"], "id", "H2")["reason"]["anchors"]
 
@@ -805,3 +831,217 @@ def test_point_3_derives_part_f_classes_again() -> None:
         if cls == "P(g)":
             assert f["ruling_c"]["rebuild_class"] == "P(g)" and f["ruling_c"]["missing_element"].startswith("none"), stem
     assert DECLARATION["r7"]["files"]["docs/data/p7_3c_finetune.json"]["class"] == "P(a)"
+
+
+# ------------------------------------------------------------------- round R1.2 (2026-12-14): the code changes
+# The round's brief and its go-ahead of 2026-12-14 allow five changes, each tested here with negative controls: two new
+# kinds of status source (a quotation from a tracked file, checked as the cut list's quotations are; a pointer into a
+# tracked JSON file under docs/inventory/); a cuts field on H rows and Not rows, checked against the cut list; the
+# Markdown showing the record a status comes from and each row's cuts; the reason kind "recorded after the fact
+# (2026-12-14)" with the author's reason; and check 8 over every H row (Q-code). The rows come in their own commit.
+R12_QUOTE = {"document": "docs/returns/P7.2a.md",
+             "text": "P4.3 probe reproduction: 100/100 draws reproduce every recorded number"}
+R12_RECORD = {"record": "docs/inventory/p8_4b_remeasure_declaration.json", "pointer": "/check_a/n_left_out",
+              "expected": 18200}
+NEW_KIND = "recorded after the fact (2026-12-14)"
+# The author's reason for cut 47, verbatim from the go-ahead of round R1.2 (2026-12-14).
+AUTHOR_REASON_2026_12_14 = (
+    "Priority and time. Only bc-tyc was parity-bound, and DEFERRED 75(c) parked the other three hz1x1 pairs until "
+    "grid4x4's parity file was scheduled. When it was (A20, 2026-09-19), the transfer work went to grid4x4: a second "
+    "network with 16 intersections answers the one-intersection objection (A20's own reason), which three more demand "
+    "recordings on the same 1×1 road network would not. 75(c) was not taken up before A25 fixed the scope "
+    "(2026-09-28). A27(h) later used the three pairs' CityFlow files only for the exploratory demand shift, never for H3.")
+
+
+def _with_source(source: dict) -> dict:
+    mutated = copy.deepcopy(DECLARATION)
+    _row(mutated["hypotheses"], "id", "G-A26c")["status_source"].append(copy.deepcopy(source))
+    return mutated
+
+
+def test_r12_a_quotation_status_source_passes_when_its_document_holds_it() -> None:
+    assert ei.check_status_sources(_repo(), _with_source(R12_QUOTE)) == []
+    wrapped = R12_QUOTE | {"text": R12_QUOTE["text"].replace(" draws ", "\n  draws ")}  # Markdown wraps; still found
+    assert ei.check_status_sources(_repo(), _with_source(wrapped)) == []
+
+
+@pytest.mark.parametrize("change", ["a changed word", "an untracked document"])
+def test_r12_a_quotation_status_source_negative_controls(change: str) -> None:
+    source = dict(R12_QUOTE)
+    if change == "a changed word":
+        source["text"] = source["text"].replace("100/100", "99/100")
+        expected = "does not contain the quotation"
+    else:
+        source["document"] = "docs/returns/NO_SUCH_PACKET.md"
+        expected = "docs/returns/NO_SUCH_PACKET.md is not tracked"
+    problems = ei.check_status_sources(_repo(), _with_source(source))
+    assert len(problems) == 1 and problems[0].startswith("G-A26c: ") and expected in problems[0], problems
+
+
+def test_r12_a_record_status_source_passes_into_a_tracked_json_under_docs_inventory() -> None:
+    assert ei.check_status_sources(_repo(), _with_source(R12_RECORD)) == []
+
+
+@pytest.mark.parametrize("change", ["outside docs/inventory", "untracked", "a value that differs",
+                                    "a type that differs", "a pointer that does not resolve"])
+def test_r12_a_record_status_source_negative_controls(change: str) -> None:
+    source = dict(R12_RECORD)
+    if change == "outside docs/inventory":
+        source |= {"record": "docs/data/p4_gate.json", "pointer": "/format_version"}
+        expected = "is not under docs/inventory/"
+    elif change == "untracked":
+        source["record"] = "docs/inventory/no_such_record.json"
+        expected = "docs/inventory/no_such_record.json is not tracked"
+    elif change == "a value that differs":
+        source["expected"] = 18201
+        expected = "holds 18200, declared 18201"
+    elif change == "a type that differs":
+        source["expected"] = "18200"
+        expected = "holds 18200, declared '18200'"
+    else:
+        source["pointer"] = "/check_a/no_such_key"
+        expected = "#/check_a/no_such_key does not resolve"
+    problems = ei.check_status_sources(_repo(), _with_source(source))
+    assert len(problems) == 1 and problems[0].startswith("G-A26c: ") and expected in problems[0], problems
+
+
+def test_r12_a_status_source_of_no_known_kind_is_a_problem() -> None:
+    problems = ei.check_status_sources(_repo(), _with_source({"pointer": "/passed", "expected": True}))
+    assert problems == ["G-A26c: a status source of unknown kind, with the keys ['expected', 'pointer']"], problems
+    both = R12_QUOTE | {"artifact": "p4_gate.json"}
+    assert ei.check_status_sources(_repo(), _with_source(both)), "a source that is two kinds at once is no kind"
+
+
+def test_r12_a_docs_data_source_keeps_its_messages() -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    source = _row(mutated["hypotheses"], "id", "H4")["status_source"][0]
+    value = _walk(json.loads((REPO / "docs/data" / source["artifact"]).read_text(encoding="utf-8")), source["pointer"])
+    source["expected"] = "ii"
+    assert ei.check_status_sources(_repo(), mutated) == [
+        f"H4: docs/data/{source['artifact']}#{source['pointer']} holds {value!r}, declared 'ii'"]
+    source["artifact"] = "p99_no_such.json"
+    assert ei.check_status_sources(_repo(), mutated) == ["H4: docs/data/p99_no_such.json is not tracked"]
+
+
+def test_r12_cuts_on_h_rows_and_not_rows_name_cuts_the_cut_list_holds() -> None:
+    assert ei.check_cut_references(_repo(), DECLARATION) == []
+    mutated = copy.deepcopy(DECLARATION)
+    _row(mutated["hypotheses"], "id", "G-A26c")["cuts"] = ["28", "36"]
+    mutated["not_rows"][0]["cuts"] = ["25"]
+    assert ei.check_cut_references(_repo(), mutated) == []
+
+
+@pytest.mark.parametrize("change", ["an H row naming no such cut", "a Not row naming no such cut", "not a list"])
+def test_r12_cuts_negative_controls_and_the_check_command_runs_the_check(change: str) -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    if change == "an H row naming no such cut":
+        _row(mutated["hypotheses"], "id", "G-A26c")["cuts"] = ["28", "99"]
+        expected = "G-A26c: names cut '99', which the cut list does not hold"
+    elif change == "a Not row naming no such cut":
+        mutated["not_rows"][0]["cuts"] = ["0"]
+        expected = f"Not row {mutated['not_rows'][0]['id']}: names cut '0', which the cut list does not hold"
+    else:
+        _row(mutated["hypotheses"], "id", "G-A26c")["cuts"] = "28"
+        expected = "G-A26c: its cuts are not a list of cut ids"
+    assert ei.check_cut_references(_repo(), mutated) == [expected]
+    assert expected in ei.ungated_problems(_repo(), mutated, HISTORY, INVENTORY)
+
+
+def test_r12_every_row_of_the_inventory_carries_its_cuts() -> None:
+    for row in INVENTORY["hypotheses"] + INVENTORY["not_rows"]:
+        declared = next(r for r in DECLARATION["hypotheses"] + DECLARATION["not_rows"] if r["id"] == row["id"])
+        assert row["cuts"] == declared.get("cuts", []), row["id"]
+
+
+def test_r12_the_markdown_shows_the_record_a_status_comes_from_and_each_rows_cuts() -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    row = copy.deepcopy(_row(mutated["hypotheses"], "id", "G-A26c"))
+    row |= {"id": "G-R12-test", "files": [], "beside": [], "status_source": [dict(R12_QUOTE), dict(R12_RECORD)],
+            "cuts": ["28"]}
+    mutated["hypotheses"].append(row)
+    mutated["not_rows"][0]["cuts"] = ["36"]
+    markdown = ei.render_markdown(ei.build_inventory(_repo(), mutated, HISTORY))
+    line = next(ln for ln in markdown.splitlines() if ln.startswith("| G-R12-test |"))
+    assert "docs/returns/P7.2a.md (quotation)" in line, line
+    assert "docs/inventory/p8_4b_remeasure_declaration.json (record)" in line, line
+    assert line.rstrip().endswith("| 28 |"), line
+    assert (f'- **G-R12-test.** `docs/returns/P7.2a.md`: "{R12_QUOTE["text"]}"') in markdown
+    assert ("- **G-R12-test.** `docs/inventory/p8_4b_remeasure_declaration.json#/check_a/n_left_out` = 18200"
+            in markdown)
+    not_line = next(ln for ln in markdown.splitlines() if ln.startswith(f"| {mutated['not_rows'][0]['id']} |"))
+    assert not_line.rstrip().endswith("| 36 |"), not_line
+    # A row whose status rests on docs/data alone shows no record outside it, and a row without cuts shows "-".
+    plain = next(ln for ln in markdown.splitlines() if ln.startswith("| G-A26c |"))
+    assert plain.rstrip().endswith("| - | - |"), plain
+
+
+def test_r12_the_reason_kind_of_2026_12_14_and_the_authors_reason() -> None:
+    assert ei.REASON_KINDS == ("recorded at the time", "recorded after the fact (2026-12-08)", NEW_KIND,
+                               "nothing was owed", "open, not a cut")
+    assert ei.AUTHOR_REASONS == {"recorded after the fact (2026-12-08)": ei.AUTHOR_REASON,
+                                 NEW_KIND: AUTHOR_REASON_2026_12_14}
+    mutated = copy.deepcopy(DECLARATION)
+    cut = copy.deepcopy(_row(mutated["cuts"], "id", "28")) | {"id": "99", "reason_kind": NEW_KIND,
+                                                               "author_reason": AUTHOR_REASON_2026_12_14}
+    mutated["cuts"].append(cut)
+    assert ei.check_baselines_and_cuts(_repo(), mutated) == []
+    # The ruled counts must state the new kind once a cut has it; with no such cut and no ruling, nothing is compared.
+    problem = f"cuts: {NEW_KIND} is 1 in the rows and None in the rulings"
+    assert problem in ei.check_counts(mutated)
+    mutated["rulings"]["cuts"][NEW_KIND] = 1
+    assert not any(NEW_KIND in p for p in ei.check_counts(mutated))
+    assert ei.check_counts(DECLARATION) == []
+
+
+@pytest.mark.parametrize("change", ["the reason of 2026-12-08", "no reason"])
+def test_r12_the_reason_kind_of_2026_12_14_negative_controls(change: str) -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    cut = copy.deepcopy(_row(mutated["cuts"], "id", "28")) | {"id": "99", "reason_kind": NEW_KIND}
+    cut["author_reason"] = ei.AUTHOR_REASON if change == "the reason of 2026-12-08" else None
+    mutated["cuts"].append(cut)
+    assert ei.check_baselines_and_cuts(_repo(), mutated) == [
+        "cut 99: recorded after the fact, without the author's reason of 2026-12-14"]
+
+
+def _gate_row(mutated: dict) -> dict:
+    row = _row(mutated["hypotheses"], "id", "G-A26c")
+    row |= {"files": [], "beside": [], "status_source": [], "reason": None}
+    return row
+
+
+def test_r12_check_8_negative_control_a_row_with_no_file_no_quotation_and_no_reason_fails() -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    _gate_row(mutated)
+    assert ei.check_completeness(_repo(), mutated) == [
+        "G-A26c: neither a tracked results file, a quoted tracked record, a docs/inventory record nor a reasoned "
+        "not computed or withdrawn"]
+
+
+@pytest.mark.parametrize("way", ["a quotation", "a docs/inventory record", "not computed with a reason"])
+def test_r12_check_8_accepts_each_of_the_other_ways(way: str) -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    row = _gate_row(mutated)
+    if way == "a quotation":
+        row["status_source"] = [dict(R12_QUOTE)]
+    elif way == "a docs/inventory record":
+        row["status_source"] = [dict(R12_RECORD)]
+    else:
+        row |= {"status": "not computed", "reason": {"anchors": ["A26(c)"], "text": "a reason"}}
+    assert ei.check_completeness(_repo(), mutated) == []
+
+
+@pytest.mark.parametrize("change", ["a quotation its document does not hold", "a record outside docs/inventory",
+                                    "a confirmed row with only a reason", "a reason with an anchor that is not there"])
+def test_r12_check_8_negative_controls(change: str) -> None:
+    mutated = copy.deepcopy(DECLARATION)
+    row = _gate_row(mutated)
+    if change == "a quotation its document does not hold":
+        row["status_source"] = [R12_QUOTE | {"text": "no packet says this"}]
+    elif change == "a record outside docs/inventory":
+        row["status_source"] = [{"record": "docs/data/p4_gate.json", "pointer": "/format_version",
+                                 "expected": json.loads((REPO / "docs/data/p4_gate.json").read_text())["format_version"]}]
+    elif change == "a confirmed row with only a reason":
+        row["reason"] = {"anchors": ["A26(c)"], "text": "a reason"}
+    else:
+        row |= {"status": "withdrawn", "reason": {"anchors": ["A99(z)"], "text": "a reason"}}
+    assert [p for p in ei.check_completeness(_repo(), mutated) if p.startswith("G-A26c")], change
