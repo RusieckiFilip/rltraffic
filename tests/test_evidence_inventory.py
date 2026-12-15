@@ -33,7 +33,7 @@ REGISTRATION = (REPO / ei.REGISTRATION_PATH).read_text(encoding="utf-8")
 # The rulings, as the briefs state them (2026-12-08: A, C, G; 2026-12-09: D9 applied to the re-roll's result;
 # 2026-12-13: point 3 derives part F's classes again, so P(g) 2 -> 7, P(a) 35 -> 36 and S 39 -> 33).
 RULED_CLASSES = {"P(d)": 1, "P(g)": 7, "P(a)": 36, "P(a+b)": 1, "S": 33, "N": 16}
-RULED_STATUSES = {"confirmed": 46, "refuted": 10, "inconclusive": 6, "withdrawn": 6, "not computed": 14}
+RULED_STATUSES = {"confirmed": 51, "refuted": 12, "inconclusive": 6, "withdrawn": 6, "not computed": 14}
 RULED_REASON_KINDS = {"recorded at the time": 34, "recorded after the fact (2026-12-08)": 10,
                       "recorded after the fact (2026-12-14)": 1, "nothing was owed": 1, "open, not a cut": 1}
 AFTER_THE_FACT = {"4", "6", "8", "9", "10", "11", "12", "21", "32", "45", "47"}
@@ -105,7 +105,7 @@ def test_check_2_every_status_source_resolves_by_a_second_route() -> None:
                 flat = " ".join((REPO / source["document"]).read_text(encoding="utf-8").split())
                 assert " ".join(source["text"].split()) in flat, (row["id"], source)
                 n["quotation"] += 1
-    assert n == Counter({"artifact": 193, "quotation": 17, "record": 2})
+    assert n == Counter({"artifact": 211, "quotation": 26, "record": 2})
 
 
 def test_check_2_positive_controls_a_changed_value_and_a_not_row_without_a_source() -> None:
@@ -227,7 +227,7 @@ def test_check_7_every_file_is_in_the_input_closure_or_cited_by_none() -> None:
     rows = {r["path"]: r for r in INVENTORY["files"]}
     cited = {p for r in DECLARATION["register"]["rows"] for p in r["files"]}
     cited |= {"docs/data/" + f for h in DECLARATION["hypotheses"] for f in h["files"] + h["beside"]}
-    assert len(cited) == 40
+    assert len(cited) == 42
     reach, todo = set(), sorted(cited)
     while todo:
         p = todo.pop()
@@ -269,7 +269,7 @@ def test_check_8_r1_2_every_registered_hypothesis_has_a_results_file_or_a_reason
             assert row["status"] in ("not computed", "withdrawn") and row["reason"]["text"].strip(), row["id"]
             assert row["reason"]["anchors"], row["id"]
             ways["a reasoned not computed or withdrawn"] += 1
-    assert ways == Counter({"a tracked docs/data file": 64, "a quoted or docs/inventory record": 3,
+    assert ways == Counter({"a tracked docs/data file": 68, "a quoted or docs/inventory record": 6,
                             "a reasoned not computed or withdrawn": 15})
     assert _row(DECLARATION["hypotheses"], "id", "H2")["status"] == "withdrawn"
     assert "A25(a)" in _row(DECLARATION["hypotheses"], "id", "H2")["reason"]["anchors"]
@@ -354,8 +354,8 @@ def test_the_ruled_counts_hold_by_a_second_route() -> None:
     assert ei.check_counts(DECLARATION) == []
     assert Counter(r["class"]["class"] for r in INVENTORY["files"]) == Counter(RULED_CLASSES)
     assert Counter(r["status"] for r in INVENTORY["hypotheses"]) == Counter(RULED_STATUSES)
-    assert len(INVENTORY["hypotheses"]) == 82 and len(INVENTORY["results"]) == 31
-    assert len(INVENTORY["not_rows"]) == 24
+    assert len(INVENTORY["hypotheses"]) == 89 and len(INVENTORY["results"]) == 31
+    assert len(INVENTORY["not_rows"]) == 28
 
 
 def test_ruling_d9_and_the_r3_flags_are_recorded_as_ruled() -> None:
