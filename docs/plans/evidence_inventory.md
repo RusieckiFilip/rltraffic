@@ -2256,3 +2256,53 @@ There is no b: no status needed a record from `output/`.
    - the report goes to the paper master before the merge, and the author fast-forwards `main` only after the
      master's answer;
    - after the merge, a fresh session runs gate R1 again.
+
+### 15.11 2026-12-15: round R1.2b, the rows gate R1.2 found missing, and two sweeps of the registration
+
+Gate R1 was run again on 2026-12-15 at `f645905`, by three reviewers. R1.1 passed. R1.2 failed: checks that the
+registration names, and that briefs and plans define, stood nowhere in table H, and two sentences that state an
+expectation stood nowhere at all. The paper master set round R1.2b on this branch. The round swept the registration
+twice, read only, and stopped; the paper master answered its six questions the same day. Two commits:
+- b, `9907d01`: the declaration's new rows, Not rows and notes, the rebuilt inventory and the pins;
+- c: the packet, this revision and `PROJECT_PLAN`.
+
+There is no a: `offline/evidence_inventory.py` did not need to change.
+
+1. **Table H gains 7 rows** (section 4, as 15.10 extended it):
+   - `G-A26.1b-reroll`, A26.1(b)'s fenced re-roll of fifteen reference cells: confirmed;
+   - `G-A26a-raise`, P4's one pre-declared raise (A26(a)): refuted, because the plateau criterion did not hold at 20,000
+     steps and the raise was taken;
+   - `G-A10-T1`, the ground truth of the primary metric (A10): refuted, with ruling (a) of 2026-08-28 as its
+     consequence (A11(b));
+   - `SR-A23c-P9.2` and `SR-A23c-P9.4`, A23(c)'s rule on the later SUMO cells: confirmed;
+   - `G-A24b-disjoint`, the few-shot corpus's disjoint draws (A24(b)): confirmed;
+   - `G-A12-enterTime`, the check that A12 adopts as required: confirmed.
+2. **The Not rows gain 4:** `S3.1-MOSS`, `S8-no-dropping`, `S3.4-unclipped` and `A8(a)-better-prompt`.
+3. **Five existing rows gain a note:** `H1.1`, `G-S3.1-validity`, `G-A17b-probe`, `SR-A23f` and the Not row `A18(d)`.
+4. **The counts:** H rows 89 (51 confirmed, 12 refuted, 6 inconclusive, 6 withdrawn, 14 not computed), Not rows 28,
+   cuts 47. No class changes, and every existing row keeps its id, status and reason.
+5. **The coverage map has two new parts,** in the packet's section "Round R1.2b (2026-12-15)": "References to briefs,
+   plans and runspecs, round R1.2b" and "Expectations in the registration's text, round R1.2b". Two rules of the paper
+   master hold for them:
+   - a refusal is a gate when the registration, or a plan it names, ties it to the study's data or results; a refusal
+     that only guards a code contract is not a gate;
+   - a gate or stop rule from a brief or a plan is an item when the registration names the gate itself. Gates found only
+     inside a named document get one entry in the map, and no rows.
+6. **`LOGIC_M2.md` and `register_check`** (sections 0 and 15.3; the paper master's ruling, 2026-12-15). Four things go
+   to task 1.6: `LOGIC_M2.md`'s final register version, its sum, its transcription in the declaration, and
+   `register_check`'s key for register row 7. R1.1 runs again at `results-v1` in the same task. This replaces the "round
+   after the gate" ruled on the same day. Until then `RLTRAFFIC_PAPER_DIR` keeps version 2.21, and the declaration keeps
+   its sum.
+7. **The paper master's stop rule for audits** (2026-12-15). After R1.2b and one rerun of gate R1.2, there is no further
+   inventory round before task 1.6. The paper master rules on any new item from the rerun in one answer; the item enters
+   the inventory in task 1.6, and module 1's gate closes on that ruling. Before 1.6, a round opens only for a finding
+   that changes a claim, a number, a label or a verdict in the paper.
+8. **The skip count.** No test is added, removed or newly gated. The ceiling stays 511, and CI's counts stay #616's:
+   expected, 5,067 collected, 4,556 passed and 511 skipped.
+9. **The merge rule for this round** (the brief's):
+   - green CI at the tip;
+   - no new gated test;
+   - the author's own check at the tip;
+   - the report goes to the paper master before the merge, and the author fast-forwards `main` only after the
+     master's answer;
+   - after the merge, two fresh sessions run gate R1.2 again.

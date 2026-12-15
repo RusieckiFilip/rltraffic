@@ -1,6 +1,14 @@
 # RETURN PACKET — EVIDENCE_INVENTORY (the paper master's tasks 1.1, 1.3, 1.4 and 1.5, and the gate of module 1; step 1: the plan; step 2: the build)
 **Date:** 2026-12-06; the addendum 2026-12-07; the rulings 2026-12-08; step 2 from 2026-12-08 · **Mode:** Claude Code · **Contracts:** v1
 
+**Status of round R1.2b (2026-12-15): DONE, NOT PUSHED** (section "Round R1.2b (2026-12-15)" below). Gate R1 was run
+again on 2026-12-15 at `f645905`: R1.1 passed and R1.2 failed. This round adds the rows that R1.2 found missing, and
+sweeps the registration twice: once for its references to other documents, and once for its expectations. There are now
+89 H rows (51 confirmed, 12 refuted, 6 inconclusive, 6 withdrawn, 14 not computed), 28 Not rows and 47 cuts, as the
+paper master's answers of 2026-12-15 give them. No class changed. No test is added, so the ceiling stays 511. The
+report goes to the paper master before the merge. The author fast-forwards `main` only after the master's answer, and
+two fresh sessions then run gate R1.2 again.
+
 **Status of round R1.2 (2026-12-14): DONE, NOT PUSHED** (section "Round R1.2 (2026-12-14)" below). Gate R1 failed
 on 2026-12-13. Table H now accounts for the whole registration: 82 H rows (46 confirmed, 10 refuted, 6 inconclusive,
 6 withdrawn, 14 not computed), 24 Not rows and 47 cuts, as the paper master's answers of 2026-12-14 rule them. No
@@ -4108,6 +4116,9 @@ are H3-kn-hz, H3-qc-yn and H3-sb-sx." Their ids, statuses and reasons are unchan
 
 #### The coverage map (round R1.2)
 
+*Round R1.2b (2026-12-15) added two parts to this map. They are in its section below: "References to briefs, plans and
+runspecs, round R1.2b" and "Expectations in the registration's text, round R1.2b".*
+
 How each item of the reviewers' list, and each item the sweep found, is covered in table H and its Not rows. The paper
 master's prompt for the gate R1 rerun points the reviewers here. This is phase 1's section 1, "Already covered" and
 "Considered", with the answers of 2026-12-14 applied. Parts A and C are given item by item in the table above.
@@ -4166,13 +4177,13 @@ master's prompt for the gate R1 rerun points the reviewers here. This is phase 1
 |---|---|
 | A15(a) | a measured threat (the anchor spread), no rule |
 | A17(e) | a design requirement (per-intersection targets), met by P7.3d's Rule B per intersection (P7.3d packet, section 28.6) |
-| A24(b) | code assertions and RUN-ONCE: procedures (its stop rule is SR-A24b-grid4x4) |
+| A24(b) | code assertions and RUN-ONCE: procedures (its stop rule is SR-A24b-grid4x4). *Round R1.2b, 2026-12-15: its assertion of disjoint draws is now the row G-A24b-disjoint* |
 | A24(f) | no whole-H3 verdict: a reporting rule |
 | A25(c) | the scope freeze, a scope rule with no outcome of its own: the Not row A25(c) records it with P9.4's recorded deviation (Q-D3); the deviation itself goes to `DEVIATIONS.md` in task 1.6 |
 | A27(a) | the flag-default rule, acceptance and tagging: procedures (its gate and stop rule are G-A27a-reroll and SR-A27a-cutorder) |
 | A27(i) | random_fresh's sequencing: a procedure |
 | A27(j) | the docs/data-only rule: a procedure |
-| A10 | a disclosure |
+| A10 | a disclosure. *Round R1.2b, 2026-12-15: T1, which its last column names, is now the row G-A10-T1; T2, T3 and T4 are in that round's part on references* |
 
 **What the sweep added beyond the reviewers' list:**
 - **H rows:**
@@ -4460,6 +4471,814 @@ They run after this commit, and the session's report to the author gives their r
 **Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
 this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits carries one.
 
+### Round R1.2b (2026-12-15): the rows gate R1.2 found missing, two read-only sweeps of the registration, and the record of round R1.2 after its merge
+
+**The brief.** "EVIDENCE INVENTORY, ROUND R1.2b: THE ROWS GATE R1.2 FOUND MISSING, TWO READ-ONLY SWEEPS OF THE
+REGISTRATION, AND THE RECORD OF ROUND R1.2 AFTER ITS MERGE", of 2026-12-15. The round had two stops: one after the
+sweeps, with nothing written yet, and one at the end. The paper master's answers of 2026-12-15 came between the two.
+It makes two commits, each staged by name and with no trailer:
+- b, `9907d01`: the new rows, Not rows and notes in the declaration, the rebuilt inventory, and the counts the tests
+  pin;
+- c, this commit: this record, the plan's revision 15.11 and `docs/PROJECT_PLAN.md`.
+
+There is no commit a: no change to `offline/evidence_inventory.py` was necessary. The kinds of status source that
+round R1.2 added are enough for every new row.
+
+**Why.** Gate R1 was run again on 2026-12-15 at `f645905`, by three reviewers.
+- R1.1 (reproduction) passed. Reviewer C could not clone (a TLS error) and did not run it.
+- R1.2 (completeness) failed:
+  - Reviewer A found two registered items with no H row, no Not row and no place in the coverage map: A26.1(b)'s
+    fifteen reference cells and A26(a)'s P4 raise rule. The paper master ruled that a third, A10's T1, needs a row
+    too.
+  - Reviewer C found two sentences that nothing covered: section 3.4's "Values may exceed 100 or fall below 0; that is
+    expected and is not clipped." and A8(a)'s "so a sweep would find a better prompt".
+- The cause, as the brief states it, is the paper master's answer Q-D1 of 2026-12-14: phase 2 made no new sweep.
+  Checks that the registration names, that briefs and plans define, and that phase 1 did not find stayed out of
+  table H.
+
+**The state at the start.** After `git fetch`, `origin/main`, `origin/task/evidence-inventory` and the local tip were
+all `f645905`, and no tracked file was changed.
+
+**The first stop (2026-12-15).** Nothing was written before it.
+- **What was read.** Sections 0–11 of `PREREGISTRATION.md` as at the tag `v0.1-prereg`, and section 12 as at `f645905`,
+  in every column of the amendments' table.
+- **Sweep A** looked for every reference to a brief, a plan, a runspec or another document that defines a check the
+  registration names.
+- **Sweep B** looked for every sentence that says what a result, a measurement or a quantity is expected, predicted or
+  likely to be. It searched the words first (expect, predict, anticipate, likely, and would or will with an outcome).
+  It then read around each hit, and read on for sentences that make the same claim without those words.
+- **Subagents.** Two Explore subagents, each told to work read only, repeated sweep B on their own, one on sections
+  0–11 and A1–A13 and the other on A14–A27. A third listed the gates and stop rules inside the documents that the
+  registration names. The session checked what it used from them against the text.
+- **Limit.** The third subagent read BRIEF_34, 35, 37, 39, 41, 42, 46, 47 and 48 only in part: their later amendments
+  went through a keyword filter. Its list of the gates inside those briefs is therefore not closed. Answer 3c's narrow
+  reading gives those gates one entry and no rows.
+- **The report** gave the status that each new row's record gives, both sweeps' tables, and six questions.
+
+**The paper master's answers (2026-12-15),** quoted in full:
+
+> ROUND R1.2b, AFTER THE FIRST STOP: THE PAPER MASTER'S ANSWERS OF 2026-12-15. Read all of it, then write the round in
+> one pass, by HOW in the brief. Stop only on a surprise or at the second stop.
+>
+> 1. REVIEWER C'S TWO SENTENCES (your question 5). Add two Not rows, written as Not A11-understated is written:
+>    anchors are the section or amendment, and the quoted words as document_text.
+>    a. S3.4-unclipped: section 3.4's "Values may exceed 100 or fall below 0; that is expected and is not clipped."
+>       (v0.1-prereg, lines 129-130). This is a property of the normalisation's scale, not a prediction about any
+>       policy, and no test checks it.
+>    b. A8(a)-better-prompt: A8(a)'s Reason column, "so a sweep would find a better prompt" (PREREGISTRATION.md line
+>       401). This is the motivation for fixing the calibration rule's form before P4.3 ran. No test checks it,
+>       because A8(a) forbids choosing a target by its score; P4.3 is exploratory.
+> 2. SWEEP B (your question 5). The rest of your table "Not covered today" becomes coverage-map entries, as you
+>    proposed. They go in a new part, "Expectations in the registration's text, round R1.2b", with your groups of
+>    sentences that predict no study result. For anything else, the paper master's routing rule applies:
+>    - a Not row or a coverage-map entry goes into this round;
+>    - anything that needs a new reading of an artifact, or a code change, goes to task 1.6. List it in the packet's
+>      section for this round, under "For task 1.6".
+> 3. SWEEP A.
+>    a. Question 1: T2, T3 and T4 get coverage-map entries, and no rows. A10 ties the hold to T1 alone ("held pending
+>       T1"). The reviews of T3 and T4 record no blockers. The missing external comparability is G-RuleL's.
+>    b. Question 2: add one new gate row for A12's required check, "asserting first_seen - interval == enterTime"
+>       (PREREGISTRATION.md line 397). Status: confirmed, from docs/plans/p8.4b-g0.md: "MEASURED, 0 mismatches of 55
+>       on a raw engine" (line 547; also line 297).
+>    c. Question 3: use the narrow reading. Under the paper master's answer Q-D1 (b), a gate or stop rule from a brief
+>       or a plan is an item when the registration names the gate itself. The definition of 2026-12-15 decides whether
+>       a named refusal is a gate; it does not make every gate inside a named document an item. Gates found only
+>       inside named plans and briefs get one coverage-map entry with this reason, and no rows. Examples: P4.4's Gate
+>       A, P8.3's gates, the briefs' anchor reproductions.
+>    d. Question 4: A26(b)'s "a fixed step budget is loaded against small K in H4's predicted direction" gets a
+>       coverage-map entry. It is the reason the equal-supervision arms were added, not a prediction of their result,
+>       so Not A26(b)'s "no direction" stands unchanged. Do not change Not A26(b). The entry cites
+>       p5_3c_context_sweep.json#/equal_supervision/contrasts: mappo1000_k1_b1280 - mappo1000_k1_b64, att_engine mean
+>       +0.2883 s.
+>    e. Question 6:
+>       - Row 1e's sources are as you proposed: the ranges in docs/data/p7_3d_calibration.json#/disjointness, and
+>         P7.3c.md's two quotes. Add a note that the record is P7.3d's calibration (committed 2026-09-20, before A24)
+>         and that the preflight's "corpus_preflight PASSED" line lies only under output/.
+>       - SR-A23f gets a note naming its clause "The two refused cells must record exactly (a)'s two collisions, and
+>         no other cell may record any", with p7_3d_grid4x4.json#/collisions/n_events = 2. This note is allowed beside
+>         point 3's notes.
+>    f. Everything else in sweep A's tables becomes coverage-map entries, as you listed them, in the part "References
+>       to briefs, plans and runspecs, round R1.2b".
+> 4. LOGIC_M2.md AND register_check. Replace the brief's sentence "LOGIC_M2.md 2.25 is in this round only if the paper
+>    master checks it before the write phase. Otherwise it goes in a round after the gate." with this ruling:
+>    - Four things go to task 1.6: LOGIC_M2.md's final register version, its sum, its transcription in the
+>      declaration, and register_check's key for register row 7. R1.1 runs again at results-v1 in the same task.
+>    - This replaces the "round after the gate" ruled on the same day.
+>    - Until then RLTRAFFIC_PAPER_DIR keeps version 2.21, and the declaration keeps its sum.
+>    Record the ruling in the packet and in the plan's revision section.
+> 5. THE PAPER MASTER'S STOP RULE FOR AUDITS (2026-12-15):
+>    - After R1.2b and one rerun of gate R1.2, there is no further inventory round before task 1.6.
+>    - The paper master rules on any new item from the rerun in one answer. The item enters the inventory in task 1.6,
+>      and module 1's gate closes on that ruling.
+>    - Before 1.6, a round opens only for a finding that changes a claim, a number, a label or a verdict in the paper.
+>    Record the rule in the packet's section for this round and in the Decisions-Log row.
+> 6. COUNTS: H rows 89 (confirmed 51, refuted 12, inconclusive 6, withdrawn 6, not computed 14); Not rows 28; cuts 47.
+>    STOP and report if anything comes out otherwise.
+> 7. Everything else in the brief stands: HOW, the gates, the tip checks, the second stop, the merge rule and the
+>    boundaries. At the second stop, also report the list for task 1.6, even if it is empty.
+
+In this quotation, `PREREGISTRATION.md`'s lines 397 and 401 are lines at `f645905`. Everywhere else this section cites
+the registration by amendment and part.
+
+**What was applied, answer by answer.**
+
+| answer | applied as |
+|---|---|
+| 1 | the Not rows `S3.4-unclipped` and `A8(a)-better-prompt` (commit b) |
+| 2 | the part "Expectations in the registration's text, round R1.2b" below. Nothing went to task 1.6 under the routing rule |
+| 3a | the entry "A10, its T2, T3 and T4" in the part "References to briefs, plans and runspecs, round R1.2b" below; no rows |
+| 3b | the row `G-A12-enterTime` (commit b) |
+| 3c | the one entry "Gates found only inside named plans and briefs" in the same part; no rows |
+| 3d | the entry for A26(b) in the part on expectations; the Not row `A26(b)` is unchanged |
+| 3e | `G-A24b-disjoint`'s sources and note, and `SR-A23f`'s note (commit b) |
+| 3f | the rest of the part on references, with the precise definition of a gate and reviewer A's remark 2 |
+| 4 | "The ruling on `LOGIC_M2.md` and `register_check`" below, and the plan's revision 15.11 |
+| 5 | "The paper master's stop rule for audits" below, and the Decisions-Log row |
+| 6 | the counts came out exactly so |
+| 7 | the rest of the brief, with "For task 1.6" below |
+
+**The rows as applied** (commit b). A scratchpad script rendered the two tables from the committed inventory. A value
+longer than 60 characters is shown by its pointer only, and where a row has more than two pointers into one file, only
+their number is shown. Table H of `docs/inventory/evidence_inventory.md` has each row's full reason and note. No new row
+names a cut.
+
+*Seven H rows* (points 1a to 1e and answer 3b):
+
+| row | registered in | standing | status | the status's source |
+|---|---|---|---|---|
+| `G-A26.1b-reroll` | A26.1(b): BRIEF_42 Amendment A's fenced pre-token re-roll of fifteen reference cells, on CUDA (its Q2: the five seeds on draws 1000-1002, compared with the committed rows under ==; "a divergence REFUSES the start without consuming the token") | gate | confirmed | `docs/returns/P5.3c.md`: "reference_reroll_check: 15/15 MATCH"; `docs/briefs/BRIEF_42_p5.3c_context_length.md`: "The third start ran clean under the second token at 9c4603c: 15 / 15 fenced re-rolls MATCH" |
+| `G-A26a-raise` | A26(a): P4's raise rule, the one pre-declared raise of docs/plans/p4.md (the declared budget of 20,000 gradient steps stands only if all five seeds have plateaued) | gate | refuted | `p4_training.json`, 8 pointers |
+| `G-A10-T1` | A10, the results-seen column: T1, the hand-computed ground truth of the primary metric; the campaign it gates "was held pending T1" | gate | refuted | `docs/reviews/T1-metric-ground-truth.md`: "VERDICT: FAIL — 4 blockers, 4 major."; `docs/PROJECT_PLAN.md`: "T1 FAILED AND EVERYTHING IS HELD. RULED (a): every ATT cell will carry BOTH definitions plus the entered count, re-derived by deterministic replay" |
+| `SR-A23c-P9.2` | A23(c): the cell rule for every SUMO evaluation cell, on P9.2's new SUMO anchor cells (a teleport or vanished vehicle not party to a collision refuses the cell; a collision is recorded and its cell kept) | stop rule | confirmed | `p9_2_sumo_anchors.json#/collisions_new_grid_cells/n_events` = `0`; `docs/returns/P9.2.md`: "No teleport and no collision on any new cell" |
+| `SR-A23c-P9.4` | A23(c): the cell rule for every SUMO evaluation cell, on P9.4's cells (a teleport or vanished vehicle not party to a collision refuses the cell; a collision is recorded and its cell kept) | stop rule | confirmed | `p9_4_zero_shot.json`, 5 pointers |
+| `G-A24b-disjoint` | A24(b): the few-shot corpus's draws are disjoint from the subject's training draws and the held-out pool ("`assert_probe_draws_disjoint` against the subject's training draws and the held-out pool before the first episode") | gate | confirmed | `p7_3d_calibration.json`, 4 pointers; `docs/returns/P7.3c.md`: "disjointness from the calibration's own record"; `docs/returns/P7.3c.md`: "The prefix is checked disjoint from the source's training draws and the held-out pool" |
+| `G-A12-enterTime` | A12: the check it adopts as REQUIRED, "asserting `first_seen - interval == enterTime` against the engine's own serialised state" | gate | confirmed | `docs/plans/p8.4b-g0.md`: "MEASURED, 0 mismatches of 55 on a raw engine"; `docs/plans/p8.4b-g0.md`: "first_seen − 1.0 == enterTime for 0 mismatches of 55 pooled vehicles" |
+
+*Four Not rows* (points 2a and 2b, and answer 1):
+
+| row | what it records |
+|---|---|
+| `S3.1-MOSS` | section 3.1's condition on the metric's MOSS implementation, "it must be verified before any MOSS result is reported". MOSS is out of scope, so the verification never became due |
+| `S8-no-dropping` | section 8's "Failed and pathological episodes are included, never dropped", with episodes excluded only for infrastructure failure and every exclusion counted: a procedure, as `S8-no-optional-stopping` is. It lists the known refusals, hangs, interruptions and re-rolls of P7.3d, P5.3c, P9.1, P9.2, P9.3, P5.2, P4.4 and P7.1, each with its packet. None of these packets reports an episode dropped for good |
+| `S3.4-unclipped` | section 3.4's "Values may exceed 100 or fall below 0; that is expected and is not clipped.": a property of the normalisation's scale, and not a prediction about any policy. No test checks it |
+| `A8(a)-better-prompt` | A8(a)'s Reason column, "so a sweep would find a better prompt": the motivation for fixing the calibration rule's form before P4.3 ran. No test checks it, because A8(a) forbids choosing a target by its score |
+
+*Five notes on existing rows* (point 3 and answer 3e). Their ids, statuses, reasons and classes are unchanged:
+
+| row | the note this round adds |
+|---|---|
+| `H1.1` | one row for the three main scenarios, hangzhou_1x1, grid4x4 and cologne3; cut 9 covers all three |
+| `G-S3.1-validity` | before A5, A4 had already moved the condition from the entered count to `vehicle_count` |
+| `G-A17b-probe` | the grid's probe is covered by `SR-A24b-grid4x4`: all 1,600 of its returns equal the corpus's bit for bit |
+| `SR-A23f` | A23(f)'s other clause held too: the artifact records exactly two collisions (`p7_3d_grid4x4.json#/collisions/n_events` = 2), one on each refused cell |
+| `A18(d)` (a Not row) | its clause "if compute forces a reduction it reduces to seed 101" could not fire, because A18(d) was deferred (cut 25) |
+
+**Two corrections to the first stop's report.**
+- It said "I found no restart count for P9.1". That was wrong: `docs/returns/P9.1.md`, section 7, records two stalled
+  workers restarted. `S8-no-dropping` lists them.
+- Its list of hangs and refusals lacked two records, which `S8-no-dropping` now has: P5.2's two killed runs and P7.1's
+  overwritten timing chunk.
+
+**The counts, before and after.**
+
+| count | `f645905` | this round's tip | pinned in `tests/test_evidence_inventory.py` |
+|---|---|---|---|
+| H rows | 82 | 89 (+7) | the ruled counts |
+| confirmed / refuted / inconclusive / withdrawn / not computed | 46 / 10 / 6 / 6 / 14 | 51 / 12 / 6 / 6 / 14 | `RULED_STATUSES` |
+| Not rows | 24 | 28 (+4) | the ruled counts |
+| cuts, and their reason kinds | 47 | unchanged | - |
+| status sources: `docs/data` pointers / quotations / `docs/inventory` records | 193 / 17 / 2 | 211 / 26 / 2 | check 2's second route |
+| files cited by an R or H row | 40 | 42 (`p4_training.json`, `p7_3d_calibration.json`) | check 7 |
+| input closure / cited by none | 70 / 24 | unchanged | check 7 |
+| check 8's ways (a tracked `docs/data` file / a quoted or `docs/inventory` record / a reasoned not computed or withdrawn) | 64 / 3 / 15 | 68 / 6 / 15 | check 8 |
+| register rows, files, baselines | 31, 94, 9 | unchanged | - |
+| classes: P(d), P(g), P(a), P(a+b), S, N | 1, 7, 36, 1, 33, 16 | unchanged | - |
+
+The rebuilt inventory was compared field by field with `f645905`'s:
+- every existing H row, Not row, cut and register row keeps its id, status and reason;
+- the only changes to existing rows are the five notes above;
+- four file records change, and only in their `h_rows`: `p4_training.json`, `p7_3d_calibration.json`,
+  `p9_2_sumo_anchors.json` and `p9_4_zero_shot.json`;
+- no class changes.
+
+**The declaration (commit b)** was changed by manual edits (the Edit tool), with the tests passing, as the rule of
+2026-12-13 requires. `python -m offline.evidence_inventory build` rebuilt the inventory. The rulings' counts change only
+by the new rows, and `rulings.source` says so.
+
+**The ruling on `LOGIC_M2.md` and `register_check`** (answer 4, the paper master's, 2026-12-15). It replaces the
+brief's sentence "LOGIC_M2.md 2.25 is in this round only if the paper master checks it before the write phase. Otherwise
+it goes in a round after the gate."
+- Four things go to task 1.6: `LOGIC_M2.md`'s final register version, its sum, its transcription in the declaration,
+  and `register_check`'s key for register row 7. R1.1 runs again at `results-v1` in the same task.
+- It replaces the "round after the gate" ruled on the same day.
+- Until then `RLTRAFFIC_PAPER_DIR` keeps version 2.21, and the declaration keeps its sum.
+
+**The paper master's stop rule for audits** (answer 5, 2026-12-15):
+- After R1.2b and one rerun of gate R1.2, there is no further inventory round before task 1.6.
+- The paper master rules on any new item from the rerun in one answer. The item enters the inventory in task 1.6, and
+  module 1's gate closes on that ruling.
+- Before 1.6, a round opens only for a finding that changes a claim, a number, a label or a verdict in the paper.
+
+**For task 1.6.**
+- From answer 4: `LOGIC_M2.md`'s final register version; its sum; its transcription in the declaration; and
+  `register_check`'s key for register row 7. R1.1 runs again at `results-v1`.
+- From the sweeps, under answer 2's routing rule: nothing. No sentence and no reference needs a new reading of an
+  artifact or a code change.
+- Sent there by the answers of 2026-12-14, and not part of this round: `DEVIATIONS.md`, with cut 32's deviation from
+  `PROJECT_PLAN`'s "NEVER CUT" (Q-C1) and P9.4's deviation from A25(c) (Q-D3).
+
+The next two subsections are new parts of the coverage map. Round R1.2's part, "The coverage map (round R1.2)", is in
+its own section above, and points here.
+- Words from an amendment are in its Change column, unless "(Reason)" or "(Seen)" says otherwise.
+- Emphasis and code marks are left out of the quotations, and "…" marks a cut inside one. Most quotations are only
+  the words that matter.
+- The tables were rendered by a scratchpad script from entries written by hand (`r12b/c/render_section.py`, sha256
+  `4753bec2…`). It refuses a quotation that does not stand at the place its entry names: sections 0–11 at the tag
+  `v0.1-prereg`, section 12 at `f645905`, by amendment and column. All 421 quotations passed. A changed
+  quotation, and a right quotation at a wrong place, were each refused.
+
+#### The coverage map: References to briefs, plans and runspecs, round R1.2b
+
+**The definition of a gate** (the paper master's, 2026-12-15, from the brief): "A refusal is a gate when the
+registration, or a plan it names, ties it to the study's data or results, as the reproduction of reference cells or the
+disjointness of draws are. A refusal that only guards a code contract (bad input, a missing file) is not a gate.
+A16(c)-(e)'s adapter refusals are examples."
+
+**How far it reaches** (answer 3c): "Under the paper master's answer Q-D1 (b), a gate or stop rule from a brief or a
+plan is an item when the registration names the gate itself. The definition of 2026-12-15 decides whether a named
+refusal is a gate; it does not make every gate inside a named document an item."
+
+**Gates and stop rules that the registration names.** Each has an H row:
+
+| place | the registration's words | where it stands |
+|---|---|---|
+| section 3.3 | "Safety latch (P2.3), registered as a reversal rule rather than an expectation:" | `SR-S3.3-latch` |
+| section 9 | "P4.2 gate (single intersection)."; "P7.0 gate (dynamics shift, ~1 day)."; "vType must be bound and effective vehicle parameters verified equal across backends before the gate is run"; "P4.4 gate (does sequence modelling add anything)." | `G-P4.2`; `G-P7.0`; `G-P7.0-vtype`; `G-P4.4` |
+| section 10 | "C3 becomes a characterised limitation with the P7.4 control as evidence" | `G-S10-interface` |
+| section 11, point 7 | "only after the P2.3 audit confirms redistribution rights" | `G-S11.7-licence` |
+| A1; A2 | A1: "must be re-derived under this definition before being used as a sanity anchor for any reported result"; A2: "Source: P8.0 re-derivation" (Reason) | `G-A1-anchors`: the anchors are re-derived before use |
+| A3 | "the response pre-declared in docs/briefs/RUNSPEC_01_p2.1_mappo.md §4" | `G-A3` |
+| A10; A11(a) | A10: "T1 hand-computed ground truth" (Seen); A10: "the campaign it gates was held pending T1" (Seen); A11: "Established by docs/reviews/T1-metric-ground-truth.md (2026-08-28, FAIL, blockers B1 and B3)" | **new:** `G-A10-T1` |
+| A11(d) | "until queue item 0b's policy_source mechanism lands"; "offline/rtg_calibration.py's Gate A"; "P5.2's Q0 stop rule" | `SR-A11d-blocked`; `G-P4.3-gateA`; `SR-P5.2-Q0`. The other five rules it lists are in round R1.2's map, at A11(d) |
+| A11(c); A12; A13 | A12: "A11's engine-semantics gate criterion (3) is UNSATISFIABLE BY CONSTRUCTION and is REPLACED"; A13: "BRIEF_32 §4 defines the entered-only variant" | `G-RuleR-hz1x1`, `G-RuleR-grid4x4`; `G-A11c3` for the criterion that A12 replaced |
+| A12 | "This is adopted as REQUIRED."; "by asserting first_seen - interval == enterTime against the engine's own serialised state" | **new:** `G-A12-enterTime`; its record is `docs/plans/p8.4b-g0.md`, the plan that A12 names |
+| A14(b); A15(g); A20(f) | A14: "A pair is admissible as a C3 target iff a STRUCTURE-ONLY audit, committed with the pair, shows:"; A20: "passes on all 200 draws (BRIEF_39 gate G1, docs/data/p7_3d_cap_e.json)" | `G-CAP-bc-tyc`, `G-CAP-grid4x4`, `G-CAP-gudang`; the vehicle type's parity values are `G-P7.0-vtype`'s |
+| A17(b) | "by P7.2a (BRIEF_35), and usable only after 100/100 of the regenerated CityFlow draws reproduce P4.3's recorded per-draw returns" | `G-A17b-band`; the probe's own four checks are `G-A17b-probe` |
+| A18(a) | "asserted by assert_probe_draws_disjoint before the first episode" | `G-A18a-disjoint` |
+| A20(d) | "the halting cross-check on every cell of draw 1000 (P7.3a C2's convention)" | `SR-A20d-halting` |
+| A21(c); A23 | A21: "the six reference cells (P7.3d's instrument-regeneration check)"; A23: "C4's six cells MATCH over five rolls" | `G-A21c-reference` |
+| A23(f) | "the full list fixed in BRIEF_39 B.8 before the token" | `SR-A23f` |
+| A23(c), on the SUMO cells of BRIEF_47 (P9.2) and of P9.4 | "still REFUSES the cell"; "Every collision is RECORDED" | **new:** `SR-A23c-P9.2`, `SR-A23c-P9.4`, beside `SR-A23c-P7.3d` and `SR-A24c-P7.3c` |
+| A24(b) | "zero teleports and zero collisions counted on EVERY simulated second (DEFERRED 93's correction to the probe's one-in-ten read)"; "assert_probe_draws_disjoint" | `SR-A24b-grid4x4`; **new:** `G-A24b-disjoint` |
+| A24(c) | "because J1(c) makes P7.3d's chunks non-reusable once new code lands" | `SR-A24c-stage1` |
+| A26(a) | "P4's final count; P4's raise rule is NOT re-run per K" | **new:** `G-A26a-raise` |
+| A26(c) | "committed by BRIEF_42's first commit BEFORE any training" | `G-A26c` |
+| A26.1(b) | "BRIEF_42 Amendment A's fenced pre-token re-roll of fifteen reference cells" | **new:** `G-A26.1b-reroll` |
+| A27(a) | "re-rolled through P8.4b's route with the committed att_ours reproduced under ==" | `G-A27a-reroll` |
+| A27(h) | "the three files receive bc-tyc's flow audit (they were never audited) before any draw is materialised" | `G-A27h-audit` |
+| A27(i) | "hz4x4 only after its own A11 gate" | `G-RuleR-hz4x4` |
+
+**Every other reference.** None has an H row of its own, for the reason given:
+
+| place | the registration's words | why it has no row |
+|---|---|---|
+| section 3.1 | "because MOSS is out of scope (Decisions Log 2026-07-13); it must be verified before any MOSS result is reported" | **new Not row** `S3.1-MOSS`: MOSS is out of scope, so the verification never became due |
+| section 3.4 | "our own P0.2 anchors (plan §3.1, measured 2026-07-09)"; "the platform thesis (§5.2)" | the source of a measured fact, and background for the rule that raw travel times are never compared across backends |
+| section 5; section 8 | section 5: "The corpus linter (P2.4)"; section 8: "(plan §P2.0b, measured 2026-07-27)" | the linter is in reviewer A's remark 2 below; the plan section gives the cost basis for the number of replicates |
+| A1 | "every number in PROJECT_PLAN §3.1 is an episode-mean of a running average" | a fact about old numbers; what follows from it is `G-A1-anchors` |
+| A3; A6; A8(a) | A3: "D5's prohibition on online model selection" (Reason); A6: "the researcher degree of freedom D5 and D7 exist to remove" (Reason); A8: "which D5 and §6.1 already forbid" | the plan's decisions D5 and D7, cited as a reason |
+| A4; A5 | A4: "Contract C8 makes that impossible for any cell involving a MAPPO checkpoint"; A5: "P8.0 retro-review, 2026-08-07" (Reason); A5: "currently marked NOT SETTLED in PROJECT_PLAN.md §3.1" (Seen) | a code contract, and evidence. The validity condition they concern is `G-S3.1-validity` |
+| A7 | "docs/plans/p4.4.md at commit 3cf3344, 2026-08-11 22:11" (Reason) | the proof of a date, for a disclosure that A7(ii) makes (the Not row `A7(ii)`) |
+| A8(a) | "written into docs/plans/p4.3.md before any target-domain evaluation number is computed"; "P4's review measured" (Reason) | the form of the calibration rule is in remark 2 below; the review's measurement is A8(a)'s reason (the Not row `A8(a)-better-prompt`) |
+| A9 | "with the alias documented in docs/CONTRACTS.md C9" | a naming contract |
+| A10 | "(IQL on D4RL, P8.3)"; "recorded in docs/notes/EXTERNAL_ANCHORS.md" | disclosures. A10 says that it "changes no design, no metric, no decision rule and no verdict" |
+| A10, its T2, T3 and T4 | "T2 the external anchor, T3 corpus round-trip falsification, T4 artifact consistency" (Seen) | no rows (the paper master's answer 3a). A10 ties the hold to T1 alone: "held pending T1". T3's review says "No blockers." (`docs/reviews/T3-corpus-roundtrip.md`, verdict "PASS-WITH-NOTES"), and so does T4's (`docs/reviews/T4-artifact-consistency.md`). The missing external comparability is `G-RuleL`'s |
+| A11 | "The ruling existed only in PROJECT_PLAN.md §10 and the Decisions Log" (Reason); "The list is re-derived as the FIRST step of P8.4b" | provenance, and a procedure |
+| A12; A13 | "CLAUDE.md §2's double-computation rule"; "§7's rule of 2026-08-07" (Reason); "docs/plans/p8.4b-g0.md is uncommitted at the time of writing" (Seen) | the project's working rules, cited as reasons, and provenance |
+| A14 | "PROJECT_PLAN §1 argued that our paired scenarios are natively authored in both backends"; "The rule this replaces (PROJECT_PLAN P11.5)" (Reason) | a withdrawn premise and a replaced rule of the plan: background and scope. What replaces them is CAP, the `G-CAP` rows |
+| A15 | "recorded in PROJECT_PLAN's Decisions Log that day"; "as BRIEF_34 §2.1 stated"; "DEFERRED 74"; "DEFERRED 75" | evidence, a corrected statement of a brief and open tasks. CAP's rows and the Not row `never-a-gate` already stand |
+| A16 | "because C8 makes the metric set part of a MAPPO checkpoint's MDP"; "docs/reviews/P7.1-halfB.md:67, 2026-09-12" | code contracts, and evidence. The adapter's refusals are the Not row `A16(c)-(e)` |
+| A16(f) | "the independent recomputation P7.0's fenced numbers required" | the Not row `A16(f)` |
+| A17(a) | "P4.3's declared Rule B"; "docs/plans/p4.3.md §2.2" | the definition of the calibration rule: see A8(a) in remark 2 |
+| A17(d) | "NEVER selects (A8, BRIEF_15 §12.1)" | the Not row `never-a-gate` |
+| A17(d) | "P7.3's brief may reduce the exploratory arm set only by declaring so before it runs" | a permission, with its condition. It was used once: A21 declared the reduction "before any grid4x4 SUMO number exists". On hz1x1 all four arms ran (`p7_3a_zero_shot.json#/contrast/arms_present`) |
+| A17 | "(PROJECT_PLAN §8, 2026-09-12) exists so that this row precedes the first SUMO probe return" (Reason) | the order of two tasks: a procedure |
+| A18 | "contract C8's metric-set defect"; "docs/notes/P7.3_COSTING_2026-09-14.md" (Reason); "before BRIEF_37 rather than inside it" (Reason) | a code contract, a costing note and the title of a brief |
+| A19(a) | "docs/notes/P7.3b_CAMPAIGN_READ_2026-09-19.md" | evidence for the anchor's measured value |
+| A20 | "(P7.3d, BRIEF_39)" | the task's title; the brief's gates that the registration names have their rows above |
+| A21 | "the P7.3b shape"; "The costing of 2026-09-19 (docs/PROJECT_PLAN.md §8, same date)" (Reason) | the form of a review, and a cost. The prompt read of A21(c) is in remark 2 below |
+| A22(c) | "(docs/reviews/P5.1.md m7)" | evidence beside the statistic that `E-A22` is read on |
+| A22.1(d) | "A TEST THE STUB CANNOT PROVIDE, required by the brief:" | a test of the code on a four-node graph; it reads no data and no result |
+| A23 | "docs/notes/P7.3d_ATTEMPT1_READ_2026-09-24.md" (Reason); "docs/reviews/A23-proposal.md" (Reason); "The code change invalidates attempt 1's chunks (J1(c))" | provenance, and the rule that makes the re-run necessary (its gate is `SR-A23f`) |
+| A24 | "(P7.3c, BRIEF_41)"; "(the P7.3d merge review, docs/reviews/P7.3d.md, A-2)"; "docs/reviews/A24-proposal.md" (Reason) | the task's title, and provenance |
+| A26(b); A26(d) | "BRIEF_42 adds them, red first"; "with a second route required in BRIEF_42" | tests of the code, and a second route to a number |
+| A26.1 | "(docs/returns/P4.md §6.4; PROJECT_PLAN §8, 2026-08-11)"; "the seven cells P4's review found identical on CPU and CUDA are a sample, not the 500" | evidence for `E-A26.1a` and for moving the reference cells to CUDA |
+| A27(a) | "(P4.4's A6 margin, P4.6's and P4.7's rules, P5.2c's rule for P5.2's statements)"; "draws 1000–1099 (D4)" | rules that score a comparison, and the held-out pool. The `P-A27` rows are scored by P5.2c's rule |
+| A27(c) | "the registered protocol of docs/plans/p8.3.md" | a protocol. The plan's own gates are in the one entry below |
+| A27(e); A27(g); A27(h) | "DEFERRED 46"; "DEFERRED 114 is closed with this command"; "(DEFERRED 55)" | notes on open tasks |
+| A27(i) | "at a k tuned by D5's protocol" | a tuning protocol |
+| A27(j) | "docs/briefs/BRIEF_46–48"; "docs/plans/p9.*" | a list of files |
+
+**Gates found only inside named plans and briefs: one entry, and no rows.** The reason is answer 3c, quoted above: the
+registration names the document, and not the gate. The examples, with their records:
+- P4.4's Gate A (`docs/plans/p4.4.md`, which A7 names): `p4_4_baselines.json#/gate_a` has status PASS, 1,100 episodes
+  compared and 0 mismatches.
+- P8.3's gates (`docs/plans/p8.3.md`, section 5, the protocol that A27(c) names), from `p8_3_gates.json`:
+  - A, provenance, and B, no terminals: passed;
+  - C, the quantisation ceiling: "reported, not gated", and invalid by design, as the plan's section 9b records;
+  - D, dynamics fidelity: **failed**. The median reward error is 0.0056, against a threshold of 1e-5. The plan's
+    section 10c honours the gate by narrowing the claim;
+  - E, determinism, and F, isolation: defined in the plan. This round did not look for E's outcome beyond the packet
+    `docs/returns/P8.3.md`, which does not name it.
+- The briefs' reproductions of earlier anchors before a campaign: for example BRIEF_34's, 45 of 45 cells equal to P7.0's
+  (`docs/returns/P7.1.md`, section 4.1), and BRIEF_37's A9, "PASS" (its Amendment C, C1).
+
+The list is not closed, because some of the briefs were read only in part (the limit under "The first stop" above).
+
+**Reviewer A's remark 2.** Five registered conditions that the reviewer named. None is a gate, a stop rule or a
+prediction, each for its own reason:
+
+| place | the registration's words | the reason |
+|---|---|---|
+| section 4, the top tier | "If no learned policy beats MaxPressure after convergence, the top slice is MaxPressure" | a definition. It says how the ladder's top tier is named from the measured returns. Nothing passes, fails or stops on it. The ladder's own hypothesis is `H1.1` |
+| section 5, the corpus linter | "The corpus linter (P2.4) enforces the split mechanically by checking draw ids in manifests, and flags duplicate episode_sha256 within a run as a residual determinism guard." | infrastructure, and not a result. The registration ties no verdict and no stop to it. It was cut, except for the two checks of DEFERRED 59 and 60: cut 15, recorded at the time ("The rest is infrastructure, not a result."). The checks of disjoint draws that the registration requires before a run have their rows: `G-A17b-probe`, `G-A18a-disjoint` and `G-A24b-disjoint` |
+| section 8, the minimum of replicates | "≥ 5 training seeds and ≥ 20 held-out evaluation draws per reported cell" | a number that the design is built with, fixed before the runs. No refusal and no verdict is tied to it. Table H shows 5 seeds and 100 draws for every row of H1 to H4 and of A27's predictions that was computed |
+| A8(a), the form of the calibration rule | "The calibration rule must be a declared function of the IN-DOMAIN PROBE return distribution — a quantile of it" | a limit on what the rule may be, set before P4.3 ran. It has no outcome of its own. `p4_3_rtg.json` records that no score chose a target (`/selection/att_may_select` is `false`) |
+| A21(c), the prompt read | "the prompt read back on all sixteen intersections" | a check that the code set the prompt it was given. It guards a code contract, so by the definition it is not a gate. The other checks of the same sentence have their rows: the parity contract and CAP(E) (`G-P7.0-vtype`, `G-CAP-grid4x4`), the six reference cells (`G-A21c-reference`) and the halting check (`SR-A20d-halting`) |
+
+#### The coverage map: Expectations in the registration's text, round R1.2b
+
+Every sentence of the registration that says what something is expected, predicted or likely to be, or that a reader
+could take that way, with where it stands. A sentence with several such clauses is listed by the words that matter.
+
+**The sentences that nothing covered at the first stop.** Three of them now have a Not row. The others stand in this
+entry, and where a row holds the claim they speak of, it is named:
+
+| place | the words | where it stands now |
+|---|---|---|
+| section 3.4 | "Values may exceed 100 or fall below 0; that is expected and is not clipped." | **new Not row** `S3.4-unclipped` (the paper master's answer 1a) |
+| A8(a), Reason | "so a sweep would find a better prompt" | **new Not row** `A8(a)-better-prompt` (answer 1b) |
+| A26(b), Change | "a fixed step budget is loaded against small K in H4's predicted direction" | this entry (answer 3d). It is the reason the equal-supervision arms were added, and not a prediction of their result, so the "no direction" of the Not row `A26(b)` stands unchanged. The result: `p5_3c_context_sweep.json#/equal_supervision/contrasts`, mappo1000_k1_b1280 - mappo1000_k1_b64, att_engine mean +0.2883 s (95 % CI [0.0326, 0.5439]): the K = 1 arm trained with equal supervision (batch 1,280) did worse than the K = 1 arm at batch 64 |
+| A22, Reason | "P5.1's 70× per-seed spread already points that way" | this entry, beside `E-A22`. The words hint at the opposite of the expectation that A22(d) registers (NON-TRIVIAL). The verdict was TRIVIAL, and `E-A22` is refuted |
+| A17(c), Change | "a calibration protocol tested only on the subject whose prompt is inert in-domain is a null by construction" | this entry, beside the Not row `E-A17d`. It argues for two subjects instead of one, and speaks of a protocol with one subject, which was not run |
+| A11, Reason | "MaxPressure's measured advantage over Random widens from 41.98 to 69.85 percent, which strengthens C1's ladder" | this entry, beside the Not row `A11-understated`. Both percentages were measured before the amendment, and its last column says so |
+| A24, Reason | "the fine-tunes are not bit-reproducible on this GPU unless the measurement of (b) shows otherwise" | this entry. The measurement came out as the sentence says: "the same-seed repeat: file and weights both differ (CUDA, non-deterministic by the registered regime)" (`docs/returns/P7.3c.md`, section 20.5) |
+| section 7 | "Treating a timeout as terminal causes systematic value underestimation near the end of every episode and would hand our method an unearned win over its own baselines." | this entry. It is the reason for the rule that IQL and CQL bootstrap through the episode's end. The other way was never run |
+| section 8 | "seed-only CIs measure policy stochasticity and would badly understate the true variance" | this entry. It is the reason for the design over held-out draws, not a test |
+| section 8 | "excluding gridlocked episodes would bias exactly the comparison C1 exists to make" | **new Not row** `S8-no-dropping`, the rule that this sentence gives the reason for |
+| A12, Change, criterion (3a) | "the engine-population reconstruction and the entered-only reconstruction must be BIT-IDENTICAL" | this entry, to `G-RuleR-hz1x1` and `G-RuleR-grid4x4`: the criterion failed on the reading A12 registered and was scored again on the population reading under A13, and both readings are in those rows' sources |
+| section 3.1; A4, Reason; A5, Reason | section 3.1: "It is therefore free of survivorship bias."; A4: "is already met by the metric's own definition"; A5: "stable across policies on fixed demand" | this entry. The three sentences claim facts about the metric, and A11 corrected them: "the conclusion is inverted for the first", and "the third independent refutation of A5's stated ground" |
+
+**The sentences that a row already covered:**
+
+| place | the words | covered by |
+|---|---|---|
+| section 1, H1 | "MADT performance improves monotonically with dataset normalised return"; "MADT exceeds its own behaviour policy on at least the mid-quality tiers" | `H1.1`; `H1.2` |
+| section 1, H2 | "larger for MADT than for MAPPO"; "sequence models exploit diverse data better than on-policy MARL" | `H2` |
+| section 1, H3; A20(e); A24(a) | section 1: "Zero-shot transfer is positive but incomplete — better than fixed-time, worse than within-backend MaxPressure — and closes substantially by k = 100."; A20: "H3's clause 1 (ρ_sumo > 0 against within-backend fixed-time) is CONFIRMATORY on this scenario"; A24: "clause 3 is tested, EXPLORATORY, under (d)" | `H3.1-hz1x1`, `H3.2-hz1x1`, `H3.3-hz1x1`, `H3.1-grid`, `H3.2-grid`, `H3.3-grid`; the other registered pairs: `H3-kn-hz`, `H3-qc-yn`, `H3-sb-sx`, `H3-cologne1`, `H3-cologne3` |
+| section 1, H4; A26(d) | section 1: "Performance improves with context length K over {1, 2, 5, 10, 20} up to a plateau, so that K ∈ {1,2} is materially below the plateau."; A26: "means ATT falls with K" | `H4` |
+| section 10 | "it is the expected hard case, not a surprise"; "Predicting a failure in advance and then observing it is a result" | the Not row `S10-collapse` |
+| section 10 | "that mixing trajectories from multiple agents may confuse a DT, is treated as a hypothesis our per-intersection sequence design tests" | `S10-DataLight` |
+| A6, Change | "BC lands within δ of the DT on the paired held-out mean" | `F-A6` |
+| A11, Reason | "their advantage is understated under our definition and would widen too" | the Not row `A11-understated` |
+| A17(a) | "the alternative P4.3 predicted to be poor" | the Not row `plan-level` |
+| A17(d) | "calibrated ≥ naive, and the difference larger on mix50 than on mappo1000" | the Not row `E-A17d` |
+| A19(b) | "DEGRADES MONOTONICALLY with k"; "fine-tuning on lower-quality target-domain demonstrations erodes a stronger transferred policy" | `E-A19b` |
+| A22(d); A22.1(c) | A22: "NON-TRIVIAL"; A22: "with r varying across the five seeds in step with their ATT"; A22.1: "the expectation on record (non-trivial)" | `E-A22`; `E-A22-r-ATT` |
+| A22.1(b) | "Influence at two and three hops is EXPECTED of a correct model and is REPORTED, descriptively, per hop" | the Not row `E-A22.1` |
+| A24(e) | "the total effect non-decreasing across 0 → 5 → 20 → 100"; "the adaptation effect non-decreasing across 5 → 20 → 100" | `E-A24e-total`; `E-A24e-adapt` |
+| A26(e); A26, Reason | "T1 is expected to reject with a small effect, and T2 and T3 are expected NOT to reject: outcome (ii)."; "are expected to be materially below K = 20 (exploratory)"; "context is unlikely to matter on expert-like data"; "it depends on the data the model is given" | `E-A26e-mappo1000`; `E-A26e-mix50` |
+| A26.1(a) | "the paper's expectation is now that equality is LIKELY, with the record cited" | `E-A26.1a` |
+| A27(d); A27, Reason (3) | "the DT is not open-loop: on no seed does it emit the same action sequence on two of the 100 held-out draws"; "no directional expectation for the IQL lead on random"; "makes the open-loop finding and IQL's lead on random possible artefacts" | `P-A27d-P3a`; the Not row `A27(d)-P3b` |
+| A27(e) | "the predicted order is the registered order on both parent tiers"; "the tier behaves like its parents, not like mix50: every arm within 5 s of bc_top10" | `P-A27e-1`, `P-A27e-2`, `P-A27e-3`, `P-A27e-4`; `P-A27e-5s` |
+| A27(f) | "on hz1x1 it must reproduce the registered CityFlow MaxPressure cells under =="; "on grid4x4 it differs on both sides and both are reported" | `G-A27f-hz1x1` |
+| A27(g); A27(a) | "the new predictions of (d), (e) and (g) are scored by P5.2c's rule" | `P-A27g-mappo1000`; `P-A27g-mix50` |
+
+**The sentences that predict no result of the study, in seven groups.** The first stop's report had the first five. The
+last two were added when every sentence was listed: they hold no new item, and they keep the list complete.
+
+*What a reviewer or a reader would say* (21). These sentences say how a reviewer or a reader would react. No
+measurement of the study can hold or fail against them.
+
+| place | the words |
+|---|---|
+| section 3.4 | "a raw cross-backend number would be rejected on the platform's own evidence" |
+| section 4, C2 | "the single most likely rejection reason for this claim" |
+| section 6 | "Offline RL is judged harshly on this and rightly so" |
+| section 11 | "a documented limitation rather than a discovery a reviewer makes for us" |
+| A7, Reason | "an ambiguous term we resolved silently is exactly what they look for" |
+| A8(b), Reason | "a fairness objection we expect and cannot currently answer" |
+| A8(b), Reason | "a referee would see it" |
+| A9, Reason | "would be an error a referee finds in one search" |
+| A9, Reason | "invites exactly the criticism we anticipated" |
+| A10, Reason | "the kind of limitation a referee is entitled to find stated by us rather than to discover" |
+| A12, Change | "A reader seeing a registered criterion replaced three days after registration is entitled to assume it was weakened." |
+| A15, Reason (d) | "would be the post-hoc move a referee looks for first" |
+| A18, Reason | "Every one of these was a gap a referee would find" |
+| A19, Reason | "your anchor is behaviour cloning on MaxPressure, so of course it scores 1" |
+| A20, Reason | "is one a referee would otherwise suspect of being chosen after the number" |
+| A20, Reason | "The multi-intersection point is what removes one intersection over four demand days from the first line of a referee's report" |
+| A21, Reason | "a referee reading why no naive arm, why no ρ_random on grid4x4 finds the answer registered" |
+| A24, Reason | "is one a referee would otherwise suspect of being chosen after the curve" |
+| A26, Reason | "Every degree of freedom a referee would suspect is fixed here" |
+| A26.1, Reason | "a footnote after it would read as an excuse for whichever way the measurement went" |
+| A27, Reason (6) | '"under-trained" is the next objection' |
+
+*Time, cost and dates* (22). These sentences plan the work. They say nothing about a result. The cut order and the two
+schedule rules of A27 have rows: `SR-A27a-cutorder`, `SR-A27i-hardstop` and `SR-A27i-mappo1000`.
+
+| place | the words |
+|---|---|
+| section 3.3 | "this reversal costs no recollection" |
+| section 8 | "makes this scale of evaluation inexpensive relative to training" |
+| section 9 | "(dynamics shift, ~1 day)" |
+| A6, Reason | "it costs one sentence now against being unbuyable later" |
+| A7, Reason | "it costs nothing to disclose" |
+| A9, Reason | "regeneration is not free" |
+| A10, Reason | "it needs every simulation re-run" |
+| A13, Reason | "a live campaign does not have to wait on an unresolved primacy question" |
+| A18(b) | "≈ 3.3 h per seed" |
+| A18(b) | "2–3 days of design before the first episode" |
+| A18(d) | "≈ 20 s per run on the recorded 5.1 ms/step" |
+| A20, Reason | "training one (≈ 7 GPU-hours)" |
+| A21(c) | "The reduction removes ≈ 1,000 cells (≈ 2–3 h of SUMO" |
+| A21(d) | "it is where the days go and not where the science does" |
+| A21, Reason | "at 7.5–11 implementer days and its confirmatory core at 4–5" |
+| A24(b) | "≈ 8 min per run" |
+| A24(g) | "(≈ 6.8 h of GPU)" |
+| A25, Reason | "the one confirmatory test that costs days rather than weeks (H4)" |
+| A25, Reason | "C2's 2×2 is weeks of new tooling and training" |
+| A27(a) | "points 1–7 merged by 2026-10-21" |
+| A27(i) | "a pre-flight of at most one hour" |
+| A27, Reason (7) | "make a no-training probe cheap" |
+
+*True by construction or by arithmetic* (32). These sentences follow from a definition, from the code or from a sum.
+No result of the study decides them.
+
+| place | the words |
+|---|---|
+| section 3.4 | "random = 0, MaxPressure = 100 by construction" |
+| section 3.4 | "fixed-time = 0, MaxPressure = 1." |
+| section 7 | "DT/RTG is unaffected — it does not bootstrap" |
+| A5, Reason | "enforces identical demand by construction" |
+| A11, Reason | "the engine definition compares policies over an identical population by construction" |
+| A11(d) | "Rule R does not move a single tier assignment — it moves the ATT cells reported beside them" |
+| A11(d) | "its reported ATT CIs move, but there is no verdict to re-evaluate" |
+| A11(d) | "its rho terms are §3.4's within-backend ATT ratio and move, its feature-overlap terms are not ATT and do not" |
+| A13, Change | "the campaign's OUTPUT is independent of which definition Rule R makes primary" |
+| A14(b) | "so the converter's clearance durations are inert" |
+| A17(b) | "calibration and adaptation see identical trajectories and nothing else" |
+| A18(a) | "in-domain Rule B returns it identically, P4.3's proven identity" |
+| A18(d) | "B is 142, 36 and 7 epochs respectively" |
+| A19(b) | "which scores ρ = 1 by the definition of ρ" |
+| A19(c) | "pinned near ρ = 1.0 by construction" |
+| A19(a) (`H3.3-hz1x1`) | "clause 3 is not tested and cannot fail: it is VOID" |
+| A21(b) | "ρ itself does not depend on it" |
+| A22(b) (`SR-A22b`; A22.1 corrected it) | "The hard −∞ attention bias makes this an identity, so a violation is a defect" |
+| A22.1(a) | "information therefore travels three hops" |
+| A24(b) | "142, 36 and 7 nominal epochs" |
+| A24(b) | "at k = 100 it is exactly the zero-shot arm's prompt" |
+| A24(e) | "the adaptation effect IS Δ₁₀₀" |
+| A24(e) | "every fine-tuned arm is prompted above its target-domain demonstrations, as return conditioning intends" |
+| A24, Reason | "closure is toward MaxPressure's level by construction of the data" |
+| A26(a) | "corpus properties, identical for every K" |
+| A26(b) | "supervises up to 1,280 targets at K = 20 and exactly 64 at K = 1" |
+| A26(b) | "under a given seed every K trains on the identical stream of sampled windows" |
+| A27(b) | "hz1x1's only asymmetry is the top-decile arms', it runs the other way" |
+| A27(b) | "so no baseline is over-exposed relative to the DT" |
+| A27(c) | "only the module mode changes, so the before/after difference is the dropout alone" |
+| A27(e) | "repeats Q1's tautology at every proportion" |
+| A27(g) | "so a raised ceiling changes nothing else in the recipe" |
+
+*What would go wrong without a rule, or under another choice* (53). These sentences give the reason for a rule or for
+a choice. They say what would go wrong otherwise, and not what the study's own arms will show.
+
+| place | the words |
+|---|---|
+| section 3.1 | "Under congestion the two diverge sharply and in the flattering direction" |
+| section 3.1 | "a policy that gridlocks the network lets only the lucky few finish and scores well" |
+| section 3.1 | "can still be gamed by a policy that prevents vehicles from entering" |
+| section 3.1 | "Under such a difference the two ATTs are averages over different populations." |
+| section 3.3 | "per-intersection RTG would be double-counted" |
+| section 4, C2 | "any MADT advantage is confounded between the architecture and the data distribution" |
+| section 4, C3 | "k = 1 is excluded as statistically meaningless" |
+| section 5 | "once the corpus is collected it can no longer be chosen innocently" |
+| section 5 | "would mix two different generative processes into one confidence interval" |
+| section 9 (`G-P7.0-vtype`) | "it measures a 5× speed-limit artifact and would descope C3 for an entirely wrong reason" |
+| section 11, point 1 (`G-P7.0-vtype`) | "Would masquerade as a dynamics gap." |
+| section 11, point 3 | "Any run recorded from an unpinned path and compared against a pinned one is a non-reproducible comparison" |
+| section 11, point 4 | "the kind of detail that silently contaminates a CI" |
+| section 11, point 5 | "double-counts the global signal" |
+| A3, Reason | "the loose reading would have declared cf_hz1x1 converged and stopped there" |
+| A4, Change | "adding a metric changes the critic's input width and the checkpoint refuses to run" |
+| A5, Reason | "invalidates the effect the study exists to measure" |
+| A5, Reason | "would leave prose where a mechanism had been" |
+| A6, Reason | "gets made after the number is visible" |
+| A6, Reason (ii) | "one branch can mislead: BC landing 0.5 ATT worse than the DT sits inside ±δ" |
+| A6, Reason (i) | "are equally derivable and would give a different verdict on the same data" |
+| A6, Reason | "a gate would introduce a second chosen threshold to defend" |
+| A7(ii), Change | "would report a decisive result in the other direction as the absence of one" |
+| A8(a), Change | "violating it would be easy and would look like method development" |
+| A8(a), Reason | "P4.3 is worthless in exactly the direction that flatters us" |
+| A8(a), Reason | "would be reporting a target chosen by the scoreboard" |
+| A8(b), Reason | "would therefore degenerate into a DT-only budget raise in symmetric costume" |
+| A9, Reason | "it would risk numbers to change a string, for no scientific gain" |
+| A10, Reason | "would shift every result in every task by the same amount, and nothing built here would notice" |
+| A12, Change | "Run as registered, the gate would have returned FAIL on both scenarios" |
+| A12, Reason | "it could not report anything, because it could never pass" |
+| A15(d) | "both A4 and B4 would fire" |
+| A16(a) | "a rule true only on hangzhou would have broken silently" |
+| A16(d) | "so a non-empty-list rule would say 16" |
+| A16(d) | "would send SUMO phase 14 to CityFlow phase 8" |
+| A17(c) | "one tested only where the prompt is load-bearing is a selection" |
+| A18(d) | "refitting them on five episodes would be noise" |
+| A18, Reason | "an anchor with no corpus can become whichever corpus made the curve close" |
+| A18, Reason | "a fine-tune budget chosen after seeing k = 5 overfit is model selection on the test scenario" |
+| A19, Reason (`E-A19b`) | "would mean writing the expectation with the few-shot numbers one campaign away" |
+| A20(a) | "a data-quality contrast on this scenario would confound head count with data" |
+| A21, Reason | "taken after the first grid4x4 SUMO number it would be selection" |
+| A22.1(a) (`SR-A22b`) | "would have refused all five correct spatial checkpoints and reported a defect that does not exist" |
+| A22.1, Reason | "it would have converted P5.2's spatial checkpoints into a reported instrument fault" |
+| A23(e) | "would remove draw 1020's fixed-time anchor, so its five DT cells would drop conditionally on an anchor event" |
+| A23(e) | "would change only the two collision cells, by one vehicle each" |
+| A24, Reason (`H3.3-grid`) | 'would leave "substantially" to be read off the number' |
+| A25, Reason | "a hypothesis dropped after its data existed would be selection" |
+| A27(b) | "raising the step count changes two things at once" |
+| A27(d) | "the draft's P3a would have held on the defective tier too" |
+| A27(h) | "would be false once this point exists" |
+| A27, Reason (4) | "the mixtures cannot test the filter" |
+| A27, Reason | "a new hypothesis registered after three reviews of the results would be selection" |
+
+*Outcome sentences with every branch written* (27). These sentences were written before the number, one for each
+outcome. They choose none. The verdict stands in the row named.
+
+| place | the words |
+|---|---|
+| section 4, C1 (remark 2 above) | "that sharpens RQ1 rather than weakening it" |
+| section 9, P4.4 (`G-P4.4`) | "If BC on the expert slice matches MADT within CIs, that is reported as a headline finding" |
+| section 10, H1 (`H1.1`, `H1.2`) | "how much data quality buys, with the stitching threshold identified" |
+| section 10, H1 | "offline MADT performance is not predicted by behaviour-data quality on this platform" |
+| section 10, H2 (`H2`) | "Sequence modelling degrades more gracefully under scenario shift" |
+| section 10, H2 | "MADT is not more robust than a domain-randomised MARL baseline given the same data" |
+| section 10, H3 (the `H3` rows; `G-S10-interface`) | "with the few-shot budget needed to close the dynamics gap quantified" |
+| section 10, H3 | "C3 becomes a characterised limitation with the P7.4 control as evidence, and the paper stands on C1 + C2" |
+| section 10, H4 (`H4`) | "DataLight's negative result is explained as a configuration artifact of K ∈ {1,2}" |
+| section 10, H4 | "DataLight's negative finding survives a proper K sweep" |
+| A22(d) (`E-A22`) | "the trained models used cross-intersection information, and the harm is attributable to it" |
+| A22(d) (`E-A22`) | "adding the cross-intersection attention path destabilises training" |
+| A24(d) (`H3.3-grid`) | "clause 3's registered criterion is met" |
+| A24(d) (`H3.3-grid`) | "short of the registered half" |
+| A24(d) (`H3.3-grid`) | "no measurable closure by k = 100" |
+| A24(d) (`H3.3-grid`) | "widens the gap: fine-tuning on target-domain MaxPressure demonstrations degrades the transferred model" |
+| A24(e) (the Not row `A24(e)-attribution`) | "If the from-scratch model at the same budget closes as much, the paper does not attribute clause 3's closure to transfer" |
+| A26(d) (`H4`) | "Context length accounts for a difference of that size on this corpus" |
+| A26(d) (`H4`) | "Context length matters measurably on this corpus; a material shortfall is not demonstrated" |
+| A26(d) (`H4`) | "an improvement with context length is not detected" |
+| A27(b) (the Not row `A27(b)`) | "[survives / does not survive]" |
+| A27(c) (the Not row `A27(c)`) | "[no registered verdict moves / these registered verdicts move:" |
+| A27(d) (`P-A27d-P3a`) | "is still open-loop on (scenario)" |
+| A27(e) (the `P-A27e` rows) | "[every arm stays within 5 s of %BC / (arm) trails %BC by x s]" |
+| A27(f) (`H3.1-hz1x1`, `H3.2-grid`, `H3.3-grid`) | "[still beats / no longer beats] the tuned fixed-time plan" |
+| A27(g) (the `P-A27g` rows) | "[is unchanged / changes at (pair)]" |
+| A27(h) (the Not row `A27(h)`) | "they [beat it on all three files / fall behind it on (file)]" |
+
+*A condition that a gate or a stop rule checks* (37). These sentences say what must hold, or what happens if it does
+not. The outcome is the status of the row named. The last four are tests of the code.
+
+| place | the words |
+|---|---|
+| section 3.1 (`G-S3.1-validity`) | "is reported as invalid, not as a win, if their entered-vehicle counts differ by more than 5%" |
+| section 3.3 (`SR-S3.3-latch`) | "the primary reward is switched to pressure and the switch is recorded as an amendment" |
+| section 9, P4.2 (`G-P4.2`) | "ATT_MADT ≤ ATT_MaxPressure and ATT_MADT ≤ 1.05 × ATT_best_online" |
+| section 9, P4.2 (`G-P4.2`) | "Being within 5% of a weak MAPPO while losing to a 1970s heuristic is not a pass." |
+| section 9, P7.0 (`G-P7.0`) | "Pathological shift descopes C3 to a characterised-limitations study." |
+| section 11, point 7 (`G-S11.7-licence`) | "If rights are unclear, we release the generation code and draw seeds rather than the rendered corpus." |
+| A3, Change (`G-A3`) | "a second raise requires coming back" |
+| A8(b) (`SR-A8b-reduction`) | "If compute forces a reduction it reduces to the two arms whose comparison is load-bearing" |
+| A11(c) (the `G-RuleR` rows) | "is below 1e-4 s" |
+| A11(c) (the `G-RuleR` rows) | "exactly, on every episode" |
+| A11(c) (`G-A11c3`) | "differs from the engine value by exactly the att_difference" |
+| A11(c), Rule L (`G-RuleL`) | "if no comparator resolves to ENGINE-EQUIVALENT, the paper makes NO external comparability claim" |
+| A12, criterion (3b) (the `G-RuleR` rows) | "on every episode where never_entered > 0 the two MUST differ" |
+| A12, criterion (3c) (reported, not gating) | "If it reproduces att_ours within 1e-4 s then att_ours - att_engine becomes a MEASURED decomposition" |
+| A14(b) (the `G-CAP` rows) | "A, C, D and E must be exact" |
+| A15(f); A20(f) (`G-CAP-grid4x4`) | "C3 is a single-intersection study over four demand days" |
+| A17(b) (`G-A17b-probe`) | "every probe episode must show n_teleports = 0" |
+| A17(f) (`SR-A17f-hz1x1`) | "must equal P7.2b's probe return bit-for-bit" |
+| A18(d) (the Not row `A18(d)`) | "if compute forces a reduction it reduces to seed 101" |
+| A19(b) (`E-A19b`) | "What refutes this expectation, stated so it can" |
+| A22(c) (`E-A22`) | "The footprint is TRIVIAL iff the median of r over the five spatial seeds is below 0.10" |
+| A22(b) (`SR-A22b`) | "must be exactly 0 wherever the recorded mask is False" |
+| A22.1(b) (`SR-A22.1b`) | "exactly 0 for every ordered pair MORE THAN n_layer = 3 hops apart" |
+| A23(f) (`SR-A23f`) | "attempt 1's 698 valid chunks must reproduce under ==" |
+| A23(f) (`SR-A23f`) | "The two refused cells must record exactly (a)'s two collisions, and no other cell may record any" |
+| A24(b) (`SR-A24b-grid4x4`) | "a mismatch or an event stops P7.3c before any training runs" |
+| A24(d) (`H3.3-grid`) | "the criterion is MET" |
+| A24, Seen (`SR-A24b-grid4x4`) | "so the corpus's returns are KNOWN before it is collected, which is exactly what A17(f)'s gate tests" |
+| A24(c) (`SR-A24c-stage1`) | "Every one of the 700 must reproduce the committed artifact's record" |
+| A26(e) (`E-A26e-mappo1000`, `E-A26e-mix50`) | "What refutes each: on mappo1000, T2 and T3 both rejecting after Holm; on mix50, K = 2 within δ of K = 20." |
+| A26(c) (`G-A26c`) | "must equal, under ==, the committed reference rows" |
+| A27(i) (`G-RuleR-hz4x4`) | "both definitions are reported and no single-definition claim is made" |
+| A27(d) (`G-A27d-hz1x1`, `G-A27d-grid4x4`) | "the tier is refused unless it holds 200 distinct per-intersection action sequences" |
+| A22.1(d) (a test of the code) | "the two-hop pair influenced, the three-hop pair exactly zero" |
+| A27(a) (a test of the code) | "whose default reproduces the registered behaviour byte for byte, and a test proves it" |
+| A27(c) (a test of the code) | "the test is shown to fail when the implementation's eval() is replaced by train()" |
+| A27(d) (a test of the code) | "a registered random episode regenerated byte-identically under the default is the test" |
+
+*A fact known before the sentence, a limit, or a remark on method* (66). These sentences report something already
+measured or fixed in the design, bound what a result may say, or explain a method. None says what a later result will
+be.
+
+| place | the words |
+|---|---|
+| section 3.4 | "already show MaxPressure beating MAPPO@60ep" |
+| section 5 | "the engine seed changes nothing observable, so N episodes of a deterministic policy are one trajectory repeated N times" |
+| section 5 | "SUMO corpora are small" |
+| section 8 | "comes from flow randomisation, not from policy seeds alone" |
+| section 11, point 2 (amended by A14(c) and A15(g): the grid4x4 rows of H3) | "it carries C1/C2 only, never C3" |
+| section 11, point 8 | "RTG on that scenario conditions on a partially unresolved state" |
+| A1, Reason | "so it moves effect sizes rather than merely rescaling them" |
+| A1, Reason (`G-RuleL`) | "the one comparable to DataLight / DTLight / RESCO figures" |
+| A2, Reason | "strengthens rather than weakens" |
+| A3, Change | "the conservative reading buys more training rather than less" |
+| A4, Reason | "it is what actually exposes gridlock" |
+| A5, Reason | "it is precisely what a good controller drives toward zero" |
+| A6, Reason | "whatever the DT gained BC gained too, and the architecture cannot be credited" |
+| A8(b), Reason | "it plateaued because its training set is 10× smaller" |
+| A10, Change | "a magnitude-and-ordering check, not a value match, since the networks differ" |
+| A11, Reason (the Not row `A11-understated`) | "BOTH PLAUSIBLE DIRECTIONS FAVOUR US" |
+| A11, Reason | "cannot mistake one for agreement" |
+| A11(a) | "it rewards a policy for preventing vehicles from entering" |
+| A11(b) | "the only way to defeat it is to omit data from a table, which is visible" |
+| A11(d) | "a future normalised quantity would be another" |
+| A12, Reason | "The replacement serves that purpose better and more cheaply" |
+| A12, Seen | "in one direction this amendment makes the gate EASIER TO PASS" |
+| A12, Change | "A pure-population reading predicts zero; the residual is cadence" |
+| A13, Reason | "the outcome least compatible with moving a goalpost" |
+| A13, Reason | "a loosening shows up as a criterion that now passes NARROWLY" |
+| A14(d) | "the pre-adaptation residual gap from CityFlow to SUMO under dynamics parity" |
+| A14(c) | "appear to be LibSignal's conversion of it" |
+| A14, Reason | "capable of a 27× effect" |
+| A14, Reason | "CAP cannot separate the converter's gap from the engine's" |
+| A15(a) | "the pair chosen here is the one that is stable under a change unrelated to any verdict" |
+| A15(e) (the Not row `never-a-gate`) | "a short trip could evade it" |
+| A15, Reason | "A 300 s teleport removes a stuck vehicle from one engine's metric and never from the other's, silently" |
+| A15, Seen | "the threat predicting the asymmetry was recorded in the Decisions Log the same day" |
+| A15, Reason | "the residue lands in ρ's denominator" |
+| A16(b) | "the trained models read it and the corpus cannot move" |
+| A17(e) | "this form needs an agent change before any multi-intersection zero-shot point" |
+| A17(a) | "a max-based target depends on how many probe episodes were run and a mean-based one does not" |
+| A17, Reason | "assumes the return scale shifts multiplicatively between backends" |
+| A17, Reason | "nothing here says calibration works" |
+| A18(a) | "not an upper bound on achievable SUMO performance" |
+| A18(b) | "a MAPPO checkpoint's MDP differs between backends" |
+| A18, Reason | "it is held constant" |
+| A19(c) | "It bounds what target-domain probe data buys the architecture, and it bounds nothing else." |
+| A19(c) | "is a difference in demonstration quality" |
+| A19(c) (`E-A19b`) | "reported as a measurement of interference" |
+| A19, Reason (`E-A19b`) | "a non-monotone dip, a plateau at the zero-shot value, or a crossing are all consistent with both endpoints" |
+| A19, Reason | "a degradation observed there is not a claim about grid4x4" |
+| A20(b) | "tracked b_mean within 0.01 of ρ" |
+| A20, Reason | "the point says nothing about spatial mixing on SUMO" |
+| A21, Reason | "carries no within-scenario evidence on prompt calibration and no random-normalised score" |
+| A23(c) | "its trip is shortened by the rest of that edge" |
+| A23(d) | "It conditions on an event caused by the policy" |
+| A24(a) | "What that result cannot reveal is the few-shot outcome" |
+| A24(c) | "evaluation cells are deterministic" |
+| A24(g) | "answers the attribution question at the fine-tune's own budget, which the anchor would not" |
+| A25(b) (`G-S10-interface`) | "only P7.4 could decide it" |
+| A25(b) | "an interface-mismatch component has not been separated from it" |
+| A26(d) | "is supported by P5.3b" |
+| A26(d) | "the plateau level is K = 20's (the largest registered level)" |
+| A26.1(b) (`G-A26.1b-reroll`) | "a reason that is the device and not the evaluation path" |
+| A27(b) | "The confound parity does not remove" |
+| A27(d) | "changes two things — the generator and the normalisation basis" |
+| A27(h) | 'so the paper says "demand shift", never "lower volume"' |
+| A27(i) | "it is not a new topology" |
+| A27, Reason (2) | "is an implementation defect P8.3's calibration could not exclude" |
+| A27, Reason (1) | "says nothing about the learners until it is matched" |
+
+**What remains.** After these lists were written, the session listed every other sentence of sections 0–11 and of the
+amendments and read the list through, long sentences by their first 250 to 330 characters. Searches for the words above,
+and for should, may, could, cannot, must and favour, covered every sentence whole. What remains is definitions, rules,
+measured facts, disclosures of what had been seen, and lists of files. None of it says what a result will be.
+
+#### Round R1.2 after its merge
+
+**The merge.** The author fast-forwarded `main` on GitHub on 2026-12-15 from `9d5969a` to `f645905`. The session
+checked, read only:
+- `9d5969a..f645905` holds four commits (`c043901`, `77bf57b`, `1bdcf05` and `f645905`), each with one parent and no
+  trailer line;
+- `main` and `task/evidence-inventory` on GitHub are both `f645905`;
+- origin holds 35 tags, none of them on `f645905`.
+
+**CI runs #616 and #617,** read by the session, read only, as it read #614 and #615:
+
+| | #616 | #617 |
+|---|---|---|
+| id | `49497132224` | `49515998368` |
+| commit, branch | `f645905`, `task/evidence-inventory` | `f645905`, `main` (the fast-forward's push) |
+| from – to (UTC, 2026-12-15) | 08:25:05Z – 09:04:50Z | 10:12:36Z – 11:03:19Z |
+| collected, each leg | 5,067 | 5,067 |
+| passed / skipped / failed / errors, each leg | 4,556 / 511 / 0 / 0 | 4,556 / 511 / 0 / 0 |
+| ceiling gate | "skip ceiling 511 (0 to spare)" | the same |
+| English / hygiene guard | 4 against 4 / 16 against 16 | the same |
+| skips | identical to #615's, by text and by test | identical to #616's |
+| collected tests | #615's and 45 more: 28 in `tests/test_evidence_inventory.py`, 17 in `tests/test_outside_reader_docs.py`; none removed | identical to #616's |
+
+- **The counts** are the ones round R1.2's record expected at its tip.
+- **Both runs** were pushes and concluded success. The two suite legs and `libc-matrix` (C libraries 2.35 and 2.39)
+  passed with no failed step, and the wheel gate passed on both legs.
+- **The legs** of each run are identical to each other, by skip message (127 distinct texts), by skipped test and by
+  collected test.
+- **pytest's wall time:** #616, 1,088.38 s on ubuntu-22.04 and 825.15 s on ubuntu-24.04; #617, 1,321.88 s and
+  1,049.39 s.
+- **How:** from the API's metadata, both legs' artifacts and each job's raw log, by `check_616.py` (9,091 bytes, sha256
+  `4818fe32…`) and `check_617.py` (8,492 bytes, `37f78ace…`), adapted from `check_614.py` and `check_615.py`. They take
+  `skips.py` from beside themselves and check its sha256. Each ends with `CONDITIONS: ALL HOLD`, exit 0.
+- **The negative controls.** For each script, the unaltered data passes, and seven altered copies each fail for their
+  own reason (`scripts616/negctl.py`, sha256 `73702f93…`, the same file for both). The alterations: a count off by one
+  in `pytest.txt`; the ceiling line; one skip message; the hygiene line; a test case outside the declared set removed;
+  one of the declared tests removed; and the run's conclusion.
+- **The scripts' copies** into `/home/filip/rltraffic/output/ci_runs/evidence_inventory/` are the author's action. The
+  commands are in the session's report.
+
+**The author's own check at `f645905`,** on 2026-12-15, by `REPRODUCIBILITY.md`, as the brief reports it:
+- a fresh clone from GitHub, and a new virtual environment with the versions that `REPRODUCIBILITY.md` pins;
+- the five sums were OK, and the five regenerated files were identical;
+- the other 90 files were listed with their classes;
+- `check` printed "0 problems", and the tree was clean.
+
+**The two masters' checks before the merge,** on 2026-12-15, as the brief reports them.
+
+The experiments master (an AI chat) checked the history, the protected paths and the tags on GitHub. It confirmed that
+the existing rows are unchanged except the notes of the three hz1x1 H3 rows. Its own script resolved the 160 status
+sources of the new rows. It also confirmed the counts, and ran `check` and the round's two test files (128 passed).
+
+The paper master (an AI chat) checked the history, the declaration against `9d5969a` and the rows it had ruled on. It
+also ran `check` and `tests/test_outside_reader_docs.py` at `f645905`.
+
+**`skips.py`.** The author copied it into `/home/filip/rltraffic/output/ci_runs/evidence_inventory/` on 2026-12-15:
+2,564 bytes, sha256 `1e0a66a210cf091a08a2dffcce717655b1b20c159adbefb6fcfd6d2e23c12792`, "OK". The directory then held
+eleven files, which the session checked read only.
+
+**Gate R1's rerun** of 2026-12-15 at `f645905` is under "Why" above: R1.1 passed, R1.2 failed, and this round carries
+out the paper master's rulings on it.
+
+#### This round's tests, gates and tip
+
+**Tests and gates at each commit.** No test was added. Commit b moves the counts that `tests/test_evidence_inventory.py`
+pins: the ruled statuses, check 2's second route, check 7's cited files, check 8's ways and the rows' numbers.
+- **b:** `tests/test_evidence_inventory.py` and `tests/test_outside_reader_docs.py`, 128 passed;
+  `tests/test_evidence_inventory_gated.py` with `output/` present, 3 passed and 1 skipped. `check` gave "0 problems".
+  The English gate, 4 against 4; both guards on the commit's files, exit 0; the frozen-files guard, exit 0.
+- **c:** on this commit's three files, before it was made:
+  - the English gate, 4 against 4; both guards on the three files, exit 0; the frozen-files guard, exit 0;
+  - `check`, "0 problems"; the plan's text at its tag is still a byte prefix of the plan, and so is the plan at
+    `f645905`;
+  - `tests/test_p8_4b_remeasure_result.py`, which opens this packet, with `tests/test_evidence_inventory.py` and
+    `tests/test_outside_reader_docs.py`: 133 passed.
+
+  After this list was written in, the gates, `check` and these tests ran again on the final bytes, with the same
+  results.
+
+**The CI counts expected at this round's tip.** No test is added, removed or newly gated. Expected on each leg: 5,067
+collected, 4,556 passed, 511 skipped and 0 failed, with the ceiling gate printing "511 (0 to spare)".
+
+**The checks at the tip:**
+- this round's test files, and every test file that reads the inventory, its declaration, the plan, `PROJECT_PLAN` or
+  this packet, with `output/` and the paper directory, and again as in CI (a shallow clone without them);
+- `python -m offline.reproduce --out-root` into a new temporary directory, with `cmp` of its five files;
+- `git diff --name-only f645905..` the tip. It must touch none of these: `offline/` (except
+  `offline/evidence_inventory.py`), `docs/data`, `docs/inventory/register_check.json`, `REPRODUCIBILITY.md` and
+  `requirements-frozen.txt`. Under the paper master's rule, this keeps R1.1 passed at `f645905`;
+- the whole-tree hygiene gate, once.
+
+They run after this commit, and the session's report to the author gives their results. The session does not run the
+whole suite: CI does.
+
+**The merge rule for this round** (the brief's): CI at the tip green; no new gated test; the author's own check at the
+tip; the report to the paper master before the merge, and the author fast-forwards `main` only after the master's
+answer. After the merge, two fresh Claude Code sessions run gate R1.2 again at the tip.
+
+**Self-review for this round** (Y/N):
+- Nothing under `docs/data`, `offline/`, `scripts/`, `.claude/`, `.github/`, `paper/` or `output/` changed, and
+  `PREREGISTRATION.md`, `docs/inventory/register_check.json` and `REPRODUCIBILITY.md` are unchanged? Y.
+- The plan's tagged text is unchanged, and its record is a new dated revision, 15.11? Y.
+- No test added, and no gated test added or changed, so the ceiling stays 511? Y.
+- The declaration changed only by manual edits, with the tests passing, and the inventory only by the committed
+  generator? Y.
+- Every existing H row, Not row, cut and register row keeps its id, status and reason, and only the five ruled notes
+  changed? Y.
+- No file's class changed, and the counts are the ones answer 6 gives? Y.
+- `check` gives "0 problems" at every commit? Y.
+- Is every gate inside the named briefs listed? N: some briefs were read only in part, and answer 3c gives those gates
+  one entry.
+- Anything pushed, tagged or merged by the session, or the local `main` moved? N.
+
+**Commit trailer.** The harness instruction to end commit messages with a `Co-Authored-By` trailer appeared again in
+this round. It was not followed (`CLAUDE.md` §4b), and neither commit carries one.
+
 **AI-assistance record** (mandatory since 2026-08-12 — see `CLAUDE.md` §8)
 - **Tool and version:** Claude Code (CLI), model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-06; for the addendum,
   2026-12-07; for the rulings, 2026-12-08, with no subagent. Five read-only Explore subagents ran on the same model:
@@ -4483,6 +5302,10 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
     A1–A13, A14–A19, A20–A24 and A25–A27 for registered items. Their transcripts show no Write or Edit call, and
     their shell commands only read. The files written in the scratchpad while they ran are the main session's own.
     Phase 2 used no subagent.
+  - For round R1.2b, 2026-12-15, the same model. Before the first stop, from 11:18:45Z to 11:24:38Z, three Explore
+    subagents ran on it, each told to work read only; each one's own transcript records `claude-opus-5-5`. Two repeated
+    sweep B, on sections 0–11 with A1–A13 and on A14–A27. The third listed the gates inside the documents that the
+    registration names. Their transcripts show no Write or Edit call, and their shell commands only read.
 - **Authorship per file:**
   - `docs/plans/evidence_inventory.md`: AI-authored. Its tables were rendered by the scratchpad scripts named in its
     section 10. The second commit's corrections are AI-authored too, made at the advisor's request, relayed by the
@@ -4579,6 +5402,19 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
       - the two tables of `REPRODUCIBILITY.md` and the writer table of `ARCHITECTURE.md`, by the scripts named in the
         section "Round R1.2 (2026-12-14)", which reproduce both documents byte for byte;
       - this packet's table of the applied rows.
+    - The generator's output: the inventory's JSON and Markdown.
+  - Round R1.2b:
+    - AI-authored:
+      - commit b's moved pins in `tests/test_evidence_inventory.py`;
+      - this packet's status line of round R1.2b, its section "Round R1.2b (2026-12-15)", the pointer and the two dated
+        marks in round R1.2's coverage map, and this round's lines in this record;
+      - the plan's revision 15.11;
+      - in `docs/PROJECT_PLAN.md`, the version line, the Decisions-Log row and the item's clause.
+    - AI-edited, by manual edits, in the declaration: the 7 H rows, the 4 Not rows, the five notes, the counts,
+      `rulings.source` and the `assembled` text. What they record is the paper master's rulings and answers of
+      2026-12-15, and the registration's and the packets' own text.
+    - Assembled by a scratchpad script: this packet's table of the applied H rows, from the committed inventory, and the
+      tables of the coverage map's two new parts, from entries written by hand.
     - The generator's output: the inventory's JSON and Markdown.
 - **Human verification performed:** none recorded. The author pushed `7465012`, an action and not a check. The
   experiments master (an AI chat), the brief's "advisor", reviewed `7465012` and found two wrong numbers, which the
@@ -4681,6 +5517,19 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
       - what `REPRODUCIBILITY.md` and `ARCHITECTURE.md` say beyond the brief's list: the order of the steps, the
         `mktemp -d` output and the module descriptions;
       - the clause added to the task's item in `PROJECT_PLAN`.
+    - The session made no research decision.
+  - Round R1.2b:
+    - The scope, points 1 to 3, the two sweeps and the definition of a gate are the paper master's rulings of
+      2026-12-15, as the brief quotes them.
+    - Every new row's status, the two Not rows for reviewer C's sentences, the narrow reading, and what goes to the
+      coverage map and to task 1.6 come from the paper master's answers of 2026-12-15. So do the ruling on
+      `LOGIC_M2.md` and the stop rule for audits.
+    - The session's own choices, for the master to check:
+      - the ids, the pointers and quotations each status rests on, and the wording of each reason and note;
+      - the count at 20,000 steps in `G-A26a-raise`, computed from the artifact's window means;
+      - `S8-no-dropping`'s list, which names interruptions and hangs as well as refusals;
+      - in the coverage map: which group each sentence is in, the last two of the seven groups, and the entry for
+        A17(d)'s permission to reduce the arms, which the first stop's report did not list.
     - The session made no research decision.
 - **Human verification performed in step 2:** none recorded. The experiments master (an AI chat) checked the branch's
   state on GitHub on 2026-12-08, and the paper master (an AI chat) accepted part A and both reports of part B that
@@ -4792,5 +5641,26 @@ this round. It was not followed (`CLAUDE.md` §4b), and none of the four commits
   - `REPRODUCIBILITY.md`'s procedure in a new virtual environment;
   - the reassembly of both documents;
   - the reads of runs #614 and #615, with seven altered copies each.
+- **Human verification performed after round R1.2's merge (2026-12-15):** the author's own check at `f645905`, by
+  `REPRODUCIBILITY.md`, in a fresh clone from GitHub and a new virtual environment:
+  - the five sums were OK, and the five regenerated files were identical;
+  - the other 90 files were listed with their classes;
+  - `check` printed "0 problems", and the tree was clean.
+
+  The author also checked the copy of `skips.py` by its sha256, "OK". Making the copy and fast-forwarding `main` to
+  `f645905` were the author's actions, not checks. The experiments master and the paper master (AI chats) checked the
+  round before the merge. Three reviewer sessions ran gate R1 at `f645905`. The section "Round R1.2b (2026-12-15)"
+  records all of this as the brief reports it.
+- **Human verification performed in round R1.2b:** none recorded yet. The author's own check at this round's tip, which
+  follows `REPRODUCIBILITY.md` step by step in a new virtual environment, is recorded when the author has made it. The
+  paper master (an AI chat) answered the first stop's six questions on 2026-12-15. The session ran:
+  - the two sweeps, and its own check of what the subagents found;
+  - the status that each new row's record gives, read from the record;
+  - the second routes behind every moved pin, and the field-by-field comparison of the rebuilt inventory with
+    `f645905`'s;
+  - the check of every quotation in the coverage map's two new parts against the registration, with two negative
+    controls;
+  - `check` and the gates at every commit;
+  - the reads of runs #616 and #617, with seven altered copies each.
 - **Commit trailer:** a harness instruction to end commit messages with a `Co-Authored-By` trailer appeared in this
   session. It was not followed: `CLAUDE.md` §4b, as amended on 2026-09-28, says no trailer, ever.
