@@ -1,0 +1,64 @@
+% M4 measurement document (format m4-measure/1.0): the seven objects of paper module 4 in the TMLR template at their
+% target size, with no prose. Compiled by `manuscript/objects/make_objects.py --measure` in a temporary folder that
+% holds this file, numbers.tex, tables/ and figures/ copied from manuscript/generated/, with TEXINPUTS naming the TMLR
+% style checkout (TMLR_STYLE_DIR); the style is never copied into the repository.
+%
+% Each object is first set in a box of the text width to measure it (height plus depth, caption included), and once
+% more without its caption (the body alone); the log receives one line "M4DIM <name> <length>pt" per length, which
+% make_objects.py collects into
+% generated/measure/heights.json and adds the float separation \textfloatsep to. The objects are then set as floats on
+% the pages of main.pdf, which shows how they fill the pages. numbers.tex is read so that every macro compiles.
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\input{numbers.tex}
+
+\makeatletter
+\newsavebox\mfourbox
+\newcommand\mfourdim[2]{\typeout{M4DIM #1 \the\dimexpr#2\relax}}
+\newcommand\mfourset[3]{% #1 prefix, #2 name, #3 file
+  \begingroup
+  \renewenvironment{table}[1][]{\def\@captype{table}}{\par}%
+  \renewenvironment{figure}[1][]{\def\@captype{figure}}{\par}%
+  \let\label\@gobble
+  \sbox\mfourbox{\begin{minipage}{\textwidth}\input{#3}\end{minipage}}%
+  \mfourdim{#1.#2}{\ht\mfourbox+\dp\mfourbox}%
+  \endgroup}
+\newcommand\mfourmeasure[2]{%
+  \mfourset{height}{#1}{#2}%
+  \begingroup\renewcommand\caption[2][]{}\mfourset{body}{#1}{#2}\endgroup}
+\newcommand\mfourwidth[2]{%
+  \sbox\mfourbox{\includegraphics{#2}}%
+  \mfourdim{width.#1}{\wd\mfourbox}}
+\makeatother
+
+\begin{document}
+\mfourdim{textheight}{\textheight}
+\mfourdim{textwidth}{\textwidth}
+\mfourdim{floatsep}{\textfloatsep}
+
+\mfourmeasure{fig_overview}{figures/fig_overview}
+\mfourmeasure{fig_networks}{figures/fig_networks}
+\mfourmeasure{tab_status}{tables/tab_status}
+\mfourmeasure{tab_results}{tables/tab_results}
+\mfourmeasure{fig_context}{figures/fig_context}
+\mfourmeasure{tab_spatial_attention}{tables/tab_spatial_attention}
+\mfourmeasure{tab_transfer}{tables/tab_transfer}
+\mfourwidth{fig_overview}{figures/fig_overview.pdf}
+\mfourwidth{fig_networks}{figures/fig_networks.pdf}
+\mfourwidth{fig_context}{figures/fig_context.pdf}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\input{figures/fig_overview}
+\input{figures/fig_networks}
+\input{tables/tab_status}
+\input{tables/tab_results}
+\input{figures/fig_context}
+\input{tables/tab_spatial_attention}
+\input{tables/tab_transfer}
+\null
+\clearpage
+\end{document}

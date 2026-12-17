@@ -1,0 +1,1740 @@
+{
+ "format_version": "m4-transcription/1.0",
+ "what": "where the register states each number an object prints: the register row, the number as the register prints it, a verbatim quote of that row containing it, and the sign relation (same; reversed only for K = 20 minus K = 1; magnitude where the register states a size with the direction in words). Read by check_numbers.py, which verifies every quote against the register.",
+ "source": {
+  "file": "LOGIC_M2_v2.26.md",
+  "sha256": "06f05ad1abb5e851bcda3f33593f3c3b794949df78e40ed9fdcc3277a6ef5079",
+  "version_or_title_line": "**Version 2.26, 2026-12-15.** Three corrections after the paper master's check of version 2.25 (project document `claude/modul2_v225_weryfikacja_mastera_2026-12-15.md`), accepted by the author:"
+ },
+ "anchors": [
+  {
+   "id": "macro:DatasetsOnePolicy",
+   "row": 5,
+   "number": "13",
+   "quote": "On all 13 tiers collected by one controller",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMaxSlowerPct",
+   "row": 5,
+   "number": "1.2",
+   "quote": "1.2 % [1.0, 1.4] (Hangzhou",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMaxSlowerPctLow",
+   "row": 5,
+   "number": "1.0",
+   "quote": "1.2 % [1.0, 1.4] (Hangzhou",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMaxSlowerPctHigh",
+   "row": 5,
+   "number": "1.4",
+   "quote": "1.2 % [1.0, 1.4] (Hangzhou",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTGridMappoPct",
+   "row": 31,
+   "number": "−1.6",
+   "quote": "−1.6 % [−2.6, −1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTGridMappoPctLow",
+   "row": 31,
+   "number": "−2.6",
+   "quote": "−1.6 % [−2.6, −1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTGridMappoPctHigh",
+   "row": 31,
+   "number": "−1.0",
+   "quote": "−1.6 % [−2.6, −1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePct",
+   "row": 31,
+   "number": "−1.9",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePctLow",
+   "row": 31,
+   "number": "−2.3",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePctHigh",
+   "row": 31,
+   "number": "−1.2",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "macro:SpatialGridMappoPct",
+   "row": 6,
+   "number": "+24.6",
+   "quote": "+24.6 % [8.8, 40.7]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:SpatialGridMappoPctLow",
+   "row": 6,
+   "number": "8.8",
+   "quote": "+24.6 % [8.8, 40.7]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:SpatialGridMappoPctHigh",
+   "row": 6,
+   "number": "40.7",
+   "quote": "+24.6 % [8.8, 40.7]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPct",
+   "row": 31,
+   "number": "+16.1",
+   "quote": "+16.1 % [11.1, 24.9]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPctLow",
+   "row": 31,
+   "number": "11.1",
+   "quote": "+16.1 % [11.1, 24.9]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPctHigh",
+   "row": 31,
+   "number": "24.9",
+   "quote": "+16.1 % [11.1, 24.9]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLSingleMappoThousandPct",
+   "row": 31,
+   "number": "2.1",
+   "quote": "by 2.1 % to 32.3 %",
+   "sign": "magnitude"
+  },
+  {
+   "id": "macro:IQLSingleMaxPressurePct",
+   "row": 31,
+   "number": "−10.5",
+   "quote": "−10.5 % [−11.7, −9.2]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLMixedPct",
+   "row": 31,
+   "number": "−1.5",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLMixedPctLow",
+   "row": 31,
+   "number": "−2.9",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLMixedPctHigh",
+   "row": 31,
+   "number": "+0.1",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplaySingle",
+   "row": 7,
+   "number": "500",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplaySingleOf",
+   "row": 7,
+   "number": "500",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplayGrid",
+   "row": 7,
+   "number": "500",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplayGridOf",
+   "row": 7,
+   "number": "500",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplayHangzhou",
+   "row": 7,
+   "number": "476",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ReplayHangzhouOf",
+   "row": 7,
+   "number": "500",
+   "quote": "DT 500 of 500, 500 of 500, 476 of 500",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLSingleRandomPct",
+   "row": 20,
+   "number": "−32.3",
+   "quote": "(−32.3 % [−37.4, −27.8])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLSingleRandomPctLow",
+   "row": 20,
+   "number": "−37.4",
+   "quote": "(−32.3 % [−37.4, −27.8])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLSingleRandomPctHigh",
+   "row": 20,
+   "number": "−27.8",
+   "quote": "(−32.3 % [−37.4, −27.8])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTSingleRandomPct",
+   "row": 20,
+   "number": "−1.0",
+   "quote": "(−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTSingleRandomPctLow",
+   "row": 20,
+   "number": "−2.1",
+   "quote": "(−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTSingleRandomPctHigh",
+   "row": 20,
+   "number": "+0.2",
+   "quote": "(−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTGridRandomPct",
+   "row": 31,
+   "number": "−7.2",
+   "quote": "from −7.2 % [−8.1, −6.3]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandom",
+   "row": 26,
+   "number": "−40.26",
+   "quote": "−40.26 [−44.40, −36.12]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandomLow",
+   "row": 26,
+   "number": "−44.40",
+   "quote": "−40.26 [−44.40, −36.12]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandomHigh",
+   "row": 26,
+   "number": "−36.12",
+   "quote": "−40.26 [−44.40, −36.12]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:PBCHangzhouFixedPct",
+   "row": 7,
+   "number": "9.3",
+   "quote": "9.3 % to 108 % slower than the plan on the creation clock and 8.0 % to 116 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLHangzhouFixedPct",
+   "row": 7,
+   "number": "108",
+   "quote": "9.3 % to 108 % slower than the plan on the creation clock and 8.0 % to 116 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:PBCHangzhouFixedEntryPct",
+   "row": 7,
+   "number": "8.0",
+   "quote": "9.3 % to 108 % slower than the plan on the creation clock and 8.0 % to 116 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLHangzhouFixedEntryPct",
+   "row": 7,
+   "number": "116",
+   "quote": "9.3 % to 108 % slower than the plan on the creation clock and 8.0 % to 116 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixed",
+   "row": 26,
+   "number": "+2.22",
+   "quote": "DT − IQL +2.22 [+2.01, +2.43]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixedLow",
+   "row": 26,
+   "number": "+2.01",
+   "quote": "DT − IQL +2.22 [+2.01, +2.43]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixedHigh",
+   "row": 26,
+   "number": "+2.43",
+   "quote": "DT − IQL +2.22 [+2.01, +2.43]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:EquivalenceMargin",
+   "row": 2,
+   "number": "0.63",
+   "quote": "margin of ±0.63 s",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetDiffDT",
+   "row": 22,
+   "number": "−0.13",
+   "quote": "DT −0.13 [−0.35, +0.10]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetDiffBC",
+   "row": 22,
+   "number": "−0.28",
+   "quote": "BC −0.28 [−0.51, −0.04]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetDiffPBC",
+   "row": 22,
+   "number": "−0.03",
+   "quote": "%BC −0.03 [−0.22, +0.16]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetDiffIQL",
+   "row": 22,
+   "number": "+1.06",
+   "quote": "IQL +1.06 [+0.84, +1.28]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQL",
+   "row": 22,
+   "number": "00",
+   "quote": "00 steps is +0.29 [−0.06, +0.64]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQLLow",
+   "row": 22,
+   "number": "00",
+   "quote": "00 steps is +0.29 [−0.06, +0.64]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQLHigh",
+   "row": 22,
+   "number": "+0.64",
+   "quote": "00 steps is +0.29 [−0.06, +0.64]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLTargetsMinPct",
+   "row": 21,
+   "number": "−4.5",
+   "quote": "−4.5 % to +12.0 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:IQLTargetsMaxPct",
+   "row": 21,
+   "number": "+12.0",
+   "quote": "−4.5 % to +12.0 %",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappo",
+   "row": 12,
+   "number": "−0.73",
+   "quote": "final: −0.73 [−2.23, +0.31]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoLow",
+   "row": 12,
+   "number": "−2.23",
+   "quote": "final: −0.73 [−2.23, +0.31]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoHigh",
+   "row": 12,
+   "number": "+0.31",
+   "quote": "final: −0.73 [−2.23, +0.31]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoRegisteredExposure",
+   "row": 12,
+   "number": "−11.41",
+   "quote": "DT − BC −11.41 [−14.09",
+   "sign": "same"
+  },
+  {
+   "id": "macro:GlobalFilterMinusBehaviour",
+   "row": 17,
+   "number": "+570.17",
+   "quote": "+570.17 [+564.71, +575.63]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:PerIntersectionFilterMinusBehaviour",
+   "row": 17,
+   "number": "+25.58",
+   "quote": "+25.58 [+12.88, +41.13]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:PBCMinusDTHangzhouRandom",
+   "row": 18,
+   "number": "−55.08",
+   "quote": "−55.08 [−68.42, −42.16]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:PBCMinusDTHangzhouRandomEntry",
+   "row": 18,
+   "number": "−12.95",
+   "quote": "−12.95 [−21.93, −3.17]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ContextLengthMain",
+   "row": 8,
+   "number": "20",
+   "quote": "K = 1 − K = 20, final:",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusAblated",
+   "row": 27,
+   "number": "+0.12",
+   "quote": "final: +0.12 [−0.29, +0.54]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusAblatedLow",
+   "row": 27,
+   "number": "−0.29",
+   "quote": "final: +0.12 [−0.29, +0.54]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DTMinusAblatedHigh",
+   "row": 27,
+   "number": "+0.54",
+   "quote": "final: +0.12 [−0.29, +0.54]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ParametersDT",
+   "row": 25,
+   "number": "647,176",
+   "quote": "647,176 against 400,520 parameters",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ParametersBC",
+   "row": 25,
+   "number": "400,520",
+   "quote": "647,176 against 400,520 parameters",
+   "sign": "same"
+  },
+  {
+   "id": "macro:LatencyDT",
+   "row": 25,
+   "number": "1.40",
+   "quote": "median 1.40 against 0.33 ms",
+   "sign": "same"
+  },
+  {
+   "id": "macro:LatencyBC",
+   "row": 25,
+   "number": "0.33",
+   "quote": "median 1.40 against 0.33 ms",
+   "sign": "same"
+  },
+  {
+   "id": "macro:NeighbourInfluence",
+   "row": 16,
+   "number": "0.064",
+   "quote": "seeds: 0.064",
+   "sign": "same"
+  },
+  {
+   "id": "macro:InfluenceThreshold",
+   "row": 16,
+   "number": "0.10",
+   "quote": "threshold 0.10",
+   "sign": "same"
+  },
+  {
+   "id": "macro:SpreadFourHeadSpatial",
+   "row": 16,
+   "number": "17.70",
+   "quote": "17.70 s with",
+   "sign": "same"
+  },
+  {
+   "id": "macro:SpreadFourHeadWithout",
+   "row": 16,
+   "number": "0.88",
+   "quote": "layer and 0.88 s",
+   "sign": "same"
+  },
+  {
+   "id": "macro:WithMinusWithoutSpatial",
+   "row": 16,
+   "number": "+40.02",
+   "quote": "best tier +40.02 [+16.21",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoSingle",
+   "row": 9,
+   "number": "1.89",
+   "quote": "ρ 1.89 [1.86, 1.92]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoGrid",
+   "row": 10,
+   "number": "0.885",
+   "quote": "ρ 0.885 [0.852, 0.912]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:WinsSingle",
+   "row": 9,
+   "number": "100",
+   "quote": "1.92], final; faster on 100 of 100",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DrawsTransfer",
+   "row": 9,
+   "number": "100",
+   "quote": "1.92], final; faster on 100 of 100",
+   "sign": "same"
+  },
+  {
+   "id": "macro:WinsGrid",
+   "row": 10,
+   "number": "100",
+   "quote": "the DT was faster on 100 of 100 draws",
+   "sign": "same"
+  },
+  {
+   "id": "macro:GridMinusTunedCycle",
+   "row": 10,
+   "number": "−44.4",
+   "quote": "−44.4 [−46.0, −42.7]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:GridMinusPerLink",
+   "row": 14,
+   "number": "+15.6",
+   "quote": "+15.6 [+14.0, +17.2] s and −28.5 [−30.1, −26.9]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:GridMinusPerLane",
+   "row": 14,
+   "number": "−28.5",
+   "quote": "+15.6 [+14.0, +17.2] s and −28.5 [−30.1, −26.9]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoSumoTrained",
+   "row": 30,
+   "number": "0.983",
+   "quote": "ρ 0.983 [0.970, 0.996]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:FineTuneEpisodes",
+   "row": 15,
+   "number": "100",
+   "quote": "DT on 100 SUMO",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ClosureRegistered",
+   "row": 15,
+   "number": "0.62",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ClosureRegisteredLow",
+   "row": 15,
+   "number": "0.50",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ClosureRegisteredHigh",
+   "row": 15,
+   "number": "0.74",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ClosureResampledLow",
+   "row": 15,
+   "number": "0.31",
+   "quote": "0.62 [0.31, 0.87]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:ClosureResampledHigh",
+   "row": 15,
+   "number": "0.87",
+   "quote": "0.62 [0.31, 0.87]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:TransferWorth",
+   "row": 15,
+   "number": "+0.51",
+   "quote": "+0.51 [+0.47, +0.55]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoScratch",
+   "row": 15,
+   "number": "0.448",
+   "quote": "0.448 [0.410, 0.485]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:FineTuneEpisodesFive",
+   "row": 15,
+   "number": "5",
+   "quote": "on 5, 20 and 100",
+   "sign": "same"
+  },
+  {
+   "id": "macro:FineTuneEpisodesTwenty",
+   "row": 15,
+   "number": "20",
+   "quote": "on 5, 20 and 100",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoFineTunedFive",
+   "row": 15,
+   "number": "0.775",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoFineTunedTwenty",
+   "row": 15,
+   "number": "0.890",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoFineTunedHundred",
+   "row": 15,
+   "number": "0.956",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSource",
+   "row": 11,
+   "number": "−0.002",
+   "quote": "−0.002 [−0.008, +0.003]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSourceLow",
+   "row": 11,
+   "number": "−0.008",
+   "quote": "−0.002 [−0.008, +0.003]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSourceHigh",
+   "row": 11,
+   "number": "+0.003",
+   "quote": "−0.002 [−0.008, +0.003]",
+   "sign": "same"
+  },
+  {
+   "id": "macro:MixtureCalibratedMinusSource",
+   "row": 11,
+   "number": "+5.60",
+   "quote": "+5.60 [+1.88,",
+   "sign": "same"
+  },
+  {
+   "id": "macro:DemandShiftFasterThanPlan",
+   "row": 24,
+   "number": "15",
+   "quote": "15 of 15 learner-and-file contrasts faster than the fixed-time plan",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.trend.point",
+   "row": 8,
+   "number": "+1.28",
+   "quote": "final: +1.28 [−0.24, +2.87]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.trend.low",
+   "row": 8,
+   "number": "−0.24",
+   "quote": "final: +1.28 [−0.24, +2.87]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.trend.high",
+   "row": 8,
+   "number": "+2.87",
+   "quote": "final: +1.28 [−0.24, +2.87]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.point",
+   "row": 8,
+   "number": "−0.41",
+   "quote": "K = 20, final: −0.41 [−0.99, +0.14]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.low",
+   "row": 8,
+   "number": "+0.14",
+   "quote": "K = 20, final: −0.41 [−0.99, +0.14]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.high",
+   "row": 8,
+   "number": "−0.99",
+   "quote": "K = 20, final: −0.41 [−0.99, +0.14]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.iqm.trend.point",
+   "row": 8,
+   "number": "+1.58",
+   "quote": "trend +1.58 [+0.25, +2.86]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.iqm.trend.low",
+   "row": 8,
+   "number": "+0.25",
+   "quote": "trend +1.58 [+0.25, +2.86]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.iqm.trend.high",
+   "row": 8,
+   "number": "+2.86",
+   "quote": "trend +1.58 [+0.25, +2.86]",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.point",
+   "row": 8,
+   "number": "−0.55",
+   "quote": "K = 1 − K = 20 −0.55 [−1.04, −0.05]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.low",
+   "row": 8,
+   "number": "−0.05",
+   "quote": "K = 1 − K = 20 −0.55 [−1.04, −0.05]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.high",
+   "row": 8,
+   "number": "−1.04",
+   "quote": "K = 1 − K = 20 −0.55 [−1.04, −0.05]",
+   "sign": "reversed"
+  },
+  {
+   "id": "fig_context.level.0",
+   "row": 8,
+   "number": "1",
+   "quote": "over K = 1, 2, 5, 10, 20 (positive",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.level.1",
+   "row": 8,
+   "number": "2",
+   "quote": "over K = 1, 2, 5, 10, 20 (positive",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.level.2",
+   "row": 8,
+   "number": "5",
+   "quote": "over K = 1, 2, 5, 10, 20 (positive",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.level.3",
+   "row": 8,
+   "number": "10",
+   "quote": "over K = 1, 2, 5, 10, 20 (positive",
+   "sign": "same"
+  },
+  {
+   "id": "fig_context.level.4",
+   "row": 8,
+   "number": "20",
+   "quote": "over K = 1, 2, 5, 10, 20 (positive",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.point",
+   "row": 6,
+   "number": "+37.58",
+   "quote": "best tier +37.58 [+13.58, +62.20]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.low",
+   "row": 6,
+   "number": "+13.58",
+   "quote": "best tier +37.58 [+13.58, +62.20]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.high",
+   "row": 6,
+   "number": "+62.20",
+   "quote": "best tier +37.58 [+13.58, +62.20]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.point",
+   "row": 6,
+   "number": "+0.02",
+   "quote": "MaxPressure +0.02 [−0.17, +0.22] s",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.low",
+   "row": 6,
+   "number": "−0.17",
+   "quote": "MaxPressure +0.02 [−0.17, +0.22] s",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.high",
+   "row": 6,
+   "number": "+0.22",
+   "quote": "MaxPressure +0.02 [−0.17, +0.22] s",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.difference.point",
+   "row": 6,
+   "number": "0.00",
+   "quote": "fixed-time 0.00 s",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.point",
+   "row": 16,
+   "number": "+40.02",
+   "quote": "+40.02 [+16.21, +64.47]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.low",
+   "row": 16,
+   "number": "+16.21",
+   "quote": "+40.02 [+16.21, +64.47]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.high",
+   "row": 16,
+   "number": "+64.47",
+   "quote": "+40.02 [+16.21, +64.47]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.registered.point",
+   "row": 9,
+   "number": "−460.54",
+   "quote": "−460.54 [−464.96, −455.05]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.registered.low",
+   "row": 9,
+   "number": "−464.96",
+   "quote": "−460.54 [−464.96, −455.05]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.registered.high",
+   "row": 9,
+   "number": "−455.05",
+   "quote": "−460.54 [−464.96, −455.05]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.mp1to1_ftkcf.point",
+   "row": 9,
+   "number": "−421.8",
+   "quote": "−421.8 [−424.9, −418.6]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.mp1to1_ftkcf.low",
+   "row": 9,
+   "number": "−424.9",
+   "quote": "−421.8 [−424.9, −418.6]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.fixedtime.mp1to1_ftkcf.high",
+   "row": 9,
+   "number": "−418.6",
+   "quote": "−421.8 [−424.9, −418.6]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.registered.point",
+   "row": 14,
+   "number": "−215.4",
+   "quote": "−215.4 [−219.2, −211.5]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.registered.low",
+   "row": 14,
+   "number": "−219.2",
+   "quote": "−215.4 [−219.2, −211.5]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.registered.high",
+   "row": 14,
+   "number": "−211.5",
+   "quote": "−215.4 [−219.2, −211.5]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.mp1to1_ftkcf.point",
+   "row": 14,
+   "number": "−180.4",
+   "quote": "−180.4 [−183.9, −176.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.mp1to1_ftkcf.low",
+   "row": 14,
+   "number": "−183.9",
+   "quote": "−180.4 [−183.9, −176.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.maxpressure.mp1to1_ftkcf.high",
+   "row": 14,
+   "number": "−176.9",
+   "quote": "−180.4 [−183.9, −176.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.registered.point",
+   "row": 9,
+   "number": "1.89",
+   "quote": "ρ 1.89 [1.86, 1.92]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.registered.low",
+   "row": 9,
+   "number": "1.86",
+   "quote": "ρ 1.89 [1.86, 1.92]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.registered.high",
+   "row": 9,
+   "number": "1.92",
+   "quote": "ρ 1.89 [1.86, 1.92]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.mp1to1_ftkcf.point",
+   "row": 30,
+   "number": "1.76",
+   "quote": "ρ 1.76 [1.73, 1.78]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.mp1to1_ftkcf.low",
+   "row": 30,
+   "number": "1.73",
+   "quote": "ρ 1.76 [1.73, 1.78]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_transferred.rho.mp1to1_ftkcf.high",
+   "row": 30,
+   "number": "1.78",
+   "quote": "ρ 1.76 [1.73, 1.78]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.fixedtime.registered.point",
+   "row": 30,
+   "number": "−240.04",
+   "quote": "−240.04 [−242.85, −237.22]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.fixedtime.registered.low",
+   "row": 30,
+   "number": "−242.85",
+   "quote": "−240.04 [−242.85, −237.22]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.fixedtime.registered.high",
+   "row": 30,
+   "number": "−237.22",
+   "quote": "−240.04 [−242.85, −237.22]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.maxpressure.registered.point",
+   "row": 30,
+   "number": "+5.12",
+   "quote": "+5.12 [+1.93, +8.32]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.maxpressure.registered.low",
+   "row": 30,
+   "number": "+1.93",
+   "quote": "+5.12 [+1.93, +8.32]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.maxpressure.registered.high",
+   "row": 30,
+   "number": "+8.32",
+   "quote": "+5.12 [+1.93, +8.32]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.registered.point",
+   "row": 30,
+   "number": "0.983",
+   "quote": "ρ 0.983 [0.970, 0.996]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.registered.low",
+   "row": 30,
+   "number": "0.970",
+   "quote": "ρ 0.983 [0.970, 0.996]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.registered.high",
+   "row": 30,
+   "number": "0.996",
+   "quote": "ρ 0.983 [0.970, 0.996]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.mp1to1_ftkcf.point",
+   "row": 30,
+   "number": "0.84",
+   "quote": "against 0.84 [0.83, 0.85]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.mp1to1_ftkcf.low",
+   "row": 30,
+   "number": "0.83",
+   "quote": "against 0.84 [0.83, 0.85]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.hz1x1_sumo_trained.rho.mp1to1_ftkcf.high",
+   "row": 30,
+   "number": "0.85",
+   "quote": "against 0.84 [0.83, 0.85]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.registered.point",
+   "row": 10,
+   "number": "−120.44",
+   "quote": "−120.44 [−124.15, −115.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.registered.low",
+   "row": 10,
+   "number": "−124.15",
+   "quote": "−120.44 [−124.15, −115.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.registered.high",
+   "row": 10,
+   "number": "−115.87",
+   "quote": "−120.44 [−124.15, −115.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.mp1to1_ftkcf.point",
+   "row": 10,
+   "number": "−44.4",
+   "quote": "−44.4 [−46.0, −42.7]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.mp1to1_ftkcf.low",
+   "row": 10,
+   "number": "−46.0",
+   "quote": "−44.4 [−46.0, −42.7]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.fixedtime.mp1to1_ftkcf.high",
+   "row": 10,
+   "number": "−42.7",
+   "quote": "−44.4 [−46.0, −42.7]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.registered.point",
+   "row": 14,
+   "number": "+15.6",
+   "quote": "+15.6 [+14.0, +17.2]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.registered.low",
+   "row": 14,
+   "number": "+14.0",
+   "quote": "+15.6 [+14.0, +17.2]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.registered.high",
+   "row": 14,
+   "number": "+17.2",
+   "quote": "+15.6 [+14.0, +17.2]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.mp1to1_ftkcf.point",
+   "row": 14,
+   "number": "−28.5",
+   "quote": "−28.5 [−30.1, −26.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.mp1to1_ftkcf.low",
+   "row": 14,
+   "number": "−30.1",
+   "quote": "−28.5 [−30.1, −26.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.maxpressure.mp1to1_ftkcf.high",
+   "row": 14,
+   "number": "−26.9",
+   "quote": "−28.5 [−30.1, −26.9]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.rho.registered.point",
+   "row": 10,
+   "number": "0.885",
+   "quote": "ρ 0.885 [0.852, 0.912]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.rho.registered.low",
+   "row": 10,
+   "number": "0.852",
+   "quote": "ρ 0.885 [0.852, 0.912]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.rho.registered.high",
+   "row": 10,
+   "number": "0.912",
+   "quote": "ρ 0.885 [0.852, 0.912]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.grid4x4_transferred.rho.mp1to1_ftkcf.point",
+   "row": 14,
+   "number": "2.85",
+   "quote": "0.74 to 2.85",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_registered.point",
+   "row": 15,
+   "number": "0.62",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_registered.low",
+   "row": 15,
+   "number": "0.50",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_registered.high",
+   "row": 15,
+   "number": "0.74",
+   "quote": "0.62 [0.50, 0.74]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_resampled.point",
+   "row": 15,
+   "number": "0.62",
+   "quote": "0.62 [0.31, 0.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_resampled.low",
+   "row": 15,
+   "number": "0.31",
+   "quote": "0.62 [0.31, 0.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.closure_resampled.high",
+   "row": 15,
+   "number": "0.87",
+   "quote": "0.62 [0.31, 0.87]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_ft_k5",
+   "row": 15,
+   "number": "0.775",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_ft_k20",
+   "row": 15,
+   "number": "0.890",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_ft_k100",
+   "row": 15,
+   "number": "0.956",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_ft_k100.low",
+   "row": 15,
+   "number": "0.949",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_ft_k100.high",
+   "row": 15,
+   "number": "0.963",
+   "quote": "0.775, 0.890 and 0.956 [0.949, 0.963]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_scratch.point",
+   "row": 15,
+   "number": "0.448",
+   "quote": "0.448 [0.410, 0.485]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_scratch.low",
+   "row": 15,
+   "number": "0.410",
+   "quote": "0.448 [0.410, 0.485]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.rho_scratch.high",
+   "row": 15,
+   "number": "0.485",
+   "quote": "0.448 [0.410, 0.485]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.transfer_gain.point",
+   "row": 15,
+   "number": "+0.51",
+   "quote": "+0.51 [+0.47, +0.55]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.transfer_gain.low",
+   "row": 15,
+   "number": "+0.47",
+   "quote": "+0.51 [+0.47, +0.55]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.transfer_gain.high",
+   "row": 15,
+   "number": "+0.55",
+   "quote": "+0.51 [+0.47, +0.55]",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.k5",
+   "row": 15,
+   "number": "5",
+   "quote": "on 5, 20 and 100",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.k20",
+   "row": 15,
+   "number": "20",
+   "quote": "on 5, 20 and 100",
+   "sign": "same"
+  },
+  {
+   "id": "tab_transfer.note.k100",
+   "row": 15,
+   "number": "100",
+   "quote": "on 5, 20 and 100",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.point",
+   "row": 30,
+   "number": "0.98",
+   "quote": "On the entry-clock twin the DT trained in SUMO scores ρ 0.98 [0.92, 1.05]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.low",
+   "row": 30,
+   "number": "0.92",
+   "quote": "On the entry-clock twin the DT trained in SUMO scores ρ 0.98 [0.92, 1.05]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.high",
+   "row": 30,
+   "number": "1.05",
+   "quote": "On the entry-clock twin the DT trained in SUMO scores ρ 0.98 [0.92, 1.05]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.point",
+   "row": 21,
+   "number": "−23.64",
+   "quote": "from −23.64 [−29.63, −17.64]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.low",
+   "row": 21,
+   "number": "−29.63",
+   "quote": "from −23.64 [−29.63, −17.64]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.high",
+   "row": 21,
+   "number": "−17.64",
+   "quote": "from −23.64 [−29.63, −17.64]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.point",
+   "row": 21,
+   "number": "−2.58",
+   "quote": "fixed-time −2.58 [−3.98, −1.17]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.low",
+   "row": 21,
+   "number": "−3.98",
+   "quote": "fixed-time −2.58 [−3.98, −1.17]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.high",
+   "row": 21,
+   "number": "−1.17",
+   "quote": "fixed-time −2.58 [−3.98, −1.17]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.point",
+   "row": 21,
+   "number": "+18.65",
+   "quote": "+18.65 [+17.55, +19.74]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.low",
+   "row": 21,
+   "number": "+17.55",
+   "quote": "+18.65 [+17.55, +19.74]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.high",
+   "row": 21,
+   "number": "+19.74",
+   "quote": "+18.65 [+17.55, +19.74]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.point",
+   "row": 21,
+   "number": "+0.93",
+   "quote": "+0.93 [+0.65, +1.22]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.low",
+   "row": 21,
+   "number": "+0.65",
+   "quote": "+0.93 [+0.65, +1.22]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.high",
+   "row": 21,
+   "number": "+1.22",
+   "quote": "+0.93 [+0.65, +1.22]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.point",
+   "row": 21,
+   "number": "+0.81",
+   "quote": "+0.81 [+0.58, +1.04]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.low",
+   "row": 21,
+   "number": "+0.58",
+   "quote": "+0.81 [+0.58, +1.04]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.high",
+   "row": 21,
+   "number": "+1.04",
+   "quote": "+0.81 [+0.58, +1.04]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.point",
+   "row": 21,
+   "number": "+0.64",
+   "quote": "+0.64 [+0.37, +0.90]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.low",
+   "row": 21,
+   "number": "+0.37",
+   "quote": "+0.64 [+0.37, +0.90]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.high",
+   "row": 21,
+   "number": "+0.90",
+   "quote": "+0.64 [+0.37, +0.90]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.pct",
+   "row": 21,
+   "number": "−4.5",
+   "quote": "(−4.5 %, fres",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.pct",
+   "row": 21,
+   "number": "+12.0",
+   "quote": "(+12.0 %, MaxP",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.vehicles",
+   "row": 24,
+   "number": "743",
+   "quote": "+13.87 to +21.57 s (743 vehicles)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_maxpressure.point",
+   "row": 24,
+   "number": "+13.87",
+   "quote": "+13.87 to +21.57 s (743 vehicles)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_maxpressure.point",
+   "row": 24,
+   "number": "+21.57",
+   "quote": "+13.87 to +21.57 s (743 vehicles)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.vehicles",
+   "row": 24,
+   "number": "1,417",
+   "quote": "+2.71 to +10.87 s (1,417)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_maxpressure.point",
+   "row": 24,
+   "number": "+2.71",
+   "quote": "+2.71 to +10.87 s (1,417)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_maxpressure.point",
+   "row": 24,
+   "number": "+10.87",
+   "quote": "+2.71 to +10.87 s (1,417)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.vehicles",
+   "row": 24,
+   "number": "1,671",
+   "quote": "−20.51 to −19.13 s (1,671)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_maxpressure.point",
+   "row": 24,
+   "number": "−20.51",
+   "quote": "−20.51 to −19.13 s (1,671)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_maxpressure.point",
+   "row": 24,
+   "number": "−19.13",
+   "quote": "−20.51 to −19.13 s (1,671)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.dt_k20.parameters",
+   "row": 25,
+   "number": "647,176",
+   "quote": "647,176 against 400,520 parameters",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.bc.parameters",
+   "row": 25,
+   "number": "400,520",
+   "quote": "647,176 against 400,520 parameters",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.dt_k20.latency",
+   "row": 25,
+   "number": "1.40",
+   "quote": "median 1.40 against 0.33 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.bc.latency",
+   "row": 25,
+   "number": "0.33",
+   "quote": "median 1.40 against 0.33 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.maxpressure.latency",
+   "row": 25,
+   "number": "0.012",
+   "quote": "MaxPressure 0.012 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.dt_nomix.latency",
+   "row": 25,
+   "number": "18.90",
+   "quote": "DT 18.90 ms, BC 0.70 ms, MaxPressure 0.25 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.bc.latency",
+   "row": 25,
+   "number": "0.70",
+   "quote": "DT 18.90 ms, BC 0.70 ms, MaxPressure 0.25 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.maxpressure.latency",
+   "row": 25,
+   "number": "0.25",
+   "quote": "DT 18.90 ms, BC 0.70 ms, MaxPressure 0.25 ms",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.point",
+   "row": 31,
+   "number": "+0.3",
+   "quote": "the DT +0.3 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.low",
+   "row": 31,
+   "number": "−1.1",
+   "quote": "the DT +0.3 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.high",
+   "row": 31,
+   "number": "+2.0",
+   "quote": "the DT +0.3 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.point",
+   "row": 31,
+   "number": "+0.4",
+   "quote": "BC +0.4 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.low",
+   "row": 31,
+   "number": "−1.1",
+   "quote": "BC +0.4 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.high",
+   "row": 31,
+   "number": "+2.0",
+   "quote": "BC +0.4 % [−1.1, +2.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.point",
+   "row": 31,
+   "number": "−1.3",
+   "quote": "%BC −1.3 % [−2.9, +0.4]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.low",
+   "row": 31,
+   "number": "−2.9",
+   "quote": "%BC −1.3 % [−2.9, +0.4]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.high",
+   "row": 31,
+   "number": "+0.4",
+   "quote": "%BC −1.3 % [−2.9, +0.4]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.point",
+   "row": 31,
+   "number": "−1.5",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.low",
+   "row": 31,
+   "number": "−2.9",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.high",
+   "row": 31,
+   "number": "+0.1",
+   "quote": "IQL −1.5 % [−2.9, +0.1]",
+   "sign": "same"
+  }
+ ]
+}

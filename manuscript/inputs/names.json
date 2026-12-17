@@ -1,0 +1,36 @@
+{
+ "format_version": "m4-transcription/1.0",
+ "what": "the reader-facing names of the brief's rule 4, each quoted from the skeleton's Terms (decision 10)",
+ "source": {
+  "file": "LOGIC_M3_v3.17.md",
+  "sha256": "624861fb5c75622cc54bb60d95f7f183fb7d46c4f271f9ecc4d81a08af26e4c2",
+  "version_or_title_line": "**Version 3.17, 2026-12-17.** The paper master's block for version 3.17 of 2026-12-17 (`claude/modul3_v317_blok_2026-12-17.md`), after his check of version 3.16, in one write. Seven corrections that need no decision of the author:"
+ },
+ "names": {
+  "behaviour_policy": "Behaviour policy",
+  "offline_methods": "offline methods",
+  "simpler_methods": "simpler methods",
+  "fixed_time_plan": "the fixed-time plan",
+  "maxpressure_controller": "the MaxPressure controller",
+  "mixed_dataset": "Mixed dataset",
+  "perturbed_flows": "Perturbed traffic flows",
+  "unseen": "\"unseen\" for held out",
+  "context_length": "Context length K",
+  "target_return": "target return",
+  "spatial_attention": "Spatial attention",
+  "signals": "Signals",
+  "single_intersection": "the single intersection",
+  "grid": "Grid 4×4",
+  "hangzhou": "Hangzhou 4×4",
+  "four_by_four": "the 4×4 networks",
+  "rho": "Normalised score ρ",
+  "from_scratch": "Training from scratch",
+  "inconclusive": "Inconclusive",
+  "att": "Average travel time",
+  "degrade": "Degrade",
+  "per_link": "Per-link MaxPressure",
+  "per_lane": "per-lane MaxPressure",
+  "dt": "Decision Transformer",
+  "random_dataset": "the random dataset"
+ }
+}

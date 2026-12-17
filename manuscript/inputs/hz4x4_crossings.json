@@ -1,0 +1,116 @@
+{
+ "format_version": "m4-transcription/1.0",
+ "what": "the crossings of Hangzhou 4x4 on the street map (latitude, longitude; rows north to south, columns west to east) and the street names, as r6_hz_map.py (mockup v3) holds them; the snippets must stand in the source once each",
+ "source": {
+  "file": "rysunki_kod_2026-12-17.md",
+  "sha256": "d2743c819278acbcee02cce7c0d54e9b6ebf69811f4888cd4fae358710f6d40d",
+  "version_or_title_line": "line 1, the file's title; it is in Polish, so it is recorded by its sha256 only (the English gate)",
+  "title_line_sha256": "83d65e6263bc3a30f7731a3b1a07ea576f1627a21b25fefa51b417a2e3212aac"
+ },
+ "snippets": {
+  "origin": "LAT0, LON0 = 30.27, 120.08",
+  "rows": "ROWS = [\"Yuhangtang Rd\", \"Wenyi W. Rd\", \"Wen'er W. Rd\", \"Wensan W. Rd\"]",
+  "cols": "COLS = [\"Gudun Rd\", \"Fengtan Rd\", \"Gucui Rd\", \"Xueyuan Rd\"]",
+  "pts0": "PTS = [[(30.297145, 120.093177), (30.295819, 120.101771), (30.296135, 120.113796), (30.296834, 120.123898)],",
+  "pts1": "       [(30.288710, 120.093902), (30.289130, 120.102995), (30.289777, 120.114273), (30.290338, 120.124263)],",
+  "pts2": "       [(30.283845, 120.094874), (30.284151, 120.104436), (30.284514, 120.114658), (30.285031, 120.124651)],",
+  "pts3": "       [(30.278089, 120.095952), (30.278422, 120.106170), (30.278544, 120.115116), (30.279078, 120.125133)]]",
+  "kx": "KX = math.cos(math.radians(30.287)) * 111.32  # km per degree of longitude",
+  "ky": "KY = 110.57  # km per degree of latitude"
+ },
+ "row_streets": [
+  "Yuhangtang Rd",
+  "Wenyi W. Rd",
+  "Wen'er W. Rd",
+  "Wensan W. Rd"
+ ],
+ "column_streets": [
+  "Gudun Rd",
+  "Fengtan Rd",
+  "Gucui Rd",
+  "Xueyuan Rd"
+ ],
+ "crossings_lat_lon": [
+  [
+   [
+    30.297145,
+    120.093177
+   ],
+   [
+    30.295819,
+    120.101771
+   ],
+   [
+    30.296135,
+    120.113796
+   ],
+   [
+    30.296834,
+    120.123898
+   ]
+  ],
+  [
+   [
+    30.28871,
+    120.093902
+   ],
+   [
+    30.28913,
+    120.102995
+   ],
+   [
+    30.289777,
+    120.114273
+   ],
+   [
+    30.290338,
+    120.124263
+   ]
+  ],
+  [
+   [
+    30.283845,
+    120.094874
+   ],
+   [
+    30.284151,
+    120.104436
+   ],
+   [
+    30.284514,
+    120.114658
+   ],
+   [
+    30.285031,
+    120.124651
+   ]
+  ],
+  [
+   [
+    30.278089,
+    120.095952
+   ],
+   [
+    30.278422,
+    120.10617
+   ],
+   [
+    30.278544,
+    120.115116
+   ],
+   [
+    30.279078,
+    120.125133
+   ]
+  ]
+ ],
+ "km_per_degree": {
+  "lon_at_lat": 30.287,
+  "lon_factor": 111.32,
+  "lat": 110.57
+ },
+ "origin_lat_lon": [
+  30.27,
+  120.08
+ ]
+}
