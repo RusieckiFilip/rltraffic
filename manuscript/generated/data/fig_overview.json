@@ -1,0 +1,154 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Fig. overview",
+ "numbers": {
+  "behaviour_kinds": "fig_overview.behaviour_kinds",
+  "datasets": "fig_overview.datasets",
+  "episodes_per_dataset": "fig_overview.episodes_per_dataset",
+  "episode_hours": "fig_overview.episode_hours",
+  "mappo_short": "fig_overview.mappo_short",
+  "mappo_long": "fig_overview.mappo_long",
+  "mixed_each": "fig_overview.mixed_each",
+  "unseen_flows": "fig_overview.unseen_flows",
+  "single_intersections": "fig_overview.single_intersections",
+  "grid_intersections": "fig_overview.grid_intersections",
+  "hz4x4_intersections": "fig_overview.hz4x4_intersections"
+ },
+ "text": {
+  "head_policies": "Behaviour policies",
+  "head_datasets": "Datasets",
+  "head_methods": "Offline methods",
+  "head_evaluation": "Evaluation",
+  "policy_0": "fixed-time plan",
+  "policy_1": "MaxPressure controller",
+  "policy_2": "MAPPO",
+  "policy_3": "random policy",
+  "kinds": "4 kinds of policy",
+  "net_0": "single\nintersection",
+  "net_1": "Grid\n4×4",
+  "net_2": "Hangzhou\n4×4",
+  "sq_short": "500",
+  "sq_mixed": "mixed",
+  "sq_long": "1,000",
+  "collect": "collect",
+  "datasets_line": "14 datasets, 200 one-hour episodes each",
+  "mappo_note": "500, 1,000: MAPPO after 500 and after 1,000 training episodes;\nmixed: 100 episodes from each of these two datasets",
+  "train": "train\noffline",
+  "one_at_a_time": "one dataset at a time",
+  "method_0": "DT",
+  "method_1": "BC",
+  "method_2": "%BC",
+  "method_3": "IQL",
+  "flows": "100 unseen perturbed traffic flows",
+  "metric": "metric: average travel time",
+  "claim": "each method vs. the behaviour\npolicy that collected its data,\non the same flows",
+  "accent_path": "each behaviour policy is run on the same flows,\nas the reference for the methods trained on its data",
+  "inset_title": "Networks, simulated in CityFlow",
+  "inset_name_0": "the single intersection",
+  "inset_name_1": "Grid 4×4",
+  "inset_name_2": "Hangzhou 4×4",
+  "inset_count_0": "1 intersection",
+  "inset_count_1": "16 intersections",
+  "inset_count_2": "16 intersections",
+  "sumo": "SUMO",
+  "zero_shot": "zero-shot transfer"
+ },
+ "strings": [
+  "Behaviour policies",
+  "Datasets",
+  "Offline methods",
+  "Evaluation",
+  "fixed-time plan",
+  "MaxPressure controller",
+  "MAPPO",
+  "random policy",
+  "4 kinds of policy",
+  "single\nintersection",
+  "Grid\n4×4",
+  "Hangzhou\n4×4",
+  "500",
+  "mixed",
+  "1,000",
+  "collect",
+  "14 datasets, 200 one-hour episodes each",
+  "500, 1,000: MAPPO after 500 and after 1,000 training episodes;\nmixed: 100 episodes from each of these two datasets",
+  "train\noffline",
+  "one dataset at a time",
+  "DT",
+  "BC",
+  "%BC",
+  "IQL",
+  "100 unseen perturbed traffic flows",
+  "metric: average travel time",
+  "each method vs. the behaviour\npolicy that collected its data,\non the same flows",
+  "each behaviour policy is run on the same flows,\nas the reference for the methods trained on its data",
+  "Networks, simulated in CityFlow",
+  "the single intersection",
+  "Grid 4×4",
+  "Hangzhou 4×4",
+  "1 intersection",
+  "16 intersections",
+  "16 intersections",
+  "SUMO",
+  "zero-shot transfer"
+ ],
+ "scale_labels": [],
+ "caption": "\\textbf{DRAFT.} The study: four kinds of behaviour policy collect the datasets on the single intersection, Grid 4$\\times$4 and Hangzhou 4$\\times$4; each offline method is trained on one dataset at a time and evaluated against the behaviour policy that collected its data, on the same unseen perturbed traffic flows; the single intersection and Grid 4$\\times$4 are also transferred to SUMO. DT: Decision Transformer; BC: behaviour cloning; \\%BC: behaviour cloning on the 10\\,\\% of episodes with the highest return; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation; SUMO and CityFlow: the two traffic simulators. The accent colour marks the evaluation path (colour only; it does not survive printing in black and white). \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "values": [
+  {
+   "id": "fig_overview.behaviour_kinds",
+   "shown": "4",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.datasets",
+   "shown": "14",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.episodes_per_dataset",
+   "shown": "200",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.episode_hours",
+   "shown": "one-hour",
+   "fmt": "w-hour"
+  },
+  {
+   "id": "fig_overview.mappo_short",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.mappo_long",
+   "shown": "1,000",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.mixed_each",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.unseen_flows",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.single_intersections",
+   "shown": "1",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.grid_intersections",
+   "shown": "16",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_overview.hz4x4_intersections",
+   "shown": "16",
+   "fmt": "i"
+  }
+ ]
+}

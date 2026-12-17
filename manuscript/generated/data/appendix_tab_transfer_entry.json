@@ -1,0 +1,276 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "appendix_tab_transfer_entry",
+ "values": [
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.registered.point",
+   "shown": "−217.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.registered.low",
+   "shown": "−219.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.registered.high",
+   "shown": "−215.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.mp1to1_ftkcf.point",
+   "shown": "−210.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.mp1to1_ftkcf.low",
+   "shown": "−212.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.fixedtime.mp1to1_ftkcf.high",
+   "shown": "−208.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.registered.point",
+   "shown": "−172.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.registered.low",
+   "shown": "−175.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.registered.high",
+   "shown": "−170.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.mp1to1_ftkcf.point",
+   "shown": "−149.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.mp1to1_ftkcf.low",
+   "shown": "−152.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.maxpressure.mp1to1_ftkcf.high",
+   "shown": "−147.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.registered.point",
+   "shown": "5.475",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.registered.low",
+   "shown": "4.972",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.registered.high",
+   "shown": "5.978",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.mp1to1_ftkcf.point",
+   "shown": "3.666",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.mp1to1_ftkcf.low",
+   "shown": "3.501",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.rho.mp1to1_ftkcf.high",
+   "shown": "3.832",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.registered.point",
+   "shown": "−41.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.registered.low",
+   "shown": "−43.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.registered.high",
+   "shown": "−39.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.mp1to1_ftkcf.point",
+   "shown": "−34.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.mp1to1_ftkcf.low",
+   "shown": "−35.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.fixedtime.mp1to1_ftkcf.high",
+   "shown": "−32.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.registered.point",
+   "shown": "+3.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.registered.low",
+   "shown": "+1.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.registered.high",
+   "shown": "+5.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.mp1to1_ftkcf.point",
+   "shown": "+26.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.mp1to1_ftkcf.low",
+   "shown": "+24.3",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.maxpressure.mp1to1_ftkcf.high",
+   "shown": "+28.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.point",
+   "shown": "0.984",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.low",
+   "shown": "0.922",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.registered.high",
+   "shown": "1.046",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.mp1to1_ftkcf.point",
+   "shown": "0.569",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.mp1to1_ftkcf.low",
+   "shown": "0.543",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.rho.mp1to1_ftkcf.high",
+   "shown": "0.596",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.registered.point",
+   "shown": "−120.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.registered.low",
+   "shown": "−122.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.registered.high",
+   "shown": "−118.8",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.mp1to1_ftkcf.point",
+   "shown": "−44.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.mp1to1_ftkcf.low",
+   "shown": "−46.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.fixedtime.mp1to1_ftkcf.high",
+   "shown": "−42.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.registered.point",
+   "shown": "+15.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.registered.low",
+   "shown": "+14.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.registered.high",
+   "shown": "+17.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.mp1to1_ftkcf.point",
+   "shown": "−28.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.mp1to1_ftkcf.low",
+   "shown": "−30.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.maxpressure.mp1to1_ftkcf.high",
+   "shown": "−26.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.registered.point",
+   "shown": "0.885",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.registered.low",
+   "shown": "0.874",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.registered.high",
+   "shown": "0.897",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.mp1to1_ftkcf.point",
+   "shown": "2.850",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.mp1to1_ftkcf.low",
+   "shown": "2.723",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.rho.mp1to1_ftkcf.high",
+   "shown": "2.977",
+   "fmt": "f3"
+  }
+ ]
+}

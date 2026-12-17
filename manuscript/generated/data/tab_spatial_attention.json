@@ -1,0 +1,168 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Tab. spatial attention",
+ "rows": [
+  {
+   "dataset": "fixedtime",
+   "label": "fixed-time plan",
+   "policy": "tab_spatial_attention.fixedtime.policy",
+   "dt": "tab_spatial_attention.fixedtime.dt",
+   "dt_spatial": "tab_spatial_attention.fixedtime.dt_spatial",
+   "difference": {
+    "point": "tab_spatial_attention.fixedtime.difference.point",
+    "low": "tab_spatial_attention.fixedtime.difference.low",
+    "high": "tab_spatial_attention.fixedtime.difference.high"
+   }
+  },
+  {
+   "dataset": "maxpressure",
+   "label": "MaxPressure controller",
+   "policy": "tab_spatial_attention.maxpressure.policy",
+   "dt": "tab_spatial_attention.maxpressure.dt",
+   "dt_spatial": "tab_spatial_attention.maxpressure.dt_spatial",
+   "difference": {
+    "point": "tab_spatial_attention.maxpressure.difference.point",
+    "low": "tab_spatial_attention.maxpressure.difference.low",
+    "high": "tab_spatial_attention.maxpressure.difference.high"
+   }
+  },
+  {
+   "dataset": "mappo1000",
+   "label": "MAPPO",
+   "policy": "tab_spatial_attention.mappo1000.policy",
+   "dt": "tab_spatial_attention.mappo1000.dt",
+   "dt_spatial": "tab_spatial_attention.mappo1000.dt_spatial",
+   "difference": {
+    "point": "tab_spatial_attention.mappo1000.difference.point",
+    "low": "tab_spatial_attention.mappo1000.difference.low",
+    "high": "tab_spatial_attention.mappo1000.difference.high"
+   }
+  }
+ ],
+ "with_minus_without": {
+  "point": "tab_spatial_attention.with_minus_without.point",
+  "low": "tab_spatial_attention.with_minus_without.low",
+  "high": "tab_spatial_attention.with_minus_without.high"
+ },
+ "spread": {
+  "dt_spatial": "tab_spatial_attention.spread.dt_spatial",
+  "dt": "tab_spatial_attention.spread.dt"
+ },
+ "values": [
+  {
+   "id": "tab_spatial_attention.fixedtime.policy",
+   "shown": "199.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.dt",
+   "shown": "199.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.dt_spatial",
+   "shown": "199.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.difference.point",
+   "shown": "0.00",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.difference.low",
+   "shown": "0.00",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.fixedtime.difference.high",
+   "shown": "0.00",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.policy",
+   "shown": "160.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.dt",
+   "shown": "160.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.dt_spatial",
+   "shown": "160.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.point",
+   "shown": "+0.02",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.low",
+   "shown": "−0.17",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.maxpressure.difference.high",
+   "shown": "+0.22",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.policy",
+   "shown": "153.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.dt",
+   "shown": "150.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.dt_spatial",
+   "shown": "190.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.point",
+   "shown": "+37.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.low",
+   "shown": "+13.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.mappo1000.difference.high",
+   "shown": "+62.20",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.point",
+   "shown": "+40.02",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.low",
+   "shown": "+16.21",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.with_minus_without.high",
+   "shown": "+64.47",
+   "fmt": "s2"
+  },
+  {
+   "id": "tab_spatial_attention.spread.dt_spatial",
+   "shown": "30.66",
+   "fmt": "f2"
+  },
+  {
+   "id": "tab_spatial_attention.spread.dt",
+   "shown": "0.12",
+   "fmt": "f2"
+  }
+ ]
+}

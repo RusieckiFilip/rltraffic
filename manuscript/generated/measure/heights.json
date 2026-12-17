@@ -1,0 +1,61 @@
+{
+ "format_version": "m4-measure/1.0",
+ "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width)",
+ "tmlr_commit": "7bf90efe3a0debbba703c05c43f3ff7e4d4a2992",
+ "tmlr_sty_sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002",
+ "text_height_in": 9.0,
+ "text_width_in": 6.5,
+ "float_separation_in": 0.277,
+ "objects": {
+  "fig_overview": {
+   "box_in": 4.202,
+   "body_in": 3.248,
+   "caption_in": 0.955,
+   "height_in": 4.479,
+   "natural_width_in": 6.75,
+   "scale_to_text_width": 0.963
+  },
+  "fig_networks": {
+   "box_in": 5.893,
+   "body_in": 4.63,
+   "caption_in": 1.263,
+   "height_in": 6.17,
+   "natural_width_in": 6.644,
+   "scale_to_text_width": 0.978
+  },
+  "tab_status": {
+   "box_in": 3.62,
+   "body_in": 2.652,
+   "caption_in": 0.969,
+   "height_in": 3.897
+  },
+  "tab_results": {
+   "box_in": 5.052,
+   "body_in": 2.713,
+   "caption_in": 2.338,
+   "height_in": 5.329
+  },
+  "fig_context": {
+   "box_in": 3.68,
+   "body_in": 2.116,
+   "caption_in": 1.564,
+   "height_in": 3.956,
+   "natural_width_in": 6.5,
+   "scale_to_text_width": 1.0
+  },
+  "tab_spatial_attention": {
+   "box_in": 2.257,
+   "body_in": 0.68,
+   "caption_in": 1.577,
+   "height_in": 2.534
+  },
+  "tab_transfer": {
+   "box_in": 4.47,
+   "body_in": 2.131,
+   "caption_in": 2.338,
+   "height_in": 4.746
+  }
+ },
+ "total_in": 31.111,
+ "total_pages": 3.457
+}

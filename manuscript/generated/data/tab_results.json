@@ -1,0 +1,1021 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Tab. results",
+ "rows": [
+  {
+   "network": "hz1x1",
+   "dataset": "random_fresh",
+   "label": "random$^\\ddagger$",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz1x1.random_fresh.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.random_fresh.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.random_fresh.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.random_fresh.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.random_fresh.IQL.creation"
+    }
+   },
+   "bold": [
+    "IQL"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "fixedtime",
+   "label": "fixed-time plan",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz1x1.fixedtime.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.fixedtime.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.fixedtime.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.fixedtime.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.fixedtime.IQL.creation"
+    }
+   },
+   "bold": [
+    "IQL"
+   ],
+   "draft_mark": false
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "maxpressure",
+   "label": "MaxPressure controller",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz1x1.maxpressure.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.maxpressure.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.maxpressure.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.maxpressure.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.maxpressure.IQL.creation"
+    }
+   },
+   "bold": [
+    "IQL"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "mappo500",
+   "label": "MAPPO after 500 episodes",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz1x1.mappo500.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.mappo500.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.mappo500.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.mappo500.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.mappo500.IQL.creation"
+    }
+   },
+   "bold": [
+    "%BC"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "mappo1000",
+   "label": "MAPPO after 1,000 episodes",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz1x1.mappo1000.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.mappo1000.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.hz1x1.mappo1000.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.mappo1000.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.hz1x1.mappo1000.IQL.creation"
+    }
+   },
+   "bold": [
+    "%BC"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "random_fresh",
+   "label": "random$^\\ddagger$",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.grid4x4.random_fresh.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.grid4x4.random_fresh.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.random_fresh.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.random_fresh.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.random_fresh.IQL.creation"
+    }
+   },
+   "bold": [
+    "DT"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "fixedtime",
+   "label": "fixed-time plan",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.grid4x4.fixedtime.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.fixedtime.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.fixedtime.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.fixedtime.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.grid4x4.fixedtime.IQL.creation"
+    }
+   },
+   "bold": [
+    "IQL"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "maxpressure",
+   "label": "MaxPressure controller",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.grid4x4.maxpressure.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.grid4x4.maxpressure.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.grid4x4.maxpressure.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.maxpressure.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.maxpressure.IQL.creation"
+    }
+   },
+   "bold": [
+    "BC"
+   ],
+   "draft_mark": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "mappo1000",
+   "label": "MAPPO",
+   "policy": {
+    "dagger": {
+     "creation": false
+    },
+    "bold": false,
+    "creation": "tab_results.grid4x4.mappo1000.policy.creation"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": true
+     },
+     "creation": "tab_results.grid4x4.mappo1000.DT.creation"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.mappo1000.BC.creation"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.mappo1000.pBC.creation"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false
+     },
+     "creation": "tab_results.grid4x4.mappo1000.IQL.creation"
+    }
+   },
+   "bold": [
+    "DT",
+    "BC"
+   ],
+   "draft_mark": false
+  },
+  {
+   "network": "hz4x4",
+   "dataset": "random_fresh",
+   "label": "random$^\\ddagger$",
+   "policy": {
+    "dagger": {
+     "creation": false,
+     "entry": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz4x4.random_fresh.policy.creation",
+    "entry": "tab_results.hz4x4.random_fresh.policy.entry"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.random_fresh.DT.creation",
+     "entry": "tab_results.hz4x4.random_fresh.DT.entry"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.random_fresh.BC.creation",
+     "entry": "tab_results.hz4x4.random_fresh.BC.entry"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.random_fresh.pBC.creation",
+     "entry": "tab_results.hz4x4.random_fresh.pBC.entry"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.random_fresh.IQL.creation",
+     "entry": "tab_results.hz4x4.random_fresh.IQL.entry"
+    }
+   },
+   "bold": [
+    "%BC"
+   ],
+   "draft_mark": false
+  },
+  {
+   "network": "hz4x4",
+   "dataset": "fixedtime",
+   "label": "fixed-time plan",
+   "policy": {
+    "dagger": {
+     "creation": false,
+     "entry": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz4x4.fixedtime.policy.creation",
+    "entry": "tab_results.hz4x4.fixedtime.policy.entry"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.fixedtime.DT.creation",
+     "entry": "tab_results.hz4x4.fixedtime.DT.entry"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.fixedtime.BC.creation",
+     "entry": "tab_results.hz4x4.fixedtime.BC.entry"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.fixedtime.pBC.creation",
+     "entry": "tab_results.hz4x4.fixedtime.pBC.entry"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.fixedtime.IQL.creation",
+     "entry": "tab_results.hz4x4.fixedtime.IQL.entry"
+    }
+   },
+   "bold": [
+    "DT"
+   ],
+   "draft_mark": false
+  },
+  {
+   "network": "hz4x4",
+   "dataset": "maxpressure",
+   "label": "MaxPressure controller",
+   "policy": {
+    "dagger": {
+     "creation": false,
+     "entry": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz4x4.maxpressure.policy.creation",
+    "entry": "tab_results.hz4x4.maxpressure.policy.entry"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.maxpressure.DT.creation",
+     "entry": "tab_results.hz4x4.maxpressure.DT.entry"
+    },
+    "BC": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.maxpressure.BC.creation",
+     "entry": "tab_results.hz4x4.maxpressure.BC.entry"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.maxpressure.pBC.creation",
+     "entry": "tab_results.hz4x4.maxpressure.pBC.entry"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": false,
+      "entry": false
+     },
+     "creation": "tab_results.hz4x4.maxpressure.IQL.creation",
+     "entry": "tab_results.hz4x4.maxpressure.IQL.entry"
+    }
+   },
+   "bold": [
+    "%BC"
+   ],
+   "draft_mark": false
+  },
+  {
+   "network": "hz4x4",
+   "dataset": "mappo1000",
+   "label": "MAPPO",
+   "policy": {
+    "dagger": {
+     "creation": false,
+     "entry": false
+    },
+    "bold": false,
+    "creation": "tab_results.hz4x4.mappo1000.policy.creation",
+    "entry": "tab_results.hz4x4.mappo1000.policy.entry"
+   },
+   "cells": {
+    "DT": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.mappo1000.DT.creation",
+     "entry": "tab_results.hz4x4.mappo1000.DT.entry"
+    },
+    "BC": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.mappo1000.BC.creation",
+     "entry": "tab_results.hz4x4.mappo1000.BC.entry"
+    },
+    "%BC": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.mappo1000.pBC.creation",
+     "entry": "tab_results.hz4x4.mappo1000.pBC.entry"
+    },
+    "IQL": {
+     "dagger": {
+      "creation": true,
+      "entry": true
+     },
+     "creation": "tab_results.hz4x4.mappo1000.IQL.creation",
+     "entry": "tab_results.hz4x4.mappo1000.IQL.entry"
+    }
+   },
+   "bold": [
+    "%BC",
+    "DT"
+   ],
+   "draft_mark": false
+  }
+ ],
+ "values": [
+  {
+   "id": "tab_results.hz1x1.random_fresh.DT.creation",
+   "shown": "773.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.random_fresh.BC.creation",
+   "shown": "779.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.random_fresh.pBC.creation",
+   "shown": "744.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.random_fresh.IQL.creation",
+   "shown": "528.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.random_fresh.policy.creation",
+   "shown": "781.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.fixedtime.DT.creation",
+   "shown": "391.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.fixedtime.BC.creation",
+   "shown": "398.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.fixedtime.pBC.creation",
+   "shown": "417.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.fixedtime.IQL.creation",
+   "shown": "381.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.fixedtime.policy.creation",
+   "shown": "391.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.maxpressure.DT.creation",
+   "shown": "174.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.maxpressure.BC.creation",
+   "shown": "172.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.maxpressure.pBC.creation",
+   "shown": "162.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.maxpressure.IQL.creation",
+   "shown": "155.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.maxpressure.policy.creation",
+   "shown": "173.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo500.DT.creation",
+   "shown": "102.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo500.BC.creation",
+   "shown": "103.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo500.pBC.creation",
+   "shown": "100.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo500.IQL.creation",
+   "shown": "100.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo500.policy.creation",
+   "shown": "103.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo1000.DT.creation",
+   "shown": "100.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo1000.BC.creation",
+   "shown": "100.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo1000.pBC.creation",
+   "shown": "98.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo1000.IQL.creation",
+   "shown": "99.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz1x1.mappo1000.policy.creation",
+   "shown": "101.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.random_fresh.DT.creation",
+   "shown": "234.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.random_fresh.BC.creation",
+   "shown": "358.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.random_fresh.pBC.creation",
+   "shown": "274.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.random_fresh.IQL.creation",
+   "shown": "300.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.random_fresh.policy.creation",
+   "shown": "252.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.fixedtime.DT.creation",
+   "shown": "199.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.fixedtime.BC.creation",
+   "shown": "199.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.fixedtime.pBC.creation",
+   "shown": "199.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.fixedtime.IQL.creation",
+   "shown": "197.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.fixedtime.policy.creation",
+   "shown": "199.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.maxpressure.DT.creation",
+   "shown": "160.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.maxpressure.BC.creation",
+   "shown": "157.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.maxpressure.pBC.creation",
+   "shown": "202.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.maxpressure.IQL.creation",
+   "shown": "164.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.maxpressure.policy.creation",
+   "shown": "160.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.mappo1000.DT.creation",
+   "shown": "150.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.mappo1000.BC.creation",
+   "shown": "151.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.mappo1000.pBC.creation",
+   "shown": "178.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.mappo1000.IQL.creation",
+   "shown": "169.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.grid4x4.mappo1000.policy.creation",
+   "shown": "153.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.DT.creation",
+   "shown": "651.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.BC.creation",
+   "shown": "762.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.pBC.creation",
+   "shown": "596.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.IQL.creation",
+   "shown": "808.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.policy.creation",
+   "shown": "674.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.DT.entry",
+   "shown": "588.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.BC.entry",
+   "shown": "718.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.pBC.entry",
+   "shown": "575.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.IQL.entry",
+   "shown": "811.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.random_fresh.policy.entry",
+   "shown": "624.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.DT.creation",
+   "shown": "553.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.BC.creation",
+   "shown": "642.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.pBC.creation",
+   "shown": "605.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.IQL.creation",
+   "shown": "1152.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.policy.creation",
+   "shown": "553.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.DT.entry",
+   "shown": "534.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.BC.entry",
+   "shown": "611.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.pBC.entry",
+   "shown": "577.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.IQL.entry",
+   "shown": "1155.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.fixedtime.policy.entry",
+   "shown": "534.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.DT.creation",
+   "shown": "370.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.BC.creation",
+   "shown": "380.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.pBC.creation",
+   "shown": "358.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.IQL.creation",
+   "shown": "373.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.policy.creation",
+   "shown": "365.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.DT.entry",
+   "shown": "375.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.BC.entry",
+   "shown": "384.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.pBC.entry",
+   "shown": "363.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.IQL.entry",
+   "shown": "377.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.maxpressure.policy.entry",
+   "shown": "370.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.DT.creation",
+   "shown": "321.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.BC.creation",
+   "shown": "323.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.pBC.creation",
+   "shown": "321.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.IQL.creation",
+   "shown": "323.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.policy.creation",
+   "shown": "324.6",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.DT.entry",
+   "shown": "326.5",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.BC.entry",
+   "shown": "328.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.pBC.entry",
+   "shown": "326.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.IQL.entry",
+   "shown": "328.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "tab_results.hz4x4.mappo1000.policy.entry",
+   "shown": "330.0",
+   "fmt": "f1"
+  }
+ ]
+}

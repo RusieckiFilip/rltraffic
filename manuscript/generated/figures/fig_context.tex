@@ -1,0 +1,8 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_context.pdf}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT.} Context length K of the DT on the single intersection's MAPPO dataset after 1,000 episodes. Top: the DT's average travel time for each K, counted from the scheduled departure, the mean over the 100 unseen perturbed traffic flows of the mean of 5 seeds, without an interval. Rows: the trend over K = 1, 2, 5, 10, 20 (weights $-$2, $-$1, 0, 1, 2) and K = 20 minus K = 1, both read as longer context minus shorter; point and 95\,\% intervals of the final statistic, a bootstrap over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), 10,000 replicates; n = 5 seeds $\times$ 100 unseen perturbed traffic flows. H4's registered test (one-sided, the five trained models held fixed and only the traffic varying, Holm-adjusted) rejected none of its comparisons, outcome (iii): refuted; its comparison of K = 2 with K = 20, K = 2 minus K = 20, was $-$0.25 [$-$0.47, $-$0.03]~s. The interquartile mean reads both rows as differing from zero (trend +1.58 [+0.25, +2.86], K = 20 minus K = 1 +0.55 [+0.05, +1.04]~s), so no conclusion on the direction is drawn. \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{fig:context}
+\end{figure}

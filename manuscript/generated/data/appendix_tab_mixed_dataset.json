@@ -1,0 +1,176 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "appendix_tab_mixed_dataset",
+ "values": [
+  {
+   "id": "appendix_tab_mixed_dataset.behaviour.mappo_long",
+   "shown": "101.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.behaviour.mappo_short",
+   "shown": "103.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.att",
+   "shown": "101.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.entry",
+   "shown": "105.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.difference.point",
+   "shown": "+0.35",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.difference.low",
+   "shown": "−1.18",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.difference.high",
+   "shown": "+1.95",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.point",
+   "shown": "+0.3",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.low",
+   "shown": "−1.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.DT.pct.high",
+   "shown": "+2.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.att",
+   "shown": "101.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.entry",
+   "shown": "106.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.difference.point",
+   "shown": "+0.42",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.difference.low",
+   "shown": "−1.12",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.difference.high",
+   "shown": "+2.00",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.point",
+   "shown": "+0.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.low",
+   "shown": "−1.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.BC.pct.high",
+   "shown": "+2.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.att",
+   "shown": "100.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.entry",
+   "shown": "104.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.difference.point",
+   "shown": "−1.34",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.difference.low",
+   "shown": "−2.95",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.difference.high",
+   "shown": "+0.42",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.point",
+   "shown": "−1.3",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.low",
+   "shown": "−2.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.pBC.pct.high",
+   "shown": "+0.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.att",
+   "shown": "99.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.entry",
+   "shown": "104.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.difference.point",
+   "shown": "−1.47",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.difference.low",
+   "shown": "−3.01",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.difference.high",
+   "shown": "+0.07",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.point",
+   "shown": "−1.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.low",
+   "shown": "−2.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.IQL.pct.high",
+   "shown": "+0.1",
+   "fmt": "s1"
+  }
+ ]
+}

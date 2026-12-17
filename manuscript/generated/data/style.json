@@ -1,0 +1,29 @@
+{
+ "format_version": "m4-objects/1.0",
+ "dt_colour": "#191919",
+ "what": "every drawn element whose colour stands for a method or carries a meaning, by figure",
+ "notes": [
+  "Fig. overview draws the four offline methods alike, as in the approved v10: one grey box and the text ink each. No colour encodes a method there, so the four boxes are not listed.",
+  "The DT is the only method drawn as data in the seven objects (Fig. context); the tables carry no colour."
+ ],
+ "elements": [
+  {
+   "figure": "fig_overview",
+   "element": "evaluation path",
+   "method": null,
+   "colour": "#6a4ce2"
+  },
+  {
+   "figure": "fig_networks",
+   "element": "selected phase",
+   "method": null,
+   "colour": "#257de0"
+  },
+  {
+   "figure": "fig_context",
+   "element": "points and intervals of the DT",
+   "method": "DT",
+   "colour": "#191919"
+  }
+ ]
+}

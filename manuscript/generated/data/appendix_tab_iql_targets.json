@@ -1,0 +1,126 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "appendix_tab_iql_targets",
+ "values": [
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.point",
+   "shown": "−23.64",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.low",
+   "shown": "−29.63",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.high",
+   "shown": "−17.64",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.random_fresh.pct",
+   "shown": "−4.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.point",
+   "shown": "−2.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.low",
+   "shown": "−3.98",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.high",
+   "shown": "−1.17",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.fixedtime.pct",
+   "shown": "−0.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.point",
+   "shown": "+18.65",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.low",
+   "shown": "+17.55",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.high",
+   "shown": "+19.74",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.maxpressure.pct",
+   "shown": "+12.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.point",
+   "shown": "+0.93",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.low",
+   "shown": "+0.65",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.high",
+   "shown": "+1.22",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo500.pct",
+   "shown": "+0.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.point",
+   "shown": "+0.81",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.low",
+   "shown": "+0.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.high",
+   "shown": "+1.04",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mappo1000.pct",
+   "shown": "+0.8",
+   "fmt": "s1"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.point",
+   "shown": "+0.64",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.low",
+   "shown": "+0.37",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.high",
+   "shown": "+0.90",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_iql_targets.mix_m1000_m500.pct",
+   "shown": "+0.6",
+   "fmt": "s1"
+  }
+ ]
+}

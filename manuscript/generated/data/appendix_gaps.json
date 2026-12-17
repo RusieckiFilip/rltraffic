@@ -1,0 +1,222 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "the gaps of the appendix drafts",
+ "gaps": [
+  {
+   "object": "appendix_tab_mixed_dataset",
+   "cell": "behaviour policies, counted from entry into the network",
+   "why": "no committed record stores these two means; only per-episode rows"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 random_fresh policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 random_fresh DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 random_fresh BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 random_fresh %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 random_fresh IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 fixedtime policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 fixedtime DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 fixedtime BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 fixedtime %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 fixedtime IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 maxpressure policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 maxpressure DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 maxpressure BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 maxpressure %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 maxpressure IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo500 policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo500 DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo500 BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo500 %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo500 IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo1000 policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo1000 DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo1000 BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo1000 %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "hz1x1 mappo1000 IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 random_fresh policy",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 random_fresh DT",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 random_fresh BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 random_fresh %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 random_fresh IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 fixedtime BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 fixedtime %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 fixedtime IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 maxpressure BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 maxpressure %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 maxpressure IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 mappo1000 BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 mappo1000 %BC",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_results_entry",
+   "cell": "grid4x4 mappo1000 IQL",
+   "why": "no stored summary of this arm in the entry definition"
+  },
+  {
+   "object": "appendix_tab_transfer_entry",
+   "cell": "vehicles never entered, per subject and anchor",
+   "why": "stored per cell (seed and draw) only"
+  },
+  {
+   "object": "appendix_tab_iql_targets",
+   "cell": "the D4RL calibration",
+   "why": "a marked gap by the brief"
+  },
+  {
+   "object": "appendix_list_kept_intersections",
+   "cell": "the intersections the global %BC filter kept",
+   "why": "only docs/returns/P5.1-gate2.md holds them ('not recomputed', row 17); no committed record"
+  }
+ ],
+ "values": []
+}

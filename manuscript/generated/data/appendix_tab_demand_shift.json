@@ -1,0 +1,471 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "appendix_tab_demand_shift",
+ "values": [
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.vehicles",
+   "shown": "743",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_maxpressure.point",
+   "shown": "+15.60",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_maxpressure.low",
+   "shown": "+15.28",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_maxpressure.high",
+   "shown": "+15.92",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_fixed_time.point",
+   "shown": "−116.87",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_fixed_time.low",
+   "shown": "−119.09",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.dt.minus_fixed_time.high",
+   "shown": "−114.66",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_maxpressure.point",
+   "shown": "+18.56",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_maxpressure.low",
+   "shown": "+18.14",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_maxpressure.high",
+   "shown": "+18.97",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_fixed_time.point",
+   "shown": "−113.92",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_fixed_time.low",
+   "shown": "−116.15",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc.minus_fixed_time.high",
+   "shown": "−111.68",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_maxpressure.point",
+   "shown": "+21.57",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_maxpressure.low",
+   "shown": "+21.12",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_maxpressure.high",
+   "shown": "+22.02",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_fixed_time.point",
+   "shown": "−110.91",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_fixed_time.low",
+   "shown": "−113.11",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.bc_top10.minus_fixed_time.high",
+   "shown": "−108.71",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_maxpressure.point",
+   "shown": "+13.87",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_maxpressure.low",
+   "shown": "+13.50",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_maxpressure.high",
+   "shown": "+14.24",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_fixed_time.point",
+   "shown": "−118.60",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_fixed_time.low",
+   "shown": "−120.85",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql.minus_fixed_time.high",
+   "shown": "−116.36",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_maxpressure.point",
+   "shown": "+15.87",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_maxpressure.low",
+   "shown": "+15.45",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_maxpressure.high",
+   "shown": "+16.29",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_fixed_time.point",
+   "shown": "−116.60",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_fixed_time.low",
+   "shown": "−118.83",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.kn-hz.iql_t.minus_fixed_time.high",
+   "shown": "−114.38",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.vehicles",
+   "shown": "1,417",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_maxpressure.point",
+   "shown": "+5.20",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_maxpressure.low",
+   "shown": "+4.85",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_maxpressure.high",
+   "shown": "+5.54",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_fixed_time.point",
+   "shown": "−112.71",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_fixed_time.low",
+   "shown": "−114.24",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.dt.minus_fixed_time.high",
+   "shown": "−111.17",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_maxpressure.point",
+   "shown": "+10.87",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_maxpressure.low",
+   "shown": "+10.32",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_maxpressure.high",
+   "shown": "+11.42",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_fixed_time.point",
+   "shown": "−107.03",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_fixed_time.low",
+   "shown": "−108.59",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc.minus_fixed_time.high",
+   "shown": "−105.47",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_maxpressure.point",
+   "shown": "+3.42",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_maxpressure.low",
+   "shown": "+3.07",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_maxpressure.high",
+   "shown": "+3.76",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_fixed_time.point",
+   "shown": "−114.48",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_fixed_time.low",
+   "shown": "−116.04",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.bc_top10.minus_fixed_time.high",
+   "shown": "−112.93",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_maxpressure.point",
+   "shown": "+2.71",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_maxpressure.low",
+   "shown": "+2.32",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_maxpressure.high",
+   "shown": "+3.09",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_fixed_time.point",
+   "shown": "−115.19",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_fixed_time.low",
+   "shown": "−116.76",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql.minus_fixed_time.high",
+   "shown": "−113.63",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_maxpressure.point",
+   "shown": "+4.95",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_maxpressure.low",
+   "shown": "+4.24",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_maxpressure.high",
+   "shown": "+5.66",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_fixed_time.point",
+   "shown": "−112.95",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_fixed_time.low",
+   "shown": "−114.62",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.qc-yn.iql_t.minus_fixed_time.high",
+   "shown": "−111.28",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.vehicles",
+   "shown": "1,671",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_maxpressure.point",
+   "shown": "−19.13",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_maxpressure.low",
+   "shown": "−20.15",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_maxpressure.high",
+   "shown": "−18.10",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_fixed_time.point",
+   "shown": "−164.18",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_fixed_time.low",
+   "shown": "−166.00",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.dt.minus_fixed_time.high",
+   "shown": "−162.36",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_maxpressure.point",
+   "shown": "−19.38",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_maxpressure.low",
+   "shown": "−20.42",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_maxpressure.high",
+   "shown": "−18.33",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_fixed_time.point",
+   "shown": "−164.43",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_fixed_time.low",
+   "shown": "−166.25",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc.minus_fixed_time.high",
+   "shown": "−162.61",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_maxpressure.point",
+   "shown": "−19.71",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_maxpressure.low",
+   "shown": "−20.73",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_maxpressure.high",
+   "shown": "−18.70",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_fixed_time.point",
+   "shown": "−164.77",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_fixed_time.low",
+   "shown": "−166.56",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.bc_top10.minus_fixed_time.high",
+   "shown": "−162.97",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_maxpressure.point",
+   "shown": "−20.51",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_maxpressure.low",
+   "shown": "−21.55",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_maxpressure.high",
+   "shown": "−19.47",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_fixed_time.point",
+   "shown": "−165.57",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_fixed_time.low",
+   "shown": "−167.36",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql.minus_fixed_time.high",
+   "shown": "−163.77",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_maxpressure.point",
+   "shown": "−19.71",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_maxpressure.low",
+   "shown": "−20.73",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_maxpressure.high",
+   "shown": "−18.69",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_fixed_time.point",
+   "shown": "−164.76",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_fixed_time.low",
+   "shown": "−166.54",
+   "fmt": "s2"
+  },
+  {
+   "id": "appendix_tab_demand_shift.sb-sx.iql_t.minus_fixed_time.high",
+   "shown": "−162.98",
+   "fmt": "s2"
+  }
+ ]
+}

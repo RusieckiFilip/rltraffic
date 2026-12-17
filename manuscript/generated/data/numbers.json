@@ -1,0 +1,603 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "numbers.tex",
+ "no_macro": [
+  {
+   "where": "4.1a, 4.1b",
+   "number": "3 of 10 (BC slower on 3 of 10 non-random datasets)",
+   "why": "a count over ten quantities; no record stores it, and counting would be a new reduction"
+  },
+  {
+   "where": "4.1b",
+   "number": "2.1-10.5 % (IQL's range on the single intersection)",
+   "why": "the ends have macros (IQLSingleMappoThousandPct, IQLSingleMaxPressurePct); the range is the paper's"
+  },
+  {
+   "where": "4.2a",
+   "number": "9.3-108 % and 8.0-116 % (Hangzhou 4x4, fixed-time)",
+   "why": "the ends have macros; the range is the paper's"
+  },
+  {
+   "where": "4.2a",
+   "number": "0.02 s (the two definitions give the same contrasts within 0.02 s)",
+   "why": "a maximum over contrasts the register computed in register_check.py; no committed record stores it"
+  },
+  {
+   "where": "4.2c",
+   "number": "2.5 times as many steps; 100,000 and 40,000 steps",
+   "why": "the budgets are not stored as numbers in the records the register names for row 22; 2.5 is a ratio"
+  },
+  {
+   "where": "4.2d",
+   "number": "320 kept trajectories; 8 of the 16 intersections",
+   "why": "only docs/returns/P5.1-gate2.md holds them ('not recomputed', row 17); no committed record"
+  },
+  {
+   "where": "4.3a",
+   "number": "about four times BC's decision time; 1.6 times its parameters",
+   "why": "ratios of two macros (LatencyDT / LatencyBC, ParametersDT / ParametersBC); a ratio is a new number"
+  },
+  {
+   "where": "4.4c",
+   "number": "62 % (the closure as a percentage)",
+   "why": "the same number as ClosureRegistered (0.62); a percentage format is the paper's choice"
+  },
+  {
+   "where": "4.4d",
+   "number": "50 % (the corrected 50 % mixed dataset)",
+   "why": "a name, not a measured number"
+  },
+  {
+   "where": "4.4e",
+   "number": "of 15 (the number of contrasts)",
+   "why": "the record stores the count of faster contrasts under a key that names 15; the total is not a value"
+  },
+  {
+   "where": "4.1c",
+   "number": "the three totals 'of 500' have macros (ReplaySingleOf, ReplayGridOf, ReplayHangzhouOf)",
+   "why": "listed for completeness: each total is its own stored number"
+  },
+  {
+   "where": "4.0, 4.1a-4.4e",
+   "number": "row, section, amendment and date numbers; 'five seeds'; '2 of 13'; '2nd to 4th of 4'",
+   "why": "not evidence numbers: references, words or counts of the prose"
+  }
+ ],
+ "values": [
+  {
+   "id": "macro:UnseenFlows",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:SeedsWord",
+   "shown": "five",
+   "fmt": "w"
+  },
+  {
+   "id": "macro:MappoEpisodesShort",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:MappoEpisodesLong",
+   "shown": "1,000",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:DatasetsOnePolicy",
+   "shown": "13",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:DTMaxSlowerPct",
+   "shown": "+1.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTMaxSlowerPctLow",
+   "shown": "1.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:DTMaxSlowerPctHigh",
+   "shown": "1.4",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:DTGridMappoPct",
+   "shown": "−1.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTGridMappoPctLow",
+   "shown": "−2.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTGridMappoPctHigh",
+   "shown": "−1.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePct",
+   "shown": "−1.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePctLow",
+   "shown": "−2.3",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:BCGridMaxPressurePctHigh",
+   "shown": "−1.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTSingleMappoFiveHundredPctLow",
+   "shown": "−4.7",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:SpatialGridMappoPct",
+   "shown": "+24.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:SpatialGridMappoPctLow",
+   "shown": "8.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:SpatialGridMappoPctHigh",
+   "shown": "40.7",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPct",
+   "shown": "+16.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPctLow",
+   "shown": "11.1",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:BCHangzhouFixedPctHigh",
+   "shown": "24.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:IQLSingleMappoThousandPct",
+   "shown": "−2.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLSingleMaxPressurePct",
+   "shown": "−10.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLMixedPct",
+   "shown": "−1.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLMixedPctLow",
+   "shown": "−2.9",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLMixedPctHigh",
+   "shown": "+0.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:ReplaySingle",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ReplaySingleOf",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ReplayGrid",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ReplayGridOf",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ReplayHangzhou",
+   "shown": "476",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ReplayHangzhouOf",
+   "shown": "500",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:IQLSingleRandomPct",
+   "shown": "−32.3",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLSingleRandomPctLow",
+   "shown": "−37.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLSingleRandomPctHigh",
+   "shown": "−27.8",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTSingleRandomPct",
+   "shown": "−1.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTSingleRandomPctLow",
+   "shown": "−2.1",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTSingleRandomPctHigh",
+   "shown": "+0.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTGridRandomPct",
+   "shown": "−7.2",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandom",
+   "shown": "−40.26",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandomLow",
+   "shown": "−44.40",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusPBCGridRandomHigh",
+   "shown": "−36.12",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:PBCHangzhouFixedPct",
+   "shown": "9.3",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:IQLHangzhouFixedPct",
+   "shown": "108",
+   "fmt": "f0"
+  },
+  {
+   "id": "macro:PBCHangzhouFixedEntryPct",
+   "shown": "8.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "macro:IQLHangzhouFixedEntryPct",
+   "shown": "116",
+   "fmt": "f0"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixed",
+   "shown": "+2.22",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixedLow",
+   "shown": "+2.01",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusIQLGridFixedHigh",
+   "shown": "+2.43",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:EquivalenceMargin",
+   "shown": "0.63",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:BudgetDiffDT",
+   "shown": "−0.13",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetDiffBC",
+   "shown": "−0.28",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetDiffPBC",
+   "shown": "−0.03",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetDiffIQL",
+   "shown": "+1.06",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQL",
+   "shown": "+0.29",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQLLow",
+   "shown": "−0.06",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:BudgetFinalDTMinusIQLHigh",
+   "shown": "+0.64",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:IQLTargetsMinPct",
+   "shown": "−4.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:IQLTargetsMaxPct",
+   "shown": "+12.0",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappo",
+   "shown": "−0.73",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoLow",
+   "shown": "−2.23",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoHigh",
+   "shown": "+0.31",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusBCGridMappoRegisteredExposure",
+   "shown": "−11.41",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:GlobalFilterMinusBehaviour",
+   "shown": "+570.17",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:PerIntersectionFilterMinusBehaviour",
+   "shown": "+25.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:PBCMinusDTHangzhouRandom",
+   "shown": "−55.08",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:PBCMinusDTHangzhouRandomEntry",
+   "shown": "−12.95",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:ContextLengthMain",
+   "shown": "20",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:DTMinusAblated",
+   "shown": "+0.12",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusAblatedLow",
+   "shown": "−0.29",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DTMinusAblatedHigh",
+   "shown": "+0.54",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:ParametersDT",
+   "shown": "647,176",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ParametersBC",
+   "shown": "400,520",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:LatencyDT",
+   "shown": "1.40",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:LatencyBC",
+   "shown": "0.33",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:NeighbourInfluence",
+   "shown": "0.064",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:InfluenceThreshold",
+   "shown": "0.10",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:SpreadFourHeadSpatial",
+   "shown": "17.70",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:SpreadFourHeadWithout",
+   "shown": "0.88",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:WithMinusWithoutSpatial",
+   "shown": "+40.02",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:RhoSingle",
+   "shown": "1.89",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:RhoGrid",
+   "shown": "0.885",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:WinsSingle",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:WinsGrid",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:DrawsTransfer",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:GridMinusTunedCycle",
+   "shown": "−44.4",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:GridMinusPerLink",
+   "shown": "+15.6",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:GridMinusPerLane",
+   "shown": "−28.5",
+   "fmt": "s1"
+  },
+  {
+   "id": "macro:RhoSumoTrained",
+   "shown": "0.98",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:FineTuneEpisodes",
+   "shown": "100",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:ClosureRegistered",
+   "shown": "0.62",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:ClosureRegisteredLow",
+   "shown": "0.50",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:ClosureRegisteredHigh",
+   "shown": "0.74",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:ClosureResampledLow",
+   "shown": "0.31",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:ClosureResampledHigh",
+   "shown": "0.87",
+   "fmt": "f2"
+  },
+  {
+   "id": "macro:TransferWorth",
+   "shown": "+0.51",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:RhoScratch",
+   "shown": "0.448",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:FineTuneEpisodesFive",
+   "shown": "5",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:FineTuneEpisodesTwenty",
+   "shown": "20",
+   "fmt": "i"
+  },
+  {
+   "id": "macro:RhoFineTunedFive",
+   "shown": "0.775",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:RhoFineTunedTwenty",
+   "shown": "0.890",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:RhoFineTunedHundred",
+   "shown": "0.956",
+   "fmt": "f3"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSource",
+   "shown": "−0.002",
+   "fmt": "s3"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSourceLow",
+   "shown": "−0.008",
+   "fmt": "s3"
+  },
+  {
+   "id": "macro:RhoCalibratedMinusSourceHigh",
+   "shown": "+0.003",
+   "fmt": "s3"
+  },
+  {
+   "id": "macro:MixtureCalibratedMinusSource",
+   "shown": "+5.60",
+   "fmt": "s2"
+  },
+  {
+   "id": "macro:DemandShiftFasterThanPlan",
+   "shown": "15",
+   "fmt": "i"
+  }
+ ]
+}

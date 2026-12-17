@@ -1,0 +1,27 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT (appendix).} Tab.~transfer with SUMO's travel time counted from entry into the network (the twin of the definition in the main table). Intervals over the 100 traffic flows with the 5 trained models held fixed (no final statistic exists in this definition). Vehicles that never entered: not shown; the records store them per cell only (gap). \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:transfer-entry}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Registered pair & Per-lane MaxPressure, tuned cycle$^\ddagger$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Single intersection, DT transferred zero-shot}} \\[3pt]
+\quad DT $-$ fixed-time plan (s) & $-$217.6 [$-$219.6, $-$215.5] & $-$210.4 [$-$212.7, $-$208.1] \\
+\quad DT $-$ MaxPressure controller (s) & $-$172.7 [$-$175.5, $-$170.0] & $-$149.9 [$-$152.4, $-$147.4] \\
+\quad normalised score $\rho$ & 5.475 [4.972, 5.978] & 3.666 [3.501, 3.832] \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Single intersection, DT trained in SUMO}} \\[3pt]
+\quad DT $-$ fixed-time plan (s) & $-$41.2 [$-$43.0, $-$39.4] & $-$34.0 [$-$35.9, $-$32.1] \\
+\quad DT $-$ MaxPressure controller (s) & +3.6 [+1.5, +5.7] & +26.5 [+24.3, +28.6] \\
+\quad normalised score $\rho$ & 0.984 [0.922, 1.046] & 0.569 [0.543, 0.596] \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Grid 4$\times$4, DT transferred zero-shot}} \\[3pt]
+\quad DT $-$ fixed-time plan (s) & $-$120.4 [$-$122.1, $-$118.8] & $-$44.4 [$-$46.0, $-$42.7] \\
+\quad DT $-$ MaxPressure controller (s) & +15.6 [+14.0, +17.2] & $-$28.5 [$-$30.1, $-$26.9] \\
+\quad normalised score $\rho$ & 0.885 [0.874, 0.897] & 2.850 [2.723, 2.977] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT.} Status of each registered hypothesis (H1--H4), of DataLight's hypothesis and of the budget test, as the registered rules decide them; the status words are those of the register. H3 is reported clause by clause on each network, because the registration gives no verdict on H3 as a whole. The registered tests hold the five trained models fixed and vary only the traffic. DT: Decision Transformer; BC: behaviour cloning; MAPPO: multi-agent proximal policy optimisation; k: SUMO episodes of fine-tuning; K: context length. \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:status}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lp{2.85in}p{2.35in}@{}}
+\toprule
+& Registered hypothesis or test & Status \\
+\midrule
+H1 & Performance rises monotonically with the data's normalised return & not computed \\
+ & The DT exceeds its behaviour policy on the mid-quality datasets & no registered test; descriptively it is not supported \\
+H2 & Shift-augmented data help the DT more than MAPPO & withdrawn, not tested \\
+H3 & Zero-shot transfer is better than the fixed-time plan & single intersection: confirmed; Grid 4$\times$4: confirmed \\
+ & \ldots is worse than the MaxPressure controller & single intersection: refuted; Grid 4$\times$4: not computed \\
+ & \ldots closes the gap substantially by k = 100 episodes & single intersection: not computed; Grid 4$\times$4: confirmed \\
+H4 & Performance improves with context length K up to a plateau & refuted \\
+DataLight's & Mixing trajectories from multiple agents may confuse a DT & not computed: no registered test \\
+Budget test & A longer training budget on the single intersection's MAPPO dataset after 1,000 episodes leaves the order of the offline methods unchanged & registered test; five of six pairwise orders held; DT against BC is unresolved at both budgets \\
+\bottomrule
+\end{tabular}
+\end{table}

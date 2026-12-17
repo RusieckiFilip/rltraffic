@@ -1,0 +1,31 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT (appendix).} Tab.~results counted from entry into the network: average travel time (s) and, in brackets, the vehicles that never entered the network per episode (the mean over the episodes), where a committed record stores them. On Hangzhou 4$\times$4 the values are the final statistic's (as in Tab.~results); on the single intersection and Grid 4$\times$4 no final interval exists in this definition, so the values come from the records the register names, without daggers and without bold. n = 5 seeds $\times$ 100 unseen perturbed traffic flows. \textit{gap}: no committed record stores the number (only per-episode rows, whose mean would be a new reduction). \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:results-entry}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Dataset & Policy & DT & BC & \%BC & IQL \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Single intersection}} \\[3pt]
+\quad random$^\ddagger$ & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad fixed-time plan & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad MaxPressure controller & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad MAPPO after 500 episodes & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad MAPPO after 1,000 episodes & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Grid 4$\times$4}} \\[3pt]
+\quad random$^\ddagger$ & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad fixed-time plan & 207.1 (0.0) & 207.1 (0.0) & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad MaxPressure controller & 167.6 (0.0) & 166.8 (0.0) & \textit{gap} & \textit{gap} & \textit{gap} \\
+\quad MAPPO & 160.3 (0.0) & 157.8 (0.0) & \textit{gap} & \textit{gap} & \textit{gap} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Hangzhou 4$\times$4$^\ddagger$}} \\[3pt]
+\quad random$^\ddagger$ & 624.7 (177.7) & 588.3 (180.8) & 718.7 (149.4) & 575.3 (78.6) & 811.9 (53.7) \\
+\quad fixed-time plan & 534.3 (70.6) & 534.3 (70.6) & 611.5 (77.4) & 577.0 (69.9) & 1155.6 (312.2) \\
+\quad MaxPressure controller & 370.6 (0.0) & 375.1 (0.0) & 384.9 (0.0) & 363.8 (0.0) & 377.9 (0.0) \\
+\quad MAPPO & 330.0 (0.0) & 326.5 (0.0) & 328.4 (0.0) & 326.3 (0.0) & 328.4 (0.0) \\
+\bottomrule
+\end{tabular}
+\end{table}

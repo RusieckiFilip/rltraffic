@@ -1,0 +1,228 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Fig. networks",
+ "facts": {
+  "single.signalised": "fig_networks.single.signalised",
+  "single.roads": "fig_networks.single.roads",
+  "single.lanes": "fig_networks.single.lanes",
+  "single.incoming_lanes": "fig_networks.single.incoming_lanes",
+  "single.phases": "fig_networks.single.phases",
+  "single.clearance_s": "fig_networks.single.clearance_s",
+  "single.greens": "fig_networks.single.greens",
+  "single.vehicles": "fig_networks.single.vehicles",
+  "hz4x4.signalised": "fig_networks.hz4x4.signalised",
+  "hz4x4.roads": "fig_networks.hz4x4.roads",
+  "hz4x4.lanes": "fig_networks.hz4x4.lanes",
+  "hz4x4.greens": "fig_networks.hz4x4.greens",
+  "hz4x4.vehicles": "fig_networks.hz4x4.vehicles",
+  "hz4x4.spacing_x_m": "fig_networks.hz4x4.spacing_x_m",
+  "hz4x4.spacing_y_m": "fig_networks.hz4x4.spacing_y_m",
+  "single.green_s": "fig_networks.single.green_s"
+ },
+ "text": {
+  "title_map": "Hangzhou 4×4 on the street map (Gudang Sub-district)",
+  "title_grid": "the same 16 intersections in the simulator",
+  "attribution": "Map data © OpenStreetMap contributors, available under the Open Database License (https://www.openstreetmap.org/copyright).",
+  "scale_bar": "1 km",
+  "north": "N",
+  "dim_x": "800 m",
+  "dim_y": "600 m",
+  "title_single": "The single intersection and its 8 phases",
+  "single_line": "one phase is selected at each decision; the selected phase is marked by colour only",
+  "row_street_0": "Yuhangtang Rd",
+  "row_street_1": "Wenyi W. Rd",
+  "row_street_2": "Wen'er W. Rd",
+  "row_street_3": "Wensan W. Rd",
+  "column_street_0": "Gudun Rd",
+  "column_street_1": "Fengtan Rd",
+  "column_street_2": "Gucui Rd",
+  "column_street_3": "Xueyuan Rd"
+ },
+ "strings": [
+  "Hangzhou 4×4 on the street map (Gudang Sub-district)",
+  "the same 16 intersections in the simulator",
+  "Map data © OpenStreetMap contributors, available under the Open Database License (https://www.openstreetmap.org/copyright).",
+  "1 km",
+  "N",
+  "800 m",
+  "600 m",
+  "The single intersection and its 8 phases",
+  "one phase is selected at each decision; the selected phase is marked by colour only",
+  "Yuhangtang Rd",
+  "Wenyi W. Rd",
+  "Wen'er W. Rd",
+  "Wensan W. Rd",
+  "Gudun Rd",
+  "Fengtan Rd",
+  "Gucui Rd",
+  "Xueyuan Rd"
+ ],
+ "scale_labels": [
+  "1 km"
+ ],
+ "registered_sentence": {
+  "file": "docs/data/p9_3_declaration.json",
+  "pointer": "/paper_sentence",
+  "text": "hangzhou_4x4 tests real demand and real road geometry on the grid's 4×4 topology, with the same eight selectable green phases per intersection; it is not a new topology."
+ },
+ "marker": {
+  "hz4x4": true
+ },
+ "crossings": [
+  [
+   [
+    30.297145,
+    120.093177
+   ],
+   [
+    30.295819,
+    120.101771
+   ],
+   [
+    30.296135,
+    120.113796
+   ],
+   [
+    30.296834,
+    120.123898
+   ]
+  ],
+  [
+   [
+    30.28871,
+    120.093902
+   ],
+   [
+    30.28913,
+    120.102995
+   ],
+   [
+    30.289777,
+    120.114273
+   ],
+   [
+    30.290338,
+    120.124263
+   ]
+  ],
+  [
+   [
+    30.283845,
+    120.094874
+   ],
+   [
+    30.284151,
+    120.104436
+   ],
+   [
+    30.284514,
+    120.114658
+   ],
+   [
+    30.285031,
+    120.124651
+   ]
+  ],
+  [
+   [
+    30.278089,
+    120.095952
+   ],
+   [
+    30.278422,
+    120.10617
+   ],
+   [
+    30.278544,
+    120.115116
+   ],
+   [
+    30.279078,
+    120.125133
+   ]
+  ]
+ ],
+ "caption": "\\textbf{DRAFT.} The networks. Top: Hangzhou 4$\\times$4$^\\ddagger$ on the street map beside the same intersections in the simulator, numbered alike; 16 signalised intersections, 80 roads, 240 lanes, the same 8 selectable green phases per intersection, 2,983 vehicles in one hour of recorded traffic; CityFlow only. Positions of the intersections as marked by Wei et al.\\ (2019, Fig.~3), numbers matched by position. Bottom: the single intersection, 1 signalised intersection, 8 roads, 16 lanes (8 incoming), 9 phases in the file (a 5~s clearance and 8 greens of 30~s), 2,021 vehicles in one hour of recorded traffic; also transferred to SUMO. The selected phase is marked by colour only (it does not survive printing in black and white). $^\\ddagger$: added after the results. Registered: ``hangzhou\\_4x4 tests real demand and real road geometry on the grid's 4$\\times$4 topology, with the same eight selectable green phases per intersection; it is not a new topology.'' \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "values": [
+  {
+   "id": "fig_networks.single.signalised",
+   "shown": "1",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.roads",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.lanes",
+   "shown": "16",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.incoming_lanes",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.phases",
+   "shown": "9",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.clearance_s",
+   "shown": "5",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.greens",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.vehicles",
+   "shown": "2,021",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.signalised",
+   "shown": "16",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.roads",
+   "shown": "80",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.lanes",
+   "shown": "240",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.greens",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.vehicles",
+   "shown": "2,983",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.spacing_x_m",
+   "shown": "800",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.hz4x4.spacing_y_m",
+   "shown": "600",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.single.green_s",
+   "shown": "30",
+   "fmt": "i"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT (appendix).} Demand shift on the single intersection: the offline methods trained on the MAPPO dataset after 1,000 episodes, run without retraining on the recorded demand of other intersections (one block per demand file); each method minus the MaxPressure controller and minus the fixed-time plan (s), average travel time counted from the scheduled departure, with intervals over the traffic flows (5 trained models held fixed). \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:demand-shift}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & Method $-$ MaxPressure controller (s) & Method $-$ fixed-time plan (s) \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Demand file kn-hz, 743 vehicles}} \\[3pt]
+\quad DT & +15.60 [+15.28, +15.92] & $-$116.87 [$-$119.09, $-$114.66] \\
+\quad BC & +18.56 [+18.14, +18.97] & $-$113.92 [$-$116.15, $-$111.68] \\
+\quad \%BC & +21.57 [+21.12, +22.02] & $-$110.91 [$-$113.11, $-$108.71] \\
+\quad IQL & +13.87 [+13.50, +14.24] & $-$118.60 [$-$120.85, $-$116.36] \\
+\quad IQL without target dropout & +15.87 [+15.45, +16.29] & $-$116.60 [$-$118.83, $-$114.38] \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Demand file qc-yn, 1,417 vehicles}} \\[3pt]
+\quad DT & +5.20 [+4.85, +5.54] & $-$112.71 [$-$114.24, $-$111.17] \\
+\quad BC & +10.87 [+10.32, +11.42] & $-$107.03 [$-$108.59, $-$105.47] \\
+\quad \%BC & +3.42 [+3.07, +3.76] & $-$114.48 [$-$116.04, $-$112.93] \\
+\quad IQL & +2.71 [+2.32, +3.09] & $-$115.19 [$-$116.76, $-$113.63] \\
+\quad IQL without target dropout & +4.95 [+4.24, +5.66] & $-$112.95 [$-$114.62, $-$111.28] \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Demand file sb-sx, 1,671 vehicles}} \\[3pt]
+\quad DT & $-$19.13 [$-$20.15, $-$18.10] & $-$164.18 [$-$166.00, $-$162.36] \\
+\quad BC & $-$19.38 [$-$20.42, $-$18.33] & $-$164.43 [$-$166.25, $-$162.61] \\
+\quad \%BC & $-$19.71 [$-$20.73, $-$18.70] & $-$164.77 [$-$166.56, $-$162.97] \\
+\quad IQL & $-$20.51 [$-$21.55, $-$19.47] & $-$165.57 [$-$167.36, $-$163.77] \\
+\quad IQL without target dropout & $-$19.71 [$-$20.73, $-$18.69] & $-$164.76 [$-$166.54, $-$162.98] \\
+\bottomrule
+\end{tabular}
+\end{table}

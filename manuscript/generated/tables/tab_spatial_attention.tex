@@ -1,0 +1,16 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT.} Spatial attention on Grid 4$\times$4: average travel time (s, $\downarrow$ is better) of the policy that collected each dataset, of the DT and of the DT with spatial attention, counted from the scheduled departure, and the difference of the variant with spatial attention from the policy. Intervals: 95\,\% intervals of the final statistic, a bootstrap over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), 10,000 replicates; n = 5 seeds $\times$ 100 unseen perturbed traffic flows. The variant with spatial attention is the registered one; the DT without it, used in the other tables, was chosen after the results on Grid 4$\times$4. With minus without spatial attention on the MAPPO dataset: +40.02 [+16.21, +64.47]~s (one attention head, final). Spread across seeds on the MAPPO dataset, the standard deviation of the 5 per-seed means: 30.66~s with spatial attention against 0.12~s without. DT: Decision Transformer; MAPPO: multi-agent proximal policy optimisation. \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:spatial}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy that collected the data & Policy & DT & DT with spatial attention & With spatial attention $-$ policy \\
+\midrule
+\quad fixed-time plan & 199.7 & 199.7 & 199.7 & 0.00 [0.00, 0.00] \\
+\quad MaxPressure controller & 160.8 & 160.1 & 160.8 & +0.02 [$-$0.17, +0.22] \\
+\quad MAPPO & 153.1 & 150.7 & 190.7 & +37.58 [+13.58, +62.20] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,66 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "appendix_tab_cost",
+ "values": [
+  {
+   "id": "appendix_tab_cost.hz1x1.dt_k20.parameters",
+   "shown": "647,176",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.dt_k20.latency",
+   "shown": "1.398",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.bc.parameters",
+   "shown": "400,520",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.bc.latency",
+   "shown": "0.326",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.maxpressure.parameters",
+   "shown": "0",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.hz1x1.maxpressure.latency",
+   "shown": "0.012",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.dt_nomix.parameters",
+   "shown": "848,008",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.dt_nomix.latency",
+   "shown": "18.904",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.bc.parameters",
+   "shown": "402,440",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.bc.latency",
+   "shown": "0.699",
+   "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.maxpressure.parameters",
+   "shown": "0",
+   "fmt": "i"
+  },
+  {
+   "id": "appendix_tab_cost.grid4x4.maxpressure.latency",
+   "shown": "0.248",
+   "fmt": "f3"
+  }
+ ]
+}

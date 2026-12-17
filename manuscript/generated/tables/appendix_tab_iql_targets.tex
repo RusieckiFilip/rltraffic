@@ -1,0 +1,21 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\caption{\textbf{DRAFT (appendix).} IQL without target dropout minus the registered IQL on each of the single intersection's datasets of the main text: average travel time counted from the scheduled departure, difference in seconds with its interval over the traffic flows (5 trained models held fixed) and in per cent. The D4RL calibration is a gap in this draft. \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:iql-targets}
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Dataset & Difference (s) & Difference (\%) \\
+\midrule
+\quad random$^\ddagger$ & $-$23.64 [$-$29.63, $-$17.64] & $-$4.5 \\
+\quad fixed-time plan & $-$2.58 [$-$3.98, $-$1.17] & $-$0.7 \\
+\quad MaxPressure controller & +18.65 [+17.55, +19.74] & +12.0 \\
+\quad MAPPO after 500 episodes & +0.93 [+0.65, +1.22] & +0.9 \\
+\quad MAPPO after 1,000 episodes & +0.81 [+0.58, +1.04] & +0.8 \\
+\quad the mixed dataset & +0.64 [+0.37, +0.90] & +0.6 \\
+\midrule
+\multicolumn{3}{@{}l}{D4RL calibration (halfcheetah-medium-expert-v2): \textit{gap}} \\
+\bottomrule
+\end{tabular}
+\end{table}

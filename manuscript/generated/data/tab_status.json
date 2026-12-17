@@ -1,0 +1,140 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Tab. status",
+ "rows": [
+  {
+   "hypothesis": "H1",
+   "label": "H1",
+   "text": "Performance rises monotonically with the data's normalised return",
+   "status": [
+    {
+     "part": "first clause",
+     "word": "not computed",
+     "quote": "Its registered test (a Spearman correlation per headline scenario) concerns the first clause; it was not computed"
+    }
+   ]
+  },
+  {
+   "hypothesis": "H1",
+   "label": "",
+   "text": "The DT exceeds its behaviour policy on the mid-quality datasets",
+   "status": [
+    {
+     "part": "second clause",
+     "word": "no registered test; descriptively it is not supported",
+     "quote": "The second clause (\"stitching\") has no registered test; descriptively it is not supported"
+    }
+   ]
+  },
+  {
+   "hypothesis": "H2",
+   "label": "H2",
+   "text": "Shift-augmented data help the DT more than MAPPO",
+   "status": [
+    {
+     "part": "",
+     "word": "Withdrawn (A25(a)), not tested",
+     "quote": "Withdrawn (A25(a)), not tested"
+    }
+   ]
+  },
+  {
+   "hypothesis": "H3",
+   "label": "H3",
+   "text": "Zero-shot transfer is better than the fixed-time plan",
+   "status": [
+    {
+     "part": "clause 1, single intersection",
+     "word": "confirmed",
+     "quote": "Better than fixed-time: confirmed on the single intersection"
+    },
+    {
+     "part": "clause 1, Grid 4x4",
+     "word": "confirmed",
+     "quote": "confirmed on the single intersection (H3.1-hz1x1) and on the grid (H3.1-grid)"
+    }
+   ]
+  },
+  {
+   "hypothesis": "H3",
+   "label": "",
+   "text": "… is worse than the MaxPressure controller",
+   "status": [
+    {
+     "part": "clause 2, single intersection",
+     "word": "refuted",
+     "quote": "Worse than MaxPressure: refuted on the single intersection"
+    },
+    {
+     "part": "clause 2, Grid 4x4",
+     "word": "not computed",
+     "quote": "not computed on the grid, where it is \"reported as the inequality it is\""
+    }
+   ]
+  },
+  {
+   "hypothesis": "H3",
+   "label": "",
+   "text": "… closes the gap substantially by k = 100 episodes",
+   "status": [
+    {
+     "part": "clause 3, single intersection",
+     "word": "not computed",
+     "quote": "Closing the gap by k = 100: not computed on the single intersection"
+    },
+    {
+     "part": "clause 3, Grid 4x4",
+     "word": "confirmed",
+     "quote": "confirmed on the grid (A24(d), criterion (i); H3.3-grid)"
+    }
+   ]
+  },
+  {
+   "hypothesis": "H4",
+   "label": "H4",
+   "text": "Performance improves with context length K up to a plateau",
+   "status": [
+    {
+     "part": "",
+     "word": "Refuted",
+     "quote": "Refuted (outcome iii)."
+    }
+   ]
+  },
+  {
+   "hypothesis": "DataLight",
+   "label": "DataLight",
+   "text": "Mixing trajectories from multiple agents may confuse a DT",
+   "status": [
+    {
+     "part": "",
+     "word": "Not computed: no registered test",
+     "quote": "Not computed: no registered test."
+    }
+   ]
+  },
+  {
+   "hypothesis": "budget",
+   "label": "Budget test",
+   "text": "A longer training budget on the single intersection's MAPPO dataset after 1,000 episodes leaves the order of the offline methods unchanged",
+   "status": [
+    {
+     "part": "row 22",
+     "word": "registered test (problem 19)",
+     "quote": "registered test (problem 19); the 50 % mixture part: exploratory, added after results, in the supplement"
+    },
+    {
+     "part": "row 22",
+     "word": "Five of six pairwise orders held; DT against BC is unresolved at both budgets.",
+     "quote": "100,000 − 40,000 steps: DT −0.13 [−0.35, +0.10], BC −0.28 [−0.51, −0.04], %BC −0.03 [−0.22, +0.16], IQL +1.06 [+0.84, +1.28] s. Five of six pairwise orders held; DT against BC is unresolved at both budgets."
+    }
+   ]
+  }
+ ],
+ "source": {
+  "file": "LOGIC_M2_v2.26.md",
+  "sha256": "06f05ad1abb5e851bcda3f33593f3c3b794949df78e40ed9fdcc3277a6ef5079",
+  "version_or_title_line": "**Version 2.26, 2026-12-15.** Three corrections after the paper master's check of version 2.25 (project document `claude/modul2_v225_weryfikacja_mastera_2026-12-15.md`), accepted by the author:"
+ },
+ "values": []
+}

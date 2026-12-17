@@ -1,0 +1,256 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "Fig. context",
+ "rows": [
+  {
+   "key": "trend",
+   "label": "Trend over K = 1, 2, 5, 10, 20",
+   "point": "fig_context.trend.point",
+   "low": "fig_context.trend.low",
+   "high": "fig_context.trend.high"
+  },
+  {
+   "key": "k20_minus_k1",
+   "label": "K = 20 minus K = 1",
+   "point": "fig_context.k20_minus_k1.point",
+   "low": "fig_context.k20_minus_k1.low",
+   "high": "fig_context.k20_minus_k1.high"
+  }
+ ],
+ "k_means": [
+  {
+   "K": 1,
+   "id": "fig_context.mean_k1"
+  },
+  {
+   "K": 2,
+   "id": "fig_context.mean_k2"
+  },
+  {
+   "K": 5,
+   "id": "fig_context.mean_k5"
+  },
+  {
+   "K": 10,
+   "id": "fig_context.mean_k10"
+  },
+  {
+   "K": 20,
+   "id": "fig_context.mean_k20"
+  }
+ ],
+ "iqm": {
+  "trend": {
+   "point": "fig_context.iqm.trend.point",
+   "low": "fig_context.iqm.trend.low",
+   "high": "fig_context.iqm.trend.high"
+  },
+  "k20_minus_k1": {
+   "point": "fig_context.iqm.k20_minus_k1.point",
+   "low": "fig_context.iqm.k20_minus_k1.low",
+   "high": "fig_context.iqm.k20_minus_k1.high"
+  }
+ },
+ "registered_k2_minus_k20": {
+  "point": "fig_context.registered.k2_minus_k20.point",
+  "low": "fig_context.registered.k2_minus_k20.low",
+  "high": "fig_context.registered.k2_minus_k20.high"
+ },
+ "outcome": "iii",
+ "text": {
+  "strip_title": "Context length K",
+  "strip_ylabel": "Average travel time of the DT (s)",
+  "header": "Longer minus shorter context",
+  "left": "← longer context faster",
+  "right": "longer context slower →",
+  "interval_header": "Difference (s), 95 % interval",
+  "axis": "seconds",
+  "row_trend": "Trend over K = 1, 2, 5, 10, 20",
+  "row_k20": "K = 20 minus K = 1",
+  "k_1": "100.29",
+  "k_2": "100.45",
+  "k_5": "100.37",
+  "k_10": "100.90",
+  "k_20": "100.70",
+  "value_trend": "+1.28  [−0.24, +2.87]",
+  "value_k20_minus_k1": "+0.41  [−0.14, +0.99]"
+ },
+ "strings": [
+  "Context length K",
+  "Average travel time of the DT (s)",
+  "Longer minus shorter context",
+  "← longer context faster",
+  "longer context slower →",
+  "Difference (s), 95 % interval",
+  "seconds",
+  "Trend over K = 1, 2, 5, 10, 20",
+  "K = 20 minus K = 1",
+  "100.29",
+  "100.45",
+  "100.37",
+  "100.90",
+  "100.70",
+  "+1.28  [−0.24, +2.87]",
+  "+0.41  [−0.14, +0.99]"
+ ],
+ "scale_labels": [
+  "−1",
+  "0",
+  "+1",
+  "+2",
+  "+3"
+ ],
+ "caption": "\\textbf{DRAFT.} Context length K of the DT on the single intersection's MAPPO dataset after 1,000 episodes. Top: the DT's average travel time for each K, counted from the scheduled departure, the mean over the 100 unseen perturbed traffic flows of the mean of 5 seeds, without an interval. Rows: the trend over K = 1, 2, 5, 10, 20 (weights $-$2, $-$1, 0, 1, 2) and K = 20 minus K = 1, both read as longer context minus shorter; point and 95\\,\\% intervals of the final statistic, a bootstrap over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), 10,000 replicates; n = 5 seeds $\\times$ 100 unseen perturbed traffic flows. H4's registered test (one-sided, the five trained models held fixed and only the traffic varying, Holm-adjusted) rejected none of its comparisons, outcome (iii): refuted; its comparison of K = 2 with K = 20, K = 2 minus K = 20, was $-$0.25 [$-$0.47, $-$0.03]~s. The interquartile mean reads both rows as differing from zero (trend +1.58 [+0.25, +2.86], K = 20 minus K = 1 +0.55 [+0.05, +1.04]~s), so no conclusion on the direction is drawn. \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "values": [
+  {
+   "id": "fig_context.level.0",
+   "shown": "1",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_context.level.1",
+   "shown": "2",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_context.level.2",
+   "shown": "5",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_context.level.3",
+   "shown": "10",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_context.level.4",
+   "shown": "20",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_context.weight.0",
+   "shown": "−2",
+   "fmt": "f0"
+  },
+  {
+   "id": "fig_context.weight.1",
+   "shown": "−1",
+   "fmt": "f0"
+  },
+  {
+   "id": "fig_context.weight.2",
+   "shown": "0",
+   "fmt": "f0"
+  },
+  {
+   "id": "fig_context.weight.3",
+   "shown": "1",
+   "fmt": "f0"
+  },
+  {
+   "id": "fig_context.weight.4",
+   "shown": "2",
+   "fmt": "f0"
+  },
+  {
+   "id": "fig_context.trend.point",
+   "shown": "+1.28",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.trend.low",
+   "shown": "−0.24",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.trend.high",
+   "shown": "+2.87",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.point",
+   "shown": "+0.41",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.low",
+   "shown": "−0.14",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.k20_minus_k1.high",
+   "shown": "+0.99",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.trend.point",
+   "shown": "+1.58",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.trend.low",
+   "shown": "+0.25",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.trend.high",
+   "shown": "+2.86",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.point",
+   "shown": "+0.55",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.low",
+   "shown": "+0.05",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.iqm.k20_minus_k1.high",
+   "shown": "+1.04",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.mean_k1",
+   "shown": "100.29",
+   "fmt": "f2"
+  },
+  {
+   "id": "fig_context.mean_k2",
+   "shown": "100.45",
+   "fmt": "f2"
+  },
+  {
+   "id": "fig_context.mean_k5",
+   "shown": "100.37",
+   "fmt": "f2"
+  },
+  {
+   "id": "fig_context.mean_k10",
+   "shown": "100.90",
+   "fmt": "f2"
+  },
+  {
+   "id": "fig_context.mean_k20",
+   "shown": "100.70",
+   "fmt": "f2"
+  },
+  {
+   "id": "fig_context.registered.k2_minus_k20.point",
+   "shown": "−0.25",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.registered.k2_minus_k20.low",
+   "shown": "−0.47",
+   "fmt": "s2"
+  },
+  {
+   "id": "fig_context.registered.k2_minus_k20.high",
+   "shown": "−0.03",
+   "fmt": "s2"
+  }
+ ]
+}

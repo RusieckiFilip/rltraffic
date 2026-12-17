@@ -1,0 +1,33 @@
+% M4 generated (m4-objects/1.0) by manuscript/objects/make_objects.py; do not edit by hand.
+\begin{table}[t]
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\providecommand{\one}[2]{#1\rlap{#2}}
+\providecommand{\pair}[4]{#1#2 / #3#4}
+\caption{\textbf{DRAFT.} Average travel time (s, $\downarrow$ is better) of the policy that collected each dataset and of each offline method trained on it, on the same 100 unseen perturbed traffic flows; mean of 5 seeds $\times$ 100 episodes. One row per dataset. Travel time is counted from each vehicle's scheduled departure; on Hangzhou 4$\times$4 also from its entry into the network. {\bfseries Bold}: the fastest offline method in the row. Where two methods are bold, five seeds cannot separate them, so neither won clearly. ${}^\dagger$: faster than the policy that collected the data, with the whole 95\,\% interval of the difference on the faster side (intervals in the appendix). On the 4$\times$4 networks, \%BC is per-intersection \%BC and IQL is IQL without target dropout. Intervals: 95\,\% intervals of the final statistic, a bootstrap over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), 10,000 replicates; n = 5 seeds $\times$ 100 unseen perturbed traffic flows. DT: the Decision Transformer, without spatial attention (the variant with it: Tab.~spatial attention); BC: behaviour cloning; \%BC: behaviour cloning on the 10\,\% of episodes with the highest return; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation. ${}^\ddagger$: added after the results (Hangzhou 4$\times$4; the random data, collected again; on the 4$\times$4 networks, BC, \%BC and IQL trained so that each method saw each training decision about as often as the DT). \textbf{DRAFT note:} ${}^{?}$ marks the rows where no final interval of the difference between the two fastest methods exists yet; there the fastest method alone is bold until the paper master rules on the plan for those intervals. \textit{[Conclusion sentence: written by the paper master with the author.]}}
+\label{tab:results}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Policy that collected the data & Policy & DT & BC & \%BC & IQL \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Single intersection}} \\[3pt]
+\quad random$^\ddagger$$^{?}$ & \one{781.3}{} & \one{773.8}{} & \one{779.1}{} & \one{744.1}{$^\dagger$} & \one{\textbf{528.8}}{$^\dagger$} \\
+\quad fixed-time plan & \one{391.5}{} & \one{391.5}{} & \one{398.9}{} & \one{417.4}{} & \one{\textbf{381.5}}{$^\dagger$} \\
+\quad MaxPressure controller$^{?}$ & \one{173.7}{} & \one{174.4}{} & \one{172.2}{} & \one{162.5}{$^\dagger$} & \one{\textbf{155.5}}{$^\dagger$} \\
+\quad MAPPO after 500 episodes$^{?}$ & \one{103.9}{} & \one{102.5}{} & \one{103.1}{} & \one{\textbf{100.5}}{$^\dagger$} & \one{100.6}{$^\dagger$} \\
+\quad MAPPO after 1,000 episodes$^{?}$ & \one{101.3}{} & \one{100.7}{} & \one{100.9}{} & \one{\textbf{98.9}}{$^\dagger$} & \one{99.2}{$^\dagger$} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Grid 4$\times$4}} \\[3pt]
+\quad random$^\ddagger$$^{?}$ & \one{252.7}{} & \one{\textbf{234.5}}{$^\dagger$} & \one{358.9}{} & \one{274.8}{} & \one{300.8}{} \\
+\quad fixed-time plan$^{?}$ & \one{199.7}{} & \one{199.7}{} & \one{199.8}{} & \one{199.8}{} & \one{\textbf{197.5}}{$^\dagger$} \\
+\quad MaxPressure controller$^{?}$ & \one{160.8}{} & \one{160.1}{$^\dagger$} & \one{\textbf{157.8}}{$^\dagger$} & \one{202.3}{} & \one{164.8}{} \\
+\quad MAPPO & \one{153.1}{} & \one{\textbf{150.7}}{$^\dagger$} & \one{\textbf{151.4}}{} & \one{178.7}{} & \one{169.7}{} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Hangzhou 4$\times$4$^\ddagger$ (counted from the scheduled departure / from entry into the network)}} \\[3pt]
+\quad random$^\ddagger$ & \pair{674.2}{}{624.7}{} & \pair{651.4}{$^\dagger$}{588.3}{$^\dagger$} & \pair{762.1}{}{718.7}{} & \pair{\textbf{596.3}}{$^\dagger$}{\textbf{575.3}}{$^\dagger$} & \pair{808.7}{}{811.9}{} \\
+\quad fixed-time plan & \pair{553.6}{}{534.3}{} & \pair{\textbf{553.6}}{}{\textbf{534.3}}{} & \pair{642.6}{}{611.5}{} & \pair{605.2}{}{577.0}{} & \pair{1152.0}{}{1155.6}{} \\
+\quad MaxPressure controller & \pair{365.6}{}{370.6}{} & \pair{370.2}{}{375.1}{} & \pair{380.1}{}{384.9}{} & \pair{\textbf{358.8}}{$^\dagger$}{\textbf{363.8}}{$^\dagger$} & \pair{373.1}{}{377.9}{} \\
+\quad MAPPO & \pair{324.6}{}{330.0}{} & \pair{\textbf{321.1}}{$^\dagger$}{\textbf{326.5}}{$^\dagger$} & \pair{323.1}{$^\dagger$}{328.4}{$^\dagger$} & \pair{\textbf{321.0}}{$^\dagger$}{\textbf{326.3}}{$^\dagger$} & \pair{323.1}{$^\dagger$}{328.4}{$^\dagger$} \\
+\bottomrule
+\end{tabular}
+\end{table}
