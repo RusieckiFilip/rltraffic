@@ -8,8 +8,18 @@
    "fmt": "f1"
   },
   {
+   "id": "appendix_tab_mixed_dataset.behaviour.mappo_long.entry",
+   "shown": "105.6",
+   "fmt": "f1"
+  },
+  {
    "id": "appendix_tab_mixed_dataset.behaviour.mappo_short",
    "shown": "103.9",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_mixed_dataset.behaviour.mappo_short.entry",
+   "shown": "108.1",
    "fmt": "f1"
   },
   {

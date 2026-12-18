@@ -1,7 +1,7 @@
 {
  "format_version": "m4-objects/1.0",
  "object": "leader separation of Tab. results",
- "rule": "a row's leader and runner-up are separated only when BOTH final intervals of their difference (the mean's and the IQM's) exclude zero (the author's rule, 2026-12-17); the registered-rule interval is shown where no final interval exists and decides no bold",
+ "rule": "a row's leader and runner-up are separated only when BOTH final intervals of their difference (the mean's and the IQM's) exclude zero (the author's rule, 2026-12-17); the primary seed decides. Six rows take the intervals from p8_1; the seven rows p8_1 holds no interval for take them from manuscript/generated/data/leader_separation_exploratory.json (exploratory, added after the results, changing no registered verdict). Grid 4x4's three registered-rule intervals stand beside and decide no bold",
  "rows": [
   {
    "network": "hz1x1",
@@ -9,9 +9,39 @@
    "leader": "IQL",
    "runner_up": "%BC",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending"
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.hz1x1.random_fresh.iql_minus_bc_top10.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "IQL minus %BC",
+    "point": -215.27411535872295,
+    "ci95": [
+     -255.24949400461622,
+     -177.9044891503121
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.hz1x1.random_fresh.iql_minus_bc_top10.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": -220.4901775503406,
+    "ci95": [
+     -266.6033464627796,
+     -182.14754724455543
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     -255.50334164502067,
+     -178.77407855392607
+    ],
+    "iqm_ci95": [
+     -267.15009258228775,
+     -182.67778470135772
+    ],
+    "separation": "separated"
+   },
+   "separation": "separated"
   },
   {
    "network": "hz1x1",
@@ -19,6 +49,7 @@
    "leader": "IQL",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p5.row1.hz1x1.fixedtime.creation",
     "file": "docs/data/p8_1_final_statistic.json",
@@ -47,9 +78,39 @@
    "leader": "IQL",
    "runner_up": "%BC",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending"
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.hz1x1.maxpressure.iql_minus_bc_top10.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "IQL minus %BC",
+    "point": -6.967088331637882,
+    "ci95": [
+     -8.95073159085996,
+     -5.0722620658704045
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.hz1x1.maxpressure.iql_minus_bc_top10.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": -7.219320378603413,
+    "ci95": [
+     -9.335654998207445,
+     -5.233791482626344
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     -8.934410400247401,
+     -5.021550118519741
+    ],
+    "iqm_ci95": [
+     -9.371397761406485,
+     -5.19498485094303
+    ],
+    "separation": "separated"
+   },
+   "separation": "separated"
   },
   {
    "network": "hz1x1",
@@ -57,9 +118,39 @@
    "leader": "%BC",
    "runner_up": "IQL",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending"
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.hz1x1.mappo500.bc_top10_minus_iql.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "%BC minus IQL",
+    "point": -0.0721730790431252,
+    "ci95": [
+     -0.49265184560636044,
+     0.3159201864403798
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.hz1x1.mappo500.bc_top10_minus_iql.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": 0.09548754641107848,
+    "ci95": [
+     -0.31330732334339473,
+     0.4650950501669371
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     -0.5002268832237036,
+     0.32317658952068484
+    ],
+    "iqm_ci95": [
+     -0.30692039595501797,
+     0.4730158427070563
+    ],
+    "separation": "not separated"
+   },
+   "separation": "not separated"
   },
   {
    "network": "hz1x1",
@@ -67,9 +158,39 @@
    "leader": "%BC",
    "runner_up": "IQL",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending"
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.hz1x1.mappo1000.bc_top10_minus_iql.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "%BC minus IQL",
+    "point": -0.2988541039401156,
+    "ci95": [
+     -0.683963394591629,
+     0.06930699441694799
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.hz1x1.mappo1000.bc_top10_minus_iql.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": -0.2879907865785327,
+    "ci95": [
+     -0.6706631308554165,
+     0.10192957806225422
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     -0.6740334739321554,
+     0.08442764254856172
+    ],
+    "iqm_ci95": [
+     -0.6604315396509008,
+     0.1132065014669763
+    ],
+    "separation": "not separated"
+   },
+   "separation": "not separated"
   },
   {
    "network": "grid4x4",
@@ -77,9 +198,39 @@
    "leader": "DT",
    "runner_up": "%BC",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending",
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.grid4x4.random_fresh.dt_nomix_minus_bc_top10_perix_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "DT minus %BC",
+    "point": -40.25967826680511,
+    "ci95": [
+     -54.59120019121346,
+     -28.41303341614733
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.grid4x4.random_fresh.dt_nomix_minus_bc_top10_perix_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": -28.726548956734973,
+    "ci95": [
+     -42.381899389135526,
+     -19.067882711971066
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     -55.72328010133512,
+     -28.336143144737576
+    ],
+    "iqm_ci95": [
+     -43.02410125264254,
+     -19.217754298943078
+    ],
+    "separation": "separated"
+   },
+   "separation": "separated",
    "registered_rule": {
     "file": "docs/inventory/register_check.json",
     "pointer": "/grid4x4/random_fresh/dt_minus_best_matched",
@@ -91,7 +242,7 @@
      -36.12
     ],
     "interval_form": "the point, then the low and the high end (as stored)",
-    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); shown, decides no bold"
+    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); decides no bold"
    }
   },
   {
@@ -100,9 +251,39 @@
    "leader": "IQL",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending",
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.grid4x4.fixedtime.dt_nomix_minus_iql_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "DT minus IQL",
+    "point": 2.2205621372039275,
+    "ci95": [
+     1.7946061267614368,
+     2.6590492251485216
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.grid4x4.fixedtime.dt_nomix_minus_iql_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": 2.235013342676865,
+    "ci95": [
+     1.8315212159643863,
+     2.6664238683654844
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     1.8010860993694564,
+     2.6648889190396403
+    ],
+    "iqm_ci95": [
+     1.8388928240563587,
+     2.661807906955005
+    ],
+    "separation": "separated"
+   },
+   "separation": "separated",
    "registered_rule": {
     "file": "docs/inventory/register_check.json",
     "pointer": "/grid4x4/fixedtime/dt_minus_best_matched",
@@ -114,7 +295,7 @@
      2.43
     ],
     "interval_form": "the point, then the low and the high end (as stored)",
-    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); shown, decides no bold"
+    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); decides no bold"
    }
   },
   {
@@ -123,9 +304,39 @@
    "leader": "BC",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
-   "final_mean": "none",
-   "final_iqm": "none",
-   "separation": "pending",
+   "exploratory": true,
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "final_mean": {
+    "source": "m4.sep.grid4x4.maxpressure.dt_nomix_minus_bc_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "difference": "DT minus BC",
+    "point": 2.325244581590283,
+    "ci95": [
+     1.2360201047117982,
+     3.1217468822841
+    ]
+   },
+   "final_iqm": {
+    "source": "m4.sep.grid4x4.maxpressure.dt_nomix_minus_bc_m.creation",
+    "file": "manuscript/generated/data/leader_separation_exploratory.json",
+    "point": 3.028726206565466,
+    "ci95": [
+     2.6834291541613027,
+     3.3528649749131887
+    ]
+   },
+   "check_seed": {
+    "ci95": [
+     1.2476588048551207,
+     3.1202594958290604
+    ],
+    "iqm_ci95": [
+     2.695338292702388,
+     3.3449053592123335
+    ],
+    "separation": "separated"
+   },
+   "separation": "separated",
    "registered_rule": {
     "file": "docs/inventory/register_check.json",
     "pointer": "/grid4x4/maxpressure/dt_minus_best_matched",
@@ -137,7 +348,7 @@
      2.89
     ],
     "interval_form": "the point, then the low and the high end (as stored)",
-    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); shown, decides no bold"
+    "label": "registered rule: the five trained models held fixed, only the traffic varies (row 26); decides no bold"
    }
   },
   {
@@ -146,6 +357,7 @@
    "leader": "DT",
    "runner_up": "BC",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p4.row12.dt_minus_bc_m.creation",
     "file": "docs/data/p8_1_final_statistic.json",
@@ -174,6 +386,7 @@
    "leader": "%BC",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p5.row23.hz4x4.random_fresh.creation",
     "file": "docs/data/p8_1_final_statistic.json",
@@ -214,6 +427,7 @@
    "leader": "DT",
    "runner_up": "%BC",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p5.row23.hz4x4.fixedtime.creation",
     "file": "docs/data/p8_1_final_statistic.json",
@@ -254,6 +468,7 @@
    "leader": "%BC",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p5.row23.hz4x4.maxpressure.creation",
     "file": "docs/data/p8_1_final_statistic.json",
@@ -294,6 +509,7 @@
    "leader": "%BC",
    "runner_up": "DT",
    "definition": "counted from the scheduled departure",
+   "exploratory": false,
    "final_mean": {
     "source": "p5.row23.hz4x4.mappo1000.creation",
     "file": "docs/data/p8_1_final_statistic.json",

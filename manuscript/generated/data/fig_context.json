@@ -51,10 +51,10 @@
    "high": "fig_context.iqm.k20_minus_k1.high"
   }
  },
- "registered_k2_minus_k20": {
-  "point": "fig_context.registered.k2_minus_k20.point",
-  "low": "fig_context.registered.k2_minus_k20.low",
-  "high": "fig_context.registered.k2_minus_k20.high"
+ "registered_k20_minus_k2": {
+  "point": "fig_context.registered.k20_minus_k2.point",
+  "low": "fig_context.registered.k20_minus_k2.low",
+  "high": "fig_context.registered.k20_minus_k2.high"
  },
  "outcome": "iii",
  "text": {
@@ -100,7 +100,7 @@
   "+2",
   "+3"
  ],
- "caption": "\\textbf{DRAFT.} Context length K of the DT on the single intersection's MAPPO dataset after 1,000 episodes. Top: the DT's average travel time for each K, counted from the scheduled departure, the mean over the 100 unseen perturbed traffic flows of the mean of 5 seeds, without an interval. Rows: the trend over K = 1, 2, 5, 10, 20 (weights $-$2, $-$1, 0, 1, 2) and K = 20 minus K = 1, both read as longer context minus shorter; point and 95\\,\\% intervals of the final statistic, a bootstrap over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), 10,000 replicates; n = 5 seeds $\\times$ 100 unseen perturbed traffic flows. H4's registered test (one-sided, the five trained models held fixed and only the traffic varying, Holm-adjusted) rejected none of its comparisons, outcome (iii): refuted; its comparison of K = 2 with K = 20, K = 2 minus K = 20, was $-$0.25 [$-$0.47, $-$0.03]~s. The interquartile mean reads both rows as differing from zero (trend +1.58 [+0.25, +2.86], K = 20 minus K = 1 +0.55 [+0.05, +1.04]~s), so no conclusion on the direction is drawn. \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "caption": "\\textit{[Conclusion sentence: written by the paper master with the author.]}\\dotfill\\mbox{}\\newline\\mbox{}\\dotfill\\mbox{}\\newline DT by context length $K$, single intersection, MAPPO after 1,000 episodes: average travel time (s), the trend and $K=20$ minus $K=1$ with 95\\,\\% final intervals; $K=20$ minus $K=2$: +0.25 [+0.03, +0.47]~s (registered rule: five trained models fixed). 5 seeds $\\times$ 100 unseen perturbed traffic flows.",
  "values": [
   {
    "id": "fig_context.level.0",
@@ -238,18 +238,18 @@
    "fmt": "f2"
   },
   {
-   "id": "fig_context.registered.k2_minus_k20.point",
-   "shown": "−0.25",
+   "id": "fig_context.registered.k20_minus_k2.point",
+   "shown": "+0.25",
    "fmt": "s2"
   },
   {
-   "id": "fig_context.registered.k2_minus_k20.low",
-   "shown": "−0.47",
+   "id": "fig_context.registered.k20_minus_k2.low",
+   "shown": "+0.03",
    "fmt": "s2"
   },
   {
-   "id": "fig_context.registered.k2_minus_k20.high",
-   "shown": "−0.03",
+   "id": "fig_context.registered.k20_minus_k2.high",
+   "shown": "+0.47",
    "fmt": "s2"
   }
  ]

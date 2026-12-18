@@ -93,7 +93,7 @@
   "zero-shot transfer"
  ],
  "scale_labels": [],
- "caption": "\\textbf{DRAFT.} The study: four kinds of behaviour policy collect the datasets on the single intersection, Grid 4$\\times$4 and Hangzhou 4$\\times$4; each offline method is trained on one dataset at a time and evaluated against the behaviour policy that collected its data, on the same unseen perturbed traffic flows; the single intersection and Grid 4$\\times$4 are also transferred to SUMO. DT: Decision Transformer; BC: behaviour cloning; \\%BC: behaviour cloning on the 10\\,\\% of episodes with the highest return; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation; SUMO and CityFlow: the two traffic simulators. The accent colour marks the evaluation path (colour only; it does not survive printing in black and white). \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "caption": "\\textit{[Conclusion sentence: written by the paper master with the author.]}\\dotfill\\mbox{}\\newline\\mbox{}\\dotfill\\mbox{}\\newline Behaviour policies of four kinds collect the datasets; each offline method, trained on one dataset, is compared with its behaviour policy on unseen perturbed traffic flows. DT: Decision Transformer; BC: behaviour cloning; \\%BC: BC on the best tenth of episodes; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation.",
  "values": [
   {
    "id": "fig_overview.behaviour_kinds",

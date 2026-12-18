@@ -41,8 +41,7 @@
    },
    "bold": [
     "IQL"
-   ],
-   "draft_mark": true
+   ]
   },
   {
    "network": "hz1x1",
@@ -83,8 +82,7 @@
    },
    "bold": [
     "IQL"
-   ],
-   "draft_mark": false
+   ]
   },
   {
    "network": "hz1x1",
@@ -125,8 +123,7 @@
    },
    "bold": [
     "IQL"
-   ],
-   "draft_mark": true
+   ]
   },
   {
    "network": "hz1x1",
@@ -166,9 +163,9 @@
     }
    },
    "bold": [
-    "%BC"
-   ],
-   "draft_mark": true
+    "%BC",
+    "IQL"
+   ]
   },
   {
    "network": "hz1x1",
@@ -208,9 +205,9 @@
     }
    },
    "bold": [
-    "%BC"
-   ],
-   "draft_mark": true
+    "%BC",
+    "IQL"
+   ]
   },
   {
    "network": "grid4x4",
@@ -251,8 +248,7 @@
    },
    "bold": [
     "DT"
-   ],
-   "draft_mark": true
+   ]
   },
   {
    "network": "grid4x4",
@@ -293,8 +289,7 @@
    },
    "bold": [
     "IQL"
-   ],
-   "draft_mark": true
+   ]
   },
   {
    "network": "grid4x4",
@@ -335,8 +330,7 @@
    },
    "bold": [
     "BC"
-   ],
-   "draft_mark": true
+   ]
   },
   {
    "network": "grid4x4",
@@ -378,8 +372,7 @@
    "bold": [
     "DT",
     "BC"
-   ],
-   "draft_mark": false
+   ]
   },
   {
    "network": "hz4x4",
@@ -430,8 +423,7 @@
    },
    "bold": [
     "%BC"
-   ],
-   "draft_mark": false
+   ]
   },
   {
    "network": "hz4x4",
@@ -482,8 +474,7 @@
    },
    "bold": [
     "DT"
-   ],
-   "draft_mark": false
+   ]
   },
   {
    "network": "hz4x4",
@@ -534,8 +525,7 @@
    },
    "bold": [
     "%BC"
-   ],
-   "draft_mark": false
+   ]
   },
   {
    "network": "hz4x4",
@@ -587,8 +577,7 @@
    "bold": [
     "%BC",
     "DT"
-   ],
-   "draft_mark": false
+   ]
   }
  ],
  "values": [

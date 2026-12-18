@@ -1,0 +1,1764 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "the self-check of the plain mean of an arm's rows",
+ "rule": "each arm's mean of its scheduled-departure field (att_engine; e_sumo in SUMO) must equal what a committed record stores for it, within tolerance_s; only then do elements average its rows (the third allowed reduction, round 2 C)",
+ "tolerance_s": 1e-09,
+ "arms": {
+  "hz1x1.mappo1000.policy": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_4:mappo1000",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 101.33266044548085
+  },
+  "hz1x1.mappo500.policy": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:behaviour@mappo500",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 103.9382309738605
+  },
+  "hz1x1.random_fresh.policy": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:hz1x1:behaviour@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 781.3447652809557
+  },
+  "hz1x1.random_fresh.DT": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:hz1x1:dt@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 773.8220744134776
+  },
+  "hz1x1.random_fresh.BC": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:hz1x1:bc@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 779.1415033288371
+  },
+  "hz1x1.random_fresh.pBC": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:hz1x1:bc_top10@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 744.0805981131267
+  },
+  "hz1x1.random_fresh.IQL": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:hz1x1:iql@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 528.8064827544035
+  },
+  "hz1x1.fixedtime.policy": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:behaviour@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 100,
+   "mean": 391.53391295980623
+  },
+  "hz1x1.fixedtime.DT": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:dt@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 391.5339129598063
+  },
+  "hz1x1.fixedtime.BC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 398.90965172235326
+  },
+  "hz1x1.fixedtime.pBC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc_top10@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 417.4359427137444
+  },
+  "hz1x1.fixedtime.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:iql@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 381.4550941756328
+  },
+  "hz1x1.maxpressure.policy": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:behaviour@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 100,
+   "mean": 173.69753332587422
+  },
+  "hz1x1.maxpressure.DT": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:dt@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 174.3815487625192
+  },
+  "hz1x1.maxpressure.BC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 172.17266698153915
+  },
+  "hz1x1.maxpressure.pBC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc_top10@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 162.47889513788354
+  },
+  "hz1x1.maxpressure.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:iql@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 155.51180680624574
+  },
+  "hz1x1.mappo500.DT": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:dt@mappo500",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 102.4502355598769
+  },
+  "hz1x1.mappo500.BC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc@mappo500",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 103.08904111144216
+  },
+  "hz1x1.mappo500.pBC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:bc_top10@mappo500",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 100.53750811192083
+  },
+  "hz1x1.mappo500.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_6:iql@mappo500",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 100.60968119096397
+  },
+  "hz1x1.mappo1000.DT": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_4:madt",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 100.7031944876944
+  },
+  "hz1x1.mappo1000.BC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_4:bc",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 100.89963768768486
+  },
+  "hz1x1.mappo1000.pBC": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_4:bc_top10",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 98.92886292270062
+  },
+  "hz1x1.mappo1000.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p4_4:iql",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 99.22771702664075
+  },
+  "grid4x4.random_fresh.policy": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:grid4x4:behaviour@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 252.70565550044648
+  },
+  "grid4x4.random_fresh.DT": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:grid4x4:dt_nomix@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 234.5243341528992
+  },
+  "grid4x4.random_fresh.BC": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:grid4x4:bc_m@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 358.928808683792
+  },
+  "grid4x4.random_fresh.pBC": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:grid4x4:bc_top10_perix_m@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 274.7840124197044
+  },
+  "grid4x4.random_fresh.IQL": {
+   "file": "docs/data/p9_1_random_fresh.json",
+   "pointer": "/records/p9_1:grid4x4:iql_m@random_fresh",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 300.8354511643858
+  },
+  "grid4x4.fixedtime.BC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_m@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 199.77605696984688
+  },
+  "grid4x4.fixedtime.pBC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_top10_perix_m@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 199.77605696984688
+  },
+  "grid4x4.fixedtime.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p9_1:grid4x4:iql_m@fixedtime",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 197.4842583436093
+  },
+  "grid4x4.maxpressure.BC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_m@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 157.7763636922509
+  },
+  "grid4x4.maxpressure.pBC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_top10_perix_m@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 202.28612236453114
+  },
+  "grid4x4.maxpressure.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p9_1:grid4x4:iql_m@maxpressure",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 164.78294845976902
+  },
+  "grid4x4.mappo1000.BC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_m@mappo1000",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 151.3837133241895
+  },
+  "grid4x4.mappo1000.pBC": {
+   "file": "docs/data/p9_1_exposure_parity.json",
+   "pointer": "/records/p9_1:grid4x4:bc_top10_perix_m@mappo1000",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 178.67842690345435
+  },
+  "grid4x4.mappo1000.IQL": {
+   "file": "docs/data/p9_1_iql_targets.json",
+   "pointer": "/records/p9_1:grid4x4:iql_m@mappo1000",
+   "select": {},
+   "field": "att_engine",
+   "n": 500,
+   "mean": 169.68205057459414
+  },
+  "sumo.single_zero_shot.dt": {
+   "file": "docs/data/p7_3a_zero_shot.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": "mappo1000",
+    "arm": "b_mean_k100"
+   },
+   "field": "e_sumo",
+   "n": 500,
+   "mean": 141.34946059853831
+  },
+  "sumo.single_zero_shot.fixedtime": {
+   "file": "docs/data/p7_3a_zero_shot.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "fixedtime"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 601.8928349792712
+  },
+  "sumo.single_zero_shot.maxpressure": {
+   "file": "docs/data/p7_3a_zero_shot.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "maxpressure"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 356.7326991465459
+  },
+  "sumo.single_trained_in_sumo.dt": {
+   "file": "docs/data/p7_3b_anchor.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": "anchor_k200",
+    "arm": "naive_in_domain"
+   },
+   "field": "e_sumo",
+   "n": 500,
+   "mean": 361.8573331374092
+  },
+  "sumo.single_trained_in_sumo.fixedtime": {
+   "file": "docs/data/p7_3b_anchor.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "fixedtime"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 601.8928349792712
+  },
+  "sumo.single_trained_in_sumo.maxpressure": {
+   "file": "docs/data/p7_3b_anchor.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "maxpressure"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 356.7326991465459
+  },
+  "sumo.grid_zero_shot.dt": {
+   "file": "docs/data/p7_3d_grid4x4.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": "mappo1000_dt_nomix_h4",
+    "arm": "b_mean_k100"
+   },
+   "field": "e_sumo",
+   "n": 500,
+   "mean": 183.6172629883355
+  },
+  "sumo.grid_zero_shot.fixedtime": {
+   "file": "docs/data/p7_3d_grid4x4.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "fixedtime"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 304.0605028673875
+  },
+  "sumo.grid_zero_shot.maxpressure": {
+   "file": "docs/data/p7_3d_grid4x4.json",
+   "pointer": "/cells",
+   "select": {
+    "subject": null,
+    "arm": "maxpressure"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 168.03126854775476
+  },
+  "sumo.single.fixedtime_tuned_cycle": {
+   "file": "docs/data/p9_2_sumo_anchors.json",
+   "pointer": "/anchors/sumo/cityflow1x1/by_draw",
+   "select": {
+    "anchor": "fixedtime_kcf"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 563.1189842915379
+  },
+  "sumo.single.maxpressure_per_lane": {
+   "file": "docs/data/p9_2_sumo_anchors.json",
+   "pointer": "/anchors/sumo/cityflow1x1/by_draw",
+   "select": {
+    "anchor": "maxpressure_1to1"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 321.7523465426399
+  },
+  "sumo.grid.fixedtime_tuned_cycle": {
+   "file": "docs/data/p9_2_sumo_anchors.json",
+   "pointer": "/anchors/sumo/cityflow_grid4x4/by_draw",
+   "select": {
+    "anchor": "fixedtime_kcf"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 227.97702647767974
+  },
+  "sumo.grid.maxpressure_per_lane": {
+   "file": "docs/data/p9_2_sumo_anchors.json",
+   "pointer": "/anchors/sumo/cityflow_grid4x4/by_draw",
+   "select": {
+    "anchor": "maxpressure_1to1"
+   },
+   "field": "e_sumo",
+   "n": 100,
+   "mean": 212.1027359069084
+  }
+ },
+ "checks": [
+  {
+   "what": "hz1x1 mappo1000 policy: mean against the level of p1.hz1x1.mappo1000.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo1000.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/16/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 101.33266044548085,
+   "stored": 101.33266044548085,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo500 policy: mean against the level of p1.hz1x1.mappo500.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo500.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/12/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 103.9382309738605,
+   "stored": 103.9382309738605,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 random_fresh policy: mean against the level of p1.hz1x1.random_fresh.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.random_fresh.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/0/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 781.3447652809557,
+   "stored": 781.3447652809556,
+   "difference": 1.1368683772161603e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 random_fresh DT: mean against the level plus the final point of p1.hz1x1.random_fresh.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.random_fresh.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/0/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/0/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 773.8220744134776,
+   "stored": 773.8220744134776,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 random_fresh BC: mean against the level plus the final point of p1.hz1x1.random_fresh.bc.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.random_fresh.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/1/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/1/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 779.1415033288371,
+   "stored": 779.141503328837,
+   "difference": 1.1368683772161603e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 random_fresh %BC: mean against the level plus the final point of p1.hz1x1.random_fresh.bc_top10.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.random_fresh.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/2/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/2/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 744.0805981131267,
+   "stored": 744.0805981131263,
+   "difference": 4.547473508864641e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 random_fresh IQL: mean against the level plus the final point of p1.hz1x1.random_fresh.iql.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.random_fresh.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/3/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/3/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 528.8064827544035,
+   "stored": 528.8064827544033,
+   "difference": 2.2737367544323206e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 fixedtime policy: mean against the level of p1.hz1x1.fixedtime.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.fixedtime.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/4/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 391.53391295980623,
+   "stored": 391.53391295980634,
+   "difference": -1.1368683772161603e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 fixedtime DT: mean against the level plus the final point of p1.hz1x1.fixedtime.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.fixedtime.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/4/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/4/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 391.5339129598063,
+   "stored": 391.53391295980634,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 fixedtime BC: mean against the level plus the final point of p1.hz1x1.fixedtime.bc.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.fixedtime.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/5/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/5/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 398.90965172235326,
+   "stored": 398.9096517223532,
+   "difference": 5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 fixedtime %BC: mean against the level plus the final point of p1.hz1x1.fixedtime.bc_top10.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.fixedtime.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/6/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/6/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 417.4359427137444,
+   "stored": 417.4359427137444,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 fixedtime IQL: mean against the level plus the final point of p1.hz1x1.fixedtime.iql.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.fixedtime.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/7/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/7/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 381.4550941756328,
+   "stored": 381.4550941756326,
+   "difference": 1.7053025658242404e-13,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 maxpressure policy: mean against the level of p1.hz1x1.maxpressure.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.maxpressure.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/8/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 173.69753332587422,
+   "stored": 173.69753332587422,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 maxpressure DT: mean against the level plus the final point of p1.hz1x1.maxpressure.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.maxpressure.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/8/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/8/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 174.3815487625192,
+   "stored": 174.3815487625192,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 maxpressure BC: mean against the level plus the final point of p1.hz1x1.maxpressure.bc.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.maxpressure.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/9/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/9/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 172.17266698153915,
+   "stored": 172.17266698153915,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 maxpressure %BC: mean against the level plus the final point of p1.hz1x1.maxpressure.bc_top10.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.maxpressure.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/10/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/10/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 162.47889513788354,
+   "stored": 162.47889513788357,
+   "difference": -2.842170943040401e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 maxpressure IQL: mean against the level plus the final point of p1.hz1x1.maxpressure.iql.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.maxpressure.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/11/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/11/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 155.51180680624574,
+   "stored": 155.5118068062457,
+   "difference": 5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo500 DT: mean against the level plus the final point of p1.hz1x1.mappo500.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo500.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/12/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/12/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 102.4502355598769,
+   "stored": 102.45023555987694,
+   "difference": -4.263256414560601e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo500 BC: mean against the level plus the final point of p1.hz1x1.mappo500.bc.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo500.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/13/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/13/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 103.08904111144216,
+   "stored": 103.08904111144214,
+   "difference": 1.4210854715202004e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo500 %BC: mean against the level plus the final point of p1.hz1x1.mappo500.bc_top10.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo500.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/14/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/14/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 100.53750811192083,
+   "stored": 100.53750811192087,
+   "difference": -4.263256414560601e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo500 IQL: mean against the level plus the final point of p1.hz1x1.mappo500.iql.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo500.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/15/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/15/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 100.60968119096397,
+   "stored": 100.609681190964,
+   "difference": -2.842170943040401e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo1000 DT: mean against the level plus the final point of p1.hz1x1.mappo1000.dt.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo1000.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/16/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/16/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 100.7031944876944,
+   "stored": 100.7031944876944,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo1000 BC: mean against the level plus the final point of p1.hz1x1.mappo1000.bc.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo1000.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/17/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/17/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 100.89963768768486,
+   "stored": 100.89963768768484,
+   "difference": 1.4210854715202004e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo1000 %BC: mean against the level plus the final point of p1.hz1x1.mappo1000.bc_top10.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo1000.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/18/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/18/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 98.92886292270062,
+   "stored": 98.9288629227006,
+   "difference": 1.4210854715202004e-14,
+   "holds": true
+  },
+  {
+   "what": "hz1x1 mappo1000 IQL: mean against the level plus the final point of p1.hz1x1.mappo1000.iql.creation",
+   "terms": [
+    {
+     "arm": "hz1x1.mappo1000.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/19/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/19/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 99.22771702664075,
+   "stored": 99.22771702664072,
+   "difference": 2.842170943040401e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 random_fresh policy: mean against the level of p1.grid4x4.random_fresh.dt_nomix.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.random_fresh.policy",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/20/working/controller_level",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 252.70565550044648,
+   "stored": 252.70565550044648,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 random_fresh DT: mean against the level plus the final point of p1.grid4x4.random_fresh.dt_nomix.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.random_fresh.DT",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/20/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/20/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 234.5243341528992,
+   "stored": 234.52433415289926,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 random_fresh BC: mean against the level plus the final point of p1.grid4x4.random_fresh.bc_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.random_fresh.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/21/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/21/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 358.928808683792,
+   "stored": 358.9288086837921,
+   "difference": -1.1368683772161603e-13,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 random_fresh %BC: mean against the level plus the final point of p1.grid4x4.random_fresh.bc_top10_perix_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.random_fresh.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/22/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/22/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 274.7840124197044,
+   "stored": 274.78401241970437,
+   "difference": 5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 random_fresh IQL: mean against the level plus the final point of p1.grid4x4.random_fresh.iql_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.random_fresh.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/23/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/23/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 300.8354511643858,
+   "stored": 300.83545116438586,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 fixedtime BC: mean against the level plus the final point of p1.grid4x4.fixedtime.bc_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.fixedtime.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/25/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/25/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 199.77605696984688,
+   "stored": 199.77605696984696,
+   "difference": -8.526512829121202e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 fixedtime %BC: mean against the level plus the final point of p1.grid4x4.fixedtime.bc_top10_perix_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.fixedtime.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/26/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/26/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 199.77605696984688,
+   "stored": 199.77605696984696,
+   "difference": -8.526512829121202e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 fixedtime IQL: mean against the level plus the final point of p1.grid4x4.fixedtime.iql_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.fixedtime.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/27/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/27/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 197.4842583436093,
+   "stored": 197.48425834360944,
+   "difference": -1.4210854715202004e-13,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 maxpressure BC: mean against the level plus the final point of p1.grid4x4.maxpressure.bc_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.maxpressure.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/29/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/29/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 157.7763636922509,
+   "stored": 157.77636369225095,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 maxpressure %BC: mean against the level plus the final point of p1.grid4x4.maxpressure.bc_top10_perix_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.maxpressure.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/30/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/30/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 202.28612236453114,
+   "stored": 202.28612236453114,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 maxpressure IQL: mean against the level plus the final point of p1.grid4x4.maxpressure.iql_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.maxpressure.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/31/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/31/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 164.78294845976902,
+   "stored": 164.78294845976907,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 mappo1000 BC: mean against the level plus the final point of p1.grid4x4.mappo1000.bc_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.mappo1000.BC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/33/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/33/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 151.3837133241895,
+   "stored": 151.38371332418959,
+   "difference": -8.526512829121202e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 mappo1000 %BC: mean against the level plus the final point of p1.grid4x4.mappo1000.bc_top10_perix_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.mappo1000.pBC",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/34/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/34/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 178.67842690345435,
+   "stored": 178.6784269034544,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "grid4x4 mappo1000 IQL: mean against the level plus the final point of p1.grid4x4.mappo1000.iql_m.creation",
+   "terms": [
+    {
+     "arm": "grid4x4.mappo1000.IQL",
+     "coef": 1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/35/working/controller_level",
+      "coef": 1
+     },
+     {
+      "pointer": "/quantities/35/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 169.68205057459414,
+   "stored": 169.68205057459417,
+   "difference": -2.842170943040401e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_zero_shot.dt minus sumo.single_zero_shot.fixedtime",
+   "terms": [
+    {
+     "arm": "sumo.single_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single_zero_shot.fixedtime",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/109/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -460.5433743807329,
+   "stored": -460.543374380733,
+   "difference": 5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_zero_shot.dt minus sumo.single_zero_shot.maxpressure",
+   "terms": [
+    {
+     "arm": "sumo.single_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single_zero_shot.maxpressure",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p7_3a_zero_shot.json",
+    "pointers": [
+     {
+      "pointer": "/rho/by_subject_arm/0/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -215.38323854800757,
+   "stored": -215.38323854800757,
+   "difference": 0.0,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_zero_shot.dt minus sumo.single.fixedtime_tuned_cycle",
+   "terms": [
+    {
+     "arm": "sumo.single_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single.fixedtime_tuned_cycle",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3a/by_subject_arm/0/paired_att/e_sumo/fixedtime/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -421.7695236929996,
+   "stored": -421.7695236929997,
+   "difference": 1.1368683772161603e-13,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_zero_shot.dt minus sumo.single.maxpressure_per_lane",
+   "terms": [
+    {
+     "arm": "sumo.single_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single.maxpressure_per_lane",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3a/by_subject_arm/0/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -180.40288594410157,
+   "stored": -180.4028859441015,
+   "difference": -5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_trained_in_sumo.dt minus sumo.single_trained_in_sumo.fixedtime",
+   "terms": [
+    {
+     "arm": "sumo.single_trained_in_sumo.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single_trained_in_sumo.fixedtime",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p7_3b_anchor.json",
+    "pointers": [
+     {
+      "pointer": "/rho/by_subject_arm/0/paired_att/e_sumo/fixedtime/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -240.03550184186201,
+   "stored": -240.0355018418621,
+   "difference": 8.526512829121202e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_trained_in_sumo.dt minus sumo.single_trained_in_sumo.maxpressure",
+   "terms": [
+    {
+     "arm": "sumo.single_trained_in_sumo.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single_trained_in_sumo.maxpressure",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p7_3b_anchor.json",
+    "pointers": [
+     {
+      "pointer": "/rho/by_subject_arm/0/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 5.1246339908633445,
+   "stored": 5.124633990863357,
+   "difference": -1.2434497875801753e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_trained_in_sumo.dt minus sumo.single.fixedtime_tuned_cycle",
+   "terms": [
+    {
+     "arm": "sumo.single_trained_in_sumo.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single.fixedtime_tuned_cycle",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3b/by_subject_arm/0/paired_att/e_sumo/fixedtime/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -201.26165115412869,
+   "stored": -201.26165115412874,
+   "difference": 5.684341886080802e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.single_trained_in_sumo.dt minus sumo.single.maxpressure_per_lane",
+   "terms": [
+    {
+     "arm": "sumo.single_trained_in_sumo.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.single.maxpressure_per_lane",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3b/by_subject_arm/0/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 40.10498659476934,
+   "stored": 40.10498659476936,
+   "difference": -1.4210854715202004e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.grid_zero_shot.dt minus sumo.grid_zero_shot.fixedtime",
+   "terms": [
+    {
+     "arm": "sumo.grid_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.grid_zero_shot.fixedtime",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p8_1_final_statistic.json",
+    "pointers": [
+     {
+      "pointer": "/quantities/113/final/point",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -120.44323987905202,
+   "stored": -120.44323987905193,
+   "difference": -8.526512829121202e-14,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.grid_zero_shot.dt minus sumo.grid_zero_shot.maxpressure",
+   "terms": [
+    {
+     "arm": "sumo.grid_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.grid_zero_shot.maxpressure",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p7_3d_grid4x4.json",
+    "pointers": [
+     {
+      "pointer": "/rho/registered_arm/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": 15.585994440580748,
+   "stored": 15.585994440580757,
+   "difference": -8.881784197001252e-15,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.grid_zero_shot.dt minus sumo.grid.fixedtime_tuned_cycle",
+   "terms": [
+    {
+     "arm": "sumo.grid_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.grid.fixedtime_tuned_cycle",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3d/rho/registered_arm/paired_att/e_sumo/fixedtime/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -44.35976348934423,
+   "stored": -44.35976348934424,
+   "difference": 7.105427357601002e-15,
+   "holds": true
+  },
+  {
+   "what": "SUMO: sumo.grid_zero_shot.dt minus sumo.grid.maxpressure_per_lane",
+   "terms": [
+    {
+     "arm": "sumo.grid_zero_shot.dt",
+     "coef": 1
+    },
+    {
+     "arm": "sumo.grid.maxpressure_per_lane",
+     "coef": -1
+    }
+   ],
+   "against": {
+    "file": "docs/data/p9_2_sumo_anchors.json",
+    "pointers": [
+     {
+      "pointer": "/pairs/mp1to1_ftkcf/p7_3d/rho/registered_arm/paired_att/e_sumo/maxpressure/mean_difference",
+      "coef": 1
+     }
+    ]
+   },
+   "computed": -28.485472918572896,
+   "stored": -28.4854729185729,
+   "difference": 3.552713678800501e-15,
+   "holds": true
+  }
+ ],
+ "values": []
+}

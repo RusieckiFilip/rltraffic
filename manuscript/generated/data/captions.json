@@ -1,0 +1,91 @@
+{
+ "format_version": "m4-objects/1.0",
+ "what": "each caption's technical part (after the two-line placeholder) as a reader sees it, and its words: a reference counts as one word, a label as none, spacing commands are spaces, every other command, brace, dollar and superscript mark goes, then the text is split on spaces",
+ "limit_main": 50,
+ "captions": {
+  "fig_context": {
+   "file": "figures/fig_context.tex",
+   "main": true,
+   "words": 47,
+   "text": "DT by context length K, single intersection, MAPPO after 1,000 episodes: average travel time (s), the trend and K=20 minus K=1 with 95 % final intervals; K=20 minus K=2: +0.25 [+0.03, +0.47] s (registered rule: five trained models fixed). 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "fig_networks": {
+   "file": "figures/fig_networks.tex",
+   "main": true,
+   "words": 49,
+   "text": "Top: Hangzhou 4×4‡, 16 signalised intersections (positions: Wei et al., 2019), 2,983 vehicles in one hour (single intersection: 2,021). Bottom: one intersection of each network at one scale, the phases the signal can pick, and in blue the one picked, with all it opens. ‡: added after the results."
+  },
+  "fig_overview": {
+   "file": "figures/fig_overview.tex",
+   "main": true,
+   "words": 48,
+   "text": "Behaviour policies of four kinds collect the datasets; each offline method, trained on one dataset, is compared with its behaviour policy on unseen perturbed traffic flows. DT: Decision Transformer; BC: behaviour cloning; %BC: BC on the best tenth of episodes; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation."
+  },
+  "appendix_tab_cost": {
+   "file": "tables/appendix_tab_cost.tex",
+   "main": false,
+   "words": 30,
+   "text": "Cost: parameters of the deployed model and the median time per decision on the CPU (ms); on Grid 4×4 per decision of the whole network. One laptop; not a benchmark."
+  },
+  "appendix_tab_demand_shift": {
+   "file": "tables/appendix_tab_demand_shift.tex",
+   "main": false,
+   "words": 48,
+   "text": "Demand shift, single intersection: the methods trained on the MAPPO dataset after 1,000 episodes, run without retraining on other intersections' recorded demand (one block per file); each minus the MaxPressure controller and minus the fixed-time plan: average travel time (s), with intervals (registered rule: five trained models fixed)."
+  },
+  "appendix_tab_iql_targets": {
+   "file": "tables/appendix_tab_iql_targets.tex",
+   "main": false,
+   "words": 44,
+   "text": "IQL without target dropout minus IQL on each dataset of the single intersection: average travel time, difference in seconds, with its interval (registered rule: five trained models fixed), and in per cent. ‡: added after the results. DRAFT: the D4RL calibration is a gap."
+  },
+  "appendix_tab_mixed_dataset": {
+   "file": "tables/appendix_tab_mixed_dataset.tex",
+   "main": false,
+   "words": 50,
+   "text": "Mixed dataset, single intersection (half MAPPO after 1,000 episodes, half after 500): average travel time (s) from the scheduled departure and from entry into the network; difference from MAPPO after 1,000 episodes (s, %), 95 % final intervals; †: faster (Tab. N). 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "appendix_tab_policy_differences": {
+   "file": "tables/appendix_tab_policy_differences.tex",
+   "main": false,
+   "words": 48,
+   "text": "Method minus Policy (Tab. N), in per cent of Policy's average travel time: mean and interquartile mean (IQM), each with its 95 % final interval. 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. ‡: added after the results. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "appendix_tab_results_entry": {
+   "file": "tables/appendix_tab_results_entry.tex",
+   "main": false,
+   "words": 45,
+   "text": "Tab. N counted from entry into the network: average travel time (s), in brackets vehicles never entered per episode (mean of episodes). 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. ‡: added after the results. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "appendix_tab_transfer_entry": {
+   "file": "tables/appendix_tab_transfer_entry.tex",
+   "main": false,
+   "words": 47,
+   "text": "Tab. N with the travel time in SUMO counted from entry into the network, and the vehicles that never entered per episode (means of the episodes), with intervals (registered rule: five trained models fixed). ‡: added after the results. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "tab_results": {
+   "file": "tables/tab_results.tex",
+   "main": true,
+   "words": 50,
+   "text": "Average travel time (s). Bold‡: fastest method. Where two methods are bold, five seeds cannot separate them, so neither won clearly. †: faster than Policy (Tab. N). ‡: added after the results. 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "tab_spatial_attention": {
+   "file": "tables/tab_spatial_attention.tex",
+   "main": true,
+   "words": 46,
+   "text": "Grid 4×4: average travel time (s); differences with 95 % final intervals. With minus without spatial attention on the MAPPO dataset: +40.02 [+16.21, +64.47] s (95 % final interval); spread over seeds (SD) 30.66 s against 0.12 s. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "tab_status": {
+   "file": "tables/tab_status.tex",
+   "main": true,
+   "words": 31,
+   "text": "Status of the registered hypotheses H1–H4, of DataLight's hypothesis and of the budget test (registered rule: five trained models fixed); H3 per network. 5 seeds × 100 unseen perturbed traffic flows."
+  },
+  "tab_transfer": {
+   "file": "tables/tab_transfer.tex",
+   "main": true,
+   "words": 45,
+   "text": "Transfer to SUMO: DT minus each reference controller (s) and the normalised score ρ, under each pair of reference controllers. ∗: 95 % final interval; others: registered rule: five trained models fixed. ‡: added after the results. 5 seeds × 100 unseen perturbed traffic flows."
+  }
+ }
+}

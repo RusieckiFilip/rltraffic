@@ -8,54 +8,54 @@
  "float_separation_in": 0.277,
  "objects": {
   "fig_overview": {
-   "box_in": 4.202,
+   "box_in": 3.898,
    "body_in": 3.248,
-   "caption_in": 0.955,
-   "height_in": 4.479,
+   "caption_in": 0.65,
+   "height_in": 4.175,
    "natural_width_in": 6.75,
    "scale_to_text_width": 0.963
   },
   "fig_networks": {
-   "box_in": 5.893,
-   "body_in": 4.63,
-   "caption_in": 1.263,
-   "height_in": 6.17,
+   "box_in": 5.903,
+   "body_in": 5.253,
+   "caption_in": 0.65,
+   "height_in": 6.18,
    "natural_width_in": 6.644,
    "scale_to_text_width": 0.978
   },
   "tab_status": {
-   "box_in": 3.62,
-   "body_in": 2.652,
-   "caption_in": 0.969,
-   "height_in": 3.897
+   "box_in": 3.184,
+   "body_in": 2.52,
+   "caption_in": 0.664,
+   "height_in": 3.461
   },
   "tab_results": {
-   "box_in": 5.052,
+   "box_in": 3.53,
    "body_in": 2.713,
-   "caption_in": 2.338,
-   "height_in": 5.329
+   "caption_in": 0.816,
+   "height_in": 3.807
   },
   "fig_context": {
-   "box_in": 3.68,
+   "box_in": 2.766,
    "body_in": 2.116,
-   "caption_in": 1.564,
-   "height_in": 3.956,
+   "caption_in": 0.65,
+   "height_in": 3.043,
    "natural_width_in": 6.5,
    "scale_to_text_width": 1.0
   },
   "tab_spatial_attention": {
-   "box_in": 2.257,
+   "box_in": 1.496,
    "body_in": 0.68,
-   "caption_in": 1.577,
-   "height_in": 2.534
+   "caption_in": 0.816,
+   "height_in": 1.773
   },
   "tab_transfer": {
-   "box_in": 4.47,
-   "body_in": 2.131,
-   "caption_in": 2.338,
-   "height_in": 4.746
+   "box_in": 3.245,
+   "body_in": 2.429,
+   "caption_in": 0.816,
+   "height_in": 3.522
   }
  },
- "total_in": 31.111,
- "total_pages": 3.457
+ "total_in": 25.961,
+ "total_pages": 2.885
 }

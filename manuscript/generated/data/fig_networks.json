@@ -19,6 +19,29 @@
   "hz4x4.spacing_y_m": "fig_networks.hz4x4.spacing_y_m",
   "single.green_s": "fig_networks.single.green_s"
  },
+ "panel": {
+  "transition_max_s": 5,
+  "transition_max_source": "envs/phase_control.py, TRANSITION_PHASE_MAX_DURATION",
+  "single": {
+   "lanes_in": "fig_networks.panel.single.lanes_in",
+   "movements": "fig_networks.panel.single.movements",
+   "right_turns": "fig_networks.panel.single.right_turns",
+   "picks": "fig_networks.panel.single.picks"
+  },
+  "hz4x4": {
+   "lanes_in": "fig_networks.panel.hz4x4.lanes_in",
+   "movements": "fig_networks.panel.hz4x4.movements",
+   "right_turns": "fig_networks.panel.hz4x4.right_turns",
+   "picks": "fig_networks.panel.hz4x4.picks"
+  },
+  "others_word": "fig_networks.panel.others",
+  "decision_interval": "fig_networks.panel.decision_interval",
+  "right_in_every_phase": {
+   "single": true,
+   "hz4x4": true
+  },
+  "same_straight_and_left_movements": true
+ },
  "text": {
   "title_map": "Hangzhou 4×4 on the street map (Gudang Sub-district)",
   "title_grid": "the same 16 intersections in the simulator",
@@ -27,8 +50,13 @@
   "north": "N",
   "dim_x": "800 m",
   "dim_y": "600 m",
-  "title_single": "The single intersection and its 8 phases",
-  "single_line": "one phase is selected at each decision; the selected phase is marked by colour only",
+  "title_single": "The signal picks one of 8 phases",
+  "single_line": "Every 10 s the signal picks one phase (blue); the data show\nwhat followed that choice, not what the other seven would do.",
+  "note_right": "Hangzhou 4×4: a right turn, from its own lane, is permitted in every phase.",
+  "label_single": "The single intersection",
+  "label_single_sub": "2 lanes in per side, 8 movements",
+  "label_hz4x4": "Each Hangzhou 4×4 intersection",
+  "label_hz4x4_sub": "3 lanes in per side, 12 movements",
   "row_street_0": "Yuhangtang Rd",
   "row_street_1": "Wenyi W. Rd",
   "row_street_2": "Wen'er W. Rd",
@@ -46,8 +74,13 @@
   "N",
   "800 m",
   "600 m",
-  "The single intersection and its 8 phases",
-  "one phase is selected at each decision; the selected phase is marked by colour only",
+  "The signal picks one of 8 phases",
+  "Every 10 s the signal picks one phase (blue); the data show\nwhat followed that choice, not what the other seven would do.",
+  "Hangzhou 4×4: a right turn, from its own lane, is permitted in every phase.",
+  "The single intersection",
+  "2 lanes in per side, 8 movements",
+  "Each Hangzhou 4×4 intersection",
+  "3 lanes in per side, 12 movements",
   "Yuhangtang Rd",
   "Wenyi W. Rd",
   "Wen'er W. Rd",
@@ -63,7 +96,8 @@
  "registered_sentence": {
   "file": "docs/data/p9_3_declaration.json",
   "pointer": "/paper_sentence",
-  "text": "hangzhou_4x4 tests real demand and real road geometry on the grid's 4×4 topology, with the same eight selectable green phases per intersection; it is not a new topology."
+  "text": "hangzhou_4x4 tests real demand and real road geometry on the grid's 4×4 topology, with the same eight selectable green phases per intersection; it is not a new topology.",
+  "shown": "no: kept in the data, out of the caption (round 2, D.7)"
  },
  "marker": {
   "hz4x4": true
@@ -142,7 +176,7 @@
    ]
   ]
  ],
- "caption": "\\textbf{DRAFT.} The networks. Top: Hangzhou 4$\\times$4$^\\ddagger$ on the street map beside the same intersections in the simulator, numbered alike; 16 signalised intersections, 80 roads, 240 lanes, the same 8 selectable green phases per intersection, 2,983 vehicles in one hour of recorded traffic; CityFlow only. Positions of the intersections as marked by Wei et al.\\ (2019, Fig.~3), numbers matched by position. Bottom: the single intersection, 1 signalised intersection, 8 roads, 16 lanes (8 incoming), 9 phases in the file (a 5~s clearance and 8 greens of 30~s), 2,021 vehicles in one hour of recorded traffic; also transferred to SUMO. The selected phase is marked by colour only (it does not survive printing in black and white). $^\\ddagger$: added after the results. Registered: ``hangzhou\\_4x4 tests real demand and real road geometry on the grid's 4$\\times$4 topology, with the same eight selectable green phases per intersection; it is not a new topology.'' \\textit{[Conclusion sentence: written by the paper master with the author.]}",
+ "caption": "\\textit{[Conclusion sentence: written by the paper master with the author.]}\\dotfill\\mbox{}\\newline\\mbox{}\\dotfill\\mbox{}\\newline Top: Hangzhou 4$\\times$4$^\\ddagger$, 16 signalised intersections (positions: Wei et al.,~2019), 2,983 vehicles in one hour (single intersection: 2,021). Bottom: one intersection of each network at one scale, the phases the signal can pick, and in blue the one picked, with all it opens. $^\\ddagger$: added after the results.",
  "values": [
   {
    "id": "fig_networks.single.signalised",
@@ -222,6 +256,56 @@
   {
    "id": "fig_networks.single.green_s",
    "shown": "30",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.single.lanes_in",
+   "shown": "2",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.single.movements",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.single.right_turns",
+   "shown": "0",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.single.picks",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.hz4x4.lanes_in",
+   "shown": "3",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.hz4x4.movements",
+   "shown": "12",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.hz4x4.right_turns",
+   "shown": "4",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.hz4x4.picks",
+   "shown": "8",
+   "fmt": "i"
+  },
+  {
+   "id": "fig_networks.panel.others",
+   "shown": "seven",
+   "fmt": "w"
+  },
+  {
+   "id": "fig_networks.panel.decision_interval",
+   "shown": "10",
    "fmt": "i"
   }
  ]

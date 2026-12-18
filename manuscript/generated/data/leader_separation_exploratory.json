@@ -1,0 +1,607 @@
+{
+ "format_version": "m4-leader-separation-exploratory/1.0",
+ "label": "exploratory, added after the results, changing no registered verdict",
+ "what": "the difference between the leader and the runner-up of the seven rows of Tab. results whose final interval p8_1 does not hold, by the p8_1 method unchanged; separated only when both final intervals (mean and IQM) exclude zero",
+ "method": {
+  "plan": "docs/plans/p8.1.md",
+  "plan_tag": "p8.1-plan-a1",
+  "module": "offline/final_statistic.py",
+  "module_sha256": "e0381267cd1a8bb1dca629f0911baa135b194c9e3fa51002770ddcb1de63aad1",
+  "module_git_blob": "942590afb883dbdeae3ac11f2ae811f34f246c15",
+  "primary_seed": 20261128,
+  "check_seed": 20261129,
+  "n_replicates": 10000,
+  "draws": [
+   1000,
+   1099
+  ],
+  "seeds": [
+   101,
+   202,
+   303,
+   404,
+   505
+  ],
+  "interval": "the ceil(0.025 B)-th and ceil(0.975 B)-th of the sorted replicate values",
+  "resampled": "seeds (per seed group) and traffic flows; a difference of two methods has no policy arm",
+  "rule": "separated only when both final intervals (mean and IQM) exclude zero; the primary seed decides"
+ },
+ "inputs": {
+  "p8_1_final_statistic.json": "0cb157a5de294f97b3252cd38c3c3347e6317f3072b33fad9dea99e199349e9c",
+  "p9_1_budget.json": "444a7005da8334489545fe1d19070fee1948426f7b196814f08597c0ff7fc1c3",
+  "p9_1_exposure_parity.json": "d49088c369cefabf95d58286682ddfb876d61c9218f51ea902a85de28956adf8",
+  "p9_1_iql_targets.json": "28a7cbebfc5bf4b1f66b320937f2d0b1283f750f12fcf8823214a4e725ddb16a",
+  "p9_1_mixture.json": "3f95a30263e6f0d2b934a723a0c6bc3dab8d2cc7d9f60eeff746e22d56f4c28a",
+  "p9_1_random_fresh.json": "b49ebefd8886cdb2ca26b54ebb5097e4bf9a73711fece1a5ebcf4fbb07f8b103",
+  "p9_3_hz4x4.json": "e01c270c6ca07c89208709e671c05c54f065e9ccd8515194e96313ec582d8aea"
+ },
+ "reproduced": [
+  {
+   "qid": "p5.row1.hz1x1.fixedtime.creation",
+   "final_equal": true,
+   "check_seed_intervals_equal": true
+  },
+  {
+   "qid": "p4.row12.dt_minus_bc_m.creation",
+   "final_equal": true,
+   "check_seed_intervals_equal": true
+  },
+  {
+   "qid": "p5.row23.hz4x4.mappo1000.creation",
+   "final_equal": true,
+   "check_seed_intervals_equal": true
+  }
+ ],
+ "rows": [
+  {
+   "network": "hz1x1",
+   "dataset": "random_fresh",
+   "qid": "m4.sep.hz1x1.random_fresh.iql_minus_bc_top10.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "IQL",
+   "right": "%BC",
+   "leader": "IQL",
+   "runner_up": "%BC",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p9_1:hz1x1:iql@random_fresh",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_random_fresh.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:hz1x1:iql@random_fresh",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p9_1:hz1x1:bc_top10@random_fresh",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_random_fresh.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:hz1x1:bc_top10@random_fresh",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.hz1x1.random_fresh.iql_minus_bc_top10.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": -215.27411535872295,
+    "ci95": [
+     -255.24949400461622,
+     -177.9044891503121
+    ],
+    "iqm": {
+     "point": -220.4901775503406,
+     "ci95": [
+      -266.6033464627796,
+      -182.14754724455543
+     ]
+    },
+    "reading": {
+     "side_of_zero": "faster"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     -255.50334164502067,
+     -178.77407855392607
+    ],
+    "iqm.ci95": [
+     -267.15009258228775,
+     -182.67778470135772
+    ]
+   },
+   "separation": "separated",
+   "separation_check_seed": "separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "maxpressure",
+   "qid": "m4.sep.hz1x1.maxpressure.iql_minus_bc_top10.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "IQL",
+   "right": "%BC",
+   "leader": "IQL",
+   "runner_up": "%BC",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p4_6:iql@maxpressure",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_6:iql@maxpressure",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p4_6:bc_top10@maxpressure",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_6:bc_top10@maxpressure",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.hz1x1.maxpressure.iql_minus_bc_top10.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": -6.967088331637882,
+    "ci95": [
+     -8.95073159085996,
+     -5.0722620658704045
+    ],
+    "iqm": {
+     "point": -7.219320378603413,
+     "ci95": [
+      -9.335654998207445,
+      -5.233791482626344
+     ]
+    },
+    "reading": {
+     "side_of_zero": "faster"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     -8.934410400247401,
+     -5.021550118519741
+    ],
+    "iqm.ci95": [
+     -9.371397761406485,
+     -5.19498485094303
+    ]
+   },
+   "separation": "separated",
+   "separation_check_seed": "separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "mappo500",
+   "qid": "m4.sep.hz1x1.mappo500.bc_top10_minus_iql.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "%BC",
+   "right": "IQL",
+   "leader": "%BC",
+   "runner_up": "IQL",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p4_6:bc_top10@mappo500",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_mixture.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_6:bc_top10@mappo500",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p4_6:iql@mappo500",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_mixture.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_6:iql@mappo500",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.hz1x1.mappo500.bc_top10_minus_iql.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": -0.0721730790431252,
+    "ci95": [
+     -0.49265184560636044,
+     0.3159201864403798
+    ],
+    "iqm": {
+     "point": 0.09548754641107848,
+     "ci95": [
+      -0.31330732334339473,
+      0.4650950501669371
+     ]
+    },
+    "reading": {
+     "side_of_zero": "level"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     -0.5002268832237036,
+     0.32317658952068484
+    ],
+    "iqm.ci95": [
+     -0.30692039595501797,
+     0.4730158427070563
+    ]
+   },
+   "separation": "not separated",
+   "separation_check_seed": "not separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "hz1x1",
+   "dataset": "mappo1000",
+   "qid": "m4.sep.hz1x1.mappo1000.bc_top10_minus_iql.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "%BC",
+   "right": "IQL",
+   "leader": "%BC",
+   "runner_up": "IQL",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p4_4:bc_top10",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_mixture.json",
+      "p9_1_budget.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_4:bc_top10",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p4_4:iql",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_mixture.json",
+      "p9_1_budget.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p4_4:iql",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.hz1x1.mappo1000.bc_top10_minus_iql.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": -0.2988541039401156,
+    "ci95": [
+     -0.683963394591629,
+     0.06930699441694799
+    ],
+    "iqm": {
+     "point": -0.2879907865785327,
+     "ci95": [
+      -0.6706631308554165,
+      0.10192957806225422
+     ]
+    },
+    "reading": {
+     "side_of_zero": "level"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     -0.6740334739321554,
+     0.08442764254856172
+    ],
+    "iqm.ci95": [
+     -0.6604315396509008,
+     0.1132065014669763
+    ]
+   },
+   "separation": "not separated",
+   "separation_check_seed": "not separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "random_fresh",
+   "qid": "m4.sep.grid4x4.random_fresh.dt_nomix_minus_bc_top10_perix_m.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "DT",
+   "right": "%BC",
+   "leader": "DT",
+   "runner_up": "%BC",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p9_1:grid4x4:dt_nomix@random_fresh",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_random_fresh.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:grid4x4:dt_nomix@random_fresh",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p9_1:grid4x4:bc_top10_perix_m@random_fresh",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_random_fresh.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:grid4x4:bc_top10_perix_m@random_fresh",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.grid4x4.random_fresh.dt_nomix_minus_bc_top10_perix_m.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": -40.25967826680511,
+    "ci95": [
+     -54.59120019121346,
+     -28.41303341614733
+    ],
+    "iqm": {
+     "point": -28.726548956734973,
+     "ci95": [
+      -42.381899389135526,
+      -19.067882711971066
+     ]
+    },
+    "reading": {
+     "side_of_zero": "faster"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     -55.72328010133512,
+     -28.336143144737576
+    ],
+    "iqm.ci95": [
+     -43.02410125264254,
+     -19.217754298943078
+    ]
+   },
+   "separation": "separated",
+   "separation_check_seed": "separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "fixedtime",
+   "qid": "m4.sep.grid4x4.fixedtime.dt_nomix_minus_iql_m.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "DT",
+   "right": "IQL",
+   "leader": "IQL",
+   "runner_up": "DT",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p5_2:dt_nomix@fixedtime",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_random_fresh.json",
+      "p9_1_exposure_parity.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p5_2:dt_nomix@fixedtime",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p9_1:grid4x4:iql_m@fixedtime",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_exposure_parity.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:grid4x4:iql_m@fixedtime",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.grid4x4.fixedtime.dt_nomix_minus_iql_m.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": 2.2205621372039275,
+    "ci95": [
+     1.7946061267614368,
+     2.6590492251485216
+    ],
+    "iqm": {
+     "point": 2.235013342676865,
+     "ci95": [
+      1.8315212159643863,
+      2.6664238683654844
+     ]
+    },
+    "reading": {
+     "side_of_zero": "slower"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     1.8010860993694564,
+     2.6648889190396403
+    ],
+    "iqm.ci95": [
+     1.8388928240563587,
+     2.661807906955005
+    ]
+   },
+   "separation": "separated",
+   "separation_check_seed": "separated",
+   "check_seed_reads_the_same": true
+  },
+  {
+   "network": "grid4x4",
+   "dataset": "maxpressure",
+   "qid": "m4.sep.grid4x4.maxpressure.dt_nomix_minus_bc_m.creation",
+   "part": 5,
+   "kind": "difference",
+   "clock": "creation",
+   "label": "exploratory, added after the results, changing no registered verdict",
+   "left": "DT",
+   "right": "BC",
+   "leader": "BC",
+   "runner_up": "DT",
+   "arms": [
+    {
+     "coefficient": 1,
+     "source": "p9_1",
+     "key": "p5_2:dt_nomix@maxpressure",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_iql_targets.json",
+      "p9_1_random_fresh.json",
+      "p9_1_exposure_parity.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p5_2:dt_nomix@maxpressure",
+     "resampled": true
+    },
+    {
+     "coefficient": -1,
+     "source": "p9_1",
+     "key": "p9_1:grid4x4:bc_m@maxpressure",
+     "clock": "creation",
+     "field": "att_engine",
+     "files": [
+      "p9_1_exposure_parity.json"
+     ],
+     "n_seeds": 5,
+     "n_draws": 100,
+     "group": "p9_1:p9_1:grid4x4:bc_m@maxpressure",
+     "resampled": true
+    }
+   ],
+   "final": {
+    "qid": "m4.sep.grid4x4.maxpressure.dt_nomix_minus_bc_m.creation",
+    "kind": "difference",
+    "clock": "creation",
+    "n_replicates": 10000,
+    "point": 2.325244581590283,
+    "ci95": [
+     1.2360201047117982,
+     3.1217468822841
+    ],
+    "iqm": {
+     "point": 3.028726206565466,
+     "ci95": [
+      2.6834291541613027,
+      3.3528649749131887
+     ]
+    },
+    "reading": {
+     "side_of_zero": "slower"
+    }
+   },
+   "check_seed_intervals": {
+    "ci95": [
+     1.2476588048551207,
+     3.1202594958290604
+    ],
+    "iqm.ci95": [
+     2.695338292702388,
+     3.3449053592123335
+    ]
+   },
+   "separation": "separated",
+   "separation_check_seed": "separated",
+   "check_seed_reads_the_same": true
+  }
+ ]
+}

@@ -9,10 +9,11 @@
    "status": [
     {
      "part": "first clause",
-     "word": "not computed",
-     "quote": "Its registered test (a Spearman correlation per headline scenario) concerns the first clause; it was not computed"
+     "word": "registered and not computed",
+     "quote": "It is reported as registered and not computed"
     }
-   ]
+   ],
+   "per_network": false
   },
   {
    "hypothesis": "H1",
@@ -24,7 +25,8 @@
      "word": "no registered test; descriptively it is not supported",
      "quote": "The second clause (\"stitching\") has no registered test; descriptively it is not supported"
     }
-   ]
+   ],
+   "per_network": false
   },
   {
    "hypothesis": "H2",
@@ -36,7 +38,8 @@
      "word": "Withdrawn (A25(a)), not tested",
      "quote": "Withdrawn (A25(a)), not tested"
     }
-   ]
+   ],
+   "per_network": false
   },
   {
    "hypothesis": "H3",
@@ -53,7 +56,8 @@
      "word": "confirmed",
      "quote": "confirmed on the single intersection (H3.1-hz1x1) and on the grid (H3.1-grid)"
     }
-   ]
+   ],
+   "per_network": true
   },
   {
    "hypothesis": "H3",
@@ -70,12 +74,13 @@
      "word": "not computed",
      "quote": "not computed on the grid, where it is \"reported as the inequality it is\""
     }
-   ]
+   ],
+   "per_network": true
   },
   {
    "hypothesis": "H3",
    "label": "",
-   "text": "… closes the gap substantially by k = 100 episodes",
+   "text": "… closes the gap substantially by 100 SUMO episodes of fine-tuning",
    "status": [
     {
      "part": "clause 3, single intersection",
@@ -87,7 +92,8 @@
      "word": "confirmed",
      "quote": "confirmed on the grid (A24(d), criterion (i); H3.3-grid)"
     }
-   ]
+   ],
+   "per_network": true
   },
   {
    "hypothesis": "H4",
@@ -99,7 +105,8 @@
      "word": "Refuted",
      "quote": "Refuted (outcome iii)."
     }
-   ]
+   ],
+   "per_network": false
   },
   {
    "hypothesis": "DataLight",
@@ -111,7 +118,8 @@
      "word": "Not computed: no registered test",
      "quote": "Not computed: no registered test."
     }
-   ]
+   ],
+   "per_network": false
   },
   {
    "hypothesis": "budget",
@@ -128,7 +136,8 @@
      "word": "Five of six pairwise orders held; DT against BC is unresolved at both budgets.",
      "quote": "100,000 − 40,000 steps: DT −0.13 [−0.35, +0.10], BC −0.28 [−0.51, −0.04], %BC −0.03 [−0.22, +0.16], IQL +1.06 [+0.84, +1.28] s. Five of six pairwise orders held; DT against BC is unresolved at both budgets."
     }
-   ]
+   ],
+   "per_network": false
   }
  ],
  "source": {
@@ -136,5 +145,11 @@
   "sha256": "06f05ad1abb5e851bcda3f33593f3c3b794949df78e40ed9fdcc3277a6ef5079",
   "version_or_title_line": "**Version 2.26, 2026-12-15.** Three corrections after the paper master's check of version 2.25 (project document `claude/modul2_v225_weryfikacja_mastera_2026-12-15.md`), accepted by the author:"
  },
- "values": []
+ "values": [
+  {
+   "id": "tab_status.k",
+   "shown": "100",
+   "fmt": "i"
+  }
+ ]
 }

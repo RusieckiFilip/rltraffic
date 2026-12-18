@@ -93,6 +93,31 @@
    "fmt": "f3"
   },
   {
+   "id": "appendix_tab_transfer_entry.0.never_entered.dt",
+   "shown": "0.67",
+   "fmt": "f2"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.fixedtime.registered",
+   "shown": "395.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.maxpressure.registered",
+   "shown": "97.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.fixedtime.mp1to1_ftkcf",
+   "shown": "330.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.maxpressure.mp1to1_ftkcf",
+   "shown": "69.4",
+   "fmt": "f1"
+  },
+  {
    "id": "appendix_tab_transfer_entry.1.fixedtime.registered.point",
    "shown": "−41.2",
    "fmt": "s1"
@@ -183,6 +208,31 @@
    "fmt": "f3"
   },
   {
+   "id": "appendix_tab_transfer_entry.1.never_entered.dt",
+   "shown": "99.54",
+   "fmt": "f2"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.fixedtime.registered",
+   "shown": "395.2",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.maxpressure.registered",
+   "shown": "97.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.fixedtime.mp1to1_ftkcf",
+   "shown": "330.8",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.maxpressure.mp1to1_ftkcf",
+   "shown": "69.4",
+   "fmt": "f1"
+  },
+  {
    "id": "appendix_tab_transfer_entry.2.fixedtime.registered.point",
    "shown": "−120.4",
    "fmt": "s1"
@@ -271,6 +321,31 @@
    "id": "appendix_tab_transfer_entry.2.rho.mp1to1_ftkcf.high",
    "shown": "2.977",
    "fmt": "f3"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.never_entered.dt",
+   "shown": "0.00",
+   "fmt": "f2"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.never_entered.fixedtime.registered",
+   "shown": "0.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.never_entered.maxpressure.registered",
+   "shown": "0.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.never_entered.fixedtime.mp1to1_ftkcf",
+   "shown": "0.0",
+   "fmt": "f1"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.2.never_entered.maxpressure.mp1to1_ftkcf",
+   "shown": "0.0",
+   "fmt": "f1"
   }
  ]
 }
