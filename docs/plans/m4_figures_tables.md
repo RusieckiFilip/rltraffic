@@ -600,3 +600,189 @@ anchor, the data, appendix, figure, measurement and check layers, the README, th
 images; (l) the packet's round-3 section. Subjects begin "M4 round 3"; files staged by name; no trailer;
 `git -c gc.auto=0 -c maintenance.auto=false commit`. Gates at every commit as in round 2. Nothing is deleted, nothing
 is reset, amended or rebased; a fix is a new commit on top. Nothing pushed, tagged or merged.
+
+## Round 4 (2026-12-18): the fixes after gate R4
+
+**Brief:** "PAPER MODULE 4, ROUND 4: THE FIXES AFTER GATE R4" (gate R4 closed on 2026-12-18 with all three tests
+passed; the author accepted four fixes the same day). **Tip before the round:** `d584363`. **Status of this
+section:** the plan, committed before any code (commit m). Everything rounds 1–3 required stays in force unless the
+round-4 brief changes it; the sections above still hold where this one is silent.
+
+**State checks** (all passed):
+- HEAD = origin/task/m4-figures-tables = `d584363`, origin/main = `8fd7bb1`, the tree clean, `core.hooksPath` =
+  `/home/filip/rltraffic/githooks`.
+- CI of `d584363` (run 50316835217) succeeded on all three jobs.
+- The tools are present, with the TMLR style at `7bf90efe`.
+- The four `paper/` files whose sha256 the branch records still have it.
+
+Two notes:
+- `paper/REVIEWS.md`, where the brief says gate R4's minor remarks are, is not in `RLTRAFFIC_PAPER_DIR` on this
+  machine. The brief does not ask for it to be read, and gives what each fix needs, so the packet records gate R4's
+  verdict from the brief.
+- The first `git fetch` started an automatic gc, which failed at its reflog step on another worktree's read-only lock
+  (as after round 1's commit c), before any repack or prune. Every later git command that could start one runs with
+  `-c gc.auto=0 -c maintenance.auto=false`.
+
+### R4.1 A — Tab. results' sentence
+
+- **Input.** In `manuscript/inputs/conclusions.json`, Tab. results' `accepted` becomes the brief's sentence word for
+  word, and its `with_slots` becomes the same sentence with `{dt_alone}` and `{rows}`. The slots, their elements and
+  rules, and the two A.4 checks stay.
+- **The change record.** A new key `changes` in that object holds one entry:
+  - the date, 2026-12-18, and `accepted_by` the author;
+  - the sentence before and after;
+  - the two word changes, each with when and why, in the brief's words: "barely" → "hardly", after round 3's stop,
+    because the DT was slower than its policy on one non-random dataset and equal on three; "the simpler methods" →
+    "the fastest simpler method", after gate R4's remark 1, because the bold rule separates the leader from the
+    runner-up only.
+
+  The file's `what` gains one sentence on the change.
+- **No code change.** The data layer already fills the slots and stops unless the result is the accepted sentence.
+- **For the packet only** (read once, no code, no new statistic): `p8_1` part 1 gives the DT minus its policy, by the
+  scheduled-departure definition, on the ten non-random datasets. It is slower on Hangzhou 4×4's MaxPressure dataset
+  (+4.54 s [+3.81, +5.26]) and 0.00 % on the three fixed-time datasets (two exactly 0 s, one +0.007 s), as the reason
+  says.
+- **Size.** 25 words; at most two lines (the measurement still stops above two).
+
+### R4.2 B — Tab. status: H3's second clause on Grid 4×4
+
+- **The cell** becomes `\raggedright not computed; reported in Tab.~\ref{tab:transfer}`, read "not computed; reported
+  in Tab. N". The status word stays "not computed", as `status_words` transcribes it. The pointer is a new field of
+  that one status entry in `tab_status.json`: `pointer` with the words "reported in" and the label `tab:transfer`. A
+  constant names that one cell.
+- **The check (B.2),** in the data layer, stops the build on failure. H3's register status cell (in
+  `status_table.json`'s `rows`, the row whose hypothesis cell opens "H3:") must contain "not computed on the grid" and
+  "reported as the inequality it is". The check is recorded with what it read in `tab_status.json` (`checks`).
+- Nothing else in the table changes.
+
+### R4.3 C — Fig. context: the weights and the axis
+
+- **Weights.** Five new elements, `fig_context.weight.k1`, `.k2`, `.k5`, `.k10` and `.k20` (rule `terms`, format
+  `i`, row 8).
+  - Each is the `coefficient` of the arm of `p4.row8.trend.creation` in `p8_1` whose key names that K
+    (`mappo1000_k<K>_b64`).
+  - They are read in the order of the figure's K: p5_3c's levels 1, 2, 5, 10, 20. The arms' K must be exactly those
+    levels.
+- **Round 1's weight elements go.** Its five unprinted weight elements, `fig_context.weight.0` to `.4`, read p5_3c's
+  `confirmatory.family.contrast`. The figure now prints p8_1's coefficients, and the check below replaces the round-1
+  check that used them, so p5_3c's contrast is no longer read.
+- **The check (C.1),** in the data layer, stops the build on failure. It is recorded in `fig_context.json` (`checks`)
+  with the values it read:
+  1. the coefficients in K order are the centred ranks of the five K, rank − (n + 1)/2 = −2, −1, 0, 1, 2 (A26(d)'s
+     rank contrast, as p8_1's note names it);
+  2. the sum of each coefficient times the figure's K average (`fig_context.mean_k<K>`, the mean of the 100 per-draw
+     means) equals `final.point` of `p4.row8.trend.creation` within 1e-9 s.
+- **Strings.**
+  - `text.row_trend` stays "Trend over K = 1, 2, 5, 10, 20".
+  - New `text.row_trend_weights`: "weights −2, −1, 0, 1, 2" (U+2212; the elements' shown strings).
+  - `text.axis` becomes "difference in average travel time (s)".
+  - `left` and `right` (the direction labels) stay.
+- **Figure layer.**
+  - The trend label is drawn as two lines: one text with a line break, in the label's font (7.4 pt, the same ink),
+    left-aligned and centred on the row as before.
+  - Each band's height is round 3's 0.24 in plus the measured difference between the two-line and the one-line label
+    (a probe at 300 dpi), so the label keeps round 3's padding. Both bands take that height.
+  - The figure grows by twice the growth. What stands above the trend band keeps its distance from the top, and what
+    stands below the K = 20 minus K = 1 band keeps its distance from the bottom. The gap between the bands stays
+    0.04 in.
+  - The layout goes to `heights.json` (`fig_context_bands`), and the measurement's natural height gives the figure's
+    new height.
+
+### R4.4 D — Fig. networks: "Xueyuan Rd"
+
+- **Placement.** `fig_networks.json` gains `street_labels`: per label its key, text and placement as the figure layer
+  reads it:
+  - x: "map left edge", "its street" or "map right edge";
+  - y: "its street" or "map top edge";
+  - `ha` and `va`.
+
+  Round 3's placements stay. A row street's label stands at the map's left edge, just above its street. A column
+  street's stands at the top edge, just right of its street. "Xueyuan Rd" alone takes x "map right edge" with `ha`
+  "right", and carries its reason (gate R4, remark 6).
+- **Offsets.** The figure layer places every label from its entry with round 3's offsets: 0.04 km in from a map edge,
+  0.05 km right of or 0.08 km above its street. So "Xueyuan Rd" stands as far inside the frame's right side as the
+  other labels stand inside theirs.
+- **The check (D.2),** in the figure layer, at 300 dpi after a full draw (so that the map's equal aspect is applied):
+  - Each label's drawn box (its text and white box) is measured against the frame's inner edge: the map axes' box less
+    half the spine width. The record holds the four gaps, and the smallest with its side, in inches and in px of the
+    300-dpi PNG.
+  - Any label other than "Xueyuan Rd" with a gap of zero or less stops the build (the brief: stop and report).
+  - "Xueyuan Rd" must have a gap above zero and at least the largest smallest gap of the other column labels (to
+    within 1e-6 in).
+
+  The result is recorded in `heights.json` (`fig_networks_street_labels`).
+- **Nothing else changes.** The natural height must stay 5.199 in. The PNG is compared pixel for pixel with round
+  3's, and only the label's old and new place may differ.
+
+### R4.5 The check
+
+- **The five weights → class 3,** "from a record the Evidence column names: row 8: p8_1_final_statistic.json", each
+  with its pointer `docs/data/p8_1_final_statistic.json#/quantities/<i>/arms/<j>/coefficient`.
+- **Where the register states them.** Not in row 8. Its prose states them twice:
+  - in "The final statistic: what it is computed for": "coefficients −2, −1, 0, 1, 2 on K's ranks, as registered";
+  - in its module-2 AI-assistance record.
+
+  Both agree with p8_1. The check anchors only to numbered rows, as in round 3 (the brief: it "works as in round 3"),
+  so they are class 3. The packet reports this, as round 3 reported the 16 (its open question 4).
+- **Expected:** 1,110 entries, 318 agree, 0 disagree, 792 not stated, still exactly two reversals. No change to
+  `check_numbers.py`.
+
+### R4.6 Files
+
+- **Changed** (all added by this branch since `8fd7bb1`): `manuscript/inputs/conclusions.json`,
+  `manuscript/objects/{m4_data,m4_figures}.py`, `manuscript/README.md`, `manuscript/generated/**`,
+  `tests/test_m4_round3.py`, this plan and the packet.
+- **New:** `tests/test_m4_round4.py`.
+- **Outside the repository:** `/home/filip/m4-review/round4/side_by_side/` and new temporary directories.
+
+### R4.7 Tests (changed first, new written first; all run red before the code)
+
+**Changed.** In `test_m4_round3.py`, `SENTENCES["tab_results"]` becomes the new sentence, and the module docstring
+says so. Three tests read it and must turn red until the input and the generated files change:
+- `test_main_captions_open_with_their_accepted_sentence_word_for_word`;
+- `test_sentence_slots_are_filled_from_their_elements_by_the_a3_rules`;
+- `test_conclusions_json_carries_the_date_the_sentences_and_each_slot_rule`.
+
+No test in `tests/test_m4_*.py` pins H3's second clause on Grid 4×4, the trend label or the axis label word for word
+(searched), so nothing else changes. The new tests pin them.
+
+**New:** `tests/test_m4_round4.py`, 11 tests (no skip, no `importorskip`, no xfail; nothing from `output/`, `paper/`,
+matplotlib, TeX, CityFlow, the corpus or git history):
+- A:
+  1. the reader text of Tab. results' caption, in `captions.json` and in the TeX, starts with the new sentence word
+     for word, and the old words are gone;
+  2. `conclusions.json` records the change, its date and both reasons, and the slots and the two A.4 checks stay.
+- B:
+  3. the new cell word for word, the single-intersection cell unchanged, and the label `tab:transfer` being Tab.
+     transfer's;
+  4. B.2's check from `status_table.json` by a second route, and the recorded check.
+- C:
+  5. the weights as elements, resolved from p8_1's arms in K order, shown "−2" … "2", and the weights line;
+  6. C.1's check by a second route (raw p8_1, `np.mean` of p5_3c's per-draw means), and the recorded check;
+  7. the axis label, the trend label and the direction labels;
+  8. both bands equal in `heights.json`, the two-line label fitting the band, the figure's height recorded.
+- D:
+  9. "Xueyuan Rd" alone is moved in `fig_networks.json`'s `street_labels`, and the others keep round 3's placement;
+  10. every label's smallest gap in `heights.json` is above zero, "Xueyuan Rd"'s is at least the other column labels',
+      and the natural height is 5.199 in.
+- The check:
+  11. the five weights in class 3 with their record and pointer, and still two reversals and no disagreement.
+
+**Expected CI at the tip** (an expectation): 5,129 collected, 4,618 passed, 511 skipped (N = 11), ceiling "511 (0 to
+spare)".
+
+### R4.8 Order and commits
+
+- (m) this section;
+- (n) the changed and new tests, run red (the output kept for the packet); then `conclusions.json`, the data, figure
+  and measurement layers and the README; the objects regenerated in the worktree; the tests green;
+- (o) `manuscript/generated/` written by the command (`--data-only` with the project interpreter, then
+  `--figures-only --measure` with venv-m4) and `check_numbers.py`, compared byte for byte with a fresh clone's output;
+  the side-by-side images;
+- (p) the packet's round-4 section: gate R4's verdict, and remarks 1, 2, 3 and 6 fixed.
+
+As in round 3:
+- Subjects begin "M4 round 4"; files are staged by name; no trailer; each commit uses
+  `git -c gc.auto=0 -c maintenance.auto=false commit`; the gates run at every commit.
+- Nothing is deleted, nothing is reset, amended or rebased; a fix is a new commit on top.
+- Nothing is pushed, tagged or merged.
