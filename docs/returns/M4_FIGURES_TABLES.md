@@ -739,3 +739,480 @@ commit, all with status `A`, none present at `8fd7bb1`, all under `manuscript/`,
 ```
 git push origin task/m4-figures-tables
 ```
+
+# Round 3 (2026-12-18): the conclusion sentences and the last caption fixes
+
+**Date:** 2026-12-18 · **Mode:** Claude Code · **Contracts:** v1 · **Brief:** "PAPER MODULE 4, ROUND 3: THE
+CONCLUSION SENTENCES AND THE LAST CAPTION FIXES" (sentences accepted by the author on 2026-12-18) · **Plan:**
+`docs/plans/m4_figures_tables.md`, section "Round 3" (commit i).
+
+**Status:** DONE, stopped for review before any merge (the brief's STOP AND REPORT). Nothing pushed, tagged or merged.
+The sections above stay as recorded; where round 3 changes a fact, this section holds.
+
+## R3 First checks
+
+- After `git fetch`: HEAD = `origin/task/m4-figures-tables` = `f016293`, `origin/main` = `8fd7bb1`; the tree was
+  clean; `core.hooksPath` = `/home/filip/rltraffic/githooks`.
+- **CI of `f016293`** (`gh run list --branch task/m4-figures-tables --limit 5`, `gh run view 50276961055`): run
+  `50276961055`, conclusion **success**: suite-and-guards (ubuntu-22.04) 41m31s, suite-and-guards (ubuntu-24.04)
+  34m53s, libc-matrix 16s. Its only annotations are GitHub's Node.js 20 deprecation notices.
+- Tools: `/home/filip/rltraffic/.venv/bin/python`, `/home/filip/venv-m4/bin/python` (matplotlib 3.11.0), `latexmk`,
+  `pdflatex` and `pdftoppm` in `/usr/bin`, the TMLR style at `7bf90efe3a0debbba703c05c43f3ff7e4d4a2992`.
+- **"Files read":** this packet has no section with that name. Instead, every paper file whose sha256 this branch
+  records was hashed in `RLTRAFFIC_PAPER_DIR=/home/filip/rltraffic/paper`, at the start and again before this
+  section. All are the same:
+  - `LOGIC_M2_v2.26.md`: `06f05ad1…`, recorded in `inputs/register_anchors.json`, `inputs/status_table.json`,
+    `generated/numbers_check.json`, `generated/data/tab_status.json` and round 1's number-check section;
+  - `LOGIC_M3_v3.17.md`: `624861fb…`, in `inputs/names.json`;
+  - `rysunki_kod_2026-12-17.md`: `d2743c81…`, in `inputs/hz4x4_crossings.json`;
+  - `hz4x4_osm_compact.txt`: `c2b67d3e…d348d6`, in round 1's file list. The byte copy in `inputs/osm/` has the same
+    hash.
+
+## R3 Commits
+
+| | Hash | Subject (start) | Files |
+|---|---|---|---|
+| i | `47859f5a017796af612a6b13e529ac53d2f5784b` | M4 round 3, i (docs): the plan's round-3 section | 1: `docs/plans/m4_figures_tables.md` |
+| j | `33fa3f7a817f41f59ed17a90802cd6e175c93f79` | M4 round 3, j (code, inputs, tests) | 12: `manuscript/inputs/conclusions.json` (new), `manuscript/inputs/register_anchors.json`, `manuscript/measure/main.tex`, `manuscript/objects/m4_data.py`, `make_objects.py`, `m4_appendix.py`, `m4_figures.py`, `check_numbers.py`, `manuscript/README.md`, `tests/test_m4_round3.py` (new), `tests/test_m4_round2.py`, `tests/test_m4_generated.py` |
+| k | `cb35486bcb70cc174a7ff76c27b6dfd5835e91ce` | M4 round 3, k (generated) | 28: `manuscript/generated/**` (27 changed, 1 new: `data/conclusions.json`), written by the command at j |
+| l | (this commit) | M4 round 3, l (docs): the packet's round-3 section | 1: this file |
+
+History only grew: no reset, amend, rebase, cherry-pick or force in this round. No commit of this round carries a
+`Co-Authored-By` or `Claude-Session` line. The harness's system reminder again asked for a
+`Co-Authored-By: Claude Opus 5.5` trailer. Under CLAUDE.md section 4b (the author's amendment of 2026-09-28) it was
+not added; this line records that the instruction appeared. Files were staged by name, no sandbox placeholder was
+staged, and each commit used `git -c gc.auto=0 -c maintenance.auto=false commit`.
+
+**Gates** (every run of the English gate with `LC_ALL=C.UTF-8`):
+
+| Commit | English gate (the commit's files) | Frozen-files guard | `check_test_hygiene.sh` | `python -m offline.evidence_inventory check` |
+|---|---|---|---|---|
+| i | exit 0 (1 file) | exit 0 | (no test file) | 0 problems |
+| j | exit 0 (12 files) | exit 0 | exit 0 (the three test files) | 0 problems |
+| k | exit 0 (the 17 `.json` and `.tex` files; the other 11 are PNG and PDF) | exit 0 | (no test file) | 0 problems |
+| l | run before the commit; see the session report | | | |
+
+## R3 A — the conclusion sentences
+
+`manuscript/inputs/conclusions.json` (format `m4-conclusions/1.0`, date `2026-12-18`) holds, per main object, the
+sentence as accepted, the same sentence with a slot for each counted number, each slot's element and rule, and the
+A.4 checks in words. It transcribes no file, so it has no `source` block, and `check_numbers.py` does not treat it as
+a transcription. The data layer fills each slot with its element's printed string. If the result is not the accepted
+sentence character for character, the build stops. The caption is the sentence in LaTeX, one space, then the
+technical part, in one paragraph. `generated/data/conclusions.json` records each printed sentence, its slots and every
+A.4 check with what it read. `data/captions.json` gains `opening`, `sentence`, `sentence_words` and `reader_text`.
+
+**The seven captions as a reader sees them** (words split on spaces; lines on the pages of `measure/main.pdf`,
+TMLR, `\small`, baselineskip 11 pt; the technical part's lines count the line on which the sentence ends):
+
+| Object | Sentence: words, lines | Technical part: words, lines | Caption lines |
+|---|---|---|---|
+| Fig. overview | 24, 2 | 24, 2 | 3 |
+| Fig. networks | 26, 2 | 49, 4 | 5 |
+| Tab. status | 24, 2 | 37, 3 | 4 |
+| Tab. results | 24, 2 | 56, 4 | 5 |
+| Fig. context | 18, 2 | 47, 3 | 4 |
+| Tab. spatial attention | 21, 2 | 49, 3 | 4 |
+| Tab. transfer | 26, 2 | 49, 4 | 5 |
+
+1. Fig. overview: "Each offline method learns from one dataset and is compared with the behaviour policy that
+   collected it, on the same unseen perturbed traffic flows." + "DT: Decision Transformer; BC: behaviour cloning;
+   %BC: BC on the best tenth of episodes by return; IQL: implicit Q-learning; MAPPO: multi-agent proximal policy
+   optimisation."
+2. Fig. networks: "In the simulator, the 16 real intersections of Hangzhou 4×4 form a simplified, regular layout,
+   like Grid 4×4, and every signal picks one of 8 phases." + "Top: Hangzhou 4×4‡, 16 signalised intersections
+   (positions: Wei et al., 2019), 2,983 vehicles in one recorded hour (single intersection: 2,021). Bottom: the single
+   intersection and one Hangzhou 4×4 intersection at one scale, the 8 phases, and in blue every movement the picked
+   phase permits. ‡: added after the results."
+3. Tab. status: "Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1
+   was not computed and H2 was withdrawn." + "Status of the registered hypotheses H1–H4, of DataLight's hypothesis and
+   of the budget test (registered rule: five trained models fixed); H3 per network. —: not run on this network.
+   5 seeds × 100 unseen perturbed traffic flows."
+4. Tab. results: "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler
+   methods on only 2 of the 13 datasets." + "Average travel time (s). Bold‡: fastest method. Where two methods are
+   bold, five seeds cannot separate them, so neither won clearly. †: faster than Policy, 95 % final interval
+   excluding zero (Tab. N). ‡: added after the results. 4×4 networks‡: per-intersection %BC, IQL without target
+   dropout, equal exposure. 5 seeds × 100 unseen perturbed traffic flows."
+5. Fig. context: "On the single intersection, we detected no benefit from a longer context, contrary to the
+   registered hypothesis H4." + "DT by context length K, single intersection, MAPPO after 1,000 episodes: average
+   travel time (s), the trend and K=20 minus K=1 with 95 % final intervals; K=20 minus K=2: +0.25 [+0.03, +0.47] s
+   (registered rule: five trained models fixed). 5 seeds × 100 unseen perturbed traffic flows."
+6. Tab. spatial attention: "On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO dataset and
+   changed little on the other two datasets." + "Grid 4×4: average travel time (s); differences with 95 % final
+   intervals. With minus without spatial attention on the MAPPO dataset: +40.02 [+16.21, +64.47] s (95 % final
+   interval); spread over seeds (SD): 30.66 s with, 0.12 s without spatial attention. 5 seeds × 100 unseen perturbed
+   traffic flows."
+7. Tab. transfer: "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the
+   single intersection also both versions of the MaxPressure controller." + "Transfer to SUMO: DT minus each
+   reference controller (s) and the normalised score ρ (0: fixed-time plan, 1: MaxPressure), per pair of reference
+   controllers. ∗: 95 % final interval; others: registered rule: five trained models fixed. ‡: added after the
+   results. 5 seeds × 100 unseen perturbed traffic flows."
+
+No sentence carries a mark. Every sentence takes 2 lines (A.5: at most 2), so the build did not stop. The appendix
+captions keep the two-line placeholder (A.7).
+
+**The slots (A.3).** "one", "both" and H1–H4 are not slots.
+
+| Sentence | Slot | Element | Rule | Printed |
+|---|---|---|---|---|
+| Fig. networks | 16 | `fig_networks.hz4x4.signalised` (round 2's) | Hangzhou 4×4's signalised intersections in `roadnet_4X4.json` | 16 |
+| Fig. networks | 8 | `fig_networks.panel.single.picks` (round 2's, the panel title's) | phases longer than the 5 s transition maximum | 8 |
+| Tab. results | 2 | `conclusions.tab_results.dt_alone_bold` (new) | rows of Tab. results whose bold set is the DT alone | 2 |
+| Tab. results | 13 | `conclusions.tab_results.rows` (new) | rows of Tab. results = the datasets of p8_1's part 1, checked equal | 13 |
+| Tab. spatial attention | two | `conclusions.tab_spatial_attention.other_rows` (new) | p8_1's part-3 datasets of the DT with spatial attention on Grid 4×4 (the table's rows, checked equal) minus one, as a word | two |
+| Tab. status | four | `conclusions.tab_status.registered_hypotheses` (new) | rows of `status_table.json` whose hypothesis cell opens "H<number>:", as a word | four |
+
+**The checks of A.4**, run by the data layer on the records (each stops the build on failure), recorded in
+`generated/data/conclusions.json` and checked a second time by `tests/test_m4_round3.py`. All 14 hold:
+
+- Fig. networks:
+  1. `roadnet_4X4.json`: 16 signalised; x {0, 800, 1600, 2400}, y {0, 600, 1200, 1800}, one step per axis (800 m,
+     600 m). `grid4x4_roadnet_red.json`: 16 signalised; x and y {300, 600, 900, 1200}, one step of 300 m.
+  2. Phases the signal can pick (round 2's rule, longer than 5 s): 8 in every signalised intersection of
+     `roadnet.json` (single intersection), `grid4x4_roadnet_red.json` and `roadnet_4X4.json`; the title prints 8.
+- Tab. results:
+  3. The DT alone is bold in exactly two rows: Grid 4×4's random dataset and Hangzhou 4×4's fixed-time dataset.
+  4. Over the ten non-random datasets, the DT's largest gain is `p1.grid4x4.mappo1000.dt_nomix.creation`'s
+     `final.pct.point`, −1.5912 %, which prints "−1.6" at one decimal. That equals anchor `macro:DTGridMappoPct`
+     (register row 31, "−1.6").
+- Fig. context:
+  5. H4 in `status_table.json`: "Refuted (outcome iii)."
+- Tab. spatial attention:
+  6. `p5_2_spatial_footprint.json`: `paper_sentences.TRIVIAL.chosen` true, `NON-TRIVIAL.chosen` false.
+  7. The DT with spatial attention minus the DT: 0.0 s on the fixed-time dataset and 0.689 s on the MaxPressure
+     dataset (both under 1 s).
+- Tab. status:
+  8. H1's first clause: "It is reported as registered and not computed".
+  9. H2: "Withdrawn (A25(a)), not tested".
+  10. H3: clauses 1 (both networks) and clause 3 (Grid 4×4) read "confirmed"; clause 2 (both networks) and clause 3
+      (single intersection) do not.
+  11. H4: "Refuted (outcome iii)."
+  12. No clause of H1 (two clauses), H2 or H4 reads "confirmed".
+- Tab. transfer (interval ends in s, low and high):
+  13. Transferred DT minus the fixed-time plan, single intersection: registered pair [−464.96, −455.05], per-lane
+      pair [−424.94, −418.60]; Grid 4×4: registered pair [−124.15, −115.87], per-lane pair [−45.98, −42.74].
+  14. Transferred DT minus the MaxPressure controller, single intersection: registered pair [−219.25, −211.52],
+      per-lane pair [−183.93, −176.87].
+
+## R3 B — the caption fixes
+
+1. Tab. results: "†: faster than Policy, 95 % final interval excluding zero (Tab. N)". The 95 is
+   `design.interval_level`; `\ref{tab:policy-differences}`. 56 words, the limit for Tab. results (50 elsewhere;
+   `captions.json` gains `limit_tab_results`).
+2. Tab. transfer: "… the normalised score ρ (0: fixed-time plan, 1: MaxPressure), per pair of reference controllers."
+   The 0 and the 1 are not typed: two new design elements, `design.rho_fixedtime` and `design.rho_maxpressure`
+   (rule `quote`), read them from `PREREGISTRATION.md`'s definition of ρ (section 3.4): "fixed-time = 0,
+   MaxPressure = 1". 49 words.
+3. Fig. networks: "in one recorded hour" (`design.episode_hour_words`, format `w recorded hour`; the build stops if
+   the episode is not one hour). The bottom sentence's 8 is the title's element. 49 words.
+4. Fig. overview: the first sentence of the technical part is gone, and with it the only print of
+   `design.behaviour_kinds_word`, now marked unprinted with the reason. "%BC: BC on the best tenth of episodes by
+   return". 24 words.
+5. Tab. spatial attention: "spread over seeds (SD): 30.66 s with, 0.12 s without spatial attention". 49 words.
+6. Tab. status: "—: not run on this network." (`---` in LaTeX; `reader_text` reads `---` as "—" before `--` as
+   "–"). The build stops if the table shows no dash. 37 words.
+7. Appendix:
+   - Tab. mixed dataset shows no † (no upper end below zero), so its † legend is gone. The code keeps the legend
+     only when a cell carries †. 50 → 46 words.
+   - n is already in Tab. policy differences (48), Tab. mixed dataset (46), Tab. results counted from entry (45) and
+     Tab. transfer counted from entry (47).
+   - Not added to Tab. IQL targets (44 + 8 = 52) or Tab. demand shift (48 + 8 = 56): both would exceed 50 words, so
+     both are left as they are (B.7).
+   - Tab. cost shows medians and parameter counts, no interval or mean.
+8. Unchanged: "equal exposure"; Tab. policy differences' caption (pinned word for word by the new tests); "Where two
+   methods are bold, five seeds cannot separate them, so neither won clearly."
+
+## R3 C — Fig. networks' note
+
+- `fig_networks.json`'s `text` holds `note_right_1` "Hangzhou 4×4: a right turn, from its own lane," and
+  `note_right_2` "is permitted in every phase." Joined by one space, they are round 2's note.
+- The two lines are drawn as one text centred under the icons, in the panel's other two-line text's line spacing
+  (1.3). The first line's top is where round 2's single line's top was, found by measuring that line at 300 dpi
+  before it is removed.
+- **Gap**, measured in the figure layer before saving at 300 dpi, from the note's text extent to every patch, line
+  and text drawn in each set of axes. Each extent is clipped to its axes and padded by half its line width, so a gap
+  is never overstated. A gap of zero or less stops the build.
+
+  | To | Gap (in) | Gap (px of the 300-dpi PNG) |
+  |---|---|---|
+  | Hangzhou 4×4 drawing | 0.6247 | 187.4 |
+  | single-intersection drawing | 0.6326 | 189.8 |
+  | phase icons | 0.0701 | 21.0 |
+
+  The gaps are recorded in `measure/heights.json` (`fig_networks_note`).
+- **Height:** unchanged. The PNG is 1993 × 1559 px at 300 dpi, as in round 2, and the PDF's natural size is
+  6.644 × 5.199 in (`natural_width_in`, `natural_height_in`). At the text width it scales by 0.978, giving a body of
+  5.253 in and a float height of 6.180 in, both unchanged.
+- **Nothing else moved.** Against `f016293`'s PNG, 11,863 pixels differ, all in rows 1441–1504 and columns 429–1549:
+  the old and new note. Round 2's line reached column 1549, 19 px past the Hangzhou drawing's left edge (column
+  1530). Fig. overview's and Fig. context's PNG and PDF are byte-identical to round 2.
+
+## R3 D — Tab. status
+
+- H4 and the budget test show their status in the single-intersection column ("refuted"; "registered test; five of
+  six pairwise orders held; DT against BC is unresolved at both budgets") and "—" (`\raggedright ---`) under Grid 4×4.
+- H1 (both clauses), H2 and DataLight's hypothesis still span both columns; H3 stays per network.
+- `data/tab_status.json` rows gain `scope`: "both networks", "per network" for H3, and "single intersection" for H4
+  and the budget test.
+- The budget test's status now wraps in the 1.3 in column, so the table's body grows from 2.520 to 2.652 in.
+- Outside the caption, the LaTeX of every other object is identical to round 2's.
+
+## R3 The number check (`generated/numbers_check.json`)
+
+`check_numbers.py`, as in round 2, gives:
+
+| Entries | agrees | disagrees | not stated by the register | unclassified | anchors without element | transcription problems |
+|---|---|---|---|---|---|---|
+| 1,105 (round 2: 1,100) | 318 | 0 | 787 | 0 | 0 | 0 |
+
+These are the plan's expected numbers. There are still exactly two reversals, `k20_minus_k1` and `k20_minus_k2`.
+
+- **New, class 1:** `conclusions.tab_results.rows` (13) agrees with register row 5, "On all 13 tiers collected by one
+  controller". This is one new anchor in `inputs/register_anchors.json`, the same place as round 1's
+  `macro:DatasetsOnePolicy`.
+- **New, class 3**, each with its record and rule:
+  - `conclusions.tab_results.dt_alone_bold` (2): `docs/data/p8_1_final_statistic.json`, rule `count_dt_alone_bold`;
+  - `conclusions.tab_spatial_attention.other_rows` (two): the same file, rule `count_quantities`;
+  - `conclusions.tab_status.registered_hypotheses` (four): `manuscript/inputs/status_table.json`, rule
+    `count_registered_hypotheses`;
+  - `design.rho_fixedtime` (0) and `design.rho_maxpressure` (1): `PREREGISTRATION.md`, rule `quote`.
+  The first three carry the new reason "a count for a conclusion sentence by the rule conclusions.json names"; the
+  two ρ ends carry "a design number". No register text states "2 of the 13", "the other two" or "four hypotheses",
+  and none defines ρ's ends. Its one "ρ = 1" says that a fine-tuned model is near ρ = 1 by construction.
+- **The 16 and the 8** are round 2's elements, still class 3: "a fact of Fig. networks counted from a scenario file".
+  - Among the register's numbered rows, only rows 17 and 25 state 16 intersections, both for Grid 4×4.
+  - Its prose outside the table does speak of "two networks of 16 intersections", for example its Contribution
+    ("…two networks of 16 intersections, a synthetic grid and Hangzhou 4×4…"). The check anchors only to numbered
+    rows, as in round 2, so the Hangzhou 16 stays class 3 (open question 4).
+  - The register states no count of phases.
+- **Left the check:** `design.behaviour_kinds_word`, now unprinted.
+- **Changed print:** `design.episode_hour_words`, "one hour" → "one recorded hour" (class 3, as before).
+
+**Note for the later check of the third class (R4.3)**, recomputed in this session from
+`docs/data/p5_2_statements.json`. Nothing was changed because of it.
+
+| | DT with spatial attention | DT |
+|---|---|---|
+| The table, `att_engine` | SD 30.6613 (printed 30.66); mean 190.68 | SD 0.1166 (printed 0.12); mean 150.66 |
+| The register, `att_ours` | SD 30.3607 (30.36); mean 197.41 | SD 0.1041 (0.104); mean 157.85 |
+
+- Both measures are the SD with ddof 1 of the five per-seed means (seeds 101, 202, 303, 404, 505).
+- The table measures its own means, `att_engine`. The register's row 16 ("30.36 and 0.104 s (one-head models)") and
+  A22(c) and A22(d) ("30.36 against 0.104") measure `att_ours`.
+- Pointers:
+  - `docs/data/p5_2_statements.json#/cells/p5_1:dt_spatial@grid4x4_mappo1000/att_engine/per_seed_means` and
+    `…/att_ours/per_seed_means`;
+  - `docs/data/p5_2_statements.json#/cells/p5_1:dt_nomix@grid4x4_mappo1000/att_engine/per_seed_means` and
+    `…/att_ours/per_seed_means`;
+  - the means sit beside them under `…/mean`.
+
+## R3 Measurement (`generated/measure/heights.json`)
+
+The TMLR template at `7bf90efe`, the text 6.5 × 9.0 in, a float separation of 0.277 in.
+
+| Object | Round 2 (in) | Round 3 (in) | Caption (in), round 2 → 3 |
+|---|---|---|---|
+| Fig. overview | 4.175 | 3.870 | 0.650 → 0.346 |
+| Fig. networks | 6.180 | 6.180 | 0.650 → 0.650 |
+| Tab. status | 3.461 | 3.593 | 0.664 → 0.664 (body 2.520 → 2.652) |
+| Tab. results | 3.807 | 3.807 | 0.816 → 0.816 |
+| Fig. context | 3.043 | 2.891 | 0.650 → 0.498 |
+| Tab. spatial attention | 1.773 | 1.621 | 0.816 → 0.664 |
+| Tab. transfer | 3.522 | 3.522 | 0.816 → 0.816 |
+| **Total** | 25.961 in = 2.885 pages | **25.484 in = 2.832 pages** | |
+
+- The limit, 2.9 pages = 26.1 in, holds with 0.616 in to spare. No look and no sentence was changed to fit.
+- The sentence lines come from position marks (`\pdfsavepos`) in marked copies of the seven floats on the pages of
+  `main.pdf`.
+- Each marked copy is also measured in a box, and it must equal the unmarked height (it does, so the marks change no
+  layout). The heights above are the unmarked objects'.
+
+## R3 Tests
+
+**Red run first** (2026-12-18 14:44 +0100), after the round-2 tests were changed and the new tests written, before
+any round-3 code:
+```
+$ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m pytest tests/test_m4_round3.py tests/test_m4_round2.py tests/test_m4_generated.py tests/test_m4_objects.py -q
+23 failed, 28 passed in 18.65s
+```
+- The 23 failures are:
+  - the 12 new tests;
+  - 10 tests of `test_m4_round2.py`: the six changed ones and four unchanged ones whose shared helper `_technical`
+    now reads each main caption's sentence from `captions.json`;
+  - 1 changed test of `test_m4_generated.py`.
+- Each failed because the round-3 output it reads did not exist yet or still had round 2's form:
+  - `FileNotFoundError` for `inputs/conclusions.json` or `data/conclusions.json`;
+  - `KeyError` for `opening`, `sentence`, `note_right_1`, `sentence_lines`, `limit_tab_results` or
+    `conclusions.tab_results.rows`;
+  - H4's spanning cell;
+  - the set of input files.
+- The two round-2 test files were last written at 14:41:11 and 14:41:39, before the red run. `test_m4_round3.py` was
+  written at 14:42:53 and changed once after the red run: see Deviation 1.
+
+**Changed tests, with the reason:**
+1. `test_m4_round2.py::test_every_caption_starts_with_the_two_line_placeholder` became
+   `test_every_caption_opens_with_its_sentence_or_the_two_line_placeholder`. A main caption opens with its sentence
+   (A.1); an appendix caption keeps the placeholder (A.7).
+2. `test_m4_round2.py::test_main_captions_have_at_most_50_words_after_the_placeholder` became
+   `test_main_captions_keep_their_word_limit_after_the_sentence`. Words are counted after the sentence (A.6), with
+   56 for Tab. results and 50 for the others (B.1; module constant `LIMITS`).
+3. `test_m4_round2.py::test_abbreviations_are_spelt_out_once_in_fig_overview_only`: its pinned constant
+   `ABBREVIATIONS` now reads "%BC: BC on the best tenth of episodes by return" (B.4). Its body is unchanged.
+4. `test_m4_round2.py::test_tab_spatial_attention_caption_keeps_the_contrast_and_the_seed_spread`: the spread's new
+   words (B.5).
+5. `test_m4_round2.py::test_fig_networks_panel_texts_word_for_word_from_their_elements`: the note as
+   `note_right_1` and `note_right_2`; `note_right` is absent (C).
+6. `test_m4_round2.py::test_tab_status_two_status_columns_spans_raggedright_and_h1`: H4 and the budget test (rows 6
+   and 8) have four cells, with "---" under Grid 4×4, and no span (D).
+7. `test_m4_generated.py::test_transcriptions_name_their_source_hash_and_version_line`: `conclusions.json` is among
+   the inputs and carries no source block (A.2).
+8. Helpers:
+   - `test_m4_round2.py`: `_plain` reads `---` as "—" before `--`; `_technical` strips a main caption's sentence
+     (from `captions.json`, after checking that the caption opens with it).
+   - `test_m4_generated.py`: `_resolve` gains the rules `count_dt_alone_bold`, `count_quantities` and
+     `count_registered_hypotheses`. The fourth new element uses round 1's `count_datasets_one_policy`.
+
+**New:** `tests/test_m4_round3.py`, 12 tests (N = 12; none parametrised; no skip, `importorskip` or xfail; it reads
+no `output/`, `paper/`, matplotlib, TeX, CityFlow, corpus or git history). It holds the seven sentences itself.
+- A: the sentences open the captions, word for word, in the TeX and in `reader_text`. The slots are filled by A.3's
+  rules, each count recomputed by a second route. Every A.4 check is rerun on the records and matches the recorded
+  ones. `conclusions.json` carries the date, the format and the rules. The appendix keeps the placeholder.
+- B: each new string word for word, and Tab. policy differences' caption pinned verbatim. The word limits and the
+  five exact counts (56, 49, 49, 49, 37). "is compared with" is absent from Fig. overview's technical part.
+- C: the two note strings.
+- D: the dash cells, the three spanning rows and `scope`.
+- The check: classes, records, the anchor of 13, two reversals.
+- The measurement: sentence lines at most 2, and the note's gaps.
+
+**Green at the tip of the code (`cb35486`):**
+```
+$ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m pytest tests/test_m4_objects.py tests/test_m4_generated.py tests/test_m4_round2.py tests/test_m4_round3.py -q -rs
+51 passed in 15.72s                                    # the worktree
+51 passed in 15.70s                                    # a fresh shallow clone (git clone --depth 1), new temp dir,
+                                                       # RLTRAFFIC_PAPER_DIR, RLTRAFFIC_OUTPUT_ROOT, RLTRAFFIC_CORPUS,
+                                                       # RLTRAFFIC_DRAWS, RLTRAFFIC_DRAWS_ROOT, RLTRAFFIC_SUMO_CORPORA unset
+$ ... -m pytest tests/test_packaging.py tests/test_outside_reader_docs.py tests/test_evidence_inventory.py -q -rs
+138 passed in 96.42s (0:01:36)                         # unchanged since 8fd7bb1
+```
+- None was skipped in any run. The whole suite was not run (the brief).
+- `pip`, run by `test_packaging`, tried to reach pypi.org. The sandbox refused, and the tests passed.
+
+**Expected CI counts at the tip** (the brief's base plus N = 12, none of which skips; an expectation, not a CI run):
+5,118 collected (5,106 + 12), 4,607 passed (4,595 + 12), 511 skipped, skip ceiling "511 (0 to spare)".
+
+## R3 Reproduction
+
+| Command (`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`), in a fresh clone of the tip | Time |
+|---|---|
+| `/home/filip/rltraffic/.venv/bin/python manuscript/objects/make_objects.py --data-only` | 8.0 s |
+| `MPLCONFIGDIR=<tmp> TMLR_STYLE_DIR=/home/filip/tmlr-style-file /home/filip/venv-m4/bin/python manuscript/objects/make_objects.py --figures-only --measure` | 10.3 s |
+| `RLTRAFFIC_PAPER_DIR=/home/filip/rltraffic/paper /home/filip/rltraffic/.venv/bin/python manuscript/objects/check_numbers.py` | 0.09 s |
+
+- **At j:** the same three commands in a fresh clone of `33fa3f7` (new temp dir). Its `manuscript/generated` equals
+  the worktree's in all 63 files, byte for byte (text, PNG, PDF, the measurement and the number check). Commit k is
+  that output.
+- **At the tip (`cb35486`):** the three commands, run in a fresh clone, leave `git status` clean. Every regenerated
+  file equals the committed one, and the check reports 0 disagreements.
+- **Diff check:** `git diff --name-only 8fd7bb1..HEAD` lists 85 paths before this packet's commit. All have status
+  `A`, none was present at `8fd7bb1`, and all are under `manuscript/`, `tests/test_m4_*.py`,
+  `docs/plans/m4_figures_tables.md` and `docs/returns/M4_FIGURES_TABLES.md`. Round 3 touches 41 of them, 3 of which
+  are new (`manuscript/inputs/conclusions.json`, `manuscript/generated/data/conclusions.json`,
+  `tests/test_m4_round3.py`).
+
+## R3 E — differences from the approved looks
+
+The approved looks are unchanged apart from A–D:
+- every main object's LaTeX is identical to round 2's outside its caption, except Tab. status's H4 and budget rows
+  (D);
+- Fig. overview's and Fig. context's PNG and PDF are byte-identical;
+- Fig. networks differs only in the note's pixels (C).
+
+Consequences of A–D, listed because they change sizes:
+- the caption heights in the measurement table;
+- Tab. status's body (+0.132 in, D);
+- the previews of the seven objects and of Tab. mixed dataset;
+- `measure/main.pdf`.
+
+**Side by side** (`/home/filip/m4-review/round3/side_by_side/`): `f016293`'s preview on the left and `cb35486`'s on
+the right.
+- `fig_overview.png`, `fig_networks.png`, `tab_status.png`, `tab_results.png`, `fig_context.png`,
+  `tab_spatial_attention.png`, `tab_transfer.png`: the seven main objects.
+- `appendix_tab_mixed_dataset.png`: the one appendix table whose caption changed.
+- `fig_networks_bottom_panel.png`: the figure's own PNG, bottom panel, at full resolution.
+
+## R3 Deviations from the brief
+
+1. **A test was corrected after the red run.** At the red run,
+   `test_every_a4_check_holds_by_a_second_route_and_as_recorded` asserted that `data/conclusions.json` records 15
+   checks. A.4 lists 14 (Fig. networks 2, Tab. results 2, Fig. context 1, Tab. spatial attention 2, Tab. status 5,
+   Tab. transfer 2). When the data layer produced 14, the assertion was replaced, before any green run, by those
+   per-object counts. That test then failed at the red run for the same reason as before (the file was missing).
+   CLAUDE.md asks a session that believes a test is wrong to stop and say so. Here the count was this session's own
+   miscount in a test written minutes earlier, against the brief's own list. It is reported here instead, for the
+   author to judge.
+2. **ρ's 0 and 1 are elements.** B.2's "0" and "1" are read from the registration's definition of ρ (two class-3
+   design elements), so that no number is typed (common rule 1).
+3. **One paragraph.** The technical part runs on after the sentence, on the same line. "Technical lines" therefore
+   count the line on which the sentence ends.
+4. **n not added to two appendix captions** (B.7): Tab. IQL targets and Tab. demand shift (52 and 56 words with it).
+5. **"Files read":** this packet has no such section. The recorded paper files were checked instead (R3 First
+   checks).
+6. **One element, two prints.** The 8 of the Fig. networks caption and sentence is the panel title's element, so the
+   check has one entry for the three prints. The sentence's 16 is likewise the caption's element.
+7. **The note's line spacing** is the panel's own (1.3, as the two-line text above the icons). The brief gave none.
+
+Nothing else was left undone.
+
+## R3 Open questions for the paper master
+
+1. Tab. IQL targets and Tab. demand shift: their n does not fit within 50 words (52, 56). Leave them as they are,
+   shorten them, or allow more words?
+2. The R4.3 note: the table's spread is on `att_engine`, the register's on `att_ours` (above).
+3. Tab. status: the budget test's status now takes four lines in the 1.3 in column (+0.132 in). The total stays at
+   2.832 pages.
+4. The sentence's 16 (Hangzhou 4×4) is stated in the register's prose ("two networks of 16 intersections, a synthetic
+   grid and Hangzhou 4×4"), not in a numbered row. The check anchors only to rows, so it is class 3. Should prose
+   statements be anchored?
+
+## R3 AI-assistance record
+
+- **Tool and version:** Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-18.
+- **Authorship per file:**
+  - The seven sentences are the author's, verbatim from the brief.
+  - AI-authored:
+    - `tests/test_m4_round3.py`;
+    - the structure, slots, rules and checks of `manuscript/inputs/conclusions.json`;
+    - this round's changes to `m4_data.py`, `make_objects.py`, `m4_appendix.py`, `m4_figures.py`,
+      `check_numbers.py`, `manuscript/measure/main.tex`, `manuscript/README.md` and the two round-2 test files;
+    - the plan's round-3 section and this section.
+  - AI-edited input: `inputs/register_anchors.json` (one new anchor, quoted verbatim from row 5).
+  - `manuscript/generated/**` was made by the command.
+- **Human verification performed:** none by a person yet. The session ran:
+  - the red run and the green runs (worktree, shallow clone);
+  - the 14 A.4 checks, recomputed by second routes in the tests;
+  - the number check (0 disagreements);
+  - the fresh-clone regenerations: at j, 63 files byte for byte; at the tip, `git status` clean;
+  - the pixel comparison of the three figures;
+  - the side-by-side images;
+  - the R4.3 recomputation.
+- **Who made the research decisions:**
+  - The sentences: the author, accepted on 2026-12-18.
+  - The caption fixes B, the note C and the column D: the round-3 brief, after the author's and the paper master's
+    decisions of 2026-12-18.
+  - A.3's slot rules and A.4's checks: the brief.
+  - The register `LOGIC_M2_v2.26.md` and the registration (`PREREGISTRATION.md` section 3.4, A22).
+  - The session made only the implementation and presentation choices listed under R3 Deviations.
+
+## R3 What the next task will assume about this one
+
+- The seven main captions open with the accepted sentences. Each counted number is an element, and each claim is
+  checked on the records at every build: a changed record that breaks a sentence stops the build.
+- Appendix captions still open with the placeholder.
+- `make_objects.py --data-only` followed by `--figures-only --measure` regenerates `manuscript/generated/` byte for
+  byte. `check_numbers.py` exits non-zero on any disagreement.
+
+## R3 Push command (not run)
+
+```
+git push origin task/m4-figures-tables
+```
