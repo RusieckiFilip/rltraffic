@@ -4710,95 +4710,90 @@
       8
      ]
     },
-    "fig_context.weight.0": {
+    "fig_context.weight.k1": {
      "rule": "terms",
      "terms": [
       {
-       "file": "docs/data/p5_3c_context_sweep.json",
-       "pointer": "/confirmatory/family/contrast/0",
+       "file": "docs/data/p8_1_final_statistic.json",
+       "pointer": "/quantities/103/arms/0/coefficient",
        "coef": 1
       }
      ],
      "value": -2.0,
-     "fmt": "f0",
+     "fmt": "i",
+     "note": "the trend's weight on K = 1: the coefficient of its arm in p8_1",
      "shown": "−2",
      "rows": [
       8
-     ],
-     "printed": false,
-     "not_printed_because": "the trend's weights are in the methods text, not in the short caption (round 2, D)"
+     ]
     },
-    "fig_context.weight.1": {
+    "fig_context.weight.k2": {
      "rule": "terms",
      "terms": [
       {
-       "file": "docs/data/p5_3c_context_sweep.json",
-       "pointer": "/confirmatory/family/contrast/1",
+       "file": "docs/data/p8_1_final_statistic.json",
+       "pointer": "/quantities/103/arms/1/coefficient",
        "coef": 1
       }
      ],
      "value": -1.0,
-     "fmt": "f0",
+     "fmt": "i",
+     "note": "the trend's weight on K = 2: the coefficient of its arm in p8_1",
      "shown": "−1",
      "rows": [
       8
-     ],
-     "printed": false,
-     "not_printed_because": "the trend's weights are in the methods text, not in the short caption (round 2, D)"
+     ]
     },
-    "fig_context.weight.2": {
+    "fig_context.weight.k5": {
      "rule": "terms",
      "terms": [
       {
-       "file": "docs/data/p5_3c_context_sweep.json",
-       "pointer": "/confirmatory/family/contrast/2",
+       "file": "docs/data/p8_1_final_statistic.json",
+       "pointer": "/quantities/103/arms/2/coefficient",
        "coef": 1
       }
      ],
      "value": 0.0,
-     "fmt": "f0",
+     "fmt": "i",
+     "note": "the trend's weight on K = 5: the coefficient of its arm in p8_1",
      "shown": "0",
      "rows": [
       8
-     ],
-     "printed": false,
-     "not_printed_because": "the trend's weights are in the methods text, not in the short caption (round 2, D)"
+     ]
     },
-    "fig_context.weight.3": {
+    "fig_context.weight.k10": {
      "rule": "terms",
      "terms": [
       {
-       "file": "docs/data/p5_3c_context_sweep.json",
-       "pointer": "/confirmatory/family/contrast/3",
+       "file": "docs/data/p8_1_final_statistic.json",
+       "pointer": "/quantities/103/arms/3/coefficient",
        "coef": 1
       }
      ],
      "value": 1.0,
-     "fmt": "f0",
+     "fmt": "i",
+     "note": "the trend's weight on K = 10: the coefficient of its arm in p8_1",
      "shown": "1",
      "rows": [
       8
-     ],
-     "printed": false,
-     "not_printed_because": "the trend's weights are in the methods text, not in the short caption (round 2, D)"
+     ]
     },
-    "fig_context.weight.4": {
+    "fig_context.weight.k20": {
      "rule": "terms",
      "terms": [
       {
-       "file": "docs/data/p5_3c_context_sweep.json",
-       "pointer": "/confirmatory/family/contrast/4",
+       "file": "docs/data/p8_1_final_statistic.json",
+       "pointer": "/quantities/103/arms/4/coefficient",
        "coef": 1
       }
      ],
      "value": 2.0,
-     "fmt": "f0",
+     "fmt": "i",
+     "note": "the trend's weight on K = 20: the coefficient of its arm in p8_1",
      "shown": "2",
      "rows": [
       8
-     ],
-     "printed": false,
-     "not_printed_because": "the trend's weights are in the methods text, not in the short caption (round 2, D)"
+     ]
     },
     "fig_context.trend.point": {
      "rule": "terms",

@@ -76,7 +76,11 @@
     {
      "part": "clause 2, Grid 4x4",
      "word": "not computed",
-     "quote": "not computed on the grid, where it is \"reported as the inequality it is\""
+     "quote": "not computed on the grid, where it is \"reported as the inequality it is\"",
+     "pointer": {
+      "words": "reported in",
+      "label": "tab:transfer"
+     }
     }
    ],
    "per_network": true,
@@ -154,6 +158,19 @@
   "sha256": "06f05ad1abb5e851bcda3f33593f3c3b794949df78e40ed9fdcc3277a6ef5079",
   "version_or_title_line": "**Version 2.26, 2026-12-15.** Three corrections after the paper master's check of version 2.25 (project document `claude/modul2_v225_weryfikacja_mastera_2026-12-15.md`), accepted by the author:"
  },
+ "checks": [
+  {
+   "check": "H3's register status cell still contains 'not computed on the grid' and 'reported as the inequality it is' (round 4, B.2)",
+   "holds": true,
+   "read": {
+    "status_cell": "As registered, clause by clause, because A24(f) gives no verdict on H3 as a whole. Better than fixed-time: confirmed on the single intersection (H3.1-hz1x1) and on the grid (H3.1-grid). Worse than MaxPressure: refuted on the single intersection (H3.2-hz1x1); not computed on the grid, where it is \"reported as the inequality it is\" (A20(e); H3.2-grid). Closing the gap by k = 100: not computed on the single intersection (VOID, A19(a); the few-shot curve there is registered, deferred and not run, A24(h); H3.3-hz1x1); confirmed on the grid (A24(d), criterion (i); H3.3-grid). Beside it (A27(f)), the readings under the other anchor pairs, which change the MaxPressure variant or the fixed-time plan: on the single intersection every pair gives the registered readings (clause 1 held, clause 2 failed, clause 3 void); on the grid the registered MaxPressure with CityFlow's tuned fixed-time plan gives them too (held, held, criterion (i)), and both pairs with the lane-once MaxPressure do not (clause 2 failed, clause 3 void). The DT trained in the target simulator, the registered end of the transfer curve, is reported beside the zero-shot point (row 30). The DT retrained on the corrected 50 % mixture, exploratory and added after results, gives the same readings as the original subject (rows 9 and 14). Where H3 was tested: on the grid, and on the single intersection on one of the four registered demand pairs, hangzhou_1x1 bc-tyc, the one pair CAP admitted (A15(g)). It was not tested on the other three, kn-hz, qc-yn and sb-sx (cut 47, the author's reason recorded after the fact on 2026-12-14). A15(f) withdrew cologne1 and cologne3 before any transfer result on them existed (cut 28).",
+    "found": {
+     "not computed on the grid": true,
+     "reported as the inequality it is": true
+    }
+   }
+  }
+ ],
  "values": [
   {
    "id": "tab_status.k",

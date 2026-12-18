@@ -1,6 +1,6 @@
 {
  "format_version": "m4-measure/1.0",
- "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, technical_lines (counting the line the sentence ends on) and caption_lines are counted on the pages of main.pdf from position marks in each caption, with \\small's baselineskip (caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, measured in the figure layer",
+ "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, technical_lines (counting the line the sentence ends on) and caption_lines are counted on the pages of main.pdf from position marks in each caption, with \\small's baselineskip (caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, measured in the figure layer. Round 4: fig_networks_street_labels, each street label's drawn box against the map's frame, and fig_context_bands, Fig. context's bands and height, both measured in the figure layer",
  "tmlr_commit": "7bf90efe3a0debbba703c05c43f3ff7e4d4a2992",
  "tmlr_sty_sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002",
  "text_height_in": 9.0,
@@ -33,10 +33,10 @@
    "caption_lines": 5
   },
   "tab_status": {
-   "box_in": 3.316,
-   "body_in": 2.652,
+   "box_in": 3.447,
+   "body_in": 2.783,
    "caption_in": 0.664,
-   "height_in": 3.593,
+   "height_in": 3.724,
    "sentence_lines": 2,
    "technical_lines": 3,
    "caption_lines": 4
@@ -51,12 +51,12 @@
    "caption_lines": 5
   },
   "fig_context": {
-   "box_in": 2.614,
-   "body_in": 2.116,
+   "box_in": 2.872,
+   "body_in": 2.374,
    "caption_in": 0.498,
-   "height_in": 2.891,
+   "height_in": 3.149,
    "natural_width_in": 6.5,
-   "natural_height_in": 1.95,
+   "natural_height_in": 2.208,
    "scale_to_text_width": 1.0,
    "sentence_lines": 2,
    "technical_lines": 3,
@@ -81,8 +81,8 @@
    "caption_lines": 5
   }
  },
- "total_in": 25.484,
- "total_pages": 2.832,
+ "total_in": 25.873,
+ "total_pages": 2.875,
  "fig_networks_note": {
   "dpi": 300,
   "lines": [
@@ -96,5 +96,113 @@
   "gap_to_icons_in": 0.0701,
   "gap_to_icons_px": 21.0,
   "method": "the smallest distance between the note's text extent and the extent of every patch, line and text drawn in each set of axes (the drawing of Hangzhou 4x4, the drawing of the single intersection, the eight phase icons), each clipped to its axes and padded by half its line width, at 300 dpi before saving; px are pixels of the 300-dpi PNG (the crop moves, never scales); a gap of zero or less stops the build"
+ },
+ "fig_networks_street_labels": {
+  "dpi": 300,
+  "required_in": 0.0249,
+  "labels": {
+   "Yuhangtang Rd": {
+    "gaps_in": {
+     "left": 0.0249,
+     "right": 2.8513,
+     "bottom": 2.3552,
+     "top": 0.2379
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "left"
+   },
+   "Wenyi W. Rd": {
+    "gaps_in": {
+     "left": 0.0249,
+     "right": 2.9574,
+     "bottom": 1.5149,
+     "top": 1.0782
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "left"
+   },
+   "Wen'er W. Rd": {
+    "gaps_in": {
+     "left": 0.0249,
+     "right": 2.9213,
+     "bottom": 1.0303,
+     "top": 1.5629
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "left"
+   },
+   "Wensan W. Rd": {
+    "gaps_in": {
+     "left": 0.0249,
+     "right": 2.8846,
+     "bottom": 0.4568,
+     "top": 2.1363
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "left"
+   },
+   "Gudun Rd": {
+    "gaps_in": {
+     "left": 0.4695,
+     "right": 2.6515,
+     "bottom": 2.5683,
+     "top": 0.0249
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "top"
+   },
+   "Fengtan Rd": {
+    "gaps_in": {
+     "left": 1.2138,
+     "right": 1.8523,
+     "bottom": 2.5683,
+     "top": 0.0249
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "top"
+   },
+   "Gucui Rd": {
+    "gaps_in": {
+     "left": 2.2553,
+     "right": 0.909,
+     "bottom": 2.5683,
+     "top": 0.0249
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "top"
+   },
+   "Xueyuan Rd": {
+    "gaps_in": {
+     "left": 3.0028,
+     "right": 0.0249,
+     "bottom": 2.5683,
+     "top": 0.0249
+    },
+    "smallest_gap_in": 0.0249,
+    "smallest_gap_px": 7.5,
+    "side": "right"
+   }
+  },
+  "method": "each street label's drawn box (the union of its text extent and its white box) against the inner edge of the map's frame (the map axes' box less half the spine width), on all four sides, at 300 dpi after a full draw before saving; px are pixels of the 300-dpi PNG (the crop moves, never scales); required_in is the largest smallest gap of the other labels at the map's top edge, which the moved label must reach; a gap of zero or less stops the build"
+ },
+ "fig_context_bands": {
+  "dpi": 300,
+  "round3_height_in": 1.95,
+  "round3_band_in": 0.24,
+  "one_line_label_in": 0.0983,
+  "two_line_label_in": 0.2274,
+  "band_in": 0.3691,
+  "trend_band_in": 0.3691,
+  "k20_band_in": 0.3691,
+  "gap_between_bands_in": 0.04,
+  "figure_height_in": 2.2082,
+  "method": "the trend's label in one line and in two lines (with its weights), measured in the label's font at 300 dpi; each band is round 3's 0.24 in plus the difference, rounded to 1e-4 in, so the label keeps round 3's padding; the figure grows by twice the band's growth"
  }
 }

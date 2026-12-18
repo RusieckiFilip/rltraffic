@@ -4,7 +4,7 @@
  "what": "each main caption's sentence as printed (its slots filled from their elements), and every check of the round-3 brief's A.4 with what it read from the records",
  "source": {
   "file": "manuscript/inputs/conclusions.json",
-  "sha256": "7e7127b4ef39aec5f8eb439c6256592787b0771841c3d864a6e2545735cf7556"
+  "sha256": "5d3d2fddbaab5d0199eca245bef08c59ae252e3391af9c6967355e9f451b777e"
  },
  "accepted": "2026-12-18",
  "sentences": {
@@ -38,9 +38,9 @@
    "slots": {}
   },
   "tab_results": {
-   "accepted": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
-   "printed": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
-   "tex": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+   "accepted": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
+   "printed": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
+   "tex": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
    "slots": {
     "dt_alone": {
      "element": "conclusions.tab_results.dt_alone_bold",

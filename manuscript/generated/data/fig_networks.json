@@ -178,6 +178,73 @@
    ]
   ]
  ],
+ "street_labels": [
+  {
+   "key": "row_street_0",
+   "text": "Yuhangtang Rd",
+   "x": "map left edge",
+   "y": "its street",
+   "ha": "left",
+   "va": "bottom"
+  },
+  {
+   "key": "row_street_1",
+   "text": "Wenyi W. Rd",
+   "x": "map left edge",
+   "y": "its street",
+   "ha": "left",
+   "va": "bottom"
+  },
+  {
+   "key": "row_street_2",
+   "text": "Wen'er W. Rd",
+   "x": "map left edge",
+   "y": "its street",
+   "ha": "left",
+   "va": "bottom"
+  },
+  {
+   "key": "row_street_3",
+   "text": "Wensan W. Rd",
+   "x": "map left edge",
+   "y": "its street",
+   "ha": "left",
+   "va": "bottom"
+  },
+  {
+   "key": "column_street_0",
+   "text": "Gudun Rd",
+   "x": "its street",
+   "y": "map top edge",
+   "ha": "left",
+   "va": "top"
+  },
+  {
+   "key": "column_street_1",
+   "text": "Fengtan Rd",
+   "x": "its street",
+   "y": "map top edge",
+   "ha": "left",
+   "va": "top"
+  },
+  {
+   "key": "column_street_2",
+   "text": "Gucui Rd",
+   "x": "its street",
+   "y": "map top edge",
+   "ha": "left",
+   "va": "top"
+  },
+  {
+   "key": "column_street_3",
+   "text": "Xueyuan Rd",
+   "x": "map right edge",
+   "y": "map top edge",
+   "ha": "right",
+   "va": "top",
+   "moved": "gate R4, remark 6: its box crossed the map's right frame; it now ends at the map's right edge, as far inside the frame as the other labels stand inside theirs"
+  }
+ ],
  "caption": "In the simulator, the 16 real intersections of Hangzhou 4$\\times$4 form a simplified, regular layout, like Grid 4$\\times$4, and every signal picks one of 8 phases. Top: Hangzhou 4$\\times$4$^\\ddagger$, 16 signalised intersections (positions: Wei et al.,~2019), 2,983 vehicles in one recorded hour (single intersection: 2,021). Bottom: the single intersection and one Hangzhou 4$\\times$4 intersection at one scale, the 8 phases, and in blue every movement the picked phase permits. $^\\ddagger$: added after the results.",
  "values": [
   {

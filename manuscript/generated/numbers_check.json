@@ -9,7 +9,7 @@
  "summary": {
   "agrees": 318,
   "disagrees": 0,
-  "not stated by the register": 787,
+  "not stated by the register": 792,
   "unclassified": 0,
   "anchors_without_element": 0,
   "transcription_problems": 0
@@ -4197,6 +4197,96 @@
    "register_number": "20",
    "quote": "over K = 1, 2, 5, 10, 20 (positive",
    "sign": "same"
+  },
+  {
+   "id": "fig_context.weight.k1",
+   "object": "fig_context",
+   "shown": "−2",
+   "value": -2.0,
+   "rows": [
+    8
+   ],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "docs/data/p8_1_final_statistic.json#/quantities/103/arms/0/coefficient"
+   ],
+   "rule": "terms (sum of coefficient times value)",
+   "class": "not stated by the register",
+   "why": "from a record the Evidence column names: row 8: p8_1_final_statistic.json"
+  },
+  {
+   "id": "fig_context.weight.k2",
+   "object": "fig_context",
+   "shown": "−1",
+   "value": -1.0,
+   "rows": [
+    8
+   ],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "docs/data/p8_1_final_statistic.json#/quantities/103/arms/1/coefficient"
+   ],
+   "rule": "terms (sum of coefficient times value)",
+   "class": "not stated by the register",
+   "why": "from a record the Evidence column names: row 8: p8_1_final_statistic.json"
+  },
+  {
+   "id": "fig_context.weight.k5",
+   "object": "fig_context",
+   "shown": "0",
+   "value": 0.0,
+   "rows": [
+    8
+   ],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "docs/data/p8_1_final_statistic.json#/quantities/103/arms/2/coefficient"
+   ],
+   "rule": "terms (sum of coefficient times value)",
+   "class": "not stated by the register",
+   "why": "from a record the Evidence column names: row 8: p8_1_final_statistic.json"
+  },
+  {
+   "id": "fig_context.weight.k10",
+   "object": "fig_context",
+   "shown": "1",
+   "value": 1.0,
+   "rows": [
+    8
+   ],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "docs/data/p8_1_final_statistic.json#/quantities/103/arms/3/coefficient"
+   ],
+   "rule": "terms (sum of coefficient times value)",
+   "class": "not stated by the register",
+   "why": "from a record the Evidence column names: row 8: p8_1_final_statistic.json"
+  },
+  {
+   "id": "fig_context.weight.k20",
+   "object": "fig_context",
+   "shown": "2",
+   "value": 2.0,
+   "rows": [
+    8
+   ],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "docs/data/p8_1_final_statistic.json#/quantities/103/arms/4/coefficient"
+   ],
+   "rule": "terms (sum of coefficient times value)",
+   "class": "not stated by the register",
+   "why": "from a record the Evidence column names: row 8: p8_1_final_statistic.json"
   },
   {
    "id": "fig_context.trend.point",

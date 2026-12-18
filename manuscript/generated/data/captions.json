@@ -87,11 +87,11 @@
    "file": "tables/tab_results.tex",
    "main": true,
    "opening": "sentence",
-   "sentence": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
-   "sentence_words": 24,
+   "sentence": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
+   "sentence_words": 25,
    "words": 56,
    "text": "Average travel time (s). Bold‡: fastest method. Where two methods are bold, five seeds cannot separate them, so neither won clearly. †: faster than Policy, 95 % final interval excluding zero (Tab. N). ‡: added after the results. 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. 5 seeds × 100 unseen perturbed traffic flows.",
-   "reader_text": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets. Average travel time (s). Bold‡: fastest method. Where two methods are bold, five seeds cannot separate them, so neither won clearly. †: faster than Policy, 95 % final interval excluding zero (Tab. N). ‡: added after the results. 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. 5 seeds × 100 unseen perturbed traffic flows."
+   "reader_text": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets. Average travel time (s). Bold‡: fastest method. Where two methods are bold, five seeds cannot separate them, so neither won clearly. †: faster than Policy, 95 % final interval excluding zero (Tab. N). ‡: added after the results. 4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure. 5 seeds × 100 unseen perturbed traffic flows."
   },
   "tab_spatial_attention": {
    "file": "tables/tab_spatial_attention.tex",
