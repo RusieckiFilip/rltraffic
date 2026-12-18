@@ -1,0 +1,336 @@
+{
+ "format_version": "m4-objects/1.0",
+ "object": "conclusion sentences",
+ "what": "each main caption's sentence as printed (its slots filled from their elements), and every check of the round-3 brief's A.4 with what it read from the records",
+ "source": {
+  "file": "manuscript/inputs/conclusions.json",
+  "sha256": "7e7127b4ef39aec5f8eb439c6256592787b0771841c3d864a6e2545735cf7556"
+ },
+ "accepted": "2026-12-18",
+ "sentences": {
+  "fig_context": {
+   "accepted": "On the single intersection, we detected no benefit from a longer context, contrary to the registered hypothesis H4.",
+   "printed": "On the single intersection, we detected no benefit from a longer context, contrary to the registered hypothesis H4.",
+   "tex": "On the single intersection, we detected no benefit from a longer context, contrary to the registered hypothesis H4.",
+   "slots": {}
+  },
+  "fig_networks": {
+   "accepted": "In the simulator, the 16 real intersections of Hangzhou 4×4 form a simplified, regular layout, like Grid 4×4, and every signal picks one of 8 phases.",
+   "printed": "In the simulator, the 16 real intersections of Hangzhou 4×4 form a simplified, regular layout, like Grid 4×4, and every signal picks one of 8 phases.",
+   "tex": "In the simulator, the 16 real intersections of Hangzhou 4$\\times$4 form a simplified, regular layout, like Grid 4$\\times$4, and every signal picks one of 8 phases.",
+   "slots": {
+    "signalised": {
+     "element": "fig_networks.hz4x4.signalised",
+     "shown": "16",
+     "rule": "Hangzhou 4×4's signalised intersections: the element Fig. networks' caption already counts (the intersections of roadnet_4X4.json with road links that are not virtual)"
+    },
+    "picks": {
+     "element": "fig_networks.panel.single.picks",
+     "shown": "8",
+     "rule": "the phases the signal can pick: the element of the bottom panel's title (the file phases longer than the simulator's transition maximum)"
+    }
+   }
+  },
+  "fig_overview": {
+   "accepted": "Each offline method learns from one dataset and is compared with the behaviour policy that collected it, on the same unseen perturbed traffic flows.",
+   "printed": "Each offline method learns from one dataset and is compared with the behaviour policy that collected it, on the same unseen perturbed traffic flows.",
+   "tex": "Each offline method learns from one dataset and is compared with the behaviour policy that collected it, on the same unseen perturbed traffic flows.",
+   "slots": {}
+  },
+  "tab_results": {
+   "accepted": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+   "printed": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+   "tex": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+   "slots": {
+    "dt_alone": {
+     "element": "conclusions.tab_results.dt_alone_bold",
+     "shown": "2",
+     "rule": "the rows of Tab. results whose bold set is the DT alone"
+    },
+    "rows": {
+     "element": "conclusions.tab_results.rows",
+     "shown": "13",
+     "rule": "the rows of Tab. results: the datasets one behaviour policy collected (p8_1, part 1), each one row"
+    }
+   }
+  },
+  "tab_spatial_attention": {
+   "accepted": "On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO dataset and changed little on the other two datasets.",
+   "printed": "On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO dataset and changed little on the other two datasets.",
+   "tex": "On Grid 4$\\times$4, spatial attention destabilised the DT's training on the MAPPO dataset and changed little on the other two datasets.",
+   "slots": {
+    "others": {
+     "element": "conclusions.tab_spatial_attention.other_rows",
+     "shown": "two",
+     "rule": "the rows of Tab. spatial attention minus one, as a word (the rows: the datasets p8_1 holds the DT with spatial attention for, part 3)"
+    }
+   }
+  },
+  "tab_status": {
+   "accepted": "Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn.",
+   "printed": "Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn.",
+   "tex": "Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn.",
+   "slots": {
+    "hypotheses": {
+     "element": "conclusions.tab_status.registered_hypotheses",
+     "shown": "four",
+     "rule": "the registered hypotheses H1 to H4 in status_table.json (its rows whose hypothesis cell opens with H and a number), as a word"
+    }
+   }
+  },
+  "tab_transfer": {
+   "accepted": "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the single intersection also both versions of the MaxPressure controller.",
+   "printed": "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the single intersection also both versions of the MaxPressure controller.",
+   "tex": "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the single intersection also both versions of the MaxPressure controller.",
+   "slots": {}
+  }
+ },
+ "checks": [
+  {
+   "object": "tab_results",
+   "check": "the DT alone is bold in exactly two rows",
+   "holds": true,
+   "read": {
+    "rows": [
+     [
+      "grid4x4",
+      "random_fresh"
+     ],
+     [
+      "hz4x4",
+      "fixedtime"
+     ]
+    ]
+   }
+  },
+  {
+   "object": "tab_results",
+   "check": "over the ten datasets from non-random behaviour policies, the DT's largest gain over its policy (final.pct of its part-1 quantity, scheduled departure) equals the anchor macro:DTGridMappoPct at the register's rounding",
+   "holds": true,
+   "read": {
+    "datasets": 10,
+    "largest_gain_qid": "p1.grid4x4.mappo1000.dt_nomix.creation",
+    "largest_gain_pct": -1.5911945201992697,
+    "shown": "−1.6",
+    "anchor": {
+     "id": "macro:DTGridMappoPct",
+     "row": 31,
+     "number": "−1.6"
+    }
+   }
+  },
+  {
+   "object": "tab_status",
+   "check": "H1's first clause reads 'registered and not computed'",
+   "holds": true,
+   "read": {
+    "H1 first clause": "It is reported as registered and not computed"
+   }
+  },
+  {
+   "object": "tab_status",
+   "check": "H2 reads 'Withdrawn (A25(a)), not tested'",
+   "holds": true,
+   "read": {
+    "H2": "Withdrawn (A25(a)), not tested"
+   }
+  },
+  {
+   "object": "tab_status",
+   "check": "H3 has at least one clause that reads 'confirmed' and at least one that does not",
+   "holds": true,
+   "read": {
+    "H3": {
+     "clause 1, single intersection": "Better than fixed-time: confirmed on the single intersection",
+     "clause 1, Grid 4x4": "confirmed on the single intersection (H3.1-hz1x1) and on the grid (H3.1-grid)",
+     "clause 2, single intersection": "Worse than MaxPressure: refuted on the single intersection",
+     "clause 2, Grid 4x4": "not computed on the grid, where it is \"reported as the inequality it is\"",
+     "clause 3, single intersection": "Closing the gap by k = 100: not computed on the single intersection",
+     "clause 3, Grid 4x4": "confirmed on the grid (A24(d), criterion (i); H3.3-grid)"
+    }
+   }
+  },
+  {
+   "object": "tab_status",
+   "check": "H4 reads 'Refuted'",
+   "holds": true,
+   "read": {
+    "H4": "Refuted (outcome iii)."
+   }
+  },
+  {
+   "object": "tab_status",
+   "check": "no clause of H1, H2 or H4 reads 'confirmed'",
+   "holds": true,
+   "read": {
+    "clauses_read": {
+     "H1": 2,
+     "H2": 1,
+     "H4": 1
+    },
+    "reading_confirmed": {}
+   }
+  },
+  {
+   "object": "tab_spatial_attention",
+   "check": "p5_2_spatial_footprint.json chose the TRIVIAL sentence, not the NON-TRIVIAL one",
+   "holds": true,
+   "read": {
+    "TRIVIAL.chosen": true,
+    "NON-TRIVIAL.chosen": false
+   }
+  },
+  {
+   "object": "tab_spatial_attention",
+   "check": "on the fixed-time and MaxPressure datasets the table's DT and DT with spatial attention differ by less than 1 s",
+   "holds": true,
+   "read": {
+    "dt_spatial_minus_dt_s": {
+     "fixedtime": 0.0,
+     "maxpressure": 0.689480515367535
+    }
+   }
+  },
+  {
+   "object": "tab_transfer",
+   "check": "every interval of the transferred DT minus the fixed-time plan, both networks lies below zero, under both pairs",
+   "holds": true,
+   "read": {
+    "intervals_s": {
+     "hz1x1_transferred.registered": [
+      -464.9572956472052,
+      -455.0494969663986
+     ],
+     "hz1x1_transferred.mp1to1_ftkcf": [
+      -424.93621881497626,
+      -418.60282857102317
+     ],
+     "grid4x4_transferred.registered": [
+      -124.14575293543876,
+      -115.86915738034588
+     ],
+     "grid4x4_transferred.mp1to1_ftkcf": [
+      -45.98086493615002,
+      -42.73866204253846
+     ]
+    }
+   }
+  },
+  {
+   "object": "tab_transfer",
+   "check": "every interval of the transferred DT minus the MaxPressure controller, single intersection lies below zero, under both pairs",
+   "holds": true,
+   "read": {
+    "intervals_s": {
+     "hz1x1_transferred.registered": [
+      -219.24813449807922,
+      -211.5183425979359
+     ],
+     "hz1x1_transferred.mp1to1_ftkcf": [
+      -183.93356850718538,
+      -176.87220338101764
+     ]
+    }
+   }
+  },
+  {
+   "object": "fig_context",
+   "check": "H4's status in status_table.json is Refuted",
+   "holds": true,
+   "read": {
+    "H4": "Refuted (outcome iii)."
+   }
+  },
+  {
+   "object": "fig_networks",
+   "check": "the 16 signalised intersections of each 4x4 file take four x and four y values, equally spaced on each axis",
+   "holds": true,
+   "read": {
+    "scenarios/hangzhou_4x4_gudang_18041610_1h/roadnet_4X4.json": {
+     "signalised": 16,
+     "x": [
+      0,
+      800,
+      1600,
+      2400
+     ],
+     "y": [
+      0,
+      600,
+      1200,
+      1800
+     ],
+     "step_x_m": [
+      800
+     ],
+     "step_y_m": [
+      600
+     ]
+    },
+    "scenarios/grid4x4/grid4x4_roadnet_red.json": {
+     "signalised": 16,
+     "x": [
+      300.0,
+      600.0,
+      900.0,
+      1200.0
+     ],
+     "y": [
+      300.0,
+      600.0,
+      900.0,
+      1200.0
+     ],
+     "step_x_m": [
+      300.0
+     ],
+     "step_y_m": [
+      300.0
+     ]
+    }
+   }
+  },
+  {
+   "object": "fig_networks",
+   "check": "the roadnet files of all three networks have as many phases the signal can pick as the title prints, by round 2's rule",
+   "holds": true,
+   "read": {
+    "title_picks": 8.0,
+    "picks_per_file": {
+     "scenarios/hangzhou_1x1_bc-tyc_18041610_1h/roadnet.json": [
+      8
+     ],
+     "scenarios/grid4x4/grid4x4_roadnet_red.json": [
+      8
+     ],
+     "scenarios/hangzhou_4x4_gudang_18041610_1h/roadnet_4X4.json": [
+      8
+     ]
+    },
+    "transition_max_s": 5
+   }
+  }
+ ],
+ "values": [
+  {
+   "id": "conclusions.tab_results.dt_alone_bold",
+   "shown": "2",
+   "fmt": "i"
+  },
+  {
+   "id": "conclusions.tab_results.rows",
+   "shown": "13",
+   "fmt": "i"
+  },
+  {
+   "id": "conclusions.tab_status.registered_hypotheses",
+   "shown": "four",
+   "fmt": "w"
+  },
+  {
+   "id": "conclusions.tab_spatial_attention.other_rows",
+   "shown": "two",
+   "fmt": "w"
+  }
+ ]
+}

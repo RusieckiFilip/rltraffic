@@ -52,7 +52,8 @@
   "dim_y": "600 m",
   "title_single": "The signal picks one of 8 phases",
   "single_line": "Every 10 s the signal picks one phase (blue); the data show\nwhat followed that choice, not what the other seven would do.",
-  "note_right": "Hangzhou 4×4: a right turn, from its own lane, is permitted in every phase.",
+  "note_right_1": "Hangzhou 4×4: a right turn, from its own lane,",
+  "note_right_2": "is permitted in every phase.",
   "label_single": "The single intersection",
   "label_single_sub": "2 lanes in per side, 8 movements",
   "label_hz4x4": "Each Hangzhou 4×4 intersection",
@@ -76,7 +77,8 @@
   "600 m",
   "The signal picks one of 8 phases",
   "Every 10 s the signal picks one phase (blue); the data show\nwhat followed that choice, not what the other seven would do.",
-  "Hangzhou 4×4: a right turn, from its own lane, is permitted in every phase.",
+  "Hangzhou 4×4: a right turn, from its own lane,",
+  "is permitted in every phase.",
   "The single intersection",
   "2 lanes in per side, 8 movements",
   "Each Hangzhou 4×4 intersection",
@@ -176,7 +178,7 @@
    ]
   ]
  ],
- "caption": "\\textit{[Conclusion sentence: written by the paper master with the author.]}\\dotfill\\mbox{}\\newline\\mbox{}\\dotfill\\mbox{}\\newline Top: Hangzhou 4$\\times$4$^\\ddagger$, 16 signalised intersections (positions: Wei et al.,~2019), 2,983 vehicles in one hour (single intersection: 2,021). Bottom: one intersection of each network at one scale, the phases the signal can pick, and in blue the one picked, with all it opens. $^\\ddagger$: added after the results.",
+ "caption": "In the simulator, the 16 real intersections of Hangzhou 4$\\times$4 form a simplified, regular layout, like Grid 4$\\times$4, and every signal picks one of 8 phases. Top: Hangzhou 4$\\times$4$^\\ddagger$, 16 signalised intersections (positions: Wei et al.,~2019), 2,983 vehicles in one recorded hour (single intersection: 2,021). Bottom: the single intersection and one Hangzhou 4$\\times$4 intersection at one scale, the 8 phases, and in blue every movement the picked phase permits. $^\\ddagger$: added after the results.",
  "values": [
   {
    "id": "fig_networks.single.signalised",

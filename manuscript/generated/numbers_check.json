@@ -7,9 +7,9 @@
   "version_line": "**Version 2.26, 2026-12-15.** Three corrections after the paper master's check of version 2.25 (project document `claude/modul2_v225_weryfikacja_mastera_2026-12-15.md`), accepted by the author:"
  },
  "summary": {
-  "agrees": 317,
+  "agrees": 318,
   "disagrees": 0,
-  "not stated by the register": 783,
+  "not stated by the register": 787,
   "unclassified": 0,
   "anchors_without_element": 0,
   "transcription_problems": 0
@@ -160,7 +160,7 @@
   {
    "id": "design.episode_hour_words",
    "object": "design",
-   "shown": "one hour",
+   "shown": "one recorded hour",
    "value": 1.0,
    "rows": [],
    "record": [
@@ -175,18 +175,34 @@
    "why": "a design number"
   },
   {
-   "id": "design.behaviour_kinds_word",
+   "id": "design.rho_fixedtime",
    "object": "design",
-   "shown": "four",
-   "value": 4.0,
+   "shown": "0",
+   "value": 0.0,
    "rows": [],
    "record": [
-    "docs/data/p8_1_final_statistic.json"
+    "PREREGISTRATION.md"
    ],
    "pointer_or_rule": [
-    "count_kinds"
+    "quote"
    ],
-   "rule": "count_kinds",
+   "rule": "quote",
+   "class": "not stated by the register",
+   "why": "a design number"
+  },
+  {
+   "id": "design.rho_maxpressure",
+   "object": "design",
+   "shown": "1",
+   "value": 1.0,
+   "rows": [],
+   "record": [
+    "PREREGISTRATION.md"
+   ],
+   "pointer_or_rule": [
+    "quote"
+   ],
+   "rule": "quote",
    "class": "not stated by the register",
    "why": "a design number"
   },
@@ -2717,6 +2733,68 @@
    "rule": "terms (sum of coefficient times value)",
    "class": "not stated by the register",
    "why": "from a record the Evidence column names: row 1: p8_1_final_statistic.json; row 2: p8_1_final_statistic.json; row 3: p8_1_final_statistic.json; row 5: p8_1_final_statistic.json; row 12: p8_1_final_statistic.json; row 13: p8_1_final_statistic.json; row 20: p8_1_final_statistic.json; row 31: p8_1_final_statistic.json; row 23: p8_1_final_statistic.json; row 18: p8_1_final_statistic.json"
+  },
+  {
+   "id": "conclusions.tab_results.dt_alone_bold",
+   "object": "conclusions",
+   "shown": "2",
+   "value": 2.0,
+   "rows": [],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "count_dt_alone_bold"
+   ],
+   "rule": "count_dt_alone_bold",
+   "class": "not stated by the register",
+   "why": "a count for a conclusion sentence by the rule conclusions.json names"
+  },
+  {
+   "id": "conclusions.tab_results.rows",
+   "object": "conclusions",
+   "shown": "13",
+   "value": 13.0,
+   "rows": [
+    5
+   ],
+   "class": "agrees",
+   "register_row": 5,
+   "register_number": "13",
+   "quote": "On all 13 tiers collected by one controller",
+   "sign": "same"
+  },
+  {
+   "id": "conclusions.tab_status.registered_hypotheses",
+   "object": "conclusions",
+   "shown": "four",
+   "value": 4.0,
+   "rows": [],
+   "record": [
+    "manuscript/inputs/status_table.json"
+   ],
+   "pointer_or_rule": [
+    "count_registered_hypotheses"
+   ],
+   "rule": "count_registered_hypotheses",
+   "class": "not stated by the register",
+   "why": "a count for a conclusion sentence by the rule conclusions.json names"
+  },
+  {
+   "id": "conclusions.tab_spatial_attention.other_rows",
+   "object": "conclusions",
+   "shown": "two",
+   "value": 2.0,
+   "rows": [],
+   "record": [
+    "docs/data/p8_1_final_statistic.json"
+   ],
+   "pointer_or_rule": [
+    "count_quantities"
+   ],
+   "rule": "count_quantities",
+   "class": "not stated by the register",
+   "why": "a count for a conclusion sentence by the rule conclusions.json names"
   },
   {
    "id": "tab_status.k",

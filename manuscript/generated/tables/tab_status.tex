@@ -2,7 +2,7 @@
 \begin{table}[t]
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \hyphenpenalty=10000\exhyphenpenalty=10000
-\caption{\textit{[Conclusion sentence: written by the paper master with the author.]}\dotfill\mbox{}\newline\mbox{}\dotfill\mbox{}\newline Status of the registered hypotheses H1--H4, of DataLight's hypothesis and of the budget test (registered rule: five trained models fixed); H3 per network. 5 seeds $\times$ 100 unseen perturbed traffic flows.}
+\caption{Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn. Status of the registered hypotheses H1--H4, of DataLight's hypothesis and of the budget test (registered rule: five trained models fixed); H3 per network. ---: not run on this network. 5 seeds $\times$ 100 unseen perturbed traffic flows.}
 \label{tab:status}
 \centering\footnotesize\setlength{\tabcolsep}{4.2pt}
 \begin{tabular}{@{}lp{2.75in}p{1.3in}p{1.3in}@{}}
@@ -15,9 +15,9 @@ H2 & \raggedright Shift-augmented data help the DT more than MAPPO & \multicolum
 H3 & \raggedright Zero-shot transfer is better than the fixed-time plan & \raggedright confirmed & \raggedright confirmed \tabularnewline
  & \raggedright \ldots{} is worse than the MaxPressure controller & \raggedright refuted & \raggedright not computed \tabularnewline
  & \raggedright \ldots{} closes the gap substantially by 100 SUMO episodes of fine-tuning & \raggedright not computed & \raggedright confirmed \tabularnewline
-H4 & \raggedright Performance improves with context length K up to a plateau & \multicolumn{2}{p{\dimexpr 2.6in+2\tabcolsep\relax}@{}}{\raggedright refuted} \tabularnewline
+H4 & \raggedright Performance improves with context length K up to a plateau & \raggedright refuted & \raggedright --- \tabularnewline
 DataLight's & \raggedright Mixing trajectories from multiple agents may confuse a DT & \multicolumn{2}{p{\dimexpr 2.6in+2\tabcolsep\relax}@{}}{\raggedright not computed: no registered test} \tabularnewline
-Budget test & \raggedright A longer training budget on the single intersection's MAPPO dataset after 1,000 episodes leaves the order of the offline methods unchanged & \multicolumn{2}{p{\dimexpr 2.6in+2\tabcolsep\relax}@{}}{\raggedright registered test; five of six pairwise orders held; DT against BC is unresolved at both budgets} \tabularnewline
+Budget test & \raggedright A longer training budget on the single intersection's MAPPO dataset after 1,000 episodes leaves the order of the offline methods unchanged & \raggedright registered test; five of six pairwise orders held; DT against BC is unresolved at both budgets & \raggedright --- \tabularnewline
 \bottomrule
 \end{tabular}
 \end{table}

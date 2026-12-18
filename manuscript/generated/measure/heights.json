@@ -1,19 +1,24 @@
 {
  "format_version": "m4-measure/1.0",
- "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width)",
+ "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, technical_lines (counting the line the sentence ends on) and caption_lines are counted on the pages of main.pdf from position marks in each caption, with \\small's baselineskip (caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, measured in the figure layer",
  "tmlr_commit": "7bf90efe3a0debbba703c05c43f3ff7e4d4a2992",
  "tmlr_sty_sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002",
  "text_height_in": 9.0,
  "text_width_in": 6.5,
  "float_separation_in": 0.277,
+ "caption_baselineskip_pt": 11.0,
  "objects": {
   "fig_overview": {
-   "box_in": 3.898,
+   "box_in": 3.594,
    "body_in": 3.248,
-   "caption_in": 0.65,
-   "height_in": 4.175,
+   "caption_in": 0.346,
+   "height_in": 3.87,
    "natural_width_in": 6.75,
-   "scale_to_text_width": 0.963
+   "natural_height_in": 3.2,
+   "scale_to_text_width": 0.963,
+   "sentence_lines": 2,
+   "technical_lines": 2,
+   "caption_lines": 3
   },
   "fig_networks": {
    "box_in": 5.903,
@@ -21,41 +26,75 @@
    "caption_in": 0.65,
    "height_in": 6.18,
    "natural_width_in": 6.644,
-   "scale_to_text_width": 0.978
+   "natural_height_in": 5.199,
+   "scale_to_text_width": 0.978,
+   "sentence_lines": 2,
+   "technical_lines": 4,
+   "caption_lines": 5
   },
   "tab_status": {
-   "box_in": 3.184,
-   "body_in": 2.52,
+   "box_in": 3.316,
+   "body_in": 2.652,
    "caption_in": 0.664,
-   "height_in": 3.461
+   "height_in": 3.593,
+   "sentence_lines": 2,
+   "technical_lines": 3,
+   "caption_lines": 4
   },
   "tab_results": {
    "box_in": 3.53,
    "body_in": 2.713,
    "caption_in": 0.816,
-   "height_in": 3.807
+   "height_in": 3.807,
+   "sentence_lines": 2,
+   "technical_lines": 4,
+   "caption_lines": 5
   },
   "fig_context": {
-   "box_in": 2.766,
+   "box_in": 2.614,
    "body_in": 2.116,
-   "caption_in": 0.65,
-   "height_in": 3.043,
+   "caption_in": 0.498,
+   "height_in": 2.891,
    "natural_width_in": 6.5,
-   "scale_to_text_width": 1.0
+   "natural_height_in": 1.95,
+   "scale_to_text_width": 1.0,
+   "sentence_lines": 2,
+   "technical_lines": 3,
+   "caption_lines": 4
   },
   "tab_spatial_attention": {
-   "box_in": 1.496,
+   "box_in": 1.344,
    "body_in": 0.68,
-   "caption_in": 0.816,
-   "height_in": 1.773
+   "caption_in": 0.664,
+   "height_in": 1.621,
+   "sentence_lines": 2,
+   "technical_lines": 3,
+   "caption_lines": 4
   },
   "tab_transfer": {
    "box_in": 3.245,
    "body_in": 2.429,
    "caption_in": 0.816,
-   "height_in": 3.522
+   "height_in": 3.522,
+   "sentence_lines": 2,
+   "technical_lines": 4,
+   "caption_lines": 5
   }
  },
- "total_in": 25.961,
- "total_pages": 2.885
+ "total_in": 25.484,
+ "total_pages": 2.832,
+ "fig_networks_note": {
+  "dpi": 300,
+  "lines": [
+   "Hangzhou 4\u00d74: a right turn, from its own lane,",
+   "is permitted in every phase."
+  ],
+  "gap_to_hz4x4_in": 0.6247,
+  "gap_to_hz4x4_px": 187.4,
+  "gap_to_single_in": 0.6326,
+  "gap_to_single_px": 189.8,
+  "gap_to_icons_in": 0.0701,
+  "gap_to_icons_px": 21.0,
+  "method": "the smallest distance between the note's text extent and the extent of every patch, line and text drawn in each set of axes (the drawing of Hangzhou 4x4, the drawing of the single intersection, the eight phase icons), each clipped to its axes and padded by half its line width, at 300 dpi before saving; px are pixels of the 300-dpi PNG (the crop moves, never scales); a gap of zero or less stops the build"
+ }
 }

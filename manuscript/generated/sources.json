@@ -141,8 +141,30 @@
       }
      ],
      "value": 1.0,
-     "fmt": "w hour",
-     "shown": "one hour",
+     "fmt": "w recorded hour",
+     "shown": "one recorded hour",
+     "rows": []
+    },
+    "design.rho_fixedtime": {
+     "rule": "quote",
+     "file": "PREREGISTRATION.md",
+     "quote": "fixed-time = 0, MaxPressure = 1",
+     "index": 0,
+     "section": "the registration's section 3.4, the definition of the normalised score",
+     "value": 0.0,
+     "fmt": "i",
+     "shown": "0",
+     "rows": []
+    },
+    "design.rho_maxpressure": {
+     "rule": "quote",
+     "file": "PREREGISTRATION.md",
+     "quote": "fixed-time = 0, MaxPressure = 1",
+     "index": 1,
+     "section": "the registration's section 3.4, the definition of the normalised score",
+     "value": 1.0,
+     "fmt": "i",
+     "shown": "1",
      "rows": []
     },
     "design.behaviour_kinds_word": {
@@ -158,7 +180,9 @@
      "value": 4.0,
      "fmt": "w",
      "shown": "four",
-     "rows": []
+     "rows": [],
+     "printed": false,
+     "not_printed_because": "Fig. overview's caption no longer opens with the behaviour policies' kinds (round 3, B.4); the figure itself shows them"
     },
     "design.heads_one": {
      "rule": "terms",
@@ -2844,6 +2868,69 @@
       23,
       18
      ]
+    }
+   }
+  },
+  "conclusions": {
+   "rows": [
+    5
+   ],
+   "elements": {
+    "conclusions.tab_results.dt_alone_bold": {
+     "rule": "count_dt_alone_bold",
+     "file": "docs/data/p8_1_final_statistic.json",
+     "counted": [
+      [
+       "grid4x4",
+       "random_fresh"
+      ],
+      [
+       "hz4x4",
+       "fixedtime"
+      ]
+     ],
+     "note": "the rows of Tab. results whose bold set is the DT alone (round 3, A.3); each row's bold set comes from p8_1 and, for the seven rows without a p8_1 interval, from manuscript/generated/data/leader_separation_exploratory.json",
+     "value": 2.0,
+     "fmt": "i",
+     "shown": "2",
+     "rows": []
+    },
+    "conclusions.tab_results.rows": {
+     "rule": "count_datasets_one_policy",
+     "file": "docs/data/p8_1_final_statistic.json",
+     "note": "the rows of Tab. results (round 3, A.3): the datasets one behaviour policy collected (p8_1, part 1), one row each",
+     "value": 13.0,
+     "fmt": "i",
+     "shown": "13",
+     "rows": [
+      5
+     ]
+    },
+    "conclusions.tab_status.registered_hypotheses": {
+     "rule": "count_registered_hypotheses",
+     "file": "manuscript/inputs/status_table.json",
+     "counted": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+     ],
+     "note": "the registered hypotheses H1 to H4 in status_table.json (rows whose hypothesis cell opens with H and a number), as a word (round 3, A.3)",
+     "value": 4.0,
+     "fmt": "w",
+     "shown": "four",
+     "rows": []
+    },
+    "conclusions.tab_spatial_attention.other_rows": {
+     "rule": "count_quantities",
+     "file": "docs/data/p8_1_final_statistic.json",
+     "match": "p3\\.dt_spatial\\.grid4x4\\.([a-z0-9_]+)\\.creation",
+     "minus": 1,
+     "note": "the rows of Tab. spatial attention minus one, as a word (round 3, A.3)",
+     "value": 2.0,
+     "fmt": "w",
+     "shown": "two",
+     "rows": []
     }
    }
   },
@@ -19815,6 +19902,7 @@
   "docs/data/p9_3_hz4x4.json": "e01c270c6ca07c89208709e671c05c54f065e9ccd8515194e96313ec582d8aea",
   "docs/data/p9_4_zero_shot.json": "883877787394c33111745d86d8244edb141a9fbff7b018f7edee0c68a0ff84b2",
   "docs/inventory/register_check.json": "21c2916dc8b54a4c986bf7fea29de5975e649498bfa9720ea441bad159bf8af2",
+  "manuscript/inputs/status_table.json": "7967ae93d770cfab4537f0e243f91911b87beb1cccae0746b3466b4049596215",
   "scenarios/grid4x4/grid4x4_roadnet_red.json": "4d1f5e5cbd6b59a1102dae810899ab16dbeec95596c4a84657419038ada5d8ee",
   "scenarios/hangzhou_1x1_bc-tyc_18041610_1h/flow.json": "3894236e5b8bacea47938fe2ca0e4c6a905e1f23e147c4f1a5e89f1ab8be1c08",
   "scenarios/hangzhou_1x1_bc-tyc_18041610_1h/roadnet.json": "6edf9fa0b570ba97a4d2993bc42615d71cc90c07f49766039b003673225be30f",
