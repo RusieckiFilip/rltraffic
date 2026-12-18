@@ -4,7 +4,10 @@ Imported by ``make_objects.py`` only when it runs without ``--data-only``; it ne
 ``/home/filip/venv-m4``), and the previews and the measurement need ``pdflatex`` and ``pdftoppm``. Nothing here is a
 source of numbers: every string a figure prints is read from ``data/<figure>.json`` and every position from
 ``sources.json`` (the element values) or from a committed scenario file. The look follows the approved mockups (Fig.
-overview v10, Fig. networks v3) and the sketch of Fig. context (v1); the differences are listed in the Return Packet.
+overview v10, Fig. networks v3 with the bottom panel of r26, approved on 2026-12-17) and the sketch of Fig. context
+(v1); the differences are listed in the Return Packet. Fig. networks' bottom panel is r26's ``draw_intersection`` and
+its helpers and r26's layout, transcribed (round 2, E); its texts come from the data layer, whose ``panel_facts`` is
+r26's ``facts()``.
 
 Alignment convention: a figure draws exactly the elements its data file names, at the values ``sources.json`` holds,
 so the figure, the caption and the number check read one store. Output is deterministic: the PDF and PNG metadata carry
@@ -29,7 +32,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
+from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
+from matplotlib.path import Path as MPath  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUTS = ROOT / "manuscript" / "inputs"
@@ -314,23 +318,6 @@ def _draw_phase(ax: Any, mv: list[tuple[str, str]], color: str) -> None:
     ax.axis("off")
 
 
-def _draw_single(ax: Any) -> None:
-    w, L = 0.55, 3.0
-    ax.add_patch(Rectangle((-w, -L), 2 * w, 2 * L, color=ROAD, lw=0, zorder=1))
-    ax.add_patch(Rectangle((-L, -w), 2 * L, 2 * w, color=ROAD, lw=0, zorder=1))
-    for s in (-1, 1):
-        ax.plot([s * w, s * L], [0, 0], color="white", lw=0.9, zorder=2)
-        ax.plot([0, 0], [s * w, s * L], color="white", lw=0.9, zorder=2)
-        for q in (-1, 1):
-            ax.plot([s * w, s * L], [q * w / 2, q * w / 2], color="white", lw=0.5, zorder=2, dashes=(2.5, 2))
-            ax.plot([q * w / 2, q * w / 2], [s * w, s * L], color="white", lw=0.5, zorder=2, dashes=(2.5, 2))
-    ax.scatter([0], [0], s=30, color=NET_INK, zorder=5, linewidths=0)
-    ax.set_xlim(-L, L)
-    ax.set_ylim(-L, L)
-    ax.set_aspect("equal")
-    ax.axis("off")
-
-
 def _km_factory(crossings: dict) -> Any:
     k = crossings["km_per_degree"]
     kx = math.cos(math.radians(k["lon_at_lat"])) * k["lon_factor"]
@@ -435,7 +422,215 @@ def _draw_grid(ax: Any, roadnet: dict, data: dict, val: dict[str, float]) -> Non
     ax.axis("off")
 
 
+# ---- Fig. networks, bottom panel (mockup r26, transcribed) --------------------------------------------------------
+LANE = 1.0          # lane width, the drawing's unit
+CORNER = 0.6        # kerb rounding at the corners, in lanes
+KERB = "#9a9a9a"
+PAINT = "#4d4d4d"   # painted lane arrows: dark, readable on the light road
+MARK = "white"      # centre line, lane lines, stop lines
+HALF_SPAN = 5.4     # lanes from the centre to the frame, the same in both drawings (one scale)
+DRAW_IN = 1.45      # each drawing, inches
+
+
+def _vec(side: str) -> tuple[float, float]:
+    return SIDE[side]
+
+
+def _lane_point(side: str, t: float, off: float, incoming: bool) -> tuple[float, float]:
+    """Point on an arm at distance t from the centre, `off` lanes right of the centre line (driver's view)."""
+    sx, sy = _vec(side)
+    hx, hy = (-sx, -sy) if incoming else (sx, sy)   # direction of travel
+    rx, ry = hy, -hx                                 # driver's right
+    return sx * t + rx * off, sy * t + ry * off
+
+
+def _intersection(rn: dict) -> tuple[dict, dict, tuple[float, float]]:
+    i0 = _signalised(rn)[0]
+    roads = {r["id"]: r for r in rn["roads"]}
+    return i0, roads, (i0["point"]["x"], i0["point"]["y"])
+
+
+def _lanes_by_side(rn: dict) -> tuple[dict, dict, dict]:
+    """{side: n incoming lanes}, {side: n outgoing lanes}, {(side, lane): [movement types]} from the file."""
+    i0, roads, c = _intersection(rn)
+    n_in, n_out, moves = {}, {}, {}
+    for rid in i0["roads"]:
+        rd = roads[rid]
+        side = _side_of(rn, rid, c) if rd["endIntersection"] == i0["id"] else None
+        if side is not None:
+            n_in[side] = len(rd["lanes"])
+        else:
+            # an outgoing road: its far end lies on the side it leaves to
+            x, y = rd["points"][-1]["x"] - c[0], rd["points"][-1]["y"] - c[1]
+            side_out = "E" if abs(x) > abs(y) and x > 0 else "W" if abs(x) > abs(y) else "N" if y > 0 else "S"
+            n_out[side_out] = len(rd["lanes"])
+    for rl in i0["roadLinks"]:
+        side = _side_of(rn, rl["startRoad"], c)
+        for ll in rl["laneLinks"]:
+            moves.setdefault((side, ll["startLaneIndex"]), set()).add(rl["type"])
+    return n_in, n_out, {k: sorted(v) for k, v in moves.items()}
+
+
+def _selected_moves(rn: dict, k_selected: int) -> list[tuple[str, str, int]]:
+    """(side, type, start lane) for each road link of the k-th non-empty phase (the icons' indexing)."""
+    i0, _, c = _intersection(rn)
+    phases = [ph for ph in i0["trafficLight"]["lightphases"] if ph["availableRoadLinks"]]
+    out = []
+    for k in phases[k_selected]["availableRoadLinks"]:
+        rl = i0["roadLinks"][k]
+        out.append((_side_of(rn, rl["startRoad"], c), rl["type"], rl["laneLinks"][0]["startLaneIndex"]))
+    return out
+
+
+def _paint_arrow(ax: Any, side: str, lane: int, kind: str, H: float) -> None:
+    """The arrow painted on an incoming lane just before the stop line."""
+    sx, sy = _vec(side)
+    hx, hy = -sx, -sy
+    lx, ly = -hy, hx                                   # driver's left
+    t0, t1 = H + 1.95, H + 0.35
+    if kind == "go_straight":
+        p0 = _lane_point(side, t0, lane + 0.5, True)
+        p1 = _lane_point(side, t1, lane + 0.5, True)
+        ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=6.5, color=PAINT, lw=1.0,
+                                     shrinkA=0, shrinkB=0, zorder=4))
+    elif kind == "turn_left":
+        # as painted on real roads: a long straight stem, a short right-angle bend, the head pointing sideways
+        # on a short straight neck, its front edge level with the straight arrow's tip in the next lane
+        off, bend, reach, t_head = lane + 0.78, 0.16, 0.62, H + 0.5
+        p0 = _lane_point(side, t0, off, True)
+        p1 = _lane_point(side, t_head + bend, off, True)
+        corner = _lane_point(side, t_head, off, True)
+        p2 = (corner[0] + lx * bend, corner[1] + ly * bend)
+        p3 = (corner[0] + lx * reach, corner[1] + ly * reach)
+        path = MPath([p0, p1, corner, p2, p3],
+                     [MPath.MOVETO, MPath.LINETO, MPath.CURVE3, MPath.CURVE3, MPath.LINETO])
+        ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=6.5, color=PAINT, lw=1.0,
+                                     joinstyle="round", zorder=4))
+    elif kind == "turn_right":
+        # the mirror of the left-turn arrow: the head points to the driver's right
+        rx, ry = hy, -hx
+        off, bend, reach, t_head = lane + 0.22, 0.16, 0.62, H + 0.5
+        p0 = _lane_point(side, t0, off, True)
+        p1 = _lane_point(side, t_head + bend, off, True)
+        corner = _lane_point(side, t_head, off, True)
+        p2 = (corner[0] + rx * bend, corner[1] + ry * bend)
+        p3 = (corner[0] + rx * reach, corner[1] + ry * reach)
+        path = MPath([p0, p1, corner, p2, p3],
+                     [MPath.MOVETO, MPath.LINETO, MPath.CURVE3, MPath.CURVE3, MPath.LINETO])
+        ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=6.5, color=PAINT, lw=1.0,
+                                     joinstyle="round", zorder=4))
+    else:
+        raise ValueError(f"no painted arrow for {kind!r}")
+
+
+def _phase_path(ax: Any, side: str, kind: str, lane: int, H: float) -> None:
+    """One movement of the selected phase, from its lane across the junction into the exit arm."""
+    start = _lane_point(side, H + 0.05, lane + 0.5, True)
+    enter = _lane_point(side, H, lane + 0.5, True)
+    if kind == "go_straight":
+        out_side = {"N": "S", "S": "N", "E": "W", "W": "E"}[side]
+        leave = _lane_point(out_side, H, lane + 0.5, False)
+        end = _lane_point(out_side, H + 1.0, lane + 0.5, False)
+        path = MPath([start, enter, leave, end], [MPath.MOVETO, MPath.LINETO, MPath.LINETO, MPath.LINETO])
+    elif kind == "turn_right":
+        out_side = {"W": "S", "S": "E", "E": "N", "N": "W"}[side]
+        leave = _lane_point(out_side, H, lane + 0.5, False)
+        end = _lane_point(out_side, H + 1.0, lane + 0.5, False)
+        hx, hy = -_vec(side)[0], -_vec(side)[1]
+        ox, oy = _vec(out_side)
+        k = 0.55 * ((leave[0] - enter[0]) ** 2 + (leave[1] - enter[1]) ** 2) ** 0.5
+        c1 = (enter[0] + hx * k, enter[1] + hy * k)
+        c2 = (leave[0] - ox * k, leave[1] - oy * k)
+        path = MPath([start, enter, c1, c2, leave, end],
+                     [MPath.MOVETO, MPath.LINETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4, MPath.LINETO])
+    else:
+        out_side = LEFT_OF[side]
+        leave = _lane_point(out_side, H, lane + 0.5, False)
+        end = _lane_point(out_side, H + 1.0, lane + 0.5, False)
+        hx, hy = -_vec(side)[0], -_vec(side)[1]
+        c1 = (enter[0] + hx * H * 0.9, enter[1] + hy * H * 0.9)
+        ox, oy = _vec(out_side)
+        c2 = (leave[0] - ox * H * 0.9, leave[1] - oy * H * 0.9)
+        path = MPath([start, enter, c1, c2, leave, end],
+                     [MPath.MOVETO, MPath.LINETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4, MPath.LINETO])
+    ax.add_patch(FancyArrowPatch(path=path, arrowstyle="-|>", mutation_scale=9, color=BLUE, lw=1.9, zorder=6,
+                                 joinstyle="round", capstyle="round"))
+
+
+def selected_movements(rn: dict, k_selected: int = 1) -> set[tuple[str, str]]:
+    """The movements (side, type) of the k-th non-empty phase of a file without right turns (the single)."""
+    return {(side, kind) for side, kind, _ in _selected_moves(rn, k_selected)}
+
+
+def draw_intersection(ax: Any, rn: dict, chosen: set[tuple[str, str]], half_span: float) -> None:
+    """One intersection of a roadnet file at a common scale: `half_span` lanes from the centre to the frame.
+    `chosen`: the straight and left movements of the selected phase. The one phase of this file that holds exactly
+    them is found, and every movement it opens is drawn in blue, right turns included."""
+    n_in, n_out, moves = _lanes_by_side(rn)
+    sides = ("N", "E", "S", "W")
+    if set(n_in) != set(sides) or set(n_out) != set(sides):
+        raise ValueError("the drawing expects four arms with incoming and outgoing roads")
+    H = max(n_in[s] for s in sides) * LANE
+    L = half_span
+    if L - H < 2.2:
+        raise ValueError("the arms are too short for the painted arrows")
+    lane_of = {(s, kinds[0]): lane for (s, lane), kinds in moves.items()}
+    i0, _, c = _intersection(rn)
+    links = i0["roadLinks"]
+    found = [ph for ph in i0["trafficLight"]["lightphases"]
+             if {(_side_of(rn, links[k]["startRoad"], c), links[k]["type"]) for k in ph["availableRoadLinks"]
+                 if links[k]["type"] != "turn_right"} == chosen]
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} phases of this file hold the selected movements {sorted(chosen)}")
+    _draw_body(ax, n_in, n_out, moves, H, L)
+    opened = sorted({(_side_of(rn, links[k]["startRoad"], c), links[k]["type"])
+                     for k in found[0]["availableRoadLinks"]})
+    for side, kind in opened:                       # all the phase opens in this file, right turns included
+        _phase_path(ax, side, kind, lane_of[(side, kind)], H)
+    ax.set_xlim(-L, L)
+    ax.set_ylim(-L, L)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+
+def _draw_body(ax: Any, n_in: dict, n_out: dict, moves: dict, H: float, L: float) -> None:
+    sides = ("N", "E", "S", "W")
+    road = ROAD
+    # road surface: two arms crossing, the junction box between them
+    ax.add_patch(Rectangle((-H, -L), 2 * H, 2 * L, color=road, lw=0, zorder=1))
+    ax.add_patch(Rectangle((-L, -H), 2 * L, 2 * H, color=road, lw=0, zorder=1))
+    r = CORNER
+    for qx in (-1, 1):
+        for qy in (-1, 1):
+            cx, cy = qx * (H + r), qy * (H + r)
+            ax.add_patch(Rectangle((min(qx * H, cx), min(qy * H, cy)), r, r, color=road, lw=0, zorder=1))
+            ax.add_patch(Circle((cx, cy), r, color=SURFACE, lw=0, zorder=1.5))
+            a0 = {(1, 1): 180, (-1, 1): 270, (-1, -1): 0, (1, -1): 90}[(qx, qy)]
+            ax.add_patch(Arc((cx, cy), 2 * r, 2 * r, theta1=a0, theta2=a0 + 90, color=KERB, lw=0.7, zorder=3))
+            ax.plot([cx, qx * L], [qy * H, qy * H], color=KERB, lw=0.7, zorder=3, solid_capstyle="butt")
+            ax.plot([qx * H, qx * H], [cy, qy * L], color=KERB, lw=0.7, zorder=3, solid_capstyle="butt")
+    for s in sides:
+        # centre line, lane lines (incoming and outgoing), stop line across the incoming lanes
+        a, b = _lane_point(s, H, 0, True), _lane_point(s, L, 0, True)
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=MARK, lw=0.9, zorder=2, solid_capstyle="butt")
+        for k in range(1, n_in[s]):
+            a, b = _lane_point(s, H, k, True), _lane_point(s, L, k, True)
+            ax.plot([a[0], b[0]], [a[1], b[1]], color=MARK, lw=0.5, zorder=2, dashes=(2.5, 2))
+        for k in range(1, n_out[s]):
+            a, b = _lane_point(s, H, k, False), _lane_point(s, L, k, False)
+            ax.plot([a[0], b[0]], [a[1], b[1]], color=MARK, lw=0.5, zorder=2, dashes=(2.5, 2))
+        a, b = _lane_point(s, H, 0.04, True), _lane_point(s, H, n_in[s] - 0.04, True)
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=MARK, lw=1.5, zorder=2, solid_capstyle="butt")
+        for lane in range(n_in[s]):
+            kinds = moves.get((s, lane), [])
+            if len(kinds) != 1:
+                raise ValueError(f"lane {s}{lane} allows {kinds}; the drawing paints one movement per lane")
+            _paint_arrow(ax, s, lane, kinds[0], H)
+
+
 def draw_networks(out_dir: Path) -> None:
+    """Fig. networks: the map and the grid on top (v3, their size and place in inches unchanged), and r26's bottom
+    panel: [the single intersection] [title, line, the 8 phases, the note] [one Hangzhou 4x4 intersection]."""
     data = _load(out_dir / "data" / "fig_networks.json")
     crossings = _load(INPUTS / "hz4x4_crossings.json")
     val = _values(out_dir)
@@ -446,19 +641,49 @@ def draw_networks(out_dir: Path) -> None:
         raise ValueError("the drawn phases differ from the counted greens")
     if len(_signalised(hz)) != int(val[data["facts"]["hz4x4.signalised"]]):
         raise ValueError("the drawn grid differs from the counted intersections")
+    chosen = selected_movements(single, 1)
+    W, H_OLD, B_OLD = 6.5, 4.6, 0.27 * 4.6
+    LABEL = 0.36                                   # room above the drawings for their two-line labels
+    B = DRAW_IN + LABEL
+    Hf = H_OLD - B_OLD + B
+    up = B - B_OLD
+
+    def fx(x_in: float) -> float:
+        return x_in / W
+
+    def fy(y_in: float) -> float:
+        return y_in / Hf
 
     _latin_modern()
-    fig = plt.figure(figsize=(6.5, 4.6))
-    _draw_map(fig.add_axes([0.0, 0.345, 0.56, 0.60]), data, crossings)
-    _draw_grid(fig.add_axes([0.60, 0.345, 0.40, 0.60]), hz, data, val)
-    fig.text(0.28, 0.985, t_["title_map"], ha="center", va="top", fontsize=8.6, color=NET_INK)
-    fig.text(0.80, 0.985, t_["title_grid"], ha="center", va="top", fontsize=8.6, color=NET_INK)
-    fig.text(0.0, 0.335, t_["attribution"], ha="left", va="top", fontsize=6.0, color="#7a7a7a")
-    _draw_single(fig.add_axes([0.02, 0.0, 0.17, 0.27]))
+    fig = plt.figure(figsize=(W, Hf))
+    _draw_map(fig.add_axes([0.0, fy(0.345 * H_OLD + up), 0.56, fy(0.60 * H_OLD)]), data, crossings)
+    _draw_grid(fig.add_axes([0.60, fy(0.345 * H_OLD + up), 0.40, fy(0.60 * H_OLD)]), hz, data, val)
+    fig.text(0.28, fy(0.985 * H_OLD + up), t_["title_map"], ha="center", va="top", fontsize=8.6, color=NET_INK)
+    fig.text(0.80, fy(0.985 * H_OLD + up), t_["title_grid"], ha="center", va="top", fontsize=8.6, color=NET_INK)
+    fig.text(0.0, fy(0.335 * H_OLD + up), t_["attribution"], ha="left", va="top", fontsize=6.0, color="#7a7a7a")
+    # the two drawings, at the two ends of the row, one scale
+    for x_in, rn, head, sub in ((0.0, single, t_["label_single"], t_["label_single_sub"]),
+                                (W - DRAW_IN, hz, t_["label_hz4x4"], t_["label_hz4x4_sub"])):
+        draw_intersection(fig.add_axes([fx(x_in), 0.0, fx(DRAW_IN), fy(DRAW_IN)]), rn, chosen, HALF_SPAN)
+        # labels flush with the figure's outer edge, so a long label runs inwards, never past the frame
+        ha, lx = ("left", fx(x_in)) if x_in == 0.0 else ("right", fx(x_in + DRAW_IN))
+        fig.text(lx, fy(B), head, ha=ha, va="top", fontsize=7.6, color=NET_INK)
+        fig.text(lx, fy(B - 0.15), sub, ha=ha, va="top", fontsize=6.4, color=NET_INK2)
+    # the centre: title, line, the 8 icons, centred between the drawings
+    pitch, icon = 0.052 * W, 0.046 * W             # inches, as the branch
+    row = len(phases) * pitch - (pitch - icon)
+    left = DRAW_IN + ((W - 2 * DRAW_IN) - row) / 2
+    mid = DRAW_IN / 2
+    ih = icon                                       # square icons
     for k, mv in enumerate(phases):
-        _draw_phase(fig.add_axes([0.205 + k * 0.052, 0.085, 0.046, 0.115]), mv, BLUE if k == 1 else GREY)
-    fig.text(0.215, 0.27, t_["title_single"], ha="left", va="top", fontsize=8.6, color=NET_INK)
-    fig.text(0.215, 0.225, t_["single_line"], ha="left", va="top", fontsize=6.6, color=NET_INK2, linespacing=1.25)
+        _draw_phase(fig.add_axes([fx(left + k * pitch), fy(mid - ih / 2 - 0.16), fx(icon), fy(ih)]), mv,
+                    BLUE if k == 1 else GREY)
+    cx = fx(W / 2)
+    fig.text(cx, fy(mid - ih / 2 - 0.27), t_["note_right"], ha="center", va="center", fontsize=6.6,
+             color=NET_INK2)
+    fig.text(cx, fy(mid + ih / 2 + 0.52), t_["title_single"], ha="center", va="top", fontsize=8.6, color=NET_INK)
+    fig.text(cx, fy(mid + ih / 2 + 0.30), t_["single_line"], ha="center", va="top", fontsize=6.6,
+             color=NET_INK2, linespacing=1.3)
     _save(fig, out_dir, "fig_networks", tight=True)
 
 

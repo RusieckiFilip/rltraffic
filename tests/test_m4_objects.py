@@ -31,8 +31,11 @@ METHOD_KEYS = {
     "grid4x4": {"DT": "dt_nomix", "BC": "bc_m", "%BC": "bc_top10_perix_m", "IQL": "iql_m"},
     "hz4x4": {"DT": "dt_nomix", "BC": "bc_m", "%BC": "bc_top10_perix_m", "IQL": "iql_m"},
 }
-PENDING = {("hz1x1", "random_fresh"), ("hz1x1", "maxpressure"), ("hz1x1", "mappo500"), ("hz1x1", "mappo1000"),
-           ("grid4x4", "random_fresh"), ("grid4x4", "fixedtime"), ("grid4x4", "maxpressure")}
+# The seven rows whose leader and runner-up had no final interval of their difference in p8_1 (plan 6.2); round 2
+# computes it (exploratory, manuscript/generated/data/leader_separation_exploratory.json).
+SEVEN_ROWS = {("hz1x1", "random_fresh"), ("hz1x1", "maxpressure"), ("hz1x1", "mappo500"), ("hz1x1", "mappo1000"),
+              ("grid4x4", "random_fresh"), ("grid4x4", "fixedtime"), ("grid4x4", "maxpressure")}
+EXPLORATORY_LABEL = "exploratory, added after the results, changing no registered verdict"
 
 
 def _load(path: Path):
@@ -103,18 +106,25 @@ def test_tab_results_daggers_exactly_where_the_upper_end_is_below_zero():
 
 def test_leader_runner_up_and_separation_follow_the_rule():
     sep = {(r["network"], r["dataset"]): r for r in _load(GEN / "data" / "leader_separation.json")["rows"]}
+    exploratory = {(r["network"], r["dataset"]): r
+                   for r in _load(GEN / "data" / "leader_separation_exploratory.json")["rows"]}
+    assert set(exploratory) == SEVEN_ROWS
     assert len(sep) == 13
     for (net, ds), row in sep.items():
         order = sorted(METHOD_KEYS[net], key=lambda m: _att(net, ds, m))
         assert row["leader"] == order[0] and row["runner_up"] == order[1], (net, ds)
-        if (net, ds) in PENDING:
-            assert row["final_mean"] == "none" and row["final_iqm"] == "none"
-            assert row["separation"] == "pending"
-            continue
-        q = QUANTITIES[row["final_mean"]["source"]]
-        assert row["final_mean"]["ci95"] == q["final"]["ci95"]
-        assert row["final_iqm"]["ci95"] == q["final"]["iqm"]["ci95"]
-        separated = _excludes_zero(q["final"]["ci95"]) and _excludes_zero(q["final"]["iqm"]["ci95"])
+        if (net, ds) in SEVEN_ROWS:
+            ex = exploratory[(net, ds)]
+            assert (ex["leader"], ex["runner_up"]) == (order[0], order[1]), (net, ds)
+            assert row["exploratory"] is True and row["label"] == EXPLORATORY_LABEL
+            mean_ci, iqm_ci = ex["final"]["ci95"], ex["final"]["iqm"]["ci95"]
+        else:
+            assert row["exploratory"] is False
+            q = QUANTITIES[row["final_mean"]["source"]]
+            mean_ci, iqm_ci = q["final"]["ci95"], q["final"]["iqm"]["ci95"]
+        assert row["final_mean"]["ci95"] == mean_ci
+        assert row["final_iqm"]["ci95"] == iqm_ci
+        separated = _excludes_zero(mean_ci) and _excludes_zero(iqm_ci)
         assert row["separation"] == ("separated" if separated else "not separated"), (net, ds)
         if net == "hz4x4":
             entry = QUANTITIES[row["final_mean"]["source"].replace(".creation", ".entry")]
@@ -122,7 +132,7 @@ def test_leader_runner_up_and_separation_follow_the_rule():
             assert order_e[:2] == order[:2]
             sep_e = _excludes_zero(entry["final"]["ci95"]) and _excludes_zero(entry["final"]["iqm"]["ci95"])
             assert sep_e is separated
-    assert sum(r["separation"] == "pending" for r in sep.values()) == 7
+    assert not any(r["separation"] == "pending" for r in sep.values())
     grid_registered = {ds for (net, ds), r in sep.items() if r.get("registered_rule")}
     assert grid_registered == {"random_fresh", "fixedtime", "maxpressure"}
     check = _load(ROOT / "docs" / "inventory" / "register_check.json")
@@ -142,11 +152,11 @@ def test_bold_set_is_leader_plus_runner_up_where_not_separated_and_never_the_pol
         expected = {s["leader"]} | ({s["runner_up"]} if s["separation"] == "not separated" else set())
         assert set(row["bold"]) == expected, key
         assert row["policy"].get("bold", False) is False
-        assert row["draft_mark"] is (key in PENDING)
+        assert "draft_mark" not in row
         n_bold += len(expected) * (2 if row["network"] == "hz4x4" else 1)
     tex = (GEN / "tables" / "tab_results.tex").read_text(encoding="utf-8")
     assert tex.count("\\textbf{") - tex.count("\\textbf{DRAFT") == n_bold
-    assert tex.count("$^{?}$") == len(PENDING)
+    assert "$^{?}$" not in tex and "?" not in tex
 
 
 def test_fig_context_rows_and_the_means_of_the_sweep():
@@ -217,6 +227,10 @@ def test_fig_networks_facts_counted_from_the_scenario_files():
     declaration = _load(DATA / "p9_3_declaration.json")
     assert fig["registered_sentence"]["text"] == declaration["paper_sentence"]
     assert fig["marker"]["hz4x4"] is True
+    # Round 2 (D.7): the registered sentence stays in the data and leaves the caption, its key with it.
+    caption = (GEN / "figures" / "fig_networks.tex").read_text(encoding="utf-8")
+    assert declaration["paper_sentence"] not in caption
+    assert "hangzhou_4x4" not in caption and "hangzhou\\_4x4" not in caption
 
 
 def test_fig_overview_every_design_number_has_a_rule_and_a_committed_source():

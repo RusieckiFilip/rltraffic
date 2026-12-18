@@ -12,23 +12,27 @@ Every element (every printed number: each macro of ``numbers.tex`` and each numb
 falls into one class:
 
 1. **agrees** -- the register states the number (``inputs/register_anchors.json`` says where, by row and verbatim
-   quote) and the element's value rounds to it at the register's own number of decimals. The sign is the record's;
-   the only reversal allowed is K = 20 minus K = 1 (sign ``reversed``, recorded). A number the register states as a
-   magnitude with the direction in words (``led by``, ``faster by``) is compared as a magnitude (sign ``magnitude``,
-   recorded and listed for the paper master).
+   quote) and the element's value rounds to it at the register's own number of decimals. The sign is the record's,
+   except for the two reversals the briefs allow: K = 20 minus K = 1 (anchored, sign ``reversed``) and, since round 2,
+   K = 20 minus K = 2 (class 3 below). Each reversed element is marked so in ``sources.json`` (``reversed``: its kind
+   and what the record holds); an anchor with sign ``reversed`` must sit on a marked element and a marked element's
+   anchor must say ``reversed``, or the element is unclassified. Every reversal is listed in the report's
+   ``reversals``. A number the register states as a magnitude with the direction in words (``led by``,
+   ``faster by``) is compared as a magnitude (sign ``magnitude``, recorded and listed for the paper master).
 2. **disagrees** -- the anchor's number differs at the register's rounding. The check exits non-zero; nothing is
    chosen, the report stops.
 3. **not stated by the register** -- no anchor, and the element comes from a record that the register's Evidence
    column names for one of the element's rows, or it is a design number or a scenario fact (the objects ``design``,
    ``fig_overview``, ``fig_networks`` and the macros without a register row), whose source is a committed file named
-   in ``sources.json``. Listed for the paper master.
+   in ``sources.json``. Listed for the paper master. A reversed element of this class keeps sign ``reversed``.
 
 An element that fits none of these is **unclassified** and the check exits non-zero. Axis tick labels are not numbers
 of a record; they are listed apart (``scale_labels``). Each transcription in ``inputs/`` is verified against its
 source (sha256, version or title line, and every quoted text); a mismatch exits non-zero.
 
 Alignment convention: an element's value is the one ``sources.json`` records (the data layer's, resolved again by the
-tests); this check compares, it computes nothing.
+tests); this check compares, it computes nothing. Elements marked ``printed: false`` (kept in the data for the
+text or for a check, printed by no object) are not checked; an anchor on one is not stray.
 """
 
 from __future__ import annotations
@@ -51,6 +55,7 @@ VERSION_PREFIX = "**Version 2.26"
 MINUS = "−"
 NUMBER = re.compile(r"[−+-]?\d[\d,]*(?:\.\d+)?")
 DESIGN_OBJECTS = {"design", "fig_overview", "fig_networks"}
+REVERSALS = ("k20_minus_k1", "k20_minus_k2")
 CLASSES = ("agrees", "disagrees", "not stated by the register", "unclassified")
 
 
@@ -132,17 +137,29 @@ def named_in_evidence(rel: str, evidence: str) -> bool:
 def classify(eid: str, obj: str, element: dict, anchor: dict | None, rows: dict[int, dict]) -> dict:
     entry: dict[str, Any] = {"id": eid, "object": obj, "shown": element["shown"], "value": element["value"],
                              "rows": element.get("rows", [])}
+    reversal = element.get("reversed")
+    if reversal is not None:
+        if reversal.get("kind") not in REVERSALS:
+            entry.update({"class": "unclassified", "why": f"reversal {reversal.get('kind')!r} is not allowed"})
+            return entry
+        entry.update({"reversal": reversal["kind"], "record_holds": reversal["record_holds"]})
     if anchor is not None:
         row = rows.get(int(anchor["row"]))
         quote, number, sign = anchor["quote"], anchor["number"], anchor.get("sign", "same")
         if row is None or quote not in row["text"] or number not in quote:
             entry.update({"class": "unclassified", "why": "the anchor's quote or number is not in its register row"})
             return entry
+        if (sign == "reversed") != (reversal is not None):
+            entry.update({"class": "unclassified",
+                          "why": "an anchor with sign reversed and an element marked reversed must go together"})
+            return entry
         ok = agrees(float(element["value"]), number, sign) and same_string(element["shown"], element["fmt"], number,
                                                                             sign)
         entry.update({"class": "agrees" if ok else "disagrees", "register_row": int(anchor["row"]),
                       "register_number": number, "quote": quote, "sign": sign})
         return entry
+    if reversal is not None:
+        entry["sign"] = "reversed"
     files = element_files(element)
     pointers = element_pointers(element)
     rule = element["rule"] if element["rule"] != "terms" else "terms (sum of coefficient times value)"
@@ -256,6 +273,8 @@ def main(argv: list[str] | None = None) -> int:
         "register": {"file": REGISTER, "sha256": sha256_bytes(reg_bytes), "version_line": version_line},
         "summary": summary,
         "magnitude_comparisons": [e["id"] for e in entries if e.get("sign") == "magnitude"],
+        "reversals": [{"kind": kind, "ids": [e["id"] for e in entries if e.get("reversal") == kind]}
+                      for kind in REVERSALS if any(e.get("reversal") == kind for e in entries)],
         "entries": entries,
         "scale_labels": scale,
         "anchors_without_element": stray,

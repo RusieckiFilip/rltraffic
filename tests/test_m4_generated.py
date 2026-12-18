@@ -76,8 +76,13 @@ def _fmt(value: float, code: str) -> str:
         text = f"{abs(n):,}"
         return (MINUS + text) if n < 0 else text
     if kind == "w":
-        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
         return words[int(round(value))] + rest
+    if kind == "o":  # a fraction as the word for its part: 0.1 -> "tenth"
+        parts = {2: "half", 3: "third", 4: "quarter", 5: "fifth", 10: "tenth"}
+        n = round(1.0 / value)
+        assert math.isclose(n * value, 1.0, abs_tol=1e-12), value
+        return parts[n] + rest
     d = int(rest)
     text = f"{value:.{d}f}"
     if float(text) == 0.0:
@@ -91,6 +96,39 @@ def _fmt(value: float, code: str) -> str:
 
 def _signalised(roadnet: dict) -> list[dict]:
     return [i for i in roadnet["intersections"] if i["roadLinks"] and not i.get("virtual", False)]
+
+
+def _approach(roadnet: dict, road_id: str, centre: tuple[float, float]) -> str:
+    """The compass side a road arrives from: the side of its first point seen from the intersection."""
+    road = next(r for r in roadnet["roads"] if r["id"] == road_id)
+    dx, dy = road["points"][0]["x"] - centre[0], road["points"][0]["y"] - centre[1]
+    if abs(dx) >= abs(dy):
+        return "E" if dx > 0 else "W"
+    return "N" if dy > 0 else "S"
+
+
+def _panel_facts(roadnet: dict, transition_max_s: float) -> dict:
+    """Fig. networks' bottom panel counted from one roadnet file, a second time: the lanes of every road that ends at
+    each signalised intersection, its road links, its right-turn links, the phases longer than the transition
+    maximum, their straight and left movements, and whether every right-turn link is open in every such phase. Every
+    signalised intersection must give the same answer."""
+    answers = set()
+    for inter in _signalised(roadnet):
+        centre = (inter["point"]["x"], inter["point"]["y"])
+        lanes = {len(r["lanes"]) for r in roadnet["roads"] if r["endIntersection"] == inter["id"]}
+        links = inter["roadLinks"]
+        rights = [k for k, link in enumerate(links) if link["type"] == "turn_right"]
+        picks = [p for p in inter["trafficLight"]["lightphases"] if p["time"] > transition_max_s]
+        moves = tuple(tuple(sorted((_approach(roadnet, links[k]["startRoad"], centre), links[k]["type"])
+                                   for k in p["availableRoadLinks"] if links[k]["type"] != "turn_right"))
+                      for p in picks)
+        every = all(set(rights) <= set(p["availableRoadLinks"]) for p in picks)
+        answers.add((tuple(sorted(lanes)), len(links), len(rights), len(picks), moves, every))
+    assert len(answers) == 1
+    lanes, n_links, n_rights, n_picks, moves, every = answers.pop()
+    assert len(lanes) == 1
+    return {"lanes_in": lanes[0], "movements": n_links, "right_turns": n_rights, "picks": n_picks,
+            "others": n_picks - 1, "moves": moves, "right_in_every_phase": every}
 
 
 def _resolve(element: dict) -> float:
@@ -164,6 +202,18 @@ def _resolve(element: dict) -> float:
         flow = _record(element["file"])
         assert all(v["startTime"] == v["endTime"] for v in flow), element["id"]
         return float(len(flow))
+    if kind == "arm_mean":  # the third allowed reduction: the plain mean of one field over an arm's rows
+        raw = _pointer(_record(element["file"]), element["pointer"])
+        select = element.get("select") or {}
+        if isinstance(raw, dict):  # a by-draw map of anchors: draw -> {anchor: {...}}
+            rows = [raw[d][select["anchor"]] for d in sorted(raw)]
+        else:
+            rows = [r for r in raw if all(r.get(k) == v for k, v in select.items())]
+        assert len(rows) == element["n"], element["id"]
+        return float(np.mean(np.asarray([float(r[element["field"]]) for r in rows], dtype=np.float64)))
+    if kind == "roadnet_panel":
+        facts = _panel_facts(_record(element["file"]), element["transition_max_s"])
+        return float(facts[element["field"]])
     raise AssertionError(f"unknown rule {kind!r} for {element['id']}")
 
 
@@ -268,8 +318,16 @@ def test_numbers_check_names_the_register_and_covers_everything_without_disagree
             assert entry["register_row"] and entry["register_number"], entry["id"]
         else:
             assert entry["record"] and entry["pointer_or_rule"], entry["id"]
-    reversed_ = [e["id"] for e in entries if e.get("sign") == "reversed"]
-    assert reversed_ and all("k20_minus_k1" in eid for eid in reversed_)
+    # Exactly two kinds of reversal (round 2, THE CHECK): K = 20 minus K = 1 (anchored, class 1) and K = 20 minus
+    # K = 2 (class 3, marked reversed); both are recorded in the report's "reversals".
+    reversed_ = [e for e in entries if e.get("sign") == "reversed"]
+    kinds = {"k20_minus_k1" if "k20_minus_k1" in e["id"] else "k20_minus_k2" if "k20_minus_k2" in e["id"] else e["id"]
+             for e in reversed_}
+    assert kinds == {"k20_minus_k1", "k20_minus_k2"}
+    assert {e["class"] for e in reversed_ if "k20_minus_k1" in e["id"]} == {"agrees"}
+    assert {e["class"] for e in reversed_ if "k20_minus_k2" in e["id"]} == {"not stated by the register"}
+    assert {r["kind"] for r in check["reversals"]} == kinds
+    assert sorted(i for r in check["reversals"] for i in r["ids"]) == sorted(e["id"] for e in reversed_)
     scale = {s["text"] for s in check["scale_labels"]}
     figures_scale = set()
     for path in sorted((GEN / "data").glob("fig_*.json")):

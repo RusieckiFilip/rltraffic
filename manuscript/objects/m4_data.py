@@ -10,13 +10,22 @@ run it (``make_objects.py --data-only``). It never reads ``paper/`` or ``output/
 Alignment convention: an average travel time shown for a method is ``working.controller_level + final.point`` of
 the method's part-1 quantity in ``p8_1_final_statistic.json`` (the behaviour policy's level plus the final point of
 the method's difference from it), counted from the scheduled departure (the record's ``creation`` clock) unless the
-element says entry (``entry``). A difference keeps the record's orientation; the only sign reversal is K = 20 minus
-K = 1 (the record stores K = 1 minus K = 20), as the brief allows.
+element says entry (``entry``). A difference keeps the record's orientation; the only sign reversals are Fig.
+context's K = 20 minus K = 1 and K = 20 minus K = 2 (the record stores K = 1 minus K = 20 and K = 2 minus K = 20),
+each marked on its elements (``reversed``), as the briefs allow.
 
 Every shown number is an *element*: an id, a rule (``terms``: a sum of record values times coefficients, each named by
-file and JSON pointer; ``mean`` / ``sd1``: the two reductions the brief allows; or a counting rule over a scenario
-file), the value, a format code and the string shown. ``sources.json`` lists every element with its rule, file and
-pointer; the CI tests resolve each one again by their own route.
+file and JSON pointer; ``mean`` / ``sd1`` / ``arm_mean``: the three reductions the briefs allow, the last the plain
+mean of one field over the rows an arm holds; or a counting rule over a scenario file), the value, a format code and
+the string shown. ``sources.json`` lists every element with its rule, file and pointer; the CI tests resolve each one
+again by their own route. An element that no object prints (kept for the text, or for a check) carries
+``printed: false`` and the reason; every other element is printed somewhere, which ``Elements.check_printed`` proves.
+
+Round 2 (2026-12-18): every caption opens with a two-line placeholder for the conclusion sentence, then a technical
+part (``with_placeholder``; ``caption_words`` counts it); the seven rows of Tab. results without a p8_1 interval take
+their leader separation from the exploratory driver ``m4_separation.py`` (passed in by ``make_objects.py``; this
+module never imports it); Fig. networks' bottom panel takes its numbers from ``panel_facts`` (mockup r26's
+``facts()``), counted from the two roadnet files.
 """
 
 from __future__ import annotations
@@ -69,9 +78,11 @@ METHOD_KEYS: dict[str, dict[str, str]] = {
 }
 KIND_OF_DATASET = {"random_fresh": "random", "fixedtime": "fixed-time", "maxpressure": "MaxPressure",
                    "mappo500": "MAPPO", "mappo1000": "MAPPO"}
-# The seven rows whose leader and runner-up have no final interval of their difference (plan section 6.2).
-PENDING = (("hz1x1", "random_fresh"), ("hz1x1", "maxpressure"), ("hz1x1", "mappo500"), ("hz1x1", "mappo1000"),
-           ("grid4x4", "random_fresh"), ("grid4x4", "fixedtime"), ("grid4x4", "maxpressure"))
+# The seven rows whose leader and runner-up have no final interval of their difference in p8_1 (plan section 6.2);
+# round 2 takes theirs from the exploratory driver (manuscript/objects/m4_separation.py).
+SEVEN_ROWS = (("hz1x1", "random_fresh"), ("hz1x1", "maxpressure"), ("hz1x1", "mappo500"), ("hz1x1", "mappo1000"),
+              ("grid4x4", "random_fresh"), ("grid4x4", "fixedtime"), ("grid4x4", "maxpressure"))
+EXPLORATORY_FILE = "manuscript/generated/data/leader_separation_exploratory.json"
 # Where a final interval of the leader-runner-up difference exists, by row (plan section 6.1).
 FINAL_DIFFERENCE = {("hz1x1", "fixedtime"): "p5.row1.hz1x1.fixedtime.creation",
                     ("grid4x4", "mappo1000"): "p4.row12.dt_minus_bc_m.creation",
@@ -86,7 +97,13 @@ DT_COLOUR = INK1
 ACCENT_OVERVIEW = "#6a4ce2"
 BLUE_NETWORKS = "#257de0"
 
-CONCLUSION = r"\textit{[Conclusion sentence: written by the paper master with the author.]}"
+# Every caption opens with this placeholder: the first line is filled to the margin, the second is a full dotted
+# line, and the technical part starts on the third, so the measurement holds two full lines for the sentence.
+PLACEHOLDER = (r"\textit{[Conclusion sentence: written by the paper master with the author.]}"
+               r"\dotfill\mbox{}\newline\mbox{}\dotfill\mbox{}\newline")
+# The simulator's rule for a phase the signal can pick: a file phase longer than this is a green the agent may pick, a
+# shorter one a transition (envs/phase_control.py, TRANSITION_PHASE_MAX_DURATION; a test reads it from that file).
+TRANSITION_MAX_S = 5
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -127,15 +144,22 @@ class Store:
 
 def fmt(value: float, code: str) -> str:
     """Format codes: ``fN`` plain, ``sN`` signed (``+`` on positives), N decimals, U+2212 for minus, never a signed
-    zero; ``i`` an integer with thousands commas; ``w<suffix>`` a small integer as a word plus the suffix."""
+    zero; ``i`` an integer with thousands commas; ``w<suffix>`` a small integer as a word plus the suffix; ``o<suffix>``
+    a unit fraction as the word for its part (0.1: "tenth") plus the suffix."""
     kind, rest = code[0], code[1:]
     if kind == "i":
         n = int(round(value))
         text = f"{abs(n):,}"
         return (MINUS + text) if n < 0 else text
     if kind == "w":
-        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
         return words[int(round(value))] + rest
+    if kind == "o":
+        parts = {2: "half", 3: "third", 4: "quarter", 5: "fifth", 10: "tenth"}
+        n = int(round(1.0 / value))
+        if abs(n * value - 1.0) > 1e-12:
+            raise ValueError(f"{value} is not a unit fraction")
+        return parts[n] + rest
     d = int(rest)
     text = f"{value:.{d}f}"
     if float(text) == 0.0:
@@ -168,6 +192,7 @@ class Elements:
         self.store = store
         self.objects: dict[str, dict[str, Any]] = {}
         self._qidx = {q["qid"]: i for i, q in enumerate(store.get(P81)["quantities"])}
+        self._shown: set[str] = set()
 
     # -- registration --------------------------------------------------------------------------------------
     def _put(self, obj: str, eid: str, element: dict, rows: list) -> str:
@@ -208,6 +233,50 @@ class Elements:
         element = {"rule": kind, **extra, "value": float(value), "fmt": code}
         return self._put(obj, eid, element, rows)
 
+    def arm_rows(self, rel: str, ptr: str, select: dict) -> list[dict]:
+        """The rows an arm holds: a list of rows filtered by ``select`` (every key equal), or a by-draw map
+        (draw -> {anchor: row}) read at ``select["anchor"]`` in draw order."""
+        raw = self.store.at(rel, ptr)
+        if isinstance(raw, dict):
+            return [raw[d][select["anchor"]] for d in sorted(raw)]
+        return [r for r in raw if all(r.get(k) == v for k, v in select.items())]
+
+    def arm_mean(self, obj: str, eid: str, rel: str, ptr: str, select: dict, field: str, n: int, code: str,
+                 rows: list) -> str:
+        """The third allowed reduction: the plain mean (``math.fsum`` / n) of one field over the rows an arm holds."""
+        arm = self.arm_rows(rel, ptr, select)
+        if len(arm) != n or n == 0:
+            raise ValueError(f"{eid}: {len(arm)} rows where the self-check counted {n}")
+        value = math.fsum(float(r[field]) for r in arm) / len(arm)
+        element = {"rule": "arm_mean", "file": rel, "pointer": ptr, "select": dict(select), "field": field, "n": n,
+                   "value": value, "fmt": code}
+        return self._put(obj, eid, element, rows)
+
+    def unprinted(self, eid: str, why: str) -> None:
+        """Mark an element that no object prints (kept in the data for the text or for a check)."""
+        if eid in self._shown:
+            raise ValueError(f"{eid} is printed; it cannot be marked unprinted")
+        element = self.get(eid)
+        element["printed"] = False
+        element["not_printed_because"] = why
+
+    def mark_reversed(self, eid: str, kind: str, record_holds: str) -> None:
+        """An element that shows the record's number with its sign reversed (the two reversals the briefs allow)."""
+        if kind not in ("k20_minus_k1", "k20_minus_k2"):
+            raise ValueError(f"reversal {kind!r} is not allowed")
+        self.get(eid)["reversed"] = {"kind": kind, "record_holds": record_holds}
+
+    def check_printed(self) -> None:
+        """Every element of every object is printed (shown by a builder) or marked unprinted, never both; the macros
+        of ``numbers`` are printed by definition (``numbers.tex`` writes each one)."""
+        for obj, block in self.objects.items():
+            if obj == "numbers":
+                continue
+            for eid, element in block["elements"].items():
+                shown, marked = eid in self._shown, element.get("printed", True) is False
+                if shown == marked:
+                    raise ValueError(f"{eid}: shown {shown}, marked unprinted {marked}; exactly one must hold")
+
     # -- p8_1 helpers ---------------------------------------------------------------------------------------
     def q(self, qid: str) -> dict:
         return self.store.get(P81)["quantities"][self._qidx[qid]]
@@ -222,7 +291,12 @@ class Elements:
         raise KeyError(eid)
 
     def shown(self, eid: str) -> str:
-        return self.get(eid)["shown"]
+        """The string an object prints for the element (recorded: the element is printed)."""
+        element = self.get(eid)
+        if element.get("printed", True) is False:
+            raise ValueError(f"{eid} is marked unprinted and cannot be shown")
+        self._shown.add(eid)
+        return element["shown"]
 
     def value(self, eid: str) -> float:
         return self.get(eid)["value"]
@@ -236,6 +310,9 @@ class Elements:
                 if "file" in e:
                     named.add(e["file"])
         return {rel: self.store.sha256(rel) for rel in sorted(named)}
+
+    def file_sha256(self, rel: str) -> str:
+        return self.store.sha256(rel)
 
     def sources(self) -> dict:
         return {"format_version": FORMAT_VERSION,
@@ -265,6 +342,8 @@ def build_design(el: Elements) -> None:
             quote=LEVEL_QUOTE, index=0, section="the registration's Descriptives")
     el.terms("design", "design.top_fraction_pct", [(P46, jp("tiers", "mappo1000", "top_decile_fraction"), 100)], "i",
              [], note="per cent of the episodes %BC keeps")
+    el.terms("design", "design.top_fraction_word", [(P46, jp("tiers", "mappo1000", "top_decile_fraction"), 1)], "o",
+             [], note="the part of the episodes %BC keeps, as a word (M14: 'the best tenth of episodes')")
     el.terms("design", "design.seeds_word", [(P81, jp("method", "seed_slots"), 1)], "w", [])
     env = jp("env_settings")
     el.rule("design", "design.episode_hour_words", "product_hours",
@@ -277,6 +356,13 @@ def build_design(el: Elements) -> None:
             kinds=KIND_OF_DATASET)
     el.terms("design", "design.heads_one", [(P52D, jp("n_head_by_method", "dt_nomix"), 1)], "w", [16])
     el.terms("design", "design.heads_four", [(P52D, jp("n_head_by_method", "dt_nomix_h4"), 1)], "w", [10])
+    # Round 2's short captions print none of these four (each stays in the data for the text).
+    el.unprinted("design.replicates", "the bootstrap's replicates belong to the methods text (M20); captions say only "
+                                      "'95 % final interval' (round 2, D.3)")
+    el.unprinted("design.top_fraction_pct", "Fig. overview's caption says 'the best tenth' (design.top_fraction_word)")
+    el.unprinted("design.heads_one", "left out of Tab. spatial attention's short caption (round 2, D)")
+    el.unprinted("design.heads_four", "left out of Tab. transfer's short caption (round 2, D); the text says which DT "
+                                      "was transferred on Grid 4x4")
 
 
 def _draws(store: Store) -> float:
@@ -292,15 +378,49 @@ def _quote_number(store: Store, quote: str, index: int) -> float:
 
 
 def caption_n(el: Elements) -> str:
-    """The n of every caption, from the design elements."""
-    return (f"n = {el.shown('design.seeds')} seeds $\\times$ {el.shown('design.unseen_flows')} unseen perturbed "
+    """The n of every caption (round 2, D.1), from the design elements."""
+    return (f"{el.shown('design.seeds')} seeds $\\times$ {el.shown('design.unseen_flows')} unseen perturbed "
             f"traffic flows")
 
 
-def caption_final(el: Elements) -> str:
-    return (f"Intervals: {el.shown('design.interval_level')}\\,\\% intervals of the final statistic, a bootstrap "
-            "over seeds and traffic flows (on the MAPPO datasets also over the MAPPO policies that collected them), "
-            f"{el.shown('design.replicates')} replicates")
+def final_interval(el: Elements, plural: bool = False) -> str:
+    """The one name of the final statistic's interval in a caption (round 2, D.3); the method is in the text (M20)."""
+    return f"{el.shown('design.interval_level')}\\,\\% final interval" + ("s" if plural else "")
+
+
+def registered_rule(el: Elements) -> str:
+    """The one name of the registered rule's interval in a caption (round 2, D.3)."""
+    return f"registered rule: {el.shown('design.seeds_word')} trained models fixed"
+
+
+def with_placeholder(technical: str) -> str:
+    """A caption: the placeholder, then the technical part (a space ends the placeholder's last control word)."""
+    return PLACEHOLDER + " " + technical
+
+
+_SYMBOLS = (("\\ddagger", "\u2021"), ("\\dagger", "\u2020"), ("\\times", "\u00d7"), ("\\rho", "\u03c1"),
+            ("\\ast", "\u2217"), ("\\downarrow", "\u2193"), ("\\rightarrow", "\u2192"), ("\\ldots", "\u2026"))
+
+
+def reader_text(latex: str) -> str:
+    """The text a reader sees in a caption (round 2, D.9): a reference is one token ("N"), a label nothing, spacing
+    commands are spaces, symbols their characters; every other command, brace, dollar and superscript mark goes."""
+    s = re.sub(r"\\ref\{[^}]*\}", "N", latex)
+    s = re.sub(r"\\label\{[^}]*\}", "", s)
+    s = s.replace("\\,", " ").replace("~", " ").replace("\\ ", " ").replace("\\%", "%").replace("--", "\u2013")
+    for command, char in _SYMBOLS:
+        s = s.replace(command, char)
+    s = re.sub(r"\\[A-Za-z]+\*?", "", s)
+    for mark in "{}$^":
+        s = s.replace(mark, "")
+    return " ".join(s.split())
+
+
+def caption_words(latex_caption: str) -> int:
+    """D.9's count: the technical part's words (the placeholder excluded), split on spaces."""
+    if not latex_caption.startswith(PLACEHOLDER):
+        raise ValueError("a caption must open with the placeholder")
+    return len(reader_text(latex_caption[len(PLACEHOLDER):]).split(" "))
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -313,7 +433,6 @@ GROUP_TITLE = {"hz1x1": "Single intersection", "grid4x4": "Grid 4$\\times$4",
                "hz4x4": "Hangzhou 4$\\times$4$^\\ddagger$ (counted from the scheduled departure / from entry into "
                         "the network)"}
 MARK_ADDED = "$^\\ddagger$"
-MARK_PENDING = "$^{?}$"
 DAGGER = "$^\\dagger$"
 
 
@@ -324,8 +443,12 @@ def _row_label(el: Elements, net: str, ds: str) -> str:
     return label + (MARK_ADDED if ds == "random_fresh" else "")
 
 
-def build_results(el: Elements) -> tuple[dict, dict]:
-    """Tab. results (13 rows x 5 columns) and the leader separation of its 13 rows."""
+def build_results(el: Elements, exploratory: dict) -> tuple[dict, dict]:
+    """Tab. results (13 rows x 5 columns) and the leader separation of its 13 rows: six from p8_1, seven from the
+    exploratory driver's payload (``exploratory``, written as ``EXPLORATORY_FILE``)."""
+    seven = {(r["network"], r["dataset"]): r for r in exploratory["rows"]}
+    if set(seven) != set(SEVEN_ROWS) or len(seven) != len(exploratory["rows"]):
+        raise ValueError("the exploratory payload does not hold exactly the seven rows of plan 6.2")
     rows_out, sep_rows = [], []
     for net, datasets in NETWORKS.items():
         clocks = ("creation", "entry") if net == "hz4x4" else ("creation",)
@@ -355,7 +478,7 @@ def build_results(el: Elements) -> tuple[dict, dict]:
                 policy["dagger"][clock] = False
             order = sorted(METHODS, key=lambda m: atts["creation"][m])
             leader, runner = order[0], order[1]
-            sep = _separation(el, net, ds, leader, runner)
+            sep = _separation(el, net, ds, leader, runner, seven.get((net, ds)))
             if net == "hz4x4":
                 order_e = sorted(METHODS, key=lambda m: atts["entry"][m])
                 if order_e[:2] != order[:2]:
@@ -363,28 +486,47 @@ def build_results(el: Elements) -> tuple[dict, dict]:
             sep_rows.append(sep)
             bold = [leader] + ([runner] if sep["separation"] == "not separated" else [])
             rows_out.append({"network": net, "dataset": ds, "label": _row_label(el, net, ds), "policy": policy,
-                             "cells": cells, "bold": bold, "draft_mark": (net, ds) in PENDING})
+                             "cells": cells, "bold": bold})
     tab = {"format_version": FORMAT_VERSION, "object": "Tab. results", "rows": rows_out,
            "values": el.values_of("tab_results")}
     leader_sep = {"format_version": FORMAT_VERSION, "object": "leader separation of Tab. results",
                   "rule": "a row's leader and runner-up are separated only when BOTH final intervals of their "
                           "difference (the mean's and the IQM's) exclude zero (the author's rule, 2026-12-17); the "
-                          "registered-rule interval is shown where no final interval exists and decides no bold",
+                          "primary seed decides. Six rows take the intervals from p8_1; the seven rows p8_1 holds no "
+                          "interval for take them from " + EXPLORATORY_FILE + " (exploratory, added after the "
+                          "results, changing no registered verdict). Grid 4x4's three registered-rule intervals "
+                          "stand beside and decide no bold",
                   "rows": sep_rows}
     return tab, leader_sep
 
 
-def _separation(el: Elements, net: str, ds: str, leader: str, runner: str) -> dict:
+def _separation(el: Elements, net: str, ds: str, leader: str, runner: str, exploratory: dict | None) -> dict:
     row: dict[str, Any] = {"network": net, "dataset": ds, "leader": leader, "runner_up": runner,
                            "definition": "counted from the scheduled departure"}
     qid = FINAL_DIFFERENCE.get((net, ds))
     if qid is None:
-        if (net, ds) not in PENDING:
-            raise ValueError(f"no final interval and not pending: {net} {ds}")
-        row["final_mean"] = "none"
-        row["final_iqm"] = "none"
-        row["separation"] = "pending"
+        if exploratory is None:
+            raise ValueError(f"no final interval in p8_1 and no exploratory row: {net} {ds}")
+        if (exploratory["leader"], exploratory["runner_up"]) != (leader, runner):
+            raise ValueError(f"{net} {ds}: the driver's leader and runner-up {exploratory['leader']}, "
+                             f"{exploratory['runner_up']} are not the table's {leader}, {runner}")
+        final = exploratory["final"]
+        row["exploratory"] = True
+        row["label"] = exploratory["label"]
+        row["final_mean"] = {"source": exploratory["qid"], "file": EXPLORATORY_FILE,
+                             "difference": f"{exploratory['left']} minus {exploratory['right']}",
+                             "point": final["point"], "ci95": final["ci95"]}
+        row["final_iqm"] = {"source": exploratory["qid"], "file": EXPLORATORY_FILE, "point": final["iqm"]["point"],
+                            "ci95": final["iqm"]["ci95"]}
+        row["check_seed"] = {"ci95": exploratory["check_seed_intervals"]["ci95"],
+                             "iqm_ci95": exploratory["check_seed_intervals"]["iqm.ci95"],
+                             "separation": exploratory["separation_check_seed"]}
+        separated = _excludes_zero(final["ci95"]) and _excludes_zero(final["iqm"]["ci95"])
+        row["separation"] = "separated" if separated else "not separated"
+        if row["separation"] != exploratory["separation"]:
+            raise ValueError(f"{net} {ds}: the rule reads {row['separation']}, the driver {exploratory['separation']}")
     else:
+        row["exploratory"] = False
         q = el.q(qid)
         mean_ci, iqm_ci = q["final"]["ci95"], q["final"]["iqm"]["ci95"]
         row["final_mean"] = {"source": qid, "file": P81, "pointer": el.qp(qid, "final"),
@@ -406,7 +548,7 @@ def _separation(el: Elements, net: str, ds: str, leader: str, runner: str) -> di
                                   "other_method": stored[0], "point": stored[1], "interval": stored[1:],
                                   "interval_form": "the point, then the low and the high end (as stored)",
                                   "label": "registered rule: the five trained models held fixed, only the traffic "
-                                           "varies (row 26); shown, decides no bold"}
+                                           "varies (row 26); decides no bold"}
     return row
 
 
@@ -427,30 +569,16 @@ def results_tex(el: Elements, tab: dict) -> str:
         cells = [_cell(el, row["policy"], net, bold=False)]
         for method in METHODS:
             cells.append(_cell(el, row["cells"][method], net, bold=method in row["bold"]))
-        label = row["label"] + (MARK_PENDING if row["draft_mark"] else "")
-        body.append(f"\\quad {label} & " + " & ".join(cells) + " \\\\")
-    caption = (
-        "\\textbf{DRAFT.} Average travel time (s, $\\downarrow$ is better) of the policy that collected each dataset "
-        "and of each offline method trained on it, on the same "
-        f"{el.shown('design.unseen_flows')} unseen perturbed traffic flows; mean of {el.shown('design.seeds')} seeds "
-        f"$\\times$ {el.shown('design.unseen_flows')} episodes. One row per dataset. Travel time is counted from "
-        "each vehicle's scheduled departure; on Hangzhou 4$\\times$4 also from its entry into the network. "
-        "{\\bfseries Bold}: the fastest offline method in the row. Where two methods are bold, "
+        body.append(f"\\quad {row['label']} & " + " & ".join(cells) + " \\\\")
+    # Round 2 (D, G): the bold sentence carries the double dagger (the rule and the seven rows' separation were added
+    # after the results); the legend has no clause on equal exposure; the 4x4 methods' sentence carries its own mark.
+    text = (
+        "Average travel time (s). Bold$^\\ddagger$: fastest method. Where two methods are bold, "
         f"{el.shown('design.seeds_word')} seeds cannot separate them, so neither won clearly. ${{}}^\\dagger$: faster "
-        "than the policy that collected the data, with the whole "
-        f"{el.shown('design.interval_level')}\\,\\% interval of the difference on the faster side (intervals in the "
-        "appendix). On the "
-        "4$\\times$4 networks, \\%BC is per-intersection \\%BC and IQL is IQL without target dropout. "
-        f"{caption_final(el)}; {caption_n(el)}. DT: the Decision Transformer, without spatial attention (the variant "
-        "with it: Tab.~spatial attention); BC: behaviour cloning; \\%BC: behaviour cloning on the "
-        f"{el.shown('design.top_fraction_pct')}\\,\\% of episodes with the highest return; IQL: implicit Q-learning; "
-        "MAPPO: multi-agent proximal policy "
-        "optimisation. ${}^\\ddagger$: added after the results (Hangzhou 4$\\times$4; the random data, collected "
-        "again; on the 4$\\times$4 networks, BC, \\%BC and IQL trained so that each method saw each training "
-        "decision about as often as the DT). \\textbf{DRAFT note:} ${}^{?}$ marks the rows where no final "
-        "interval of the difference between the two fastest methods exists yet; there the fastest method alone is "
-        "bold until the paper master rules on the plan for those intervals. " + CONCLUSION)
-    return _table_float("tab:results", caption, "@{}lccccc@{}", "4.2pt",
+        "than Policy (Tab.~\\ref{tab:policy-differences}). $^\\ddagger$: added after the results. 4$\\times$4 "
+        "networks$^\\ddagger$: per-intersection \\%BC, IQL without target dropout, equal exposure. "
+        f"{caption_n(el)}.")
+    return _table_float("tab:results", with_placeholder(text), "@{}lccccc@{}", "4.2pt",
                         "Policy that collected the data & Policy & DT & BC & \\%BC & IQL \\\\", body,
                         preamble="\\providecommand{\\one}[2]{#1\\rlap{#2}}\n"
                                  "\\providecommand{\\pair}[4]{#1#2 / #3#4}\n")
@@ -470,7 +598,7 @@ def _cell(el: Elements, cell: dict, net: str, bold: bool) -> str:
 
 
 def _table_float(label: str, caption: str, colspec: str, tabcolsep: str, header: str, body: list[str],
-                 preamble: str = "", size: str = "\\footnotesize") -> str:
+                 preamble: str = "", size: str = "\\footnotesize", after: str = "") -> str:
     return (f"% M4 generated ({FORMAT_VERSION}) by manuscript/objects/make_objects.py; do not edit by hand.\n"
             "\\begin{table}[t]\n"
             "\\captionsetup{font=small,labelfont=bf,skip=4pt}\n"
@@ -485,6 +613,7 @@ def _table_float(label: str, caption: str, colspec: str, tabcolsep: str, header:
             + "\n".join(body) + "\n"
             "\\bottomrule\n"
             "\\end{tabular}\n"
+            + after +
             "\\end{table}\n")
 
 
@@ -502,9 +631,6 @@ def build_context(el: Elements) -> dict:
                  for i in range(len(levels))]
     weight_ids = [el.terms(obj, f"fig_context.weight.{i}", [(P53C, family + f"/contrast/{i}", 1)], "f0", rows8)
                   for i in range(len(weights))]
-    k_list = ", ".join(el.shown(e) for e in level_ids)
-    w_list = ", ".join(tex(el.shown(e)) for e in weight_ids)
-    k_first, k_last = el.shown(level_ids[0]), el.shown(level_ids[-1])
     if str(levels[1]) not in el.store.at(P53C, family + "/G"):
         raise ValueError("the registered comparison G is not keyed by the second context length")
 
@@ -514,16 +640,27 @@ def build_context(el: Elements) -> dict:
             parts = {"point": (*base, "point"), "low": (*base, "ci95", 0), "high": (*base, "ci95", 1)}
         else:  # K = 20 - K = 1: the record's K = 1 - K = 20 with the sign reversed and the ends swapped
             parts = {"point": (*base, "point"), "low": (*base, "ci95", 1), "high": (*base, "ci95", 0)}
-        return {k: el.terms(obj, f"{prefix}.{k}", [(P81, el.qp(qid, *v), sign)], "s2", rows8,
-                            note="sign reversed from the record's k1_minus_k20" if sign == -1 else "")
-                for k, v in parts.items()}
+        out = {k: el.terms(obj, f"{prefix}.{k}", [(P81, el.qp(qid, *v), sign)], "s2", rows8,
+                           note="sign reversed from the record's k1_minus_k20" if sign == -1 else "")
+               for k, v in parts.items()}
+        if sign == -1:
+            for eid in out.values():
+                el.mark_reversed(eid, "k20_minus_k1", "K = 1 minus K = 20 (p8_1, p4.row8.k1_minus_k20.creation)")
+        return out
 
+    k_list = ", ".join(el.shown(e) for e in level_ids)
+    k_first, k_second, k_last = el.shown(level_ids[0]), el.shown(level_ids[1]), el.shown(level_ids[-1])
     rows = [dict(key="trend", label=f"Trend over K = {k_list}",
                  **interval("fig_context.trend", trend, 1, "final")),
             dict(key="k20_minus_k1", label=f"K = {k_last} minus K = {k_first}",
                  **interval("fig_context.k20_minus_k1", k1k20, -1, "final"))]
     iqm = {"trend": interval("fig_context.iqm.trend", trend, 1, "final", "iqm"),
            "k20_minus_k1": interval("fig_context.iqm.k20_minus_k1", k1k20, -1, "final", "iqm")}
+    for block in iqm.values():
+        for eid in block.values():
+            el.unprinted(eid, "the IQM reading goes to the text of 4.3a (round 2, D.5)")
+    for eid in weight_ids:
+        el.unprinted(eid, "the trend's weights are in the methods text, not in the short caption (round 2, D)")
     k_means = []
     for k in levels:
         eid = el.reduce(obj, f"fig_context.mean_k{k}", "mean", P53C,
@@ -533,10 +670,15 @@ def build_context(el: Elements) -> dict:
     trend_from_means = float(sum(w * el.value(f"fig_context.mean_k{k}") for w, k in zip(weights, levels)))
     if not math.isclose(trend_from_means, el.q(trend)["final"]["point"], abs_tol=1e-9):
         raise ValueError("the weighted means do not sum to the trend's point")
+    # The second allowed reversal (round 2, THE CHECK): the record holds K = 2 minus K = 20; the figure's caption shows
+    # K = 20 minus K = 2, so every term is multiplied by -1 and the two ends swap.
+    g2 = ("confirmatory", "family", "G", str(levels[1]))
     reg = {}
-    for key, ptr in (("point", "mean"), ("low", "ci95_low"), ("high", "ci95_high")):
-        reg[key] = el.terms(obj, f"fig_context.registered.k2_minus_k20.{key}",
-                            [(P53C, jp("confirmatory", "family", "G", "2", ptr), 1)], "s2", rows8)
+    for key, ptr in (("point", "mean"), ("low", "ci95_high"), ("high", "ci95_low")):
+        reg[key] = el.terms(obj, f"fig_context.registered.k20_minus_k2.{key}", [(P53C, jp(*g2, ptr), -1)], "s2",
+                            rows8, note="sign reversed from the record's K = 2 minus K = 20, ends swapped")
+        el.mark_reversed(reg[key], "k20_minus_k2", f"K = {levels[1]} minus K = {levels[-1]} ({P53C}, "
+                                                   f"{jp(*g2)})")
     outcome = el.store.at(P53C, jp("confirmatory", "outcome"))
     text = {
         "strip_title": "Context length K",
@@ -553,26 +695,18 @@ def build_context(el: Elements) -> dict:
         text[f"k_{k}"] = el.shown(e["id"])
     for r in rows:
         text[f"value_{r['key']}"] = f"{el.shown(r['point'])}  [{el.shown(r['low'])}, {el.shown(r['high'])}]"
-    caption = (
-        "\\textbf{DRAFT.} Context length K of the DT on the single intersection's MAPPO dataset after "
-        f"{el.shown('design.mappo_long')} episodes. Top: the DT's average travel time for each K, counted from the "
-        f"scheduled departure, the mean over the {el.shown('design.unseen_flows')} unseen perturbed traffic flows of "
-        f"the mean of {el.shown('design.seeds')} seeds, without an interval. Rows: the trend over K = {k_list} "
-        f"(weights {w_list}) and K = {k_last} minus K = {k_first}, both read as longer context minus shorter; point "
-        f"and {caption_final(el)[len('Intervals: '):]}; {caption_n(el)}. H4's registered test (one-sided, the "
-        f"{el.shown('design.seeds_word')} trained models held fixed and only the traffic varying, Holm-adjusted) "
-        f"rejected none of its comparisons, outcome ({outcome}): refuted; its comparison of "
-        f"K = {el.shown(level_ids[1])} with K = {k_last}, K = {el.shown(level_ids[1])} minus K = {k_last}, was "
-        f"{tex(el.shown(reg['point']))} [{tex(el.shown(reg['low']))}, {tex(el.shown(reg['high']))}]~s. The "
-        "interquartile mean reads both rows as differing from zero (trend "
-        f"{tex(el.shown(iqm['trend']['point']))} [{tex(el.shown(iqm['trend']['low']))}, "
-        f"{tex(el.shown(iqm['trend']['high']))}], K = 20 minus K = 1 {tex(el.shown(iqm['k20_minus_k1']['point']))} "
-        f"[{tex(el.shown(iqm['k20_minus_k1']['low']))}, {tex(el.shown(iqm['k20_minus_k1']['high']))}]~s), so no "
-        "conclusion on the direction is drawn. " + CONCLUSION)
+    # Round 2 (D.5): the trend and K = 20 minus K = 1 with their final intervals, K = 20 minus K = 2 by the registered
+    # rule; the H4 test and the IQM reading go to the text of 4.3a.
+    technical = (
+        f"DT by context length $K$, single intersection, MAPPO after {el.shown('design.mappo_long')} episodes: "
+        f"average travel time (s), the trend and $K={k_last}$ minus $K={k_first}$ with "
+        f"{final_interval(el, plural=True)}; $K={k_last}$ minus $K={k_second}$: {tex(el.shown(reg['point']))} "
+        f"[{tex(el.shown(reg['low']))}, {tex(el.shown(reg['high']))}]~s ({registered_rule(el)}). "
+        f"{caption_n(el)}.")
     return {"format_version": FORMAT_VERSION, "object": "Fig. context", "rows": rows, "k_means": k_means,
-            "iqm": iqm, "registered_k2_minus_k20": reg, "outcome": outcome, "text": text,
+            "iqm": iqm, "registered_k20_minus_k2": reg, "outcome": outcome, "text": text,
             "strings": list(text.values()), "scale_labels": ["\u22121", "0", "+1", "+2", "+3"],
-            "caption": caption, "values": el.values_of(obj)}
+            "caption": with_placeholder(technical), "values": el.values_of(obj)}
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -621,19 +755,14 @@ def build_spatial(el: Elements) -> dict:
                     f"{tex(el.shown(row['dt_spatial']))} & {tex(el.shown(d['point']))} "
                     f"[{tex(el.shown(d['low']))}, {tex(el.shown(d['high']))}] \\\\")
     w = with_minus_without
-    caption = (
-        "\\textbf{DRAFT.} Spatial attention on Grid 4$\\times$4: average travel time (s, $\\downarrow$ is better) of "
-        "the policy that collected each dataset, of the DT and of the DT with spatial attention, counted from the "
-        "scheduled departure, and the difference of the variant with spatial attention from the policy. "
-        f"{caption_final(el)}; {caption_n(el)}. The variant with spatial attention is the registered one; the DT "
-        "without it, used in the other tables, was chosen after the results on Grid 4$\\times$4. With minus without "
-        f"spatial attention on the MAPPO dataset: {tex(el.shown(w['point']))} [{tex(el.shown(w['low']))}, "
-        f"{tex(el.shown(w['high']))}]~s ({el.shown('design.heads_one')} attention head, final). Spread across seeds "
-        "on the MAPPO dataset, the "
-        f"standard deviation of the {el.shown('design.seeds')} per-seed means: {el.shown(spread['dt_spatial'])}~s "
-        f"with spatial attention against {el.shown(spread['dt'])}~s without. DT: Decision Transformer; MAPPO: "
-        "multi-agent proximal policy optimisation. " + CONCLUSION)
-    tex_out = _table_float("tab:spatial", caption, "@{}lcccc@{}", "6pt",
+    # Round 2 (D.6): the contrast as a final interval, with no word on the MAPPO policies; the seed spread stays.
+    technical = (
+        "Grid 4$\\times$4: average travel time (s); differences with "
+        f"{final_interval(el, plural=True)}. With minus without spatial attention on the MAPPO dataset: "
+        f"{tex(el.shown(w['point']))} [{tex(el.shown(w['low']))}, {tex(el.shown(w['high']))}]~s "
+        f"({final_interval(el)}); spread over seeds (SD) {el.shown(spread['dt_spatial'])}~s against "
+        f"{el.shown(spread['dt'])}~s. {caption_n(el)}.")
+    tex_out = _table_float("tab:spatial", with_placeholder(technical), "@{}lcccc@{}", "6pt",
                            "Policy that collected the data & Policy & DT & DT with spatial attention & "
                            "With spatial attention $-$ policy \\\\", body)
     return {"format_version": FORMAT_VERSION, "object": "Tab. spatial attention", "rows": rows,
@@ -748,6 +877,15 @@ def _transfer_notes(el: Elements) -> dict:
         "k_episodes": {k: el.terms(obj, f"{obj}.note.k{k}", [(P73C, jp("arms", f"ft_k{k}", "k"), 1)], "i", r15)
                        for k in (5, 20, 100)},
     }
+    # Round 2 (D.8): one footnote line under the table (k = 100, fine-tuned and from scratch); the rest goes to the
+    # text of 4.4c.
+    why = "goes to the text of 4.4c (round 2, D.8)"
+    for key in ("closure_registered", "closure_resampled", "transfer_gain"):
+        for eid in notes[key].values():
+            el.unprinted(eid, why)
+    for k in (5, 20):
+        el.unprinted(notes["fine_tuned"][k], why)
+        el.unprinted(notes["k_episodes"][k], why)
     return notes
 
 
@@ -772,32 +910,18 @@ def transfer_tex(el: Elements, tab: dict) -> str:
         body.append(f"\\quad {comparison_label[row['comparison']]} & " + " & ".join(cells) + " \\\\")
     n = tab["notes"]
     s = el.shown
-    caption = (
-        "\\textbf{DRAFT.} Transfer to SUMO: the DT trained in CityFlow and run in SUMO without SUMO training data "
-        "(zero-shot; its target return rescaled with a MaxPressure probe run in SUMO) and, on the single "
-        "intersection, a DT trained in SUMO on the MaxPressure controller's data, against the fixed-time plan and "
-        "the MaxPressure controller, and the normalised score $\\rho$ (0: the fixed-time plan, 1: the MaxPressure "
-        "controller). Average travel time counted from the scheduled departure. Two pairs of reference controllers: "
-        "the registered pair, per-link MaxPressure and the fixed-time plan at the registered cycle; and per-lane "
-        "MaxPressure with the fixed-time plan at the cycle tuned in CityFlow$^\\ddagger$ ($^\\ddagger$: added after "
-        f"the results). On Grid 4$\\times$4 the transferred model is the DT with {el.shown('design.heads_four')} "
-        "attention heads from the MAPPO "
-        "dataset. Intervals: $^{\\ast}$ the final statistic (a bootstrap over seeds and traffic flows, "
-        f"{s('design.replicates')} replicates); all others over the {s('design.unseen_flows')} traffic flows with "
-        f"the {s('design.seeds')} trained models held fixed; {caption_n(el)}. Fine-tuning on Grid 4$\\times$4 "
-        f"(not in the table): after {s(n['k_episodes'][5])}, {s(n['k_episodes'][20])} and {s(n['k_episodes'][100])} "
-        f"SUMO episodes $\\rho$ was {s(n['fine_tuned'][5])}, {s(n['fine_tuned'][20])} and {s(n['fine_tuned'][100])} "
-        f"[{s(n['fine_tuned_k100_ci']['low'])}, {s(n['fine_tuned_k100_ci']['high'])}]; the fine-tuned models closed "
-        f"{s(n['closure_registered']['point'])} [{s(n['closure_registered']['low'])}, "
-        f"{s(n['closure_registered']['high'])}] of the gap to per-link MaxPressure as registered (the "
-        f"{s('design.seeds_word')} fine-tuned models held fixed) and {s(n['closure_resampled']['point'])} [{s(n['closure_resampled']['low'])}, "
-        f"{s(n['closure_resampled']['high'])}] with seeds and flows resampled$^\\ddagger$; training from scratch "
-        f"with the same recipe reached $\\rho$ {s(n['scratch']['point'])} [{s(n['scratch']['low'])}, "
-        f"{s(n['scratch']['high'])}], so the transferred weights were worth {tex(s(n['transfer_gain']['point']))} "
-        f"[{tex(s(n['transfer_gain']['low']))}, {tex(s(n['transfer_gain']['high']))}] in $\\rho$. DT: Decision "
-        "Transformer; SUMO and CityFlow: the two traffic simulators. " + CONCLUSION)
-    return _table_float("tab:transfer", caption, "@{}lcc@{}", "5pt",
-                        "& Registered pair & Per-lane MaxPressure, tuned cycle$^\\ddagger$ \\\\", body)
+    # Round 2 (D.8): a short caption, and one footnote line under the table with its numbers from the records.
+    technical = (
+        "Transfer to SUMO: DT minus each reference controller (s) and the normalised score $\\rho$, under each pair "
+        f"of reference controllers. $^{{\\ast}}$: {final_interval(el)}; others: {registered_rule(el)}. "
+        f"$^\\ddagger$: added after the results. {caption_n(el)}.")
+    footnote = (
+        f"\\par\\smallskip{{\\footnotesize Fine-tuned on {s(n['k_episodes'][100])} SUMO episodes (Grid 4$\\times$4): "
+        f"$\\rho$ {s(n['fine_tuned'][100])} [{s(n['fine_tuned_k100_ci']['low'])}, "
+        f"{s(n['fine_tuned_k100_ci']['high'])}]; trained from scratch with the same recipe: $\\rho$ "
+        f"{s(n['scratch']['point'])} [{s(n['scratch']['low'])}, {s(n['scratch']['high'])}].\\par}}\n")
+    return _table_float("tab:transfer", with_placeholder(technical), "@{}lcc@{}", "5pt",
+                        "& Registered pair & Per-lane MaxPressure, tuned cycle$^\\ddagger$ \\\\", body, after=footnote)
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -805,7 +929,8 @@ def transfer_tex(el: Elements, tab: dict) -> str:
 # --------------------------------------------------------------------------------------------------------------
 
 STATUS_ROWS = (
-    ("H1", "Performance rises monotonically with the data's normalised return", [("first clause", "not computed")]),
+    ("H1", "Performance rises monotonically with the data's normalised return",
+     [("first clause", "registered and not computed")]),
     ("", "The DT exceeds its behaviour policy on the mid-quality datasets",
      [("second clause", "no registered test; descriptively it is not supported")]),
     ("H2", "Shift-augmented data help the DT more than MAPPO", [("", "Withdrawn (A25(a)), not tested")]),
@@ -813,16 +938,22 @@ STATUS_ROWS = (
      [("clause 1, single intersection", "confirmed"), ("clause 1, Grid 4x4", "confirmed")]),
     ("", "\u2026 is worse than the MaxPressure controller",
      [("clause 2, single intersection", "refuted"), ("clause 2, Grid 4x4", "not computed")]),
-    ("", "\u2026 closes the gap substantially by k = 100 episodes",
+    ("", "\u2026 closes the gap substantially by {k} SUMO episodes of fine-tuning",
      [("clause 3, single intersection", "not computed"), ("clause 3, Grid 4x4", "confirmed")]),
     ("H4", "Performance improves with context length K up to a plateau", [("", "Refuted")]),
     ("DataLight", "Mixing trajectories from multiple agents may confuse a DT", [("", "Not computed: no registered test")]),
 )
+# Tab. status (round 2, F): the two status columns' widths; a status the register gives for the whole hypothesis
+# spans both (their widths plus the two paddings between them).
+STATUS_COLUMN = "1.3in"
+STATUS_SPAN = "\\dimexpr 2.6in+2\\tabcolsep\\relax"
 
 
 def build_status(el: Elements, store: Store) -> dict:
     tr = store.get("manuscript/inputs/status_table.json")
     words = {(w["hypothesis"], w["part"]): w["quote"] for w in tr["status_words"]}
+    k = el.terms("tab_status", "tab_status.k", [(P73C, jp("arms", "ft_k100", "k"), 1)], "i", [15],
+                 note="the SUMO episodes of fine-tuning by which H3's third clause asks the gap to close")
     rows = []
     for hyp, text, parts in STATUS_ROWS:
         key_h = hyp or rows[-1]["hypothesis"]
@@ -832,47 +963,55 @@ def build_status(el: Elements, store: Store) -> dict:
             if word.lower() not in quote.lower():
                 raise ValueError(f"status word {word!r} not in its transcribed quote {quote!r}")
             shown.append({"part": part, "word": word, "quote": quote})
-        rows.append({"hypothesis": key_h, "label": hyp, "text": text, "status": shown})
+        if "{k}" in text:
+            text = text.format(k=el.shown(k))
+        rows.append({"hypothesis": key_h, "label": hyp, "text": text, "status": shown,
+                     "per_network": key_h == "H3"})
     budget = tr["budget_test"]
     rows.append({"hypothesis": "budget", "label": "Budget test",
                  "text": "A longer training budget on the single intersection's MAPPO dataset after "
                          f"{el.shown('design.mappo_long')} episodes leaves the order of the offline methods unchanged",
                  "status": [{"part": "row 22", "word": budget["label_quote"], "quote": budget["label_cell"]},
-                            {"part": "row 22", "word": budget["status_quote"], "quote": budget["number_cell"]}]})
+                            {"part": "row 22", "word": budget["status_quote"], "quote": budget["number_cell"]}],
+                 "per_network": False})
     return {"format_version": FORMAT_VERSION, "object": "Tab. status", "rows": rows,
-            "source": tr["source"], "values": []}
+            "source": tr["source"], "values": el.values_of("tab_status")}
 
 
-def _status_word_tex(hyp: str, status: list[dict]) -> str:
-    def norm(word: str) -> str:
-        word = word.replace("Withdrawn (A25(a)), not tested", "withdrawn, not tested")
-        return word[0].lower() + word[1:]
+def _status_word(word: str) -> str:
+    word = word.replace("Withdrawn (A25(a)), not tested", "withdrawn, not tested")
+    return word[0].lower() + word[1:]
 
-    if hyp == "H3":
-        single = norm(status[0]["word"])
-        grid = norm(status[1]["word"])
-        return f"single intersection: {single}; Grid 4$\\times$4: {grid}"
-    if hyp == "budget":
-        return "registered test; five of six pairwise orders held; DT against BC is unresolved at both budgets"
-    return "; ".join(norm(s["word"]) for s in status)
+
+def _status_cells(row: dict) -> list[str]:
+    """The status cells of one row: one per network where the register gives one (H3's clauses), else one cell
+    spanning both status columns."""
+    if row["per_network"]:
+        if [s["part"].split(", ", 1)[1] for s in row["status"]] != ["single intersection", "Grid 4x4"]:
+            raise ValueError(f"{row['hypothesis']}: the per-network statuses are not single intersection, Grid 4x4")
+        return [f"\\raggedright {_status_word(s['word'])}" for s in row["status"]]
+    if row["hypothesis"] == "budget":
+        label, status = row["status"][0]["word"], row["status"][1]["word"]
+        words = f"{_status_word(label.split(' (', 1)[0])}; {_status_word(status.rstrip('.'))}"
+    else:
+        words = "; ".join(_status_word(s["word"]) for s in row["status"])
+    return [f"\\multicolumn{{2}}{{p{{{STATUS_SPAN}}}@{{}}}}{{\\raggedright {words}}}"]
 
 
 def status_tex(el: Elements, tab: dict) -> str:
     body = []
     for row in tab["rows"]:
         label = {"DataLight": "DataLight's", "budget": "Budget"}.get(row["label"], row["label"])
-        text = row["text"].replace("\u2026", "\\ldots").replace("4x4", "4$\\times$4")
-        body.append(f"{label} & {text} & {_status_word_tex(row['hypothesis'], row['status'])} \\\\")
-    caption = (
-        "\\textbf{DRAFT.} Status of each registered hypothesis (H1--H4), of DataLight's hypothesis and of the "
-        "budget test, as the registered rules decide them; the status words are those of the register. H3 is "
-        "reported clause by clause on each network, because the registration gives no verdict on H3 as a whole. "
-        f"The registered tests hold the {el.shown('design.seeds_word')} trained models fixed and vary only the "
-        "traffic. DT: Decision "
-        "Transformer; BC: behaviour cloning; MAPPO: multi-agent proximal policy optimisation; k: SUMO episodes of "
-        "fine-tuning; K: context length. " + CONCLUSION)
-    return _table_float("tab:status", caption, "@{}lp{2.85in}p{2.35in}@{}", "4.2pt",
-                        "& Registered hypothesis or test & Status \\\\", body)
+        text = row["text"].replace("\u2026", "\\ldots{}").replace("4x4", "4$\\times$4")
+        cells = [label, f"\\raggedright {text}"] + _status_cells(row)
+        body.append(" & ".join(cells) + " \\tabularnewline")
+    technical = (
+        "Status of the registered hypotheses H1--H4, of DataLight's hypothesis and of the budget test "
+        f"({registered_rule(el)}); H3 per network. {caption_n(el)}.")
+    return _table_float("tab:status", with_placeholder(technical),
+                        f"@{{}}lp{{2.75in}}p{{{STATUS_COLUMN}}}p{{{STATUS_COLUMN}}}@{{}}", "4.2pt",
+                        "& Registered hypothesis or test & Single intersection & Grid 4$\\times$4 \\\\", body,
+                        preamble="\\hyphenpenalty=10000\\exhyphenpenalty=10000\n")
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -965,18 +1104,15 @@ def build_overview(el: Elements) -> dict:
         "inset_count_2": f"{s['hz4x4_intersections']} intersections",
         "sumo": "SUMO", "zero_shot": "zero-shot transfer",
     }
-    caption = (
-        f"\\textbf{{DRAFT.}} The study: {el.shown('design.behaviour_kinds_word')} kinds of behaviour policy collect the "
-        "datasets on the single intersection, Grid 4$\\times$4 and Hangzhou 4$\\times$4; each "
-        "offline method is trained on one dataset at a time and evaluated against the behaviour policy that "
-        "collected its data, on the same unseen perturbed traffic flows; the single intersection and Grid "
-        "4$\\times$4 are also transferred to SUMO. DT: Decision Transformer; BC: behaviour cloning; \\%BC: behaviour "
-        f"cloning on the {el.shown('design.top_fraction_pct')}\\,\\% of episodes with the highest return; IQL: "
-        "implicit Q-learning; MAPPO: multi-agent "
-        "proximal policy optimisation; SUMO and CityFlow: the two traffic simulators. The accent colour marks the "
-        "evaluation path (colour only; it does not survive printing in black and white). " + CONCLUSION)
+    # Round 2 (D.2): the one place where DT, BC, %BC, IQL and MAPPO are spelt out (the skeleton's Terms and M14).
+    technical = (
+        f"Behaviour policies of {el.shown('design.behaviour_kinds_word')} kinds collect the datasets; each offline "
+        "method, trained on one dataset, is compared with its behaviour policy on unseen perturbed traffic flows. "
+        "DT: Decision Transformer; BC: behaviour cloning; \\%BC: BC on the best "
+        f"{el.shown('design.top_fraction_word')} of episodes; IQL: implicit Q-learning; MAPPO: multi-agent proximal "
+        "policy optimisation.")
     return {"format_version": FORMAT_VERSION, "object": "Fig. overview", "numbers": numbers, "text": text,
-            "strings": list(text.values()), "scale_labels": [], "caption": caption,
+            "strings": list(text.values()), "scale_labels": [], "caption": with_placeholder(technical),
             "values": el.values_of(obj)}
 
 
@@ -998,6 +1134,72 @@ def _grid_episode_sources(store: Store) -> list[tuple[str, str, int]]:
 
 ATTRIBUTION = ("Map data \u00a9 OpenStreetMap contributors, available under the Open Database License "
                "(https://www.openstreetmap.org/copyright).")
+
+
+def _side_of(rn: dict, road_id: str, centre: tuple[float, float]) -> str:
+    """The compass side a road comes from, seen from the intersection (the figure layer's rule, re-implemented here
+    so that the data layer never imports matplotlib)."""
+    rd = next(r for r in rn["roads"] if r["id"] == road_id)
+    x, y = rd["points"][0]["x"] - centre[0], rd["points"][0]["y"] - centre[1]
+    ang = int(round((math.degrees(math.atan2(y, x)) % 360) / 90.0)) * 90 % 360
+    return {0: "E", 90: "N", 180: "W", 270: "S"}[ang]
+
+
+def panel_facts(rn: dict) -> dict:
+    """Mockup r26's ``facts()``: counted from one roadnet file; every signalised intersection must agree, or this
+    raises. The incoming lanes per approach, the movements (road links), the right-turn links, the phases the signal
+    can pick (a file phase longer than ``TRANSITION_MAX_S``), their straight and left movements in order, and whether
+    every right-turn link is open in every phase the signal can pick."""
+    seen = set()
+    roads = {r["id"]: r for r in rn["roads"]}
+    for i0 in signalised(rn):
+        c = (i0["point"]["x"], i0["point"]["y"])
+        links = i0["roadLinks"]
+        lanes_in = {len(roads[rl["startRoad"]]["lanes"]) for rl in links}
+        picks = [ph for ph in i0["trafficLight"]["lightphases"] if ph["time"] > TRANSITION_MAX_S]
+        rights = [k for k, rl in enumerate(links) if rl["type"] == "turn_right"]
+        pairs = tuple(tuple(sorted((_side_of(rn, links[k]["startRoad"], c), links[k]["type"])
+                                   for k in ph["availableRoadLinks"] if links[k]["type"] != "turn_right"))
+                      for ph in picks)
+        seen.add((tuple(sorted(lanes_in)), len(links), len(rights), len(picks), pairs,
+                  all(all(k in ph["availableRoadLinks"] for k in rights) for ph in picks)))
+    if len(seen) != 1:
+        raise ValueError("the signalised intersections of this file differ")
+    lanes_in, movements, rights, picks, pairs, right_in_every = seen.pop()
+    if len(lanes_in) != 1:
+        raise ValueError("the approaches of this file differ in their number of lanes")
+    return {"lanes_in": lanes_in[0], "movements": movements, "right_turns": rights, "picks": picks, "pairs": pairs,
+            "right_in_every_phase": right_in_every}
+
+
+def _panel(el: Elements, obj: str) -> dict:
+    """The bottom panel's elements (round 2, E.5): counted from the two roadnet files by ``panel_facts``."""
+    store, rows_m09 = el.store, ["M09"]
+    facts = {"single": (HZ1_ROADNET, panel_facts(store.get(HZ1_ROADNET))),
+             "hz4x4": (HZ4_ROADNET, panel_facts(store.get(HZ4_ROADNET)))}
+    fs, fh = facts["single"][1], facts["hz4x4"][1]
+    if fs["pairs"] != fh["pairs"] or fs["picks"] != fh["picks"]:
+        raise ValueError("the two files' phases differ in their straight and left movements")
+    if fs["right_turns"] != 0 or not (fh["right_turns"] > 0 and fh["right_in_every_phase"]):
+        raise ValueError("the note on the right turn does not hold for these files")
+    panel: dict[str, Any] = {"transition_max_s": TRANSITION_MAX_S,
+                             "transition_max_source": "envs/phase_control.py, TRANSITION_PHASE_MAX_DURATION"}
+    for name, (rel, f) in facts.items():
+        panel[name] = {field: el.rule(obj, f"fig_networks.panel.{name}.{field}", "roadnet_panel", f[field], "i",
+                                      rows_m09, file=rel, field=field, transition_max_s=TRANSITION_MAX_S)
+                       for field in ("lanes_in", "movements", "right_turns", "picks")}
+    panel["others_word"] = el.rule(obj, "fig_networks.panel.others", "roadnet_panel", fs["picks"] - 1, "w",
+                                   rows_m09, file=HZ1_ROADNET, field="others", transition_max_s=TRANSITION_MAX_S,
+                                   note="the phases the signal can pick, minus the one it picks")
+    panel["decision_interval"] = el.terms(obj, "fig_networks.panel.decision_interval",
+                                          [(P46, jp("env_settings", "delta_time"), 1)], "i", rows_m09,
+                                          note="seconds between two decisions")
+    panel["right_in_every_phase"] = {"single": fs["right_in_every_phase"], "hz4x4": fh["right_in_every_phase"]}
+    panel["same_straight_and_left_movements"] = True
+    for name in ("single", "hz4x4"):
+        el.unprinted(panel[name]["right_turns"], "counted for the note's check; the note prints no number")
+    el.unprinted(panel["hz4x4"]["picks"], "equal to the single intersection's (checked); the title prints that one")
+    return panel
 
 
 def build_networks(el: Elements) -> dict:
@@ -1052,41 +1254,46 @@ def build_networks(el: Elements) -> dict:
     for f in (HZ1_FLOW, HZ4_FLOW):
         if not all(v["startTime"] == v["endTime"] for v in store.get(f)):
             raise ValueError(f"{f}: an entry is not one vehicle")
+    # Round 2 (D.7): the short caption keeps these facts briefly; the others stay in the data, unprinted.
+    for key in ("single.signalised", "single.roads", "single.lanes", "single.incoming_lanes", "single.phases",
+                "single.clearance_s", "single.greens", "single.green_s", "hz4x4.roads", "hz4x4.lanes",
+                "hz4x4.greens"):
+        el.unprinted(facts[key], "left out of the short caption (round 2, D.7); the figure prints none of it")
+    panel = _panel(el, obj)
     declaration = store.get("docs/data/p9_3_declaration.json")
-    s = {k: el.shown(v) for k, v in facts.items()}
     crossings = store.get("manuscript/inputs/hz4x4_crossings.json")
+    s = el.shown
+    single, hz = panel["single"], panel["hz4x4"]
     text = {
-        "title_map": "Hangzhou 4\u00d74 on the street map (Gudang Sub-district)",
-        "title_grid": f"the same {s['hz4x4.signalised']} intersections in the simulator",
+        "title_map": "Hangzhou 4×4 on the street map (Gudang Sub-district)",
+        "title_grid": f"the same {s(facts['hz4x4.signalised'])} intersections in the simulator",
         "attribution": ATTRIBUTION,
         "scale_bar": "1 km", "north": "N",
-        "dim_x": f"{s['hz4x4.spacing_x_m']} m", "dim_y": f"{s['hz4x4.spacing_y_m']} m",
-        "title_single": f"The single intersection and its {s['single.greens']} phases",
-        "single_line": "one phase is selected at each decision; the selected phase is marked by colour only",
+        "dim_x": f"{s(facts['hz4x4.spacing_x_m'])} m", "dim_y": f"{s(facts['hz4x4.spacing_y_m'])} m",
+        "title_single": f"The signal picks one of {s(single['picks'])} phases",
+        "single_line": (f"Every {s(panel['decision_interval'])} s the signal picks one phase (blue); the data show\n"
+                        f"what followed that choice, not what the other {s(panel['others_word'])} would do."),
+        "note_right": "Hangzhou 4×4: a right turn, from its own lane, is permitted in every phase.",
+        "label_single": "The single intersection",
+        "label_single_sub": f"{s(single['lanes_in'])} lanes in per side, {s(single['movements'])} movements",
+        "label_hz4x4": "Each Hangzhou 4×4 intersection",
+        "label_hz4x4_sub": f"{s(hz['lanes_in'])} lanes in per side, {s(hz['movements'])} movements",
         **{f"row_street_{i}": n for i, n in enumerate(crossings["row_streets"])},
         **{f"column_street_{i}": n for i, n in enumerate(crossings["column_streets"])},
     }
-    caption = (
-        "\\textbf{DRAFT.} The networks. Top: Hangzhou 4$\\times$4$^\\ddagger$ on the street map beside the same "
-        f"intersections in the simulator, numbered alike; {s['hz4x4.signalised']} signalised intersections, "
-        f"{s['hz4x4.roads']} roads, {s['hz4x4.lanes']} lanes, the same {s['hz4x4.greens']} selectable green phases "
-        f"per intersection, {s['hz4x4.vehicles']} vehicles in {el.shown('design.episode_hour_words')} of recorded "
-        "traffic; CityFlow only. "
-        "Positions of the intersections as marked by Wei et al.\\ (2019, Fig.~3), numbers matched by position. "
-        "Bottom: the single intersection, "
-        f"{s['single.signalised']} signalised intersection, {s['single.roads']} roads, {s['single.lanes']} lanes "
-        f"({s['single.incoming_lanes']} incoming), {s['single.phases']} phases in the file (a {s['single.clearance_s']}~s "
-        f"clearance and {s['single.greens']} greens of {s['single.green_s']}~s), {s['single.vehicles']} vehicles in "
-        f"{el.shown('design.episode_hour_words')} of recorded traffic; also transferred to SUMO. The selected phase is "
-        "marked by colour only (it does "
-        "not survive printing in black and white). $^\\ddagger$: added after the results. "
-        f"Registered: ``{tex(declaration['paper_sentence'])}'' " + CONCLUSION)
-    return {"format_version": FORMAT_VERSION, "object": "Fig. networks", "facts": facts, "text": text,
-            "strings": list(text.values()), "scale_labels": ["1 km"],
+    technical = (
+        f"Top: Hangzhou 4$\\times$4$^\\ddagger$, {s(facts['hz4x4.signalised'])} signalised intersections (positions: "
+        f"Wei et al.,~2019), {s(facts['hz4x4.vehicles'])} vehicles in {s('design.episode_hour_words')} (single "
+        f"intersection: {s(facts['single.vehicles'])}). Bottom: one intersection of each network at one scale, the "
+        "phases the signal can pick, and in blue the one picked, with all it opens. $^\\ddagger$: added after the "
+        "results.")
+    return {"format_version": FORMAT_VERSION, "object": "Fig. networks", "facts": facts, "panel": panel,
+            "text": text, "strings": list(text.values()), "scale_labels": ["1 km"],
             "registered_sentence": {"file": "docs/data/p9_3_declaration.json", "pointer": jp("paper_sentence"),
-                                    "text": declaration["paper_sentence"]},
-            "marker": {"hz4x4": True}, "crossings": crossings["crossings_lat_lon"], "caption": caption,
-            "values": el.values_of(obj)}
+                                    "text": declaration["paper_sentence"],
+                                    "shown": "no: kept in the data, out of the caption (round 2, D.7)"},
+            "marker": {"hz4x4": True}, "crossings": crossings["crossings_lat_lon"],
+            "caption": with_placeholder(technical), "values": el.values_of(obj)}
 
 
 def _green_seconds(el: Elements, obj: str, rows: list) -> str:

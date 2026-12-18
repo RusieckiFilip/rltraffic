@@ -2,10 +2,14 @@
 
 This folder makes the drafts of the paper's seven main objects and of the appendix tables from committed files. Every
 number an object prints is taken from a record under `docs/data/` (or a scenario file under `scenarios/`) by a rule
-that `generated/sources.json` names; nothing is typed by hand, and no statistic is computed beyond two reductions the
-module's brief allows (the means of Fig. context and the seed spread of Tab. spatial attention). The captions carry
-only their technical part, marked **DRAFT**; each caption's conclusion sentence is a placeholder that the paper
-master writes with the author.
+that `generated/sources.json` names; nothing is typed by hand, and no statistic is computed beyond what the module's
+briefs allow: three reductions (the means of Fig. context, the seed spread of Tab. spatial attention and, since round
+2, the plain mean of an arm's rows after its self-check, `generated/data/appendix_self_check.json`) and the seven
+exploratory leader differences of Tab. results (`objects/m4_separation.py`, the p8_1 method unchanged, written to
+`generated/data/leader_separation_exploratory.json` and labelled "exploratory, added after the results, changing no
+registered verdict"). Each caption opens with a two-line placeholder for its conclusion sentence, which the paper
+master writes with the author, followed by a short technical part (at most 50 words in the seven main captions;
+`generated/data/captions.json` counts them).
 
 The seven objects: Fig. overview, Fig. networks, Tab. status, Tab. results, Fig. context, Tab. spatial attention and
 Tab. transfer. The appendix drafts (`appendix_*`) sit outside the page measurement.
@@ -17,6 +21,7 @@ Tab. transfer. The appendix drafts (`appendix_*`) sit outside the page measureme
 | `inputs/` | Transcriptions from the paper master's files (`status_table.json`, `names.json`, `hz4x4_crossings.json`, `register_anchors.json`), each with its source's sha256 and version or title line; `osm/` holds a byte copy of the OpenStreetMap extract with its licence notice (`osm/NOTICE.md`: ODbL, not this repository's licence). |
 | `objects/make_objects.py` | The one command (below). |
 | `objects/m4_data.py`, `m4_numbers.py`, `m4_appendix.py` | The data layer: every shown number as an element with its rule, the tables' LaTeX, the figures' strings, `numbers.tex`. Standard library and numpy only. |
+| `objects/m4_separation.py` | The round-2 driver: the leader separation of the seven rows of Tab. results without a final interval in p8_1. Imports `offline/final_statistic.py` (and through it torch); imported only inside `build_all`. |
 | `objects/m4_figures.py` | The figure layer (matplotlib), the previews (`pdflatex`, `pdftoppm`) and the page measurement (the TMLR style). |
 | `objects/check_numbers.py` | Sorts every printed number against the register (below). |
 | `measure/main.tex` | The measurement document: the seven objects in the TMLR template, no prose. |
@@ -29,20 +34,24 @@ There is no `__init__.py` anywhere under `manuscript/`: it is not a package and 
 From the repository root, with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`:
 
 ```bash
-python manuscript/objects/make_objects.py --data-only   # text outputs only: numbers.tex, sources.json,
-                                                        # tables/*.tex, figures/*.tex, data/*.json
-python manuscript/objects/make_objects.py               # also figures/*.pdf, *.png and previews/*.png
+.venv/bin/python manuscript/objects/make_objects.py --data-only     # text outputs only: numbers.tex, sources.json,
+                                                                    # tables/*.tex, figures/*.tex, data/*.json
 TMLR_STYLE_DIR=/path/to/tmlr-style-file \
-python manuscript/objects/make_objects.py --measure     # also measure/heights.json and measure/main.pdf
+/path/to/venv-with-matplotlib/bin/python \
+    manuscript/objects/make_objects.py --figures-only --measure    # figures/*.pdf, *.png, previews/*.png,
+                                                                    # measure/heights.json and measure/main.pdf
 RLTRAFFIC_PAPER_DIR=/path/to/paper \
-python manuscript/objects/check_numbers.py              # writes generated/numbers_check.json
+.venv/bin/python manuscript/objects/check_numbers.py                # writes generated/numbers_check.json
 ```
 
-`--data-only` needs the standard library and numpy (the project's interpreter). The figures need matplotlib, which is
-**not** a dependency of this repository: the drafts were drawn with matplotlib 3.11.0 in a separate environment, and
-nothing about it enters `pyproject.toml` or `requirements-frozen.txt`. The previews and the measurement need
-`pdflatex` and `pdftoppm`; the TMLR style is read from `TMLR_STYLE_DIR` and never copied here. `--out DIR` writes
-somewhere else.
+The one command runs in two interpreters (round 2). `--data-only` needs numpy and the project's own dependencies:
+since round 2 it imports `offline/final_statistic.py`, and through it torch, so it runs with the project's
+interpreter. The figures need matplotlib, which is **not** a dependency of this repository: the drafts were drawn
+with matplotlib 3.11.0 in a separate environment without torch, and nothing about it enters `pyproject.toml` or
+`requirements-frozen.txt`. `--figures-only` draws from the text outputs already in the output folder, after checking
+that every committed file `sources.json` names still has the sha256 recorded there. Without either flag both layers
+run in one interpreter that has both. The previews and the measurement need `pdflatex` and `pdftoppm`; the TMLR style
+is read from `TMLR_STYLE_DIR` and never copied here. `--out DIR` writes somewhere else.
 
 The output is deterministic: a second run writes the same bytes (the PDF and PNG metadata carry no date and no tool
 version). `tests/test_m4_generated.py` runs `--data-only` into a temporary folder and requires every committed text
@@ -54,7 +63,8 @@ file to come out byte for byte.
 into one of three classes:
 
 1. **agrees**: the register states it, at the register's rounding (`inputs/register_anchors.json` names the row and
-   quotes the place; the sign is reversed only for K = 20 minus K = 1, and recorded so);
+   quotes the place; the sign is reversed only for K = 20 minus K = 1, and recorded so; K = 20 minus K = 2, the
+   second reversal, is class 3 and recorded the same way in the report's `reversals`);
 2. **disagrees**: the command exits non-zero, and the disagreement is reported, never resolved by choosing a side;
 3. **not stated by the register**: the number comes from a record that the register's Evidence column names for one of
    the number's rows, or it is a design number or a scenario fact taken from a committed file; these are listed for
@@ -65,8 +75,9 @@ the register's sha256 and version line, is `generated/numbers_check.json`.
 
 ## The tests
 
-`tests/test_m4_generated.py` and `tests/test_m4_objects.py` read only committed files: no simulator, no corpus, no
-`output/`, no `paper/`, no matplotlib and no TeX, so they run in CI as they are and none skips.
+`tests/test_m4_generated.py`, `tests/test_m4_objects.py` and `tests/test_m4_round2.py` read only committed files: no
+simulator, no corpus, no `output/`, no `paper/`, no matplotlib and no TeX, so they run in CI as they are and none
+skips. `test_m4_round2.py` imports the driver (and through it torch, a declared dependency) for its reproduction test.
 
 ## Names and markers
 

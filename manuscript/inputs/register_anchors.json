@@ -1735,6 +1735,629 @@
    "number": "+0.1",
    "quote": "IQL −1.5 % [−2.9, +0.1]",
    "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.DT.creation.mean.point",
+   "row": 31,
+   "number": "−7.2",
+   "quote": "from −7.2 % [−8.1, −6.3] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.DT.creation.mean.low",
+   "row": 31,
+   "number": "−8.1",
+   "quote": "from −7.2 % [−8.1, −6.3] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.DT.creation.mean.high",
+   "row": 31,
+   "number": "−6.3",
+   "quote": "from −7.2 % [−8.1, −6.3] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.creation.mean.point",
+   "row": 31,
+   "number": "+1.2",
+   "quote": "to +1.2 % [1.0, 1.4] (Hangzhou 4×4, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.creation.mean.low",
+   "row": 31,
+   "number": "1.0",
+   "quote": "to +1.2 % [1.0, 1.4] (Hangzhou 4×4, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.creation.mean.high",
+   "row": 31,
+   "number": "1.4",
+   "quote": "to +1.2 % [1.0, 1.4] (Hangzhou 4×4, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.DT.creation.mean.point",
+   "row": 31,
+   "number": "−1.6",
+   "quote": "at most −1.6 % [−2.6, −1.0] (grid, best tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.DT.creation.mean.low",
+   "row": 31,
+   "number": "−2.6",
+   "quote": "at most −1.6 % [−2.6, −1.0] (grid, best tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.DT.creation.mean.high",
+   "row": 31,
+   "number": "−1.0",
+   "quote": "at most −1.6 % [−2.6, −1.0] (grid, best tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.BC.creation.mean.point",
+   "row": 31,
+   "number": "−1.9",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.BC.creation.mean.low",
+   "row": 31,
+   "number": "−2.3",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.BC.creation.mean.high",
+   "row": 31,
+   "number": "−1.2",
+   "quote": "from −1.9 % [−2.3, −1.2] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.BC.creation.mean.point",
+   "row": 31,
+   "number": "+42.0",
+   "quote": "to +42.0 % [34.6, 50.0] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.BC.creation.mean.low",
+   "row": 31,
+   "number": "34.6",
+   "quote": "to +42.0 % [34.6, 50.0] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.BC.creation.mean.high",
+   "row": 31,
+   "number": "50.0",
+   "quote": "to +42.0 % [34.6, 50.0] (grid, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.creation.mean.point",
+   "row": 31,
+   "number": "+16.1",
+   "quote": "up to +16.1 % [11.1, 24.9] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.creation.mean.low",
+   "row": 31,
+   "number": "11.1",
+   "quote": "up to +16.1 % [11.1, 24.9] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.creation.mean.high",
+   "row": 31,
+   "number": "24.9",
+   "quote": "up to +16.1 % [11.1, 24.9] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.creation.mean.point",
+   "row": 31,
+   "number": "−11.6",
+   "quote": "from −11.6 % [−13.4, −9.8] (Hangzhou 4×4, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.creation.mean.low",
+   "row": 31,
+   "number": "−13.4",
+   "quote": "from −11.6 % [−13.4, −9.8] (Hangzhou 4×4, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.creation.mean.high",
+   "row": 31,
+   "number": "−9.8",
+   "quote": "from −11.6 % [−13.4, −9.8] (Hangzhou 4×4, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.pBC.creation.mean.point",
+   "row": 31,
+   "number": "+25.8",
+   "quote": "to +25.8 % [21.4, 30.1] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.pBC.creation.mean.low",
+   "row": 31,
+   "number": "21.4",
+   "quote": "to +25.8 % [21.4, 30.1] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.pBC.creation.mean.high",
+   "row": 31,
+   "number": "30.1",
+   "quote": "to +25.8 % [21.4, 30.1] (grid, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.pBC.creation.mean.point",
+   "row": 31,
+   "number": "−6.5",
+   "quote": "at best −6.5 % [−7.9, −5.0] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.pBC.creation.mean.low",
+   "row": 31,
+   "number": "−7.9",
+   "quote": "at best −6.5 % [−7.9, −5.0] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.pBC.creation.mean.high",
+   "row": 31,
+   "number": "−5.0",
+   "quote": "at best −6.5 % [−7.9, −5.0] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.IQL.creation.mean.point",
+   "row": 31,
+   "number": "−32.3",
+   "quote": "from −32.3 % [−37.4, −27.8] (single intersection, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.IQL.creation.mean.low",
+   "row": 31,
+   "number": "−37.4",
+   "quote": "from −32.3 % [−37.4, −27.8] (single intersection, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.IQL.creation.mean.high",
+   "row": 31,
+   "number": "−27.8",
+   "quote": "from −32.3 % [−37.4, −27.8] (single intersection, fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.creation.mean.point",
+   "row": 31,
+   "number": "+108.1",
+   "quote": "to +108.1 % [62.5, 140.8] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.creation.mean.low",
+   "row": 31,
+   "number": "62.5",
+   "quote": "to +108.1 % [62.5, 140.8] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.creation.mean.high",
+   "row": 31,
+   "number": "140.8",
+   "quote": "to +108.1 % [62.5, 140.8] (Hangzhou 4×4, fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.IQL.creation.mean.point",
+   "row": 31,
+   "number": "−10.5",
+   "quote": "at best −10.5 % [−11.7, −9.2] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.IQL.creation.mean.low",
+   "row": 31,
+   "number": "−11.7",
+   "quote": "at best −10.5 % [−11.7, −9.2] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.IQL.creation.mean.high",
+   "row": 31,
+   "number": "−9.2",
+   "quote": "at best −10.5 % [−11.7, −9.2] (single intersection, MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.DT.creation.mean.point",
+   "row": 31,
+   "number": "−1.0",
+   "quote": "level on the single intersection (−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.DT.creation.mean.low",
+   "row": 31,
+   "number": "−2.1",
+   "quote": "level on the single intersection (−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.DT.creation.mean.high",
+   "row": 31,
+   "number": "+0.2",
+   "quote": "level on the single intersection (−1.0 % [−2.1, +0.2])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.DT.creation.mean.point",
+   "row": 5,
+   "number": "0.4",
+   "quote": "0.4 % [−1.2, +2.0] (single intersection, MaxPressure tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.DT.creation.mean.low",
+   "row": 5,
+   "number": "−1.2",
+   "quote": "0.4 % [−1.2, +2.0] (single intersection, MaxPressure tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.maxpressure.DT.creation.mean.high",
+   "row": 5,
+   "number": "+2.0",
+   "quote": "0.4 % [−1.2, +2.0] (single intersection, MaxPressure tier)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.mappo1000.DT.creation.mean.point",
+   "row": 13,
+   "number": "−0.6",
+   "quote": "level (−0.6 % [−2.1, +1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.mappo1000.DT.creation.mean.low",
+   "row": 13,
+   "number": "−2.1",
+   "quote": "level (−0.6 % [−2.1, +1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.mappo1000.DT.creation.mean.high",
+   "row": 13,
+   "number": "+1.0",
+   "quote": "level (−0.6 % [−2.1, +1.0]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.pBC.creation.mean.point",
+   "row": 17,
+   "number": "+16.7",
+   "quote": "(+16.7 % [8.4, 26.9])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.pBC.creation.mean.low",
+   "row": 17,
+   "number": "8.4",
+   "quote": "(+16.7 % [8.4, 26.9])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.mappo1000.pBC.creation.mean.high",
+   "row": 17,
+   "number": "26.9",
+   "quote": "(+16.7 % [8.4, 26.9])",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.IQL.creation.mean.point",
+   "row": 20,
+   "number": "+19.0",
+   "quote": "grid fresh +19.0 % [−5.1, +41.2]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.IQL.creation.mean.low",
+   "row": 20,
+   "number": "−5.1",
+   "quote": "grid fresh +19.0 % [−5.1, +41.2]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.IQL.creation.mean.high",
+   "row": 20,
+   "number": "+41.2",
+   "quote": "grid fresh +19.0 % [−5.1, +41.2]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.creation.mean.point",
+   "row": 20,
+   "number": "+19.9",
+   "quote": "Hangzhou 4×4 +19.9 % [2.9, 38.8]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.creation.mean.low",
+   "row": 20,
+   "number": "2.9",
+   "quote": "Hangzhou 4×4 +19.9 % [2.9, 38.8]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.creation.mean.high",
+   "row": 20,
+   "number": "38.8",
+   "quote": "Hangzhou 4×4 +19.9 % [2.9, 38.8]",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.entry.mean.point",
+   "row": 31,
+   "number": "+1.2",
+   "quote": "the DT +1.2 % [1.0, 1.4] (MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.entry.mean.low",
+   "row": 31,
+   "number": "1.0",
+   "quote": "the DT +1.2 % [1.0, 1.4] (MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.maxpressure.DT.entry.mean.high",
+   "row": 31,
+   "number": "1.4",
+   "quote": "the DT +1.2 % [1.0, 1.4] (MaxPressure)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.DT.entry.mean.point",
+   "row": 31,
+   "number": "−5.8",
+   "quote": "and −5.8 % [−6.2, −5.4] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.DT.entry.mean.low",
+   "row": 31,
+   "number": "−6.2",
+   "quote": "and −5.8 % [−6.2, −5.4] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.DT.entry.mean.high",
+   "row": 31,
+   "number": "−5.4",
+   "quote": "and −5.8 % [−6.2, −5.4] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.entry.mean.point",
+   "row": 31,
+   "number": "+14.5",
+   "quote": "BC +14.5 % [9.5, 23.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.entry.mean.low",
+   "row": 31,
+   "number": "9.5",
+   "quote": "BC +14.5 % [9.5, 23.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.BC.entry.mean.high",
+   "row": 31,
+   "number": "23.4",
+   "quote": "BC +14.5 % [9.5, 23.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.entry.mean.point",
+   "row": 31,
+   "number": "−7.9",
+   "quote": "%BC −7.9 % [−9.3, −6.3] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.entry.mean.low",
+   "row": 31,
+   "number": "−9.3",
+   "quote": "%BC −7.9 % [−9.3, −6.3] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.pBC.entry.mean.high",
+   "row": 31,
+   "number": "−6.3",
+   "quote": "%BC −7.9 % [−9.3, −6.3] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.entry.mean.point",
+   "row": 31,
+   "number": "+116.3",
+   "quote": "IQL +116.3 % [64.9, 154.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.entry.mean.low",
+   "row": 31,
+   "number": "64.9",
+   "quote": "IQL +116.3 % [64.9, 154.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.IQL.entry.mean.high",
+   "row": 31,
+   "number": "154.4",
+   "quote": "IQL +116.3 % [64.9, 154.4] (fixed-time)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.entry.mean.point",
+   "row": 31,
+   "number": "+30.0",
+   "quote": "and +30.0 % [10.3, 52.1] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.entry.mean.low",
+   "row": 31,
+   "number": "10.3",
+   "quote": "and +30.0 % [10.3, 52.1] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.IQL.entry.mean.high",
+   "row": 31,
+   "number": "52.1",
+   "quote": "and +30.0 % [10.3, 52.1] (fresh random)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.random_fresh.BC.creation.mean.point",
+   "row": 31,
+   "number": "−0.3",
+   "quote": "BC from −0.3 % to +42.0 %",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.random_fresh.pBC.creation.mean.point",
+   "row": 31,
+   "number": "+8.7",
+   "quote": "%BC from −11.6 % to +8.7 %",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.mappo1000.IQL.creation.mean.point",
+   "row": 31,
+   "number": "2.1",
+   "quote": "all five of the single intersection, by 2.1 % to 32.3 %",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.random_fresh.DT.creation.mean.point",
+   "row": 31,
+   "number": "3.4",
+   "quote": "the DT 3.4 % and 7.2 % faster on the 4×4 networks",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.grid4x4.maxpressure.DT.creation.mean.point",
+   "row": 6,
+   "number": "−0.4",
+   "quote": "MaxPressure −0.67 [−0.94, −0.40] s (−0.4 %)",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz1x1.fixedtime.IQL.creation.mean.point",
+   "row": 7,
+   "number": "2.6",
+   "quote": "on the single intersection IQL was 2.6 % faster than the plan",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.pBC.creation.mean.point",
+   "row": 23,
+   "number": "9.3",
+   "quote": "8.0 % (entry) to 9.3 % (creation) slower than the fixed-time plan",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.fixedtime.pBC.entry.mean.point",
+   "row": 23,
+   "number": "8.0",
+   "quote": "8.0 % (entry) to 9.3 % (creation) slower than the fixed-time plan",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.mappo1000.pBC.creation.mean.point",
+   "row": 23,
+   "number": "1.1",
+   "quote": "per-intersection %BC 1.1 % to 11.6 % faster on the best, MaxPressure and fresh random tiers on the creation clock",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.mappo1000.pBC.entry.mean.point",
+   "row": 23,
+   "number": "1.1",
+   "quote": "(1.1 % to 7.9 % on the entry clock)",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.mappo1000.DT.creation.mean.point",
+   "row": 23,
+   "number": "1.1",
+   "quote": "the DT 1.1 % to 3.4 % faster on the best and fresh random tiers on the creation clock",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_policy_differences.hz4x4.mappo1000.DT.entry.mean.point",
+   "row": 23,
+   "number": "1.0",
+   "quote": "(1.0 % to 5.8 % on the entry clock)",
+   "sign": "magnitude"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.dt",
+   "row": 9,
+   "number": "0.67",
+   "quote": "the DT from the best tier 0.67",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.fixedtime.registered",
+   "row": 9,
+   "number": "395.2",
+   "quote": "MaxPressure 97.0, fixed-time 395.2",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.0.never_entered.maxpressure.registered",
+   "row": 9,
+   "number": "97.0",
+   "quote": "MaxPressure 97.0, fixed-time 395.2",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.fixedtime.registered",
+   "row": 9,
+   "number": "395.2",
+   "quote": "MaxPressure 97.0, fixed-time 395.2",
+   "sign": "same"
+  },
+  {
+   "id": "appendix_tab_transfer_entry.1.never_entered.maxpressure.registered",
+   "row": 9,
+   "number": "97.0",
+   "quote": "MaxPressure 97.0, fixed-time 395.2",
+   "sign": "same"
   }
  ]
 }

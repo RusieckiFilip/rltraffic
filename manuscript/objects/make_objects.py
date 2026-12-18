@@ -2,24 +2,33 @@
 
 Format version: ``m4-objects/1.0``. Usage (from any directory)::
 
-    python manuscript/objects/make_objects.py --data-only [--out DIR]  # text outputs only: stdlib + numpy
-    python manuscript/objects/make_objects.py [--out DIR]              # also the figures and the previews
-    python manuscript/objects/make_objects.py --measure [--out DIR]    # also the measurement (TMLR_STYLE_DIR)
+    python manuscript/objects/make_objects.py --data-only [--out DIR]               # text outputs only
+    python manuscript/objects/make_objects.py --figures-only [--measure] [--out DIR] # figures and previews only
+    python manuscript/objects/make_objects.py [--measure] [--out DIR]                # both layers in one interpreter
 
 ``--data-only`` writes ``numbers.tex``, ``sources.json``, ``tables/*.tex``, ``figures/*.tex`` (the figure floats) and
-``data/*.json``; it is the layer the tests run in CI. Without the flag the figures (``figures/*.pdf``, ``*.png``,
-matplotlib) and the previews (``previews/*.png``: tables through ``pdflatex`` and ``pdftoppm``) follow; ``--measure``
-compiles ``manuscript/measure/main.tex`` against the TMLR style named by ``TMLR_STYLE_DIR`` and writes
-``measure/heights.json`` and ``measure/main.pdf``. ``check_numbers.py`` is a separate step.
+``data/*.json``; it is the layer the tests run in CI. It imports numpy and, inside ``build_all`` only, the round-2
+driver ``m4_separation.py``, which imports ``offline.final_statistic`` and through it torch (round 2, R2.9): it runs
+with the project's interpreter. ``--figures-only`` draws the figures (``figures/*.pdf``, ``*.png``, matplotlib) and the
+previews (``previews/*.png``: tables through ``pdflatex`` and ``pdftoppm``) from the text outputs already in the output
+directory, after checking that every committed file ``sources.json`` names still has the sha256 recorded there (else
+it stops); it imports no torch and runs with the interpreter that has matplotlib. Without either flag both layers run
+in one interpreter that has both. ``--measure`` compiles ``manuscript/measure/main.tex`` against the TMLR style named
+by ``TMLR_STYLE_DIR`` and writes ``measure/heights.json`` and ``measure/main.pdf``. ``check_numbers.py`` is a separate
+step.
 
 Alignment convention: every number comes from a committed file by the rule ``sources.json`` names; nothing is typed
-by hand and nothing is computed beyond the reductions the brief allows (the means of Fig. context, the spread of Tab.
-spatial attention). The output is deterministic: running twice gives the same bytes.
+by hand and nothing is computed beyond the reductions the briefs allow (the means of Fig. context, the spread of Tab.
+spatial attention, and since round 2 the plain mean of an arm's rows after its self-check) and the seven exploratory
+differences of the driver (the p8_1 method unchanged). Every element is printed by an object or marked
+``printed: false`` with the reason, never both (``Elements.check_printed``). The output is deterministic: running
+twice gives the same bytes.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -30,13 +39,17 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from m4_appendix import build_appendix  # noqa: E402
-from m4_data import (ROOT, Elements, Store, build_context, build_design, build_networks, build_overview,  # noqa: E402
-                     build_results, build_spatial, build_status, build_transfer, figure_float, results_tex,
-                     status_tex, style, transfer_tex)
+from m4_data import (FORMAT_VERSION, ROOT, Elements, Store, build_context, build_design,  # noqa: E402
+                     build_networks, build_overview, build_results, build_spatial, build_status, build_transfer,
+                     caption_words, figure_float, reader_text, results_tex, status_tex, style, transfer_tex,
+                     PLACEHOLDER)
 from m4_numbers import build_numbers, numbers_tex  # noqa: E402
 
 DEFAULT_OUT = ROOT / "manuscript" / "generated"
 FIGURES = (("fig_overview", "fig:overview"), ("fig_networks", "fig:networks"), ("fig_context", "fig:context"))
+MAIN = ("tab_results", "tab_status", "tab_spatial_attention", "tab_transfer", "fig_overview", "fig_networks",
+        "fig_context")
+CAPTION_LIMIT = 50
 
 
 def dump(obj: Any) -> str:
@@ -48,13 +61,48 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
+def _caption_of(tex: str) -> str:
+    """The argument of a float's one ``\\caption{...}``, by brace matching."""
+    start = tex.index("\\caption{") + len("\\caption{")
+    depth, i = 1, start
+    while depth:
+        depth += {"{": 1, "}": -1}.get(tex[i], 0) if tex[i - 1] != "\\" else 0
+        i += 1
+    return tex[start:i - 1]
+
+
+def captions_doc(out: dict[str, str]) -> dict:
+    """Each caption's technical part and its word count (round 2, D.9); the limit binds the seven main captions."""
+    captions = {}
+    for rel, text in sorted(out.items()):
+        if not rel.endswith(".tex") or "\\caption{" not in text:
+            continue
+        name = rel.rsplit("/", 1)[1].removesuffix(".tex")
+        caption = _caption_of(text)
+        captions[name] = {"file": rel, "main": name in MAIN, "words": caption_words(caption),
+                          "text": reader_text(caption[len(PLACEHOLDER):])}
+        if name in MAIN and captions[name]["words"] > CAPTION_LIMIT:
+            raise ValueError(f"{name}: {captions[name]['words']} words after the placeholder (limit {CAPTION_LIMIT})")
+    if set(MAIN) - set(captions):
+        raise ValueError(f"main captions missing: {sorted(set(MAIN) - set(captions))}")
+    return {"format_version": FORMAT_VERSION,
+            "what": "each caption's technical part (after the two-line placeholder) as a reader sees it, and its "
+                    "words: a reference counts as one word, a label as none, spacing commands are spaces, every "
+                    "other command, brace, dollar and superscript mark goes, then the text is split on spaces",
+            "limit_main": CAPTION_LIMIT, "captions": captions}
+
+
 def build_all(store: Store) -> tuple[dict[str, str], Elements]:
     """Every text output by its path relative to the output directory."""
+    import m4_separation  # noqa: E402 (imports offline.final_statistic, and through it torch: here only)
+
     el = Elements(store)
     build_design(el)
     out: dict[str, str] = {}
 
-    tab, sep = build_results(el)
+    exploratory = m4_separation.build(store.root / "docs" / "data")
+    out["data/leader_separation_exploratory.json"] = dump(exploratory)
+    tab, sep = build_results(el, exploratory)
     out["tables/tab_results.tex"] = results_tex(el, tab)
     out["data/tab_results.json"] = dump(tab)
     out["data/leader_separation.json"] = dump(sep)
@@ -87,24 +135,43 @@ def build_all(store: Store) -> tuple[dict[str, str], Elements]:
         out[f"data/{name}.json"] = dump(doc)
 
     out["data/style.json"] = dump(style())
+    out["data/captions.json"] = dump(captions_doc(out))
+    el.check_printed()
     out["sources.json"] = dump(el.sources())
     return dict(sorted(out.items())), el
 
 
+def check_sources(out_dir: Path) -> None:
+    """Before drawing from text outputs made earlier: every committed file they name still has its recorded sha256."""
+    sources = json.loads((out_dir / "sources.json").read_text(encoding="utf-8"))
+    changed = [rel for rel, digest in sources["files"].items()
+               if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != digest]
+    if changed:
+        raise SystemExit(f"the text outputs in {out_dir} are older than these committed files: {changed}; "
+                         "run --data-only first")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--data-only", action="store_true", help="text outputs only (stdlib + numpy)")
+    parser.add_argument("--data-only", action="store_true", help="text outputs only (the project's interpreter)")
+    parser.add_argument("--figures-only", action="store_true",
+                        help="figures and previews from the text outputs in --out (the interpreter with matplotlib)")
     parser.add_argument("--measure", action="store_true", help="also compile the measurement document")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
     args = parser.parse_args(argv)
     if args.data_only and args.measure:
         parser.error("--measure needs the figures; it cannot run with --data-only")
+    if args.data_only and args.figures_only:
+        parser.error("--data-only and --figures-only exclude each other")
 
     out_dir = args.out.resolve()
-    texts, _ = build_all(Store(ROOT))
-    for rel, text in texts.items():
-        write(out_dir / rel, text)
-    print(f"text outputs: {len(texts)} files in {out_dir}")
+    if args.figures_only:
+        check_sources(out_dir)
+    else:
+        texts, _ = build_all(Store(ROOT))
+        for rel, text in texts.items():
+            write(out_dir / rel, text)
+        print(f"text outputs: {len(texts)} files in {out_dir}")
     if args.data_only:
         return 0
 
