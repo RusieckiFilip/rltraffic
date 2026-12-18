@@ -8,7 +8,9 @@ history.
 
 Alignment convention: a difference is left minus right, counted from the scheduled departure (the creation clock,
 ``att_engine``); a gain over the behaviour policy is negative (faster). The seven sentences are held here as the author
-accepted them on 2026-12-18, character for character (the brief's text: U+00D7 in "4x4", an ASCII apostrophe).
+accepted them on 2026-12-18, character for character (the brief's text: U+00D7 in "4x4", an ASCII apostrophe). Round 4
+(A): Tab. results' sentence is the one the author accepted in its place the same day ("hardly"; "the fastest simpler
+method"); ``tests/test_m4_round4.py`` checks the change record.
 """
 
 from __future__ import annotations
@@ -31,8 +33,8 @@ SENTENCES = {
                      "collected it, on the same unseen perturbed traffic flows."),
     "fig_networks": ("In the simulator, the 16 real intersections of Hangzhou 4×4 form a simplified, regular "
                      "layout, like Grid 4×4, and every signal picks one of 8 phases."),
-    "tab_results": ("The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler "
-                    "methods on only 2 of the 13 datasets."),
+    "tab_results": ("The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest "
+                    "simpler method on only 2 of the 13 datasets."),
     "fig_context": ("On the single intersection, we detected no benefit from a longer context, contrary to the "
                     "registered hypothesis H4."),
     "tab_spatial_attention": ("On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO "

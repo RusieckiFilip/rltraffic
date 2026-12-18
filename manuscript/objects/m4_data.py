@@ -33,6 +33,18 @@ networks' 16 and 8, and four in the object ``conclusions``), the filled sentence
 for character, and the checks of the brief's A.4 run on the records (each raises on failure; ``Conclusions.doc``
 records what each read). The appendix captions keep the placeholder; ``caption_parts`` splits any caption into its
 opening and its technical part.
+
+Round 4 (2026-12-18, the fixes after gate R4), each change listed here:
+- Tab. results' sentence is the author's new one; ``conclusions.json`` records the change.
+- Tab. status: H3's second clause on Grid 4x4 carries a ``pointer`` to Tab. transfer. ``tab_status.json``'s
+  ``checks`` records that the register's status cell still gives both reasons (``_h3_grid_check``).
+- Fig. context's trend carries its ``weights``: the elements ``fig_context.weight.k<K>``, the coefficients of the trend
+  quantity's arms in p8_1 in the order of K, replacing round 1's unprinted weights from p5_3c. ``fig_context.json``'s
+  ``checks`` records that they are the centred ranks of K and that, applied to the K averages, they give the trend's
+  point (``_context_weight_checks``).
+- ``fig_networks.json``'s ``street_labels`` gives each street label's place (``_street_labels``).
+
+Every one of these checks raises on failure.
 """
 
 from __future__ import annotations
@@ -752,11 +764,23 @@ def build_context(el: Elements) -> dict:
     trend, k1k20 = "p4.row8.trend.creation", "p4.row8.k1_minus_k20.creation"
     family = jp("confirmatory", "family")
     levels = [int(k) for k in el.store.at(P53C, family + "/levels")]
-    weights = el.store.at(P53C, family + "/contrast")
     level_ids = [el.terms(obj, f"fig_context.level.{i}", [(P53C, family + f"/levels/{i}", 1)], "i", rows8)
                  for i in range(len(levels))]
-    weight_ids = [el.terms(obj, f"fig_context.weight.{i}", [(P53C, family + f"/contrast/{i}", 1)], "f0", rows8)
-                  for i in range(len(weights))]
+    # Round 4 (C.1, gate R4 remark 3): the trend's weights, printed under its label, are the coefficients of the five
+    # K arms of the trend quantity in p8_1, each arm found by the K its key names, in the order of the figure's K.
+    # They replace round 1's unprinted weights read from p5_3c's registered contrast (one set of weights, p8_1's).
+    arm_of_k: dict[int, int] = {}
+    for j, arm in enumerate(el.q(trend)["arms"]):
+        match = re.fullmatch(r"mappo1000_k(\d+)_b64", arm["key"])
+        if match is None or int(match.group(1)) in arm_of_k:
+            raise ValueError(f"the trend's arm {arm['key']!r} names no K, or a K twice")
+        arm_of_k[int(match.group(1))] = j
+    if sorted(arm_of_k) != sorted(levels):
+        raise ValueError(f"the trend's arms name K = {sorted(arm_of_k)}; the figure's K are {levels}")
+    weight_ids = [el.terms(obj, f"fig_context.weight.k{k}",
+                           [(P81, el.qp(trend, "arms", arm_of_k[k], "coefficient"), 1)], "i", rows8,
+                           note=f"the trend's weight on K = {k}: the coefficient of its arm in p8_1")
+                  for k in levels]
     if str(levels[1]) not in el.store.at(P53C, family + "/G"):
         raise ValueError("the registered comparison G is not keyed by the second context length")
 
@@ -785,17 +809,14 @@ def build_context(el: Elements) -> dict:
     for block in iqm.values():
         for eid in block.values():
             el.unprinted(eid, "the IQM reading goes to the text of 4.3a (round 2, D.5)")
-    for eid in weight_ids:
-        el.unprinted(eid, "the trend's weights are in the methods text, not in the short caption (round 2, D)")
     k_means = []
     for k in levels:
         eid = el.reduce(obj, f"fig_context.mean_k{k}", "mean", P53C,
                         jp("per_draw_means", f"mappo1000_k{k}_b64", "att_engine"), "f2", rows8,
                         note="the mean of the 100 per-draw means (allowed reduction 1)")
         k_means.append({"K": k, "id": eid})
-    trend_from_means = float(sum(w * el.value(f"fig_context.mean_k{k}") for w, k in zip(weights, levels)))
-    if not math.isclose(trend_from_means, el.q(trend)["final"]["point"], abs_tol=1e-9):
-        raise ValueError("the weighted means do not sum to the trend's point")
+    rows[0]["weights"] = [{"K": k, "id": eid} for k, eid in zip(levels, weight_ids)]
+    checks = _context_weight_checks(el, levels, weight_ids, el.q(trend)["final"]["point"])
     # The second allowed reversal (round 2, THE CHECK): the record holds K = 2 minus K = 20; the figure's caption shows
     # K = 20 minus K = 2, so every term is multiplied by -1 and the two ends swap.
     g2 = ("confirmatory", "family", "G", str(levels[1]))
@@ -813,8 +834,9 @@ def build_context(el: Elements) -> dict:
         "left": "\u2190 longer context faster",
         "right": "longer context slower \u2192",
         "interval_header": f"Difference (s), {el.shown('design.interval_level')} % interval",
-        "axis": "seconds",
+        "axis": "difference in average travel time (s)",
         "row_trend": rows[0]["label"],
+        "row_trend_weights": "weights " + ", ".join(el.shown(eid) for eid in weight_ids),
         "row_k20": rows[1]["label"],
     }
     for k, e in zip(levels, k_means):
@@ -836,7 +858,32 @@ def build_context(el: Elements) -> dict:
     return {"format_version": FORMAT_VERSION, "object": "Fig. context", "rows": rows, "k_means": k_means,
             "iqm": iqm, "registered_k20_minus_k2": reg, "outcome": outcome, "text": text,
             "strings": list(text.values()), "scale_labels": ["\u22121", "0", "+1", "+2", "+3"],
-            "caption": el.conclusions.caption("fig_context", technical), "values": el.values_of(obj)}
+            "caption": el.conclusions.caption("fig_context", technical), "checks": checks,
+            "values": el.values_of(obj)}
+
+
+def _context_weight_checks(el: Elements, levels: list[int], weight_ids: list[str], point: float) -> list[dict]:
+    """Round 4 (C.1): the trend's weights, in the order of K, are the centred ranks of the five K (A26(d)'s rank
+    contrast), and the sum of each weight times the figure's K average (the mean of the 100 per-draw means) equals the
+    trend's point in p8_1 within 1e-9 s; both read from the records. Either failing stops the build."""
+    coefficients = [el.value(eid) for eid in weight_ids]
+    centred = [r - (len(levels) + 1) / 2 for r in range(1, len(levels) + 1)]
+    means = [el.value(f"fig_context.mean_k{k}") for k in levels]
+    total = float(sum(c * m for c, m in zip(coefficients, means)))
+    tolerance = 1e-9
+    checks = [
+        {"check": "the trend's weights, in the order of K, are the centred ranks of the five K (rank - (n + 1)/2)",
+         "holds": coefficients == centred,
+         "read": {"K": levels, "coefficients": coefficients, "centred_ranks": centred}},
+        {"check": "the sum of each weight times the figure's K average equals the trend's point within 1e-9 s",
+         "holds": abs(total - point) <= tolerance,
+         "read": {"K": levels, "coefficients": coefficients, "k_averages": means, "point": point, "sum": total,
+                  "abs_difference": abs(total - point), "tolerance": tolerance}},
+    ]
+    failed = [c for c in checks if not c["holds"]]
+    if failed:
+        raise ValueError(f"round 4, C.1: stop and report: {failed}")
+    return checks
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -1117,6 +1164,10 @@ STATUS_SPAN = "\\dimexpr 2.6in+2\\tabcolsep\\relax"
 # stands in that column and Grid 4x4 shows the dash the legend explains; every other row keeps its scope.
 SINGLE_INTERSECTION_ONLY = ("H4", "budget")
 NOT_RUN = "---"
+# Round 4 (B, gate R4 remark 2): H3's second clause on Grid 4x4 points to Tab. transfer, where the inequality is
+# reported; the status word stays as the register gives it, and the register's cell must still say both phrases.
+STATUS_POINTERS = {("H3", "clause 2, Grid 4x4"): {"words": "reported in", "label": "tab:transfer"}}
+H3_GRID_PHRASES = ("not computed on the grid", "reported as the inequality it is")
 
 
 def _status_scope(hypothesis: str) -> str:
@@ -1139,6 +1190,8 @@ def build_status(el: Elements, store: Store) -> dict:
             if word.lower() not in quote.lower():
                 raise ValueError(f"status word {word!r} not in its transcribed quote {quote!r}")
             shown.append({"part": part, "word": word, "quote": quote})
+            if (key_h, part) in STATUS_POINTERS:
+                shown[-1]["pointer"] = dict(STATUS_POINTERS[(key_h, part)])
         if "{k}" in text:
             text = text.format(k=el.shown(k))
         rows.append({"hypothesis": key_h, "label": hyp, "text": text, "status": shown,
@@ -1151,8 +1204,25 @@ def build_status(el: Elements, store: Store) -> dict:
                             {"part": "row 22", "word": budget["status_quote"], "quote": budget["number_cell"]}],
                  "per_network": False, "scope": _status_scope("budget")})
     _status_conclusions(el, tr, words)
+    pointed = [(r["hypothesis"], s["part"]) for r in rows for s in r["status"] if "pointer" in s]
+    if sorted(pointed) != sorted(STATUS_POINTERS):
+        raise ValueError(f"the status pointers stand at {pointed}, not at {sorted(STATUS_POINTERS)}")
     return {"format_version": FORMAT_VERSION, "object": "Tab. status", "rows": rows,
-            "source": tr["source"], "values": el.values_of("tab_status")}
+            "source": tr["source"], "checks": [_h3_grid_check(tr)], "values": el.values_of("tab_status")}
+
+
+def _h3_grid_check(tr: dict) -> dict:
+    """Round 4 (B.2): the register's status cell of H3, as transcribed, must still say that the second clause is not
+    computed on the grid and is reported as the inequality it is (the pointer to Tab. transfer stands for both);
+    otherwise the build stops."""
+    (row,) = [r for r in tr["rows"] if r["hypothesis_cell"].startswith("H3:")]
+    found = {phrase: phrase in row["status_cell"] for phrase in H3_GRID_PHRASES}
+    check = {"check": "H3's register status cell still contains 'not computed on the grid' and 'reported as the "
+                      "inequality it is' (round 4, B.2)",
+             "holds": all(found.values()), "read": {"status_cell": row["status_cell"], "found": found}}
+    if not check["holds"]:
+        raise ValueError(f"round 4, B.2: stop and report: {check}")
+    return check
 
 
 def _status_conclusions(el: Elements, tr: dict, words: dict[tuple[str, str], str]) -> None:
@@ -1190,13 +1260,23 @@ def _status_word(word: str) -> str:
     return word[0].lower() + word[1:]
 
 
+def _status_cell(status: dict) -> str:
+    """One per-network status cell: the status word, and since round 4 (B) a pointer where one stands."""
+    words = _status_word(status["word"])
+    if "pointer" in status:
+        words += f"; {status['pointer']['words']} Tab.~\\ref{{{status['pointer']['label']}}}"
+    return words
+
+
 def _status_cells(row: dict) -> list[str]:
     """The status cells of one row: one per network where the register gives one (H3's clauses), else one cell
     spanning both status columns."""
     if row["per_network"]:
         if [s["part"].split(", ", 1)[1] for s in row["status"]] != ["single intersection", "Grid 4x4"]:
             raise ValueError(f"{row['hypothesis']}: the per-network statuses are not single intersection, Grid 4x4")
-        return [f"\\raggedright {_status_word(s['word'])}" for s in row["status"]]
+        return [f"\\raggedright {_status_cell(s)}" for s in row["status"]]
+    if any("pointer" in s for s in row["status"]):
+        raise ValueError(f"{row['hypothesis']}: a pointer stands only in a per-network cell")
     if row["hypothesis"] == "budget":
         label, status = row["status"][0]["word"], row["status"][1]["word"]
         words = f"{_status_word(label.split(' (', 1)[0])}; {_status_word(status.rstrip('.'))}"
@@ -1508,7 +1588,33 @@ def build_networks(el: Elements) -> dict:
                                     "text": declaration["paper_sentence"],
                                     "shown": "no: kept in the data, out of the caption (round 2, D.7)"},
             "marker": {"hz4x4": True}, "crossings": crossings["crossings_lat_lon"],
+            "street_labels": _street_labels(crossings),
             "caption": el.conclusions.caption(obj, technical), "values": el.values_of(obj)}
+
+
+# Round 4 (D, gate R4 remark 6): the street label whose drawn box crossed the map's frame in round 3, and why it moves.
+MOVED_STREET_LABELS = {
+    "Xueyuan Rd": "gate R4, remark 6: its box crossed the map's right frame; it now ends at the map's right edge, as "
+                  "far inside the frame as the other labels stand inside theirs",
+}
+
+
+def _street_labels(crossings: dict) -> list[dict]:
+    """Where the figure layer places each street label of the map (round 4, D). A row street's label stands at the
+    map's left edge, just above its street; a column street's at the map's top edge, just right of its street; the
+    figure layer turns each place into coordinates with round 3's offsets. Only the labels named in
+    ``MOVED_STREET_LABELS`` take another place: the map's right edge, right-aligned."""
+    labels = [{"key": f"row_street_{i}", "text": name, "x": "map left edge", "y": "its street", "ha": "left",
+               "va": "bottom"} for i, name in enumerate(crossings["row_streets"])]
+    for j, name in enumerate(crossings["column_streets"]):
+        entry = {"key": f"column_street_{j}", "text": name, "x": "its street", "y": "map top edge", "ha": "left",
+                 "va": "top"}
+        if name in MOVED_STREET_LABELS:
+            entry.update(x="map right edge", ha="right", moved=MOVED_STREET_LABELS[name])
+        labels.append(entry)
+    if sorted(e["text"] for e in labels if "moved" in e) != sorted(MOVED_STREET_LABELS):
+        raise ValueError("a street label to be moved is not a street of the map")
+    return labels
 
 
 def _networks_conclusions(el: Elements, panel: dict) -> None:

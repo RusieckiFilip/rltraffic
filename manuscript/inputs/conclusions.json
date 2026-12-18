@@ -1,6 +1,6 @@
 {
  "format_version": "m4-conclusions/1.0",
- "what": "The conclusion sentences of the seven main-text captions as the author accepted them (round-3 brief, A; style rule 17: no word and no punctuation mark may change). Per object: the sentence as accepted, the same sentence with a slot for each counted number, and each slot's element and rule. The data layer (manuscript/objects/m4_data.py) fills the slots with the elements' shown strings and stops unless the result is the accepted sentence; it runs the checks listed here (A.4) on the records and writes what each read to generated/data/conclusions.json. This file transcribes no file of paper/: the brief of round 3 is its source. 'one' and 'both' are plain words; H1 to H4 are labels.",
+ "what": "The conclusion sentences of the seven main-text captions as the author accepted them (round-3 brief, A; style rule 17: no word and no punctuation mark may change). Per object: the sentence as accepted, the same sentence with a slot for each counted number, and each slot's element and rule. The data layer (manuscript/objects/m4_data.py) fills the slots with the elements' shown strings and stops unless the result is the accepted sentence; it runs the checks listed here (A.4) on the records and writes what each read to generated/data/conclusions.json. This file transcribes no file of paper/: the brief of round 3 is its source. 'one' and 'both' are plain words; H1 to H4 are labels. Round 4: the author changed Tab. results' sentence on 2026-12-18 (the round-4 brief, A); its 'changes' record the sentence before and after, and each word changed with when and why; its slots, their rules and its checks stay.",
  "accepted": "2026-12-18",
  "accepted_by": "the author",
  "objects": {
@@ -23,8 +23,8 @@
    ]
   },
   "tab_results": {
-   "accepted": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
-   "with_slots": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only {dt_alone} of the {rows} datasets.",
+   "accepted": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
+   "with_slots": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only {dt_alone} of the {rows} datasets.",
    "slots": {
     "dt_alone": {"element": "conclusions.tab_results.dt_alone_bold", "rule": "the rows of Tab. results whose bold set is the DT alone"},
     "rows": {"element": "conclusions.tab_results.rows", "rule": "the rows of Tab. results: the datasets one behaviour policy collected (p8_1, part 1), each one row"}
@@ -32,6 +32,18 @@
    "checks": [
     "The DT alone is bold in exactly two rows.",
     "Among the ten datasets from non-random behaviour policies, the DT's largest gain over its policy (the point of final.pct of its part-1 quantity in p8_1, counted from the scheduled departure) equals the anchor macro:DTGridMappoPct (row 31) at the register's rounding."
+   ],
+   "changes": [
+    {
+     "date": "2026-12-18",
+     "accepted_by": "the author",
+     "was": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+     "now": "The DT was hardly faster than its non-random behaviour policies, and it clearly beat the fastest simpler method on only 2 of the 13 datasets.",
+     "words": [
+      {"was": "barely", "now": "hardly", "when": "after round 3's stop", "because": "the DT was slower than its policy on one non-random dataset and equal on three"},
+      {"was": "the simpler methods", "now": "the fastest simpler method", "when": "after gate R4's remark 1", "because": "the bold rule separates the leader from the runner-up only"}
+     ]
+    }
    ]
   },
   "fig_context": {

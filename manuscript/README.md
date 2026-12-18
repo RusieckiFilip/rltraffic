@@ -13,6 +13,16 @@ slot's element and rule), followed by a short technical part (at most 50 words; 
 caption still opens with a two-line placeholder for its sentence. `generated/data/captions.json` counts the words,
 and `generated/data/conclusions.json` records each printed sentence and the checks of its claims on the records.
 
+Round 4 (2026-12-18, the fixes after gate R4) changed four things and nothing else:
+- Tab. results' sentence, as the author changed it that day; `inputs/conclusions.json` records the change with its
+  reasons.
+- In Tab. status, H3's second clause on Grid 4×4 points to Tab. transfer. The data layer checks that the register's
+  status cell still gives both reasons.
+- Fig. context's trend names its weights, the coefficients of the trend's arms in p8_1, checked against the
+  figure's K averages; its axis names its quantity.
+- In Fig. networks, "Xueyuan Rd" ends inside the map's frame. Every street label's gap to the frame is measured
+  in `generated/measure/heights.json`.
+
 The seven objects: Fig. overview, Fig. networks, Tab. status, Tab. results, Fig. context, Tab. spatial attention and
 Tab. transfer. The appendix drafts (`appendix_*`) sit outside the page measurement.
 
@@ -77,11 +87,13 @@ is not a transcription. The result, with the register's sha256 and version line,
 
 ## The tests
 
-`tests/test_m4_generated.py`, `tests/test_m4_objects.py`, `tests/test_m4_round2.py` and `tests/test_m4_round3.py`
-read only committed files: no simulator, no corpus, no `output/`, no `paper/`, no matplotlib and no TeX, so they run
-in CI as they are and none skips. `test_m4_round2.py` imports the driver (and through it torch, a declared dependency)
-for its reproduction test. `test_m4_round3.py` holds the seven accepted sentences itself and checks each counted number
-and each claim check by its own route.
+`tests/test_m4_generated.py`, `tests/test_m4_objects.py`, `tests/test_m4_round2.py`, `tests/test_m4_round3.py` and
+`tests/test_m4_round4.py` read only committed files: no simulator, no corpus, no `output/`, no `paper/`, no matplotlib
+and no TeX, so they run in CI as they are and none skips. `test_m4_round2.py` imports the driver (and through it torch,
+a declared dependency) for its reproduction test. `test_m4_round3.py` holds the seven accepted sentences itself and
+checks each counted number and each claim check by its own route. `test_m4_round4.py` checks round 4's four fixes. The
+drawn checks of the figures, a street label against the map's frame and the bands of Fig. context, run at build
+time in the figure layer; the tests read what `generated/measure/heights.json` records of them.
 
 ## Names and markers
 

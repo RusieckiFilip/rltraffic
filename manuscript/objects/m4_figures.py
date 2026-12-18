@@ -8,7 +8,11 @@ overview v10, Fig. networks v3 with the bottom panel of r26, approved on 2026-12
 (v1); the differences are listed in the Return Packet. Fig. networks' bottom panel is r26's ``draw_intersection`` and
 its helpers and r26's layout, transcribed (round 2, E); its texts come from the data layer, whose ``panel_facts`` is
 r26's ``facts()``. Round 3 (C): the note under the phase icons has two lines, and its smallest gap to the drawn content
-is measured before saving (``_note_gaps``); the measurement counts each main caption's lines (``measure``).
+is measured before saving (``_note_gaps``); the measurement counts each main caption's lines (``measure``). Round 4 (C,
+D): Fig. context's trend label has a second line, its weights, in bands grown to fit it (``draw_context`` returns the
+bands); the map places each street label as ``street_labels`` says, "Xueyuan Rd" at the right edge. Each label's drawn
+box is measured against the map's frame before saving (``_street_label_gaps``), and a label crossing the frame stops
+the build.
 
 Alignment convention: a figure draws exactly the elements its data file names, at the values ``sources.json`` holds,
 so the figure, the caption and the number check read one store. Output is deterministic: the PDF and PNG metadata carry
@@ -347,7 +351,14 @@ def _numbered_dot(ax: Any, x: float, y: float, k: int) -> None:
     ax.text(x, y, str(k), ha="center", va="center", fontsize=5.6, color="white", zorder=7, fontweight="bold")
 
 
-def _draw_map(ax: Any, data: dict, crossings: dict) -> None:
+# Round 4 (D): a street label's place, as fig_networks.json names it, turned into map coordinates with round 3's
+# offsets (km): this far inside a map edge, right of a column street, above a row street.
+LABEL_EDGE_KM, LABEL_BESIDE_KM, LABEL_ABOVE_KM = 0.04, 0.05, 0.08
+
+
+def _draw_map(ax: Any, data: dict, crossings: dict) -> dict[str, Any]:
+    """The street map with its numbered crossings, street labels, scale bar and north arrow; returns each street
+    label's text artist by its words (round 4, D: placed as ``street_labels`` in the data says)."""
     t_ = data["text"]
     km = _km_factory(crossings)
     for cls, flag, ll in _osm_ways(crossings):
@@ -364,14 +375,25 @@ def _draw_map(ax: Any, data: dict, crossings: dict) -> None:
             _numbered_dot(ax, *km(la, lo), k)
     xmin, xmax, ymin, ymax = MAP_VIEW
     label_box = dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85)
-    for i in range(len(pts)):
-        _, y = km(*pts[i][0])
-        ax.text(xmin + 0.04, y + 0.08, t_[f"row_street_{i}"], ha="left", va="bottom", fontsize=6.3, color=NET_INK2,
-                zorder=8, bbox=label_box)
-    for j in range(len(pts[0])):
-        x, _ = km(*pts[0][j])
-        ax.text(x + 0.05, ymax - 0.04, t_[f"column_street_{j}"], ha="left", va="top", fontsize=6.3, color=NET_INK2,
-                zorder=8, bbox=label_box)
+    entries = data["street_labels"]
+    keys = sorted(k for k in t_ if k.startswith(("row_street_", "column_street_")))
+    if sorted(e["key"] for e in entries) != keys or any(t_[e["key"]] != e["text"] for e in entries):
+        raise ValueError("the street labels' places do not match the street names of the data")
+    street_y = [km(*pts[i][0])[1] for i in range(len(pts))]
+    street_x = [km(*pts[0][j])[0] for j in range(len(pts[0]))]
+    labels = {}
+    for e in entries:
+        kind, n = e["key"].rsplit("_", 1)
+        if e["x"] == "its street" and kind == "column_street":
+            x = street_x[int(n)] + LABEL_BESIDE_KM
+        else:
+            x = {"map left edge": xmin + LABEL_EDGE_KM, "map right edge": xmax - LABEL_EDGE_KM}[e["x"]]
+        if e["y"] == "its street" and kind == "row_street":
+            y = street_y[int(n)] + LABEL_ABOVE_KM
+        else:
+            y = {"map top edge": ymax - LABEL_EDGE_KM}[e["y"]]
+        labels[e["text"]] = ax.text(x, y, e["text"], ha=e["ha"], va=e["va"], fontsize=6.3, color=NET_INK2, zorder=8,
+                                    bbox=label_box)
     if _number(t_["scale_bar"].split(" ")[0]) != SCALE_KM or not t_["scale_bar"].endswith(" km"):
         raise ValueError(f"the scale bar's label {t_['scale_bar']!r} does not say {SCALE_KM} km")
     ax.plot([xmax - 0.15 - SCALE_KM, xmax - 0.15], [ymin + 0.14, ymin + 0.14], color=NET_INK, lw=1.2, zorder=9)
@@ -388,6 +410,7 @@ def _draw_map(ax: Any, data: dict, crossings: dict) -> None:
     for s in ax.spines.values():
         s.set_color("#bdbdbd")
         s.set_linewidth(0.6)
+    return labels
 
 
 def _draw_grid(ax: Any, roadnet: dict, data: dict, val: dict[str, float]) -> None:
@@ -632,7 +655,9 @@ def _draw_body(ax: Any, n_in: dict, n_out: dict, moves: dict, H: float, L: float
 def draw_networks(out_dir: Path) -> dict[str, Any]:
     """Fig. networks: the map and the grid on top (v3, their size and place in inches unchanged), and r26's bottom
     panel: [the single intersection] [title, line, the 8 phases, the note] [one Hangzhou 4x4 intersection]. Since
-    round 3 the note has two lines; returns the note's smallest gaps to the drawn content (``_note_gaps``)."""
+    round 3 the note has two lines; since round 4 (D) "Xueyuan Rd" ends at the map's right edge. Returns the note's
+    smallest gaps to the drawn content (``_note_gaps``) and every street label's gaps to the map's frame
+    (``_street_label_gaps``)."""
     data = _load(out_dir / "data" / "fig_networks.json")
     crossings = _load(INPUTS / "hz4x4_crossings.json")
     val = _values(out_dir)
@@ -658,7 +683,8 @@ def draw_networks(out_dir: Path) -> dict[str, Any]:
 
     _latin_modern()
     fig = plt.figure(figsize=(W, Hf))
-    _draw_map(fig.add_axes([0.0, fy(0.345 * H_OLD + up), 0.56, fy(0.60 * H_OLD)]), data, crossings)
+    map_ax = fig.add_axes([0.0, fy(0.345 * H_OLD + up), 0.56, fy(0.60 * H_OLD)])
+    street_labels = _draw_map(map_ax, data, crossings)
     _draw_grid(fig.add_axes([0.60, fy(0.345 * H_OLD + up), 0.40, fy(0.60 * H_OLD)]), hz, data, val)
     fig.text(0.28, fy(0.985 * H_OLD + up), t_["title_map"], ha="center", va="top", fontsize=8.6, color=NET_INK)
     fig.text(0.80, fy(0.985 * H_OLD + up), t_["title_grid"], ha="center", va="top", fontsize=8.6, color=NET_INK)
@@ -697,14 +723,17 @@ def draw_networks(out_dir: Path) -> dict[str, Any]:
     gaps = _note_gaps(fig, note, {"hz4x4": [drawings["hz4x4"]], "single": [drawings["single"]], "icons": icons})
     if min(g["in"] for g in gaps.values()) <= 0:
         raise ValueError(f"Fig. networks: the note touches a drawing: {gaps}")
+    labels = _street_label_gaps(fig, map_ax, street_labels, data["street_labels"])
     _save(fig, out_dir, "fig_networks", tight=True)
-    return {"dpi": MEASURE_DPI, "lines": [t_["note_right_1"], t_["note_right_2"]],
-            **{f"gap_to_{key}_{unit}": g[unit] for key, g in gaps.items() for unit in ("in", "px")},
-            "method": ("the smallest distance between the note's text extent and the extent of every patch, line and "
-                       "text drawn in each set of axes (the drawing of Hangzhou 4x4, the drawing of the single "
-                       "intersection, the eight phase icons), each clipped to its axes and padded by half its line "
-                       "width, at 300 dpi before saving; px are pixels of the 300-dpi PNG (the crop moves, never "
-                       "scales); a gap of zero or less stops the build")}
+    note_record = {
+        "dpi": MEASURE_DPI, "lines": [t_["note_right_1"], t_["note_right_2"]],
+        **{f"gap_to_{key}_{unit}": g[unit] for key, g in gaps.items() for unit in ("in", "px")},
+        "method": ("the smallest distance between the note's text extent and the extent of every patch, line and "
+                   "text drawn in each set of axes (the drawing of Hangzhou 4x4, the drawing of the single "
+                   "intersection, the eight phase icons), each clipped to its axes and padded by half its line "
+                   "width, at 300 dpi before saving; px are pixels of the 300-dpi PNG (the crop moves, never "
+                   "scales); a gap of zero or less stops the build")}
+    return {"note": note_record, "street_labels": labels}
 
 
 MEASURE_DPI = 300
@@ -775,14 +804,80 @@ def _note_gaps(fig: plt.Figure, note: Any, groups: dict[str, list[Any]]) -> dict
     return out
 
 
+def _street_label_gaps(fig: plt.Figure, ax: Any, texts: dict[str, Any], entries: list[dict]) -> dict[str, Any]:
+    """Round 4 (D.2): each street label's drawn box (its text and its white box) against the map's frame, at 300 dpi
+    after a full draw, so the map's equal aspect is applied and every white box is placed. The frame's inner edge is
+    the map axes' box less half the spine width. Per label: the four gaps, the smallest and its side, in inches and in
+    px of the 300-dpi PNG. A label not named as moved at zero or less stops the build (the brief: stop and report);
+    a moved label must lie inside, at least as far from the frame as the other labels at the map's top edge."""
+    from matplotlib.transforms import Bbox
+
+    own = fig.dpi
+    fig.set_dpi(MEASURE_DPI)
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    frame = ax.get_window_extent(renderer)
+    half = max(s.get_linewidth() for s in ax.spines.values()) / 72.0 * MEASURE_DPI / 2.0
+    inner = Bbox.from_extents(frame.x0 + half, frame.y0 + half, frame.x1 - half, frame.y1 - half)
+    exact, labels = {}, {}
+    for e in entries:
+        text = texts[e["text"]]
+        box = Bbox.union([text.get_window_extent(renderer), text.get_bbox_patch().get_window_extent(renderer)])
+        gaps = {"left": box.x0 - inner.x0, "right": inner.x1 - box.x1, "bottom": box.y0 - inner.y0,
+                "top": inner.y1 - box.y1}
+        exact[e["text"]] = min(gaps.values()) / MEASURE_DPI
+        gaps_in = {side: round(g / MEASURE_DPI, 4) for side, g in gaps.items()}
+        smallest = min(gaps_in.values())
+        labels[e["text"]] = {"gaps_in": gaps_in, "smallest_gap_in": smallest,
+                             "smallest_gap_px": round(smallest * MEASURE_DPI, 1),
+                             "side": min(gaps_in, key=gaps_in.get)}
+    fig.set_dpi(own)
+    crossing = {n: exact[n] for n in exact if n not in {e["text"] for e in entries if "moved" in e} and exact[n] <= 0}
+    if crossing:
+        raise ValueError(f"Fig. networks: a street label crosses the map's frame (stop and report): {crossing}")
+    top_row = [e["text"] for e in entries if e["y"] == "map top edge" and "moved" not in e]
+    required = max(exact[n] for n in top_row)
+    for e in entries:
+        if "moved" in e and (exact[e["text"]] <= 0 or exact[e["text"]] < required - 1e-6):
+            raise ValueError(f"Fig. networks: {e['text']!r} lies {exact[e['text']]:.6f} in inside the frame; the "
+                             f"other labels at its edge lie {required:.6f} in inside")
+    return {"dpi": MEASURE_DPI, "required_in": max(labels[n]["smallest_gap_in"] for n in top_row),
+            "labels": labels,
+            "method": ("each street label's drawn box (the union of its text extent and its white box) against the "
+                       "inner edge of the map's frame (the map axes' box less half the spine width), on all four "
+                       "sides, at 300 dpi after a full draw before saving; px are pixels of the 300-dpi PNG (the crop "
+                       "moves, never scales); required_in is the largest smallest gap of the other labels at the map's "
+                       "top edge, which the moved label must reach; a gap of zero or less stops the build")}
+
+
 # ---- Fig. context (as r17_context.py, sketch v1) ---------------------------------------------------------------
-def draw_context(out_dir: Path) -> None:
+LABEL_SIZE = 7.4    # Fig. context's row labels, pt
+
+
+def _label_heights(one: str, two: str) -> tuple[float, float]:
+    """The heights, in inches at 300 dpi, of a row label of Fig. context in one line and in two lines, in the label's
+    font; measured on probe texts in a probe figure that is closed again."""
+    probe = plt.figure(figsize=(1.0, 1.0))
+    texts = [probe.text(0.5, 0.5, s, ha="left", va="center", fontsize=LABEL_SIZE, color=INK1) for s in (one, two)]
+    renderer = _at_dpi(probe, MEASURE_DPI)
+    heights = [t.get_window_extent(renderer).height / MEASURE_DPI for t in texts]
+    plt.close(probe)
+    return heights[0], heights[1]
+
+
+def draw_context(out_dir: Path) -> dict[str, Any]:
+    """Fig. context: the means of K in a strip, then the trend and K = 20 minus K = 1 with their intervals on one
+    axis. Round 4 (C, gate R4 remark 3): the trend's label takes a second line, its weights, in the label's font, and
+    the axis names its quantity. Both bands grow by the second line's measured height (the two-line label against the
+    one-line label, at 300 dpi), so the label keeps round 3's padding; the figure grows by twice that. What stands above
+    the bands keeps its distance from the top, what stands below them its distance from the bottom, and the gap
+    between the bands stays. Returns the bands and the figure's height for the measurement."""
     data = _load(out_dir / "data" / "fig_context.json")
     t_ = data["text"]
     val = _values(out_dir)
     shown = {v["id"]: v["shown"] for v in data["values"]}
     RULE, BAND = "#c2c2c2", "#f4f4f4"
-    W, H = 6.5, 1.95
+    W, H3, BAND3, BETWEEN = 6.5, 1.95, 0.24, 0.04     # round 3's height and band; the gap between the bands
     VMIN, VMAX = -1.0, 3.2
     X0, X1 = 2.45, 4.60
 
@@ -790,6 +885,14 @@ def draw_context(out_dir: Path) -> None:
         return X0 + (v - VMIN) / (VMAX - VMIN) * (X1 - X0)
 
     _sans()
+    trend, k20 = data["rows"]
+    trend_label = f"{trend['label']}\n{t_['row_trend_weights']}"
+    one, two = _label_heights(trend["label"], trend_label)
+    band = round(BAND3 + (two - one), 4)
+    H = round(H3 + 2 * (band - BAND3), 4)
+    up = H - H3
+    y_trend = 1.14 + up - band / 2                  # round 3: the trend band's top at 1.14, 0.81 in under the top
+    y_k20 = y_trend - band - BETWEEN                # its band's bottom stays at 0.62
     fig = plt.figure(figsize=(W, H), facecolor=SURFACE)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
@@ -797,38 +900,39 @@ def draw_context(out_dir: Path) -> None:
     ax.axis("off")
 
     def t(x: float, y: float, s: str, **kw: Any) -> None:
-        kw.setdefault("fontsize", 7.4)
+        kw.setdefault("fontsize", LABEL_SIZE)
         kw.setdefault("color", INK1)
         kw.setdefault("va", "center")
         ax.text(x, y, s, zorder=5, **kw)
 
     xs = [X0 + 0.25 + i * 0.86 for i in range(len(data["k_means"]))]
-    t(0.08, 1.80, t_["strip_title"], color=INK2)
-    t(0.08, 1.60, t_["strip_ylabel"], color=INK2)
+    t(0.08, 1.80 + up, t_["strip_title"], color=INK2)
+    t(0.08, 1.60 + up, t_["strip_ylabel"], color=INK2)
     for i, (x, km) in enumerate(zip(xs, data["k_means"])):
-        t(x, 1.80, shown[f"fig_context.level.{i}"], ha="center", fontweight="bold")
-        t(x, 1.60, shown[km["id"]], ha="center")
-    ax.plot([0.08, W - 0.05], [1.45, 1.45], color=RULE, lw=0.6)
+        t(x, 1.80 + up, shown[f"fig_context.level.{i}"], ha="center", fontweight="bold")
+        t(x, 1.60 + up, shown[km["id"]], ha="center")
+    ax.plot([0.08, W - 0.05], [1.45 + up, 1.45 + up], color=RULE, lw=0.6)
 
     z = x_of(0)
-    t(0.08, 1.28, t_["header"], color=INK2)
-    t(z - 0.07, 1.28, t_["left"], ha="right", color=INK2, fontsize=6.8)
-    t(z + 0.07, 1.28, t_["right"], ha="left", color=INK2, fontsize=6.8)
+    t(0.08, 1.28 + up, t_["header"], color=INK2)
+    t(z - 0.07, 1.28 + up, t_["left"], ha="right", color=INK2, fontsize=6.8)
+    t(z + 0.07, 1.28 + up, t_["right"], ha="left", color=INK2, fontsize=6.8)
     xn = 5.55
-    t(xn, 1.28, t_["interval_header"], ha="center", color=INK2)
-    for row, y, value_key in zip(data["rows"], (1.02, 0.74), ("value_trend", "value_k20_minus_k1")):
+    t(xn, 1.28 + up, t_["interval_header"], ha="center", color=INK2)
+    for row, y, label, value_key in ((trend, y_trend, trend_label, "value_trend"),
+                                     (k20, y_k20, k20["label"], "value_k20_minus_k1")):
         p, lo, hi = val[row["point"]], val[row["low"]], val[row["high"]]
         if not VMIN <= lo <= hi <= VMAX:
             raise ValueError(f"{row['key']} falls outside the drawn axis")
-        ax.add_patch(Rectangle((0.05, y - 0.12), W - 0.10, 0.24, fc=BAND, ec="none", zorder=0))
-        t(0.08, y, row["label"])
+        ax.add_patch(Rectangle((0.05, y - band / 2), W - 0.10, band, fc=BAND, ec="none", zorder=0))
+        t(0.08, y, label)
         ax.plot([x_of(lo), x_of(hi)], [y, y], color=INK1, lw=1.2, solid_capstyle="butt", zorder=3)
         for e in (lo, hi):
             ax.plot([x_of(e), x_of(e)], [y - 0.045, y + 0.045], color=INK1, lw=1.0, zorder=3)
         ax.plot([x_of(p)], [y], marker="o", markersize=5.2, color=INK1, markeredgecolor="white",
                 markeredgewidth=0.6, zorder=4)
         t(xn, y, t_[value_key], ha="center")
-    ax.plot([z, z], [0.56, 1.18], color=INK2, lw=0.9, zorder=2)
+    ax.plot([z, z], [0.56, 1.18 + up], color=INK2, lw=0.9, zorder=2)
     ax.plot([X0, X1], [0.52, 0.52], color=RULE, lw=0.6)
     for label in data["scale_labels"]:
         v = _number(label)
@@ -836,16 +940,28 @@ def draw_context(out_dir: Path) -> None:
         t(x_of(v), 0.41, label, ha="center", fontsize=6.8, color=INK2)
     t((X0 + X1) / 2, 0.25, t_["axis"], ha="center", fontsize=6.8, color=INK2)
     _save(fig, out_dir, "fig_context")
+    return {"dpi": MEASURE_DPI, "round3_height_in": H3, "round3_band_in": BAND3,
+            "one_line_label_in": round(one, 4), "two_line_label_in": round(two, 4),
+            "band_in": band, "trend_band_in": band, "k20_band_in": band, "gap_between_bands_in": BETWEEN,
+            "figure_height_in": H,
+            "method": ("the trend's label in one line and in two lines (with its weights), measured in the label's "
+                       "font at 300 dpi; each band is round 3's 0.24 in plus the difference, rounded to 1e-4 in, so "
+                       "the label keeps round 3's padding; the figure grows by twice the band's growth")}
 
 
 def draw_all(out_dir: Path) -> dict[str, Any]:
-    """The three figures; returns what the measurement records of their layout (round 3: Fig. networks' note)."""
+    """The three figures; returns what the measurement records of their layout (round 3: Fig. networks' note;
+    round 4: Fig. networks' street labels and Fig. context's bands)."""
     draw_overview(out_dir)
-    note = draw_networks(out_dir)
-    draw_context(out_dir)
+    networks = draw_networks(out_dir)
+    bands = draw_context(out_dir)
+    note, labels = networks["note"], networks["street_labels"]["labels"]
     print(f"figures: 3 PDF and 3 PNG in {out_dir / 'figures'}; Fig. networks' note: "
-          f"{note['gap_to_hz4x4_in']} in ({note['gap_to_hz4x4_px']} px) from the Hangzhou 4x4 drawing")
-    return {"fig_networks_note": note}
+          f"{note['gap_to_hz4x4_in']} in ({note['gap_to_hz4x4_px']} px) from the Hangzhou 4x4 drawing; street labels' "
+          f"smallest gaps (in): { {n: g['smallest_gap_in'] for n, g in labels.items()} }; Fig. context: bands "
+          f"{bands['band_in']} in, height {bands['figure_height_in']} in")
+    return {"fig_networks_note": note, "fig_networks_street_labels": networks["street_labels"],
+            "fig_context_bands": bands}
 
 
 # ---- previews: each table and figure float as it sets on a 6.5 in text width -------------------------------------
@@ -1007,7 +1123,9 @@ def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
                  "technical_lines (counting the line the sentence ends on) and caption_lines are counted on the "
                  "pages of main.pdf from position marks in each caption, with \\small's baselineskip "
                  "(caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, "
-                 "measured in the figure layer"),
+                 "measured in the figure layer. Round 4: fig_networks_street_labels, each street label's drawn box "
+                 "against the map's frame, and fig_context_bands, Fig. context's bands and height, both measured in "
+                 "the figure layer"),
         "tmlr_commit": commit,
         "tmlr_sty_sha256": sty_sha,
         "text_height_in": text_height,
@@ -1018,8 +1136,9 @@ def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
         "total_in": total,
         "total_pages": round(total / text_height, 3),
     }
-    if layout and "fig_networks_note" in layout:
-        heights["fig_networks_note"] = layout["fig_networks_note"]
+    for key in ("fig_networks_note", "fig_networks_street_labels", "fig_context_bands"):
+        if layout and key in layout:
+            heights[key] = layout[key]
     (out_dir / "measure" / "heights.json").write_text(json.dumps(heights, indent=1) + "\n", encoding="utf-8")
     print(f"measurement: {total} in = {heights['total_pages']} pages of {text_height} in; sentence lines "
           f"{ {n: o['sentence_lines'] for n, o in objects.items()} }")
