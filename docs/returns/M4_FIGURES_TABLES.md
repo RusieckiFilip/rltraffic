@@ -1,6 +1,9 @@
 # RETURN PACKET — M4 (figures and tables: drafts of the seven objects)
 **Date:** 2026-12-17 · **Mode:** Claude Code · **Contracts:** v1
 
+**Round 2 (2026-12-18)** is the section "Round 2" at the end of this file; where it differs from a round-1 section,
+it holds.
+
 **Status:** DONE for the drafts, stopped for review before any merge (the brief's STOP AND REPORT). Nothing pushed,
 tagged or merged.
 
@@ -344,4 +347,395 @@ reproduce the paper master's PNG sha256 (`kontekst_v1.png` gives `aebce066…`, 
 
 ```
 git push -u origin task/m4-figures-tables
+```
+
+---
+
+# Round 2 (2026-12-18): the seven rows, the appendix, short captions, the new bottom panel of Fig. networks
+
+**Date:** 2026-12-18 · **Mode:** Claude Code · **Contracts:** v1 · **Brief:** "PAPER MODULE 4, ROUND 2" (decisions of
+2026-12-17) · **Plan:** `docs/plans/m4_figures_tables.md`, section "Round 2" (commit e).
+
+**Status:** DONE, stopped for review before any merge (the brief's STOP AND REPORT). Nothing pushed, tagged or merged.
+The round-1 sections above are left as they were recorded at `8e4b8c2`; where round 2 changes a fact, this section
+holds.
+
+## R2 Commits
+
+| | Hash | Subject (start) | Files |
+|---|---|---|---|
+| e | `88e15275aedb721f60a47b2cf3015fab90cea163` | M4 round 2, e (docs): the plan's round-2 section | 1: `docs/plans/m4_figures_tables.md` |
+| f | `2a688580a2f09e9a7b1d2e70896ebb50a21da6de` | M4 round 2, f (code, inputs, tests) | 12: `manuscript/objects/m4_separation.py` (new), `make_objects.py`, `m4_data.py`, `m4_appendix.py`, `m4_figures.py`, `check_numbers.py`; `manuscript/inputs/register_anchors.json`, `status_table.json`; `manuscript/README.md`; `tests/test_m4_round2.py` (new), `tests/test_m4_objects.py`, `tests/test_m4_generated.py` |
+| g | `e99d55977d769e33508a2eb7c5d101f593f1f7f0` | M4 round 2, g (generated) | 50: `manuscript/generated/**` (44 changed, 6 new), written by the command at f |
+| h | (this commit) | M4 round 2, h (docs): the packet's round-2 section | 1: this file |
+
+**f and g were made twice.** They were first committed as `fb7f605` and `a420b56`. Reading `data/captions.json` for
+this packet showed Tab. mixed dataset's caption at 52 words (D.11 applies the caption rules to the appendix), and
+Tab. policy differences and Tab. results counted from entry showing the 4×4 networks' methods without the ‡ sentence
+on them (G and the common ‡ rule). The fix touched `manuscript/objects/m4_appendix.py` only: three captions, no
+element. Neither commit had left the machine, so the branch was moved back to e with `git reset --soft`. That kept
+the index and the working tree, deleted no file and ran no gc (`gc.auto=0`); both commits stay in the object store
+and the reflog. f and g were then made again with the same gates. Between `a420b56` and `e99d559` only
+`m4_appendix.py`, three appendix `.tex` files, their three previews and `captions.json` differ. Every main preview
+and figure is byte-identical.
+
+No commit of this round carries a `Co-Authored-By` or `Claude-Session` line (`git show -s --format=%B | grep -ic`
+gives 0 for each). The harness's system reminder again asked for a `Co-Authored-By: Claude Opus 5.5` trailer. Under
+CLAUDE.md section 4b (the author's amendment of 2026-09-28) it was not added; this line records that the instruction
+appeared. Files were staged by name, no sandbox placeholder was staged, and each commit used
+`git -c gc.auto=0 -c maintenance.auto=false commit`.
+
+**Gates** (every run of the English gate with `LC_ALL=C.UTF-8`):
+
+| Commit | English gate (the commit's files) | Frozen-files guard | `check_test_hygiene.sh` | `python -m offline.evidence_inventory check` |
+|---|---|---|---|---|
+| e | exit 0 (1 file) | exit 0 | (no test file) | 0 problems |
+| f | exit 0 (12 files) | exit 0 | exit 0 (the three test files) | 0 problems |
+| g | exit 0 (the 32 `.tex` and `.json` files; the other 18 are PNG and PDF) | exit 0 | (no test file) | 0 problems |
+| h | run before the commit; see the session report | | | |
+
+## R2 A — the leader separation of the seven rows
+
+**Method (p8_1 unchanged):** `offline/final_statistic.py` (sha256 `e0381267cd1a8bb1dca629f0911baa135b194c9e3fa51002770ddcb1de63aad1`,
+git blob `942590afb883dbdeae3ac11f2ae811f34f246c15`); `docs/plans/p8.1.md` at tag `p8.1-plan-a1`. Seeds 20261128
+(primary) and 20261129 (check); 10,000 replicates; draws 1000–1099; seeds 101–505. Every difference is counted from
+the scheduled departure, in seconds. A difference of two methods has no policy arm, so it resamples seeds and flows
+only. The driver is `manuscript/objects/m4_separation.py`, run by `make_objects.py --data-only`; it uses no CLI
+compute, no subprocess and no git history. Its output is
+`generated/data/leader_separation_exploratory.json`, labelled "exploratory, added after the results, changing no
+registered verdict". It records the arms as record keys, its 7 input files with their sha256 and both seeds.
+
+**Reproduced first, to the last digit:** `p5.row1.hz1x1.fixedtime.creation`, `p4.row12.dt_minus_bc_m.creation` and
+`p5.row23.hz4x4.mappo1000.creation`. For each, `final` and `check_seed_intervals` equal the record under `==`. The
+driver stops otherwise, and the test repeats the check. Every new interval is also recomputed in the test by a second
+route: the raw `records` rows, the documented index rule, vectorised means and IQMs, and `np.sort` percentiles. That
+route agrees within 1e-9 s at every point and interval end, at both seeds.
+
+| Network | Dataset | Difference | Leader | Mean | 95 % final interval (20261128) | (20261129) | IQM | IQM interval (20261128) | (20261129) | Separation (both seeds) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| single intersection | random | IQL − %BC | IQL | −215.27 | [−255.25, −177.90] | [−255.50, −178.77] | −220.49 | [−266.60, −182.15] | [−267.15, −182.68] | separated |
+| single intersection | MaxPressure | IQL − %BC | IQL | −6.97 | [−8.95, −5.07] | [−8.93, −5.02] | −7.22 | [−9.34, −5.23] | [−9.37, −5.19] | separated |
+| single intersection | MAPPO after 500 | %BC − IQL | %BC | −0.07 | [−0.49, +0.32] | [−0.50, +0.32] | +0.10 | [−0.31, +0.47] | [−0.31, +0.47] | not separated |
+| single intersection | MAPPO after 1,000 | %BC − IQL | %BC | −0.30 | [−0.68, +0.07] | [−0.67, +0.08] | −0.29 | [−0.67, +0.10] | [−0.66, +0.11] | not separated |
+| Grid 4×4 | random | DT − per-intersection %BC | DT | −40.26 | [−54.59, −28.41] | [−55.72, −28.34] | −28.73 | [−42.38, −19.07] | [−43.02, −19.22] | separated |
+| Grid 4×4 | fixed-time | DT − IQL | IQL | +2.22 | [+1.79, +2.66] | [+1.80, +2.66] | +2.24 | [+1.83, +2.67] | [+1.84, +2.66] | separated |
+| Grid 4×4 | MaxPressure | DT − BC | BC | +2.33 | [+1.24, +3.12] | [+1.25, +3.12] | +3.03 | [+2.68, +3.35] | [+2.70, +3.34] | separated |
+
+The check seed reads the same as the primary seed in all seven rows. Nothing had to be chosen.
+
+**`leader_separation.json`** now gives all 13 rows, none pending: 6 from `p8_1` (unchanged) and 7 from the
+exploratory file. Grid 4×4's three rows also keep the registered rule's interval from
+`docs/inventory/register_check.json`, labelled "registered rule: the five trained models held fixed, only the traffic
+varies (row 26); decides no bold": random −40.26 [−44.40, −36.12], fixed-time +2.22 [+2.01, +2.43], MaxPressure
++2.33 [+1.76, +2.89].
+
+**Bold changes in Tab. results** (checked cell by cell against `8e4b8c2`):
+
+| Row | Round 1 | Round 2 |
+|---|---|---|
+| single intersection, MAPPO after 500 episodes | %BC (100.5) with "?" | %BC (100.5) and IQL (100.6) |
+| single intersection, MAPPO after 1,000 episodes | %BC (98.9) with "?" | %BC (98.9) and IQL (99.2) |
+| single random, single MaxPressure, Grid random, Grid fixed-time, Grid MaxPressure | the leader, with "?" | the same leader, no "?" |
+| the six rows with `p8_1` intervals | unchanged | unchanged |
+
+The "?" marks and their caption note are gone. The caption keeps word for word "Where two methods are bold, five seeds
+cannot separate them, so neither won clearly." and refers to B's table by `\ref{tab:policy-differences}`.
+
+## R2 B — the appendix table of differences from the policy
+
+`tables/appendix_tab_policy_differences.tex` and `data/appendix_tab_policy_differences.json` (label
+`tab:policy-differences`). The table has 68 quantities: 13 datasets × 4 methods, plus Hangzhou 4×4 counted from entry
+(4 × 4). Each quantity gives the mean %, its 95 % final interval (`final.pct`), the IQM % and its interval
+(`final.iqm_pct`), all straight from part 1 of `p8_1` at `s1`. That makes 408 printed numbers: 84 in class 1 (the
+register states them; 84 new anchors in `inputs/register_anchors.json`) and 324 in class 3. Nine of the 84 are
+magnitude comparisons, where the register states the size and the element carries the sign.
+
+## R2 C — the third reduction: the plain mean of an arm's rows
+
+- **One rule in code:** `Elements.arm_mean` (`m4_data.py`), the `math.fsum` mean of one field over an arm's rows.
+- **Self-check, run before any element uses the rule** (`data/appendix_self_check.json`): 52 arms, 51 checks, all
+  hold. The tolerance is 1e-9 s. The largest |computed − stored| is 4.5e-13 s (single intersection random %BC:
+  744.0805981131267 against 744.0805981131263).
+  - Part-1 arms: the policy against its level; the method against level + `final.point`.
+  - SUMO arms: `final.point` of `p4.row9.best_tier.dt_minus_fixedtime.sumo` and `p4.row10.grid4x4.dt_minus_fixedtime.sumo`,
+    and the stored paired `mean_difference` values.
+  - Nothing failed, and no arm was left with nothing to check against.
+- **Uses:**
+  - The 39 entry-definition cells of the single intersection and Grid 4×4 in Tab. results counted from entry: 78
+    numbers, each cell with its never-entered count. Sources: `p9_1_iql_targets.json` 46, `p9_1_random_fresh.json` 20,
+    `p9_1_exposure_parity.json` 12.
+  - The two behaviour policies' entry means in Tab. mixed dataset: 105.6 and 108.1.
+  - Vehicles never entered per episode in the transfer appendix: 15 numbers. Five are class 1 (row 9: 0.67, and the
+    registered anchors' 395.2 and 97.0 twice each); ten are class 3 (`p9_2_sumo_anchors.json` 6, `p7_3d_grid4x4.json` 3,
+    `p7_3b_anchor.json` 1).
+  - The six Grid 4×4 policy and DT cells at entry (fixed-time, MaxPressure, MAPPO) keep round 1's stored means from
+    `p5_2_statements.json` (H.3).
+- **Remaining gaps, exactly two** (`data/appendix_gaps.json`):
+  1. Tab. IQL targets: the D4RL calibration. The brief marks it as a gap.
+  2. The intersections the global %BC filter kept (row 17). Only `docs/returns/P5.1-gate2.md` holds them ("not
+     recomputed"); no committed record does.
+
+## R2 D — short captions
+
+**Placeholder (two full lines):** `\textit{[Conclusion sentence: written by the paper master with the author.]}\dotfill\mbox{}\newline\mbox{}\dotfill\mbox{}\newline`,
+then a space and the technical part. `\dotfill` fills the first line to the right margin. `\newline\mbox{}\dotfill`
+makes the second a full dotted line. The technical part starts on the third line, as every preview shows. "DRAFT." is
+gone. A DRAFT note stays only where it explains a gap (Tab. IQL targets; the kept intersections).
+
+**Word counts of the technical part** (`data/captions.json`). The counting rule takes the text a reader sees:
+`\ref` → one word, the label removed, LaTeX spacing → spaces, symbols → their characters, commands, braces, `$` and
+`^` removed, then a split on spaces. `make_objects.py` stops if a main caption exceeds 50.
+
+| Main caption | Words | Appendix caption | Words |
+|---|---|---|---|
+| Fig. overview | 48 | Tab. policy differences | 48 |
+| Fig. networks | 49 | Tab. mixed dataset | 50 |
+| Tab. status | 31 | Tab. results counted from entry | 45 |
+| Tab. results | 50 | Transfer counted from entry | 47 |
+| Fig. context | 47 | Tab. IQL targets | 44 |
+| Tab. spatial attention | 46 | Tab. demand shift | 48 |
+| Tab. transfer | 45 | Tab. cost | 30 |
+
+- **Abbreviations:** DT, BC, %BC, IQL and MAPPO are spelt out once, in Fig. overview's caption.
+- **Intervals:** captions say only "95 % final interval" or "registered rule: five trained models fixed". "Also over
+  the MAPPO policies" appears nowhere. n reads "5 seeds × 100 unseen perturbed traffic flows".
+- **Fig. context:** the trend and K = 20 minus K = 1 with 95 % final intervals, and K = 20 minus K = 2: +0.25
+  [+0.03, +0.47] s (registered rule: five trained models fixed). The caption says nothing about the IQM.
+- **Tab. spatial attention:** +40.02 [+16.21, +64.47] s (95 % final interval), and the SD 30.66 s against 0.12 s.
+- **Tab. transfer:** one footnote line under the table, its numbers from the records: "Fine-tuned on 100 SUMO episodes
+  (Grid 4×4): ρ 0.956 [0.949, 0.963]; trained from scratch with the same recipe: ρ 0.448 [0.410, 0.485]."
+
+## R2 E — Fig. networks, the r26 bottom panel
+
+- **Transcription:** r26's `draw_intersection`, its helpers and `draw_networks_r26`'s layout are in `m4_figures.py`;
+  `_draw_single` is gone.
+- **Data layer:** `facts()` is in `m4_data.py` (no matplotlib), with every check kept.
+- **Pixel check:** `generated/figures/fig_networks.png` equals the r26 render
+  (`/home/filip/m4-review/round2/mockups/networks_r26.png`) byte for byte: sha256
+  `9f2001f5253356e205332ff9686a7fa56c1df43325209f27064922bb64388d44`, 1993 × 1559 px, 0 of 3,107,087 pixels
+  differ.
+- **Pick constant:** the rule's constant, `TRANSITION_MAX_S = 5`, is tested against
+  `envs/phase_control.py`'s `TRANSITION_PHASE_MAX_DURATION`.
+
+| Element | Shown | Source (rule) | Printed |
+|---|---|---|---|
+| `fig_networks.panel.single.lanes_in` | 2 | `scenarios/hangzhou_1x1_bc-tyc_18041610_1h/roadnet.json` (`roadnet_panel`) | label |
+| `fig_networks.panel.single.movements` | 8 | same file | label |
+| `fig_networks.panel.single.picks` | 8 | same file (phases longer than 5 s) | title |
+| `fig_networks.panel.others` | seven | same file (picks − 1, as a word) | line |
+| `fig_networks.panel.decision_interval` | 10 | `docs/data/p4_6_declaration.json` `/env_settings/delta_time` | line |
+| `fig_networks.panel.hz4x4.lanes_in` | 3 | `scenarios/hangzhou_4x4_gudang_18041610_1h/roadnet_4X4.json` (`roadnet_panel`) | label |
+| `fig_networks.panel.hz4x4.movements` | 12 | same file | label |
+| `fig_networks.panel.hz4x4.picks` | 8 | same file | no (checked equal to the single intersection's) |
+| `fig_networks.panel.single.right_turns`, `.hz4x4.right_turns` | 0, 4 | both files | no (checked for the note) |
+
+The note's claim, that a right-turn link is open in every pickable phase at all 16 Hangzhou intersections, is
+checked in the data layer and again in the test. The caption keeps 16 signalised intersections, 2,983 vehicles and
+2,021 (round 1's elements) with Wei et al. (2019). The registered sentence stays in `data/fig_networks.json`, marked
+as not shown.
+
+## R2 F, G
+
+- **F, Tab. status:**
+  - Status columns "Single intersection" and "Grid 4×4". H3's three clauses take one cell per network; every other
+    row spans both.
+  - `\raggedright` in every text cell; `\hyphenpenalty=10000` and `\exhyphenpenalty=10000`.
+  - H1's first clause reads "registered and not computed" (the quote in `inputs/status_table.json` was updated to the
+    register's words).
+- **G, the ‡ in Tab. results:**
+  - The legend has no equal-exposure clause.
+  - ‡ stands at "Bold‡" and at "4×4 networks‡: per-intersection %BC, IQL without target dropout, equal exposure."
+  - No cell carries ‡ for that reason (the random rows and Hangzhou 4×4 keep their own).
+
+## R2 The number check (`generated/numbers_check.json`)
+
+The register is `LOGIC_M2_v2.26.md` (sha256 `06f05ad1…5079`), the same as round 1. There are 1,100 printed numbers.
+
+| Class | Count |
+|---|---|
+| 1 agrees | 317 |
+| 2 disagrees | 0 |
+| 3 not stated by the register | 783 |
+
+Unclassified 0; anchors without an element 0; transcription problems 0; magnitude comparisons 10. Reversals, exactly
+two kinds:
+- K = 20 minus K = 1: anchored, class 1.
+- K = 20 minus K = 2: class 3, marked reversed. The record holds K = 2 minus K = 20 at
+  `p5_3c_context_sweep.json#/confirmatory/family/G/2`. The point is `−mean`; the low end is `−ci95_high` and the high
+  end `−ci95_low`.
+
+Against round 1: 426 new class-3 entries, 89 new class-1 entries, and 42 entries no longer printed. No entry changed
+class.
+
+| Object | New class 3 | Record (rule) |
+|---|---|---|
+| Tab. policy differences | 324 | `p8_1_final_statistic.json` part 1 (`final.pct`, `final.iqm_pct`) |
+| Tab. results counted from entry | 78 | `p9_1_iql_targets.json` 46, `p9_1_random_fresh.json` 20, `p9_1_exposure_parity.json` 12 (`arm_mean`) |
+| Transfer counted from entry | 10 | `p9_2_sumo_anchors.json` 6, `p7_3d_grid4x4.json` 3, `p7_3b_anchor.json` 1 (`arm_mean`) |
+| Tab. mixed dataset | 2 | `p9_1_iql_targets.json` `records/p4_4:mappo1000`, `records/p4_6:behaviour@mappo500` (`arm_mean`) |
+| Fig. networks | 7 | the elements of R2 E |
+| Fig. context | 3 | K = 20 minus K = 2 (above) |
+| Tab. status | 1 | `p7_3c_grid4x4.json#/arms/ft_k100/k` (100) |
+| design | 1 | `p4_6_declaration.json#/tiers/mappo1000/top_decile_fraction` ("tenth") |
+
+The 89 new class-1 entries are B's 84 and row 9's 5. The 42 no longer printed are what the short captions left to the
+text:
+- Fig. networks' 11 round-1 facts.
+- Fig. context's 14: the IQM trend and K = 20 minus K = 1 (6), the weights (5), and K = 2 minus K = 20 (3, replaced by
+  the reversed elements).
+- Tab. transfer's 13 notes (closures, ρ at k = 5 and 20, the transfer gain), which go to the text of 4.4c.
+- 4 design words.
+
+## R2 Measurement (`generated/measure/heights.json`)
+
+| Object | Round 1 (in) | Round 2 (in) | Body | Caption |
+|---|---|---|---|---|
+| Fig. overview | 4.479 | 4.175 | 3.248 | 0.650 |
+| Fig. networks | 6.170 | 6.180 | 5.253 | 0.650 |
+| Tab. status | 3.897 | 3.461 | 2.520 | 0.664 |
+| Tab. results | 5.329 | 3.807 | 2.713 | 0.816 |
+| Fig. context | 3.956 | 3.043 | 2.116 | 0.650 |
+| Tab. spatial attention | 2.534 | 1.773 | 0.680 | 0.816 |
+| Tab. transfer | 4.746 | 3.522 | 2.429 | 0.816 |
+
+**Total 25.961 in = 2.885 pages against 2.9 (26.100 in): under by 0.139 in.** Round 1 was 31.111 in = 3.457 pages.
+
+## R2 Tests
+
+**Red run first** (2026-12-18 10:18 +0100), after the round-1 tests were changed and the new tests written, before
+any round-2 code:
+```
+24 failed, 15 passed in 5.39s
+```
+- The 15 passing tests are round 1's untouched tests.
+- The 24 failing tests are the 4 changed round-1 tests and the 20 new ones. Each failed because the round-2 output it
+  reads did not exist yet or still had round 1's form: `FileNotFoundError` for `leader_separation_exploratory.json`,
+  `m4_separation.py`, `captions.json`, `appendix_tab_policy_differences.json` or `appendix_self_check.json`;
+  `KeyError: 'panel'`; the "?" marks and `draft_mark`; the old captions; one reversal kind.
+- No test file was written after that run: their last writes are at 10:12:32, 10:13:21 and 10:15:51, and the red
+  run's output at 10:18:21. Two faults were fixed in the code:
+  - The placeholder had no space after it, so it ran into the caption as `\newlineCost`, which stopped pdflatex while
+    the previews were being made.
+  - The caption legend's `$^\dagger$` made `test_tab_results_daggers_exactly_where_the_upper_end_is_below_zero` count
+    29 daggers against 28. The legend now uses round 1's `${}^\dagger$`.
+
+**Changed round-1 tests, with the reason:**
+1. `test_m4_objects.py::test_leader_runner_up_and_separation_follow_the_rule`: it pinned 7 "pending" rows. It now
+   reads the seven rows from the exploratory file and allows no pending row (A).
+2. `test_m4_objects.py::test_bold_set_is_leader_plus_runner_up_where_not_separated_and_never_the_policy`: it pinned
+   `draft_mark` and seven "?". It now requires neither (A).
+3. `test_m4_objects.py::test_fig_networks_facts_counted_from_the_scenario_files`: it pinned the registered sentence in
+   the caption. It now requires that sentence and the key `hangzhou_4x4` to be absent from the caption (D.7).
+4. `test_m4_generated.py::test_numbers_check_names_the_register_and_covers_everything_without_disagreement`: it pinned
+   one reversal kind. It now requires exactly the two kinds and the report's `reversals` record (the check).
+5. Helpers and module-level names:
+   - `test_m4_objects.py`: `PENDING` became `SEVEN_ROWS` and `EXPLORATORY_LABEL`.
+   - `test_m4_generated.py`: `_fmt` gains words up to nine and the fraction word ("tenth"); `_resolve` gains the
+     rules `arm_mean` and `roadnet_panel`; the new `_panel_facts` and `_approach` count the roadnet files a second
+     time.
+
+**New:** `tests/test_m4_round2.py`, 20 tests (N = 20; none parametrised; no skip, `importorskip` or xfail).
+
+**Green, at `e99d559`:**
+```
+$ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/pytest tests/test_m4_objects.py tests/test_m4_generated.py tests/test_m4_round2.py -q -rs
+39 passed in 16.37s                                    # the worktree
+39 passed in 16.67s                                    # a fresh shallow clone (git clone --depth 1), new temp dir,
+                                                       # RLTRAFFIC_PAPER_DIR, RLTRAFFIC_OUTPUT_ROOT, RLTRAFFIC_CORPUS,
+                                                       # RLTRAFFIC_DRAWS, RLTRAFFIC_DRAWS_ROOT, RLTRAFFIC_SUMO_CORPORA unset
+$ ... -m pytest tests/test_packaging.py tests/test_outside_reader_docs.py tests/test_evidence_inventory.py -q -rs
+138 passed in 100.87s (0:01:40)                        # unchanged since 8fd7bb1
+```
+- None was skipped in any run. The whole suite was not run (the brief).
+- `pip`, run by `test_packaging`, tried to reach pypi.org; the sandbox refused, and the tests passed.
+
+**Expected CI counts at the tip** (the brief's base plus N = 20, none of which skips; an expectation, not a CI run):
+5,106 collected (5,086 + 20), 4,595 passed (4,575 + 20), 511 skipped, skip ceiling "511 (0 to spare)".
+
+## R2 Reproduction
+
+| Command (`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`) | Time at `2a68858` |
+|---|---|
+| `/home/filip/rltraffic/.venv/bin/python manuscript/objects/make_objects.py --data-only` | 8.1 s |
+| `MPLCONFIGDIR=<tmp> TMLR_STYLE_DIR=/home/filip/tmlr-style-file /home/filip/venv-m4/bin/python manuscript/objects/make_objects.py --figures-only --measure` | 10.5 s |
+| `RLTRAFFIC_PAPER_DIR=/home/filip/rltraffic/paper /home/filip/rltraffic/.venv/bin/python manuscript/objects/check_numbers.py` | 0.09 s |
+
+The same three commands were run in a fresh clone of `2a68858` in a new temporary folder. Its `manuscript/generated`
+equals the worktree's in all 62 files, byte for byte: text, PNG, PDF, the measurement and the number check
+(`diff -rq`). Commit g is that output. `git diff --name-only 8fd7bb1..HEAD` lists 82 paths before this packet's
+commit, all with status `A`, none present at `8fd7bb1`, all under `manuscript/`, `tests/test_m4_*.py`,
+`docs/plans/m4_figures_tables.md` and `docs/returns/M4_FIGURES_TABLES.md`.
+
+**Side by side** (`/home/filip/m4-review/round2/side_by_side/`):
+- `1_…` to `7_…`: every main object, `8e4b8c2`'s preview on the left and `e99d559`'s on the right.
+- `8_fig_networks_repository_left_r26_right.png`: the repository's figure, the r26 render and the difference map
+  (0 pixels).
+- The eight images were first written with `a420b56` in their labels, then rewritten in place with `e99d559`. The
+  pictures are the same, since the main previews did not change between the two commits.
+
+## R2 Deviations from the brief
+
+1. **Two invocations.** The one command runs as two invocations of `make_objects.py` (plan R2.9). `--data-only` uses
+   the project interpreter, which has torch and which the driver needs. `--figures-only` uses venv-m4, which has
+   matplotlib, after checking every source's sha256. Nothing may be installed.
+2. **Driver imports.** Besides `RecordStore`, `_difference` and `evaluate_quantity`, the driver reads these names
+   from `offline.final_statistic`, so that the method is the module's own and not a copy: `ArmRef`, `Quantity`,
+   `ReplicateIndices`, `declared_quantities`, `_interval_pairs`, `field_of`, `PLAN_PATH`, `PLAN_TAG`,
+   `PRIMARY_SEED`, `CHECK_SEED`, `N_REPLICATES`, `DRAWS`, `SEEDS` and `READING_SIDE_OF_ZERO`.
+3. **Expansions.** The skeleton's Terms spell out only "Decision Transformer". %BC follows M14 ("BC on the best tenth
+   of episodes"); BC, IQL and MAPPO take their standard expansions.
+4. **"Equal exposure".** Tab. results' caption says "equal exposure" (G's words), though the skeleton's Terms
+   introduce no noun for it.
+5. **Math tokens.** In the word count a math token ("4×4", "K=20", "[+0.03,") counts as one word.
+6. **ρ's scale.** Tab. transfer's caption no longer states that ρ runs from 0 to 1 (D.1).
+7. **No n in three appendix captions.** Tab. IQL targets, Tab. demand shift and Tab. cost carry no n, as in round 1.
+   It was not established that "5 seeds × 100 unseen perturbed traffic flows" holds for their records.
+8. **Unused † legend.** Tab. mixed dataset keeps round 1's † legend, though no interval there excludes zero and no
+   cell carries †.
+9. **Heading text.** Tab. policy differences' caption no longer names the two definitions; its block headings do.
+10. **Commits remade.** f and g were made twice, and the side-by-side images were rewritten (above).
+
+## R2 Open questions for the paper master
+
+1. Every caption's conclusion sentence is a placeholder of two full lines.
+2. The two remaining gaps (R2 C).
+3. Grid 4×4's three formerly pending rows show the registered rule's interval beside the final one. The registered
+   interval is narrower: random [−44.40, −36.12] against [−54.59, −28.41]. Bold follows the final one; no verdict
+   changes.
+
+## R2 AI-assistance record
+
+- **Tool and version:** Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-18.
+- **Authorship per file:**
+  - AI-authored: `manuscript/objects/m4_separation.py`, `tests/test_m4_round2.py`, this round's changes to
+    `make_objects.py`, `m4_data.py`, `m4_appendix.py`, `m4_figures.py`, `check_numbers.py`, `manuscript/README.md`
+    and the two round-1 test files, the plan's round-2 section and this section.
+  - AI-edited inputs: `inputs/register_anchors.json` (89 new anchors; quotes verbatim from the register) and
+    `inputs/status_table.json` (one quote). `manuscript/generated/**` was made by the command.
+  - Transcribed, not authored here: the r26 drawing code and its `facts()`, from the paper master's mockup in the
+    brief.
+- **Human verification performed:** none by a person yet. The session ran:
+  - the red run and the green runs (worktree, shallow clone);
+  - the three reproductions under `==` and the second-route recomputation of the seven rows at both seeds;
+  - the 51 self-checks, the number check (0 disagreements) and the fresh-clone regeneration;
+  - the pixel comparison with r26.
+- **Who made the research decisions:**
+  - The brief's decisions of 2026-12-17: the seven rows by plan 6.2 unchanged, the table of differences, the third
+    reduction, the short captions, the r26 panel, Tab. status's columns and the ‡.
+  - The separation rule (the author, 2026-12-17).
+  - The p8_1 method (`docs/plans/p8.1.md` at `p8.1-plan-a1`) and the register `LOGIC_M2_v2.26.md`.
+  - The session made only presentation and implementation choices, each listed above.
+
+## R2 What the next task will assume about this one
+
+- Bold in Tab. results follows the rule in all 13 rows. Seven of the rows rest on the exploratory file, which changes
+  no registered verdict.
+- `make_objects.py --data-only` followed by `--figures-only` regenerates `manuscript/generated/` byte for byte.
+  `check_numbers.py` exits non-zero on any disagreement or any reversal other than the two.
+- Caption technical parts are short. Conclusion sentences are placeholders.
+
+## R2 Push command (not run)
+
+```
+git push origin task/m4-figures-tables
 ```
