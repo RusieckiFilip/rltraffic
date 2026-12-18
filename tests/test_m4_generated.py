@@ -214,6 +214,19 @@ def _resolve(element: dict) -> float:
     if kind == "roadnet_panel":
         facts = _panel_facts(_record(element["file"]), element["transition_max_s"])
         return float(facts[element["field"]])
+    # Round 3 (A.3): the counted numbers of the conclusion sentences.
+    if kind == "count_dt_alone_bold":  # the rows of Tab. results whose bold set is the DT alone
+        rows = _load(GEN / "data" / "tab_results.json")["rows"]
+        alone = [[r["network"], r["dataset"]] for r in rows if r["bold"] == ["DT"]]
+        assert alone == element["counted"], element["id"]
+        return float(len(alone))
+    if kind == "count_quantities":  # the distinct first groups of the matching p8_1 quantities, less "minus"
+        quantities = _record(element["file"])["quantities"]
+        groups = {m.group(1) for q in quantities if (m := re.fullmatch(element["match"], q["qid"]))}
+        return float(len(groups) - element["minus"])
+    if kind == "count_registered_hypotheses":  # the transcribed hypotheses whose cell opens "H<digit>:"
+        rows = _record(element["file"])["rows"]
+        return float(len({m.group(0) for r in rows if (m := re.match(r"H\d+(?=:)", r["hypothesis_cell"]))}))
     raise AssertionError(f"unknown rule {kind!r} for {element['id']}")
 
 
@@ -372,9 +385,14 @@ def test_map_copy_and_its_notice():
 
 def test_transcriptions_name_their_source_hash_and_version_line():
     files = sorted(INPUTS.glob("*.json"))
+    # Round 3 (A.2): conclusions.json holds the author's accepted sentences; it transcribes no file, so it is no
+    # transcription and carries no source block.
     assert {p.name for p in files} == {"status_table.json", "names.json", "hz4x4_crossings.json",
-                                       "register_anchors.json"}
+                                       "register_anchors.json", "conclusions.json"}
     for path in files:
+        if path.name == "conclusions.json":
+            assert "source" not in _load(path)
+            continue
         source = _load(path)["source"]
         assert re.fullmatch(r"[0-9a-f]{64}", source["sha256"]), path.name
         assert source["file"] and source["version_or_title_line"], path.name

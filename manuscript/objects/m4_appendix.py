@@ -259,10 +259,12 @@ def build_mixed(el: Elements, sc: SelfCheck) -> dict:
         body.append(f"\\quad {tex(method)} & {el.shown(att)}{dag} & {el.shown(entry)} & "
                     f"{tex(el.shown(diff['point']))} [{tex(el.shown(diff['low']))}, {tex(el.shown(diff['high']))}] & "
                     f"{tex(el.shown(pct['point']))} [{tex(el.shown(pct['low']))}, {tex(el.shown(pct['high']))}] \\\\")
+    # Round 3 (B.7): the dagger's legend stands only where the table shows a dagger.
+    legend = "; $^\\dagger$: faster (Tab.~\\ref{tab:results})" if any("\\dagger" in line for line in body) else ""
     text = (f"Mixed dataset, single intersection (half MAPPO after {el.shown('design.mappo_long')} episodes, half "
             f"after {el.shown('design.mappo_short')}): average travel time (s) from the scheduled departure and from "
             f"entry into the network; difference from MAPPO after {el.shown('design.mappo_long')} episodes (s, \\%), "
-            f"{final_interval(el, plural=True)}; $^\\dagger$: faster (Tab.~\\ref{{tab:results}}). {caption_n(el)}.")
+            f"{final_interval(el, plural=True)}{legend}. {caption_n(el)}.")
     return {"tex": _table_float("tab:mixed", with_placeholder(text), "@{}lcccc@{}", "4.2pt",
                                 "& Scheduled departure & Entry & Difference (s) & Difference (\\%) \\\\", body),
             "values": el.values_of(obj)}

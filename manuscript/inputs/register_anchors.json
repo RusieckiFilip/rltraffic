@@ -2358,6 +2358,13 @@
    "number": "97.0",
    "quote": "MaxPressure 97.0, fixed-time 395.2",
    "sign": "same"
+  },
+  {
+   "id": "conclusions.tab_results.rows",
+   "row": 5,
+   "number": "13",
+   "quote": "On all 13 tiers collected by one controller",
+   "sign": "same"
   }
  ]
 }

@@ -8,6 +8,13 @@
 % make_objects.py collects into
 % generated/measure/heights.json and adds the float separation \textfloatsep to. The objects are then set as floats on
 % the pages of main.pdf, which shows how they fill the pages. numbers.tex is read so that every macro compiles.
+%
+% Round 3 (A.5): the pages set each main object from a marked copy in marked/ (made in the temporary folder by
+% m4_figures.measure): \mfourmark at the start of the caption, at the end of its conclusion sentence and at the end of
+% the caption saves its position at shipout and writes "M4POS <name>.<mark> <y in sp>" to the log, from which the
+% sentence's lines and the caption's lines are counted with \small's baselineskip (the caption font). Each marked copy
+% is also measured in a box ("marked"), which must equal the unmarked height: the marks change no layout. The figures'
+% natural heights are recorded beside their natural widths.
 \documentclass[10pt]{article}
 \usepackage{tmlr}
 \usepackage{graphicx}
@@ -18,6 +25,7 @@
 \makeatletter
 \newsavebox\mfourbox
 \newcommand\mfourdim[2]{\typeout{M4DIM #1 \the\dimexpr#2\relax}}
+\DeclareRobustCommand\mfourmark[1]{\pdfsavepos\write-1{M4POS #1 \the\pdflastypos}}
 \newcommand\mfourset[3]{% #1 prefix, #2 name, #3 file
   \begingroup
   \renewenvironment{table}[1][]{\def\@captype{table}}{\par}%
@@ -28,16 +36,19 @@
   \endgroup}
 \newcommand\mfourmeasure[2]{%
   \mfourset{height}{#1}{#2}%
-  \begingroup\renewcommand\caption[2][]{}\mfourset{body}{#1}{#2}\endgroup}
+  \begingroup\renewcommand\caption[2][]{}\mfourset{body}{#1}{#2}\endgroup
+  \mfourset{marked}{#1}{marked/#2}}
 \newcommand\mfourwidth[2]{%
   \sbox\mfourbox{\includegraphics{#2}}%
-  \mfourdim{width.#1}{\wd\mfourbox}}
+  \mfourdim{width.#1}{\wd\mfourbox}%
+  \mfourdim{naturalheight.#1}{\ht\mfourbox+\dp\mfourbox}}
 \makeatother
 
 \begin{document}
 \mfourdim{textheight}{\textheight}
 \mfourdim{textwidth}{\textwidth}
 \mfourdim{floatsep}{\textfloatsep}
+{\small\mfourdim{smallbaselineskip}{\baselineskip}}
 
 \mfourmeasure{fig_overview}{figures/fig_overview}
 \mfourmeasure{fig_networks}{figures/fig_networks}
@@ -52,13 +63,13 @@
 \setcounter{figure}{0}
 \setcounter{table}{0}
 
-\input{figures/fig_overview}
-\input{figures/fig_networks}
-\input{tables/tab_status}
-\input{tables/tab_results}
-\input{figures/fig_context}
-\input{tables/tab_spatial_attention}
-\input{tables/tab_transfer}
+\input{marked/figures/fig_overview}
+\input{marked/figures/fig_networks}
+\input{marked/tables/tab_status}
+\input{marked/tables/tab_results}
+\input{marked/figures/fig_context}
+\input{marked/tables/tab_spatial_attention}
+\input{marked/tables/tab_transfer}
 \null
 \clearpage
 \end{document}

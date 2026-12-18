@@ -23,6 +23,11 @@ spatial attention, and since round 2 the plain mean of an arm's rows after its s
 differences of the driver (the p8_1 method unchanged). Every element is printed by an object or marked
 ``printed: false`` with the reason, never both (``Elements.check_printed``). The output is deterministic: running
 twice gives the same bytes.
+
+Round 3: the seven main captions open with the author's accepted sentences (``inputs/conclusions.json``);
+``data/captions.json`` records each caption's opening, sentence and technical part, and ``data/conclusions.json`` each
+printed sentence with the checks of its claims (A.4). The limit of a main caption's technical part is 50 words, 56 for
+Tab. results. ``--measure`` also counts each caption's lines and records Fig. networks' note gap (``heights.json``).
 """
 
 from __future__ import annotations
@@ -41,8 +46,8 @@ if str(HERE) not in sys.path:
 from m4_appendix import build_appendix  # noqa: E402
 from m4_data import (FORMAT_VERSION, ROOT, Elements, Store, build_context, build_design,  # noqa: E402
                      build_networks, build_overview, build_results, build_spatial, build_status, build_transfer,
-                     caption_words, figure_float, reader_text, results_tex, status_tex, style, transfer_tex,
-                     PLACEHOLDER)
+                     caption_parts, caption_words, figure_float, reader_text, results_tex, status_tex, style,
+                     transfer_tex, PLACEHOLDER)
 from m4_numbers import build_numbers, numbers_tex  # noqa: E402
 
 DEFAULT_OUT = ROOT / "manuscript" / "generated"
@@ -50,6 +55,8 @@ FIGURES = (("fig_overview", "fig:overview"), ("fig_networks", "fig:networks"), (
 MAIN = ("tab_results", "tab_status", "tab_spatial_attention", "tab_transfer", "fig_overview", "fig_networks",
         "fig_context")
 CAPTION_LIMIT = 50
+# Round 3 (B.1): the author's one exception to the limit of the technical part.
+CAPTION_LIMITS = {"tab_results": 56}
 
 
 def dump(obj: Any) -> str:
@@ -71,25 +78,41 @@ def _caption_of(tex: str) -> str:
     return tex[start:i - 1]
 
 
-def captions_doc(out: dict[str, str]) -> dict:
-    """Each caption's technical part and its word count (round 2, D.9); the limit binds the seven main captions."""
+def captions_doc(out: dict[str, str], el: Elements) -> dict:
+    """Each caption's opening, technical part and word count (round 2, D.9; round 3, A.6: a main caption opens with
+    its accepted sentence and its technical part is counted after it, an appendix caption keeps the placeholder). The
+    limit binds the seven main captions: 50 words, Tab. results 56 (round 3, B.1)."""
+    rendered = el.conclusions.rendered
     captions = {}
     for rel, text in sorted(out.items()):
         if not rel.endswith(".tex") or "\\caption{" not in text:
             continue
         name = rel.rsplit("/", 1)[1].removesuffix(".tex")
         caption = _caption_of(text)
-        captions[name] = {"file": rel, "main": name in MAIN, "words": caption_words(caption),
-                          "text": reader_text(caption[len(PLACEHOLDER):])}
-        if name in MAIN and captions[name]["words"] > CAPTION_LIMIT:
-            raise ValueError(f"{name}: {captions[name]['words']} words after the placeholder (limit {CAPTION_LIMIT})")
+        if name in MAIN:
+            sentence, opening = rendered[name]["printed"], rendered[name]["tex"]
+            technical = reader_text(caption_parts(caption, opening))
+            if reader_text(caption) != f"{sentence} {technical}":
+                raise ValueError(f"{name}: the caption does not read as its sentence, then its technical part")
+            captions[name] = {"file": rel, "main": True, "opening": "sentence", "sentence": sentence,
+                              "sentence_words": len(sentence.split(" ")),
+                              "words": caption_words(caption, opening), "text": technical,
+                              "reader_text": reader_text(caption)}
+            limit = CAPTION_LIMITS.get(name, CAPTION_LIMIT)
+            if captions[name]["words"] > limit:
+                raise ValueError(f"{name}: {captions[name]['words']} words after the sentence (limit {limit})")
+        else:
+            captions[name] = {"file": rel, "main": False, "opening": "placeholder",
+                              "words": caption_words(caption, PLACEHOLDER),
+                              "text": reader_text(caption_parts(caption, PLACEHOLDER))}
     if set(MAIN) - set(captions):
         raise ValueError(f"main captions missing: {sorted(set(MAIN) - set(captions))}")
     return {"format_version": FORMAT_VERSION,
-            "what": "each caption's technical part (after the two-line placeholder) as a reader sees it, and its "
-                    "words: a reference counts as one word, a label as none, spacing commands are spaces, every "
-                    "other command, brace, dollar and superscript mark goes, then the text is split on spaces",
-            "limit_main": CAPTION_LIMIT, "captions": captions}
+            "what": "each caption's opening (a main caption's accepted sentence, or the two-line placeholder of an "
+                    "appendix caption), its technical part as a reader sees it, and the technical part's words: a "
+                    "reference counts as one word, a label as none, spacing commands are spaces, every other command, "
+                    "brace, dollar and superscript mark goes, then the text is split on spaces",
+            "limit_main": CAPTION_LIMIT, "limit_tab_results": CAPTION_LIMITS["tab_results"], "captions": captions}
 
 
 def build_all(store: Store) -> tuple[dict[str, str], Elements]:
@@ -135,7 +158,8 @@ def build_all(store: Store) -> tuple[dict[str, str], Elements]:
         out[f"data/{name}.json"] = dump(doc)
 
     out["data/style.json"] = dump(style())
-    out["data/captions.json"] = dump(captions_doc(out))
+    out["data/captions.json"] = dump(captions_doc(out, el))
+    out["data/conclusions.json"] = dump(el.conclusions.doc())
     el.check_printed()
     out["sources.json"] = dump(el.sources())
     return dict(sorted(out.items())), el
@@ -177,10 +201,10 @@ def main(argv: list[str] | None = None) -> int:
 
     import m4_figures  # noqa: E402 (matplotlib only here)
 
-    m4_figures.draw_all(out_dir)
+    layout = m4_figures.draw_all(out_dir)
     m4_figures.previews(out_dir)
     if args.measure:
-        m4_figures.measure(out_dir)
+        m4_figures.measure(out_dir, layout)
     return 0
 
 

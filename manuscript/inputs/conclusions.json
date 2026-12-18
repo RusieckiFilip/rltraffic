@@ -1,0 +1,80 @@
+{
+ "format_version": "m4-conclusions/1.0",
+ "what": "The conclusion sentences of the seven main-text captions as the author accepted them (round-3 brief, A; style rule 17: no word and no punctuation mark may change). Per object: the sentence as accepted, the same sentence with a slot for each counted number, and each slot's element and rule. The data layer (manuscript/objects/m4_data.py) fills the slots with the elements' shown strings and stops unless the result is the accepted sentence; it runs the checks listed here (A.4) on the records and writes what each read to generated/data/conclusions.json. This file transcribes no file of paper/: the brief of round 3 is its source. 'one' and 'both' are plain words; H1 to H4 are labels.",
+ "accepted": "2026-12-18",
+ "accepted_by": "the author",
+ "objects": {
+  "fig_overview": {
+   "accepted": "Each offline method learns from one dataset and is compared with the behaviour policy that collected it, on the same unseen perturbed traffic flows.",
+   "with_slots": "Each offline method learns from one dataset and is compared with the behaviour policy that collected it, on the same unseen perturbed traffic flows.",
+   "slots": {},
+   "checks": []
+  },
+  "fig_networks": {
+   "accepted": "In the simulator, the 16 real intersections of Hangzhou 4×4 form a simplified, regular layout, like Grid 4×4, and every signal picks one of 8 phases.",
+   "with_slots": "In the simulator, the {signalised} real intersections of Hangzhou 4×4 form a simplified, regular layout, like Grid 4×4, and every signal picks one of {picks} phases.",
+   "slots": {
+    "signalised": {"element": "fig_networks.hz4x4.signalised", "rule": "Hangzhou 4×4's signalised intersections: the element Fig. networks' caption already counts (the intersections of roadnet_4X4.json with road links that are not virtual)"},
+    "picks": {"element": "fig_networks.panel.single.picks", "rule": "the phases the signal can pick: the element of the bottom panel's title (the file phases longer than the simulator's transition maximum)"}
+   },
+   "checks": [
+    "In roadnet_4X4.json and grid4x4_roadnet_red.json the 16 signalised intersections take four x values and four y values, equally spaced on each axis.",
+    "The roadnet files of all three networks have 8 phases the signal can pick, by round 2's rule."
+   ]
+  },
+  "tab_results": {
+   "accepted": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only 2 of the 13 datasets.",
+   "with_slots": "The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on only {dt_alone} of the {rows} datasets.",
+   "slots": {
+    "dt_alone": {"element": "conclusions.tab_results.dt_alone_bold", "rule": "the rows of Tab. results whose bold set is the DT alone"},
+    "rows": {"element": "conclusions.tab_results.rows", "rule": "the rows of Tab. results: the datasets one behaviour policy collected (p8_1, part 1), each one row"}
+   },
+   "checks": [
+    "The DT alone is bold in exactly two rows.",
+    "Among the ten datasets from non-random behaviour policies, the DT's largest gain over its policy (the point of final.pct of its part-1 quantity in p8_1, counted from the scheduled departure) equals the anchor macro:DTGridMappoPct (row 31) at the register's rounding."
+   ]
+  },
+  "fig_context": {
+   "accepted": "On the single intersection, we detected no benefit from a longer context, contrary to the registered hypothesis H4.",
+   "with_slots": "On the single intersection, we detected no benefit from a longer context, contrary to the registered hypothesis H4.",
+   "slots": {},
+   "checks": [
+    "H4's status in status_table.json is Refuted."
+   ]
+  },
+  "tab_spatial_attention": {
+   "accepted": "On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO dataset and changed little on the other two datasets.",
+   "with_slots": "On Grid 4×4, spatial attention destabilised the DT's training on the MAPPO dataset and changed little on the other {others} datasets.",
+   "slots": {
+    "others": {"element": "conclusions.tab_spatial_attention.other_rows", "rule": "the rows of Tab. spatial attention minus one, as a word (the rows: the datasets p8_1 holds the DT with spatial attention for, part 3)"}
+   },
+   "checks": [
+    "In p5_2_spatial_footprint.json, paper_sentences.TRIVIAL.chosen is true and paper_sentences.NON-TRIVIAL.chosen is false.",
+    "On the fixed-time and MaxPressure datasets, the table's DT and DT with spatial attention differ by less than 1 s."
+   ]
+  },
+  "tab_status": {
+   "accepted": "Of the four registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn.",
+   "with_slots": "Of the {hypotheses} registered hypotheses, only H3, on transfer, was confirmed in part; H4 was refuted, H1 was not computed and H2 was withdrawn.",
+   "slots": {
+    "hypotheses": {"element": "conclusions.tab_status.registered_hypotheses", "rule": "the registered hypotheses H1 to H4 in status_table.json (its rows whose hypothesis cell opens with H and a number), as a word"}
+   },
+   "checks": [
+    "H1's first clause reads 'registered and not computed'.",
+    "H2 reads 'Withdrawn (A25(a)), not tested'.",
+    "H3 has at least one clause that reads 'confirmed' and at least one that does not.",
+    "H4 reads 'Refuted'.",
+    "No clause of H1, H2 or H4 reads 'confirmed'."
+   ]
+  },
+  "tab_transfer": {
+   "accepted": "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the single intersection also both versions of the MaxPressure controller.",
+   "with_slots": "After zero-shot transfer to SUMO, the DT beat the fixed-time plan on both networks, and on the single intersection also both versions of the MaxPressure controller.",
+   "slots": {},
+   "checks": [
+    "Every interval of the transferred DT's difference from the fixed-time plan lies below zero, under both pairs of reference controllers on both networks.",
+    "On the single intersection, every interval of the transferred DT's difference from the MaxPressure controller lies below zero, under both pairs."
+   ]
+  }
+ }
+}

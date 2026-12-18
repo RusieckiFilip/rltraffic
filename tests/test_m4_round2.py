@@ -67,8 +67,11 @@ MAIN = {"tab_results": "tables/tab_results.tex", "tab_status": "tables/tab_statu
         "fig_context": "figures/fig_context.tex"}
 PLACEHOLDER = (r"\textit{[Conclusion sentence: written by the paper master with the author.]}"
                r"\dotfill\mbox{}\newline\mbox{}\dotfill\mbox{}\newline")
-ABBREVIATIONS = ("DT: Decision Transformer; BC: behaviour cloning; %BC: BC on the best tenth of episodes; "
+# Round 3 (B.4): %BC's expansion gains "by return".
+ABBREVIATIONS = ("DT: Decision Transformer; BC: behaviour cloning; %BC: BC on the best tenth of episodes by return; "
                  "IQL: implicit Q-learning; MAPPO: multi-agent proximal policy optimisation.")
+# Round 3 (B.1): the author's one exception; every other caption keeps 50 words.
+LIMITS = {"tab_results": 56}
 EXPANSIONS = ("Decision Transformer", "behaviour cloning", "Q-learning", "proximal policy")
 MINUS = "\u2212"
 
@@ -104,7 +107,9 @@ def _plain(tex: str) -> str:
     """LaTeX removed: spacing commands become spaces, symbols their characters, a reference "N", every other command
     and every brace, dollar and superscript mark disappears."""
     s = re.sub(r"\\(ref|label)\{[^}]*\}", lambda m: "N" if m.group(1) == "ref" else "", tex)
-    s = s.replace("\\,", " ").replace("~", " ").replace("\\ ", " ").replace("\\%", "%").replace("--", "\u2013")
+    # Round 3 (D): the em dash "---" is read before the en dash "--".
+    s = (s.replace("\\,", " ").replace("~", " ").replace("\\ ", " ").replace("\\%", "%").replace("---", "\u2014")
+         .replace("--", "\u2013"))
     for command, char in sorted(SYMBOLS.items(), key=lambda kv: -len(kv[0])):
         s = s.replace(command, char)
     s = re.sub(r"\\[A-Za-z]+\*?", "", s)
@@ -113,7 +118,16 @@ def _plain(tex: str) -> str:
 
 
 def _technical(rel: str) -> str:
+    """The technical part as a reader sees it: after the sentence of a main caption (round 3, A.1; the sentence as
+    ``captions.json`` gives it, which the round-3 tests pin word for word), after the placeholder of an appendix
+    caption (A.7)."""
     caption = _caption((GEN / rel).read_text(encoding="utf-8"))
+    main = [name for name, path in MAIN.items() if path == rel]
+    if main:
+        sentence = _load(GEN / "data" / "captions.json")["captions"][main[0]]["sentence"]
+        plain = _plain(caption)
+        assert plain.startswith(sentence + " "), rel
+        return plain[len(sentence) + 1:]
     assert caption.startswith(PLACEHOLDER), rel
     return _plain(caption[len(PLACEHOLDER):])
 
@@ -329,20 +343,29 @@ def test_the_appendix_gaps_left_are_the_two_without_any_record():
 
 # ---- D: short captions --------------------------------------------------------------------------------------------
 
-def test_every_caption_starts_with_the_two_line_placeholder():
+def test_every_caption_opens_with_its_sentence_or_the_two_line_placeholder():
+    """Round 3 (A.1, A.7): a main caption opens with its sentence and holds no placeholder; an appendix caption still
+    opens with the two-line placeholder."""
     files = _all_caption_files()
     assert set(MAIN.values()) <= set(files) and len(files) >= 14
+    sentences = {c["file"]: c.get("sentence") for c in _load(GEN / "data" / "captions.json")["captions"].values()}
     for rel in files:
         caption = _caption((GEN / rel).read_text(encoding="utf-8"))
-        assert caption.startswith(PLACEHOLDER), rel
-        assert caption.count("[Conclusion sentence") == 1, rel
+        if rel in MAIN.values():
+            assert "[Conclusion sentence" not in caption, rel
+            assert sentences[rel] and _plain(caption).startswith(sentences[rel] + " "), rel
+        else:
+            assert caption.startswith(PLACEHOLDER), rel
+            assert caption.count("[Conclusion sentence") == 1, rel
 
 
-def test_main_captions_have_at_most_50_words_after_the_placeholder():
+def test_main_captions_keep_their_word_limit_after_the_sentence():
+    """Round 3 (A.6, B.1): the technical part, counted after the sentence, has at most 56 words in Tab. results and
+    at most 50 in every other main caption."""
     counts = _load(GEN / "data" / "captions.json")["captions"]
     for name, rel in MAIN.items():
         words = _technical(rel).split(" ")
-        assert len(words) <= 50, (name, len(words))
+        assert len(words) <= LIMITS.get(name, 50), (name, len(words))
         assert counts[name]["words"] == len(words), name
         assert "DRAFT" not in _technical(rel), name
 
@@ -413,8 +436,9 @@ def test_tab_spatial_attention_caption_keeps_the_contrast_and_the_seed_spread():
         values = list(raw.values()) if isinstance(raw, dict) else raw
         return _fmt(float(np.std(np.asarray(values, dtype=np.float64), ddof=1)), "f2")
 
-    assert (f"{spread('p5_1:dt_spatial@grid4x4_mappo1000')} s against "
-            f"{spread('p5_1:dt_nomix@grid4x4_mappo1000')} s") in text
+    # Round 3 (B.5): "with" and "without" name the two arms.
+    assert (f"spread over seeds (SD): {spread('p5_1:dt_spatial@grid4x4_mappo1000')} s with, "
+            f"{spread('p5_1:dt_nomix@grid4x4_mappo1000')} s without spatial attention") in text
 
 
 # ---- E: the bottom panel of Fig. networks -------------------------------------------------------------------------
@@ -469,7 +493,10 @@ def test_fig_networks_panel_texts_word_for_word_from_their_elements():
             "what followed that choice, not what the other {w} would do.")
     assert text["single_line"] == line.format(i="10", w="seven")
     assert text["single_line"] == line.format(i=shown[panel["decision_interval"]], w=shown[panel["others_word"]])
-    assert text["note_right"] == "Hangzhou 4\u00d74: a right turn, from its own lane, is permitted in every phase."
+    # Round 3 (C): the note in two strings, the words unchanged.
+    assert (text["note_right_1"], text["note_right_2"]) == ("Hangzhou 4\u00d74: a right turn, from its own lane,",
+                                                            "is permitted in every phase.")
+    assert "note_right" not in text
     assert (text["label_single"], text["label_single_sub"]) == ("The single intersection",
                                                                 "2 lanes in per side, 8 movements")
     assert (text["label_hz4x4"], text["label_hz4x4_sub"]) == ("Each Hangzhou 4\u00d74 intersection",
@@ -501,6 +528,9 @@ def test_tab_status_two_status_columns_spans_raggedright_and_h1():
         if index in (3, 4, 5):  # H3's three clauses: one status per network
             assert "\\multicolumn" not in line and len(cells) == 4, line
             assert all(c.startswith("\\raggedright") for c in cells[2:]), line
+        elif index in (6, 8):  # round 3 (D): H4 and the budget test ran on the single intersection only
+            assert "\\multicolumn" not in line and len(cells) == 4, line
+            assert cells[2].startswith("\\raggedright ") and cells[3] == "\\raggedright ---", line
         else:
             assert len(cells) == 3 and cells[2].startswith("\\multicolumn{2}"), line
             assert "\\raggedright" in cells[2], line

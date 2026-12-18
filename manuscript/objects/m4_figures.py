@@ -7,7 +7,8 @@ source of numbers: every string a figure prints is read from ``data/<figure>.jso
 overview v10, Fig. networks v3 with the bottom panel of r26, approved on 2026-12-17) and the sketch of Fig. context
 (v1); the differences are listed in the Return Packet. Fig. networks' bottom panel is r26's ``draw_intersection`` and
 its helpers and r26's layout, transcribed (round 2, E); its texts come from the data layer, whose ``panel_facts`` is
-r26's ``facts()``.
+r26's ``facts()``. Round 3 (C): the note under the phase icons has two lines, and its smallest gap to the drawn content
+is measured before saving (``_note_gaps``); the measurement counts each main caption's lines (``measure``).
 
 Alignment convention: a figure draws exactly the elements its data file names, at the values ``sources.json`` holds,
 so the figure, the caption and the number check read one store. Output is deterministic: the PDF and PNG metadata carry
@@ -628,9 +629,10 @@ def _draw_body(ax: Any, n_in: dict, n_out: dict, moves: dict, H: float, L: float
             _paint_arrow(ax, s, lane, kinds[0], H)
 
 
-def draw_networks(out_dir: Path) -> None:
+def draw_networks(out_dir: Path) -> dict[str, Any]:
     """Fig. networks: the map and the grid on top (v3, their size and place in inches unchanged), and r26's bottom
-    panel: [the single intersection] [title, line, the 8 phases, the note] [one Hangzhou 4x4 intersection]."""
+    panel: [the single intersection] [title, line, the 8 phases, the note] [one Hangzhou 4x4 intersection]. Since
+    round 3 the note has two lines; returns the note's smallest gaps to the drawn content (``_note_gaps``)."""
     data = _load(out_dir / "data" / "fig_networks.json")
     crossings = _load(INPUTS / "hz4x4_crossings.json")
     val = _values(out_dir)
@@ -662,9 +664,11 @@ def draw_networks(out_dir: Path) -> None:
     fig.text(0.80, fy(0.985 * H_OLD + up), t_["title_grid"], ha="center", va="top", fontsize=8.6, color=NET_INK)
     fig.text(0.0, fy(0.335 * H_OLD + up), t_["attribution"], ha="left", va="top", fontsize=6.0, color="#7a7a7a")
     # the two drawings, at the two ends of the row, one scale
-    for x_in, rn, head, sub in ((0.0, single, t_["label_single"], t_["label_single_sub"]),
-                                (W - DRAW_IN, hz, t_["label_hz4x4"], t_["label_hz4x4_sub"])):
-        draw_intersection(fig.add_axes([fx(x_in), 0.0, fx(DRAW_IN), fy(DRAW_IN)]), rn, chosen, HALF_SPAN)
+    drawings = {}
+    for key, x_in, rn, head, sub in (("single", 0.0, single, t_["label_single"], t_["label_single_sub"]),
+                                     ("hz4x4", W - DRAW_IN, hz, t_["label_hz4x4"], t_["label_hz4x4_sub"])):
+        drawings[key] = fig.add_axes([fx(x_in), 0.0, fx(DRAW_IN), fy(DRAW_IN)])
+        draw_intersection(drawings[key], rn, chosen, HALF_SPAN)
         # labels flush with the figure's outer edge, so a long label runs inwards, never past the frame
         ha, lx = ("left", fx(x_in)) if x_in == 0.0 else ("right", fx(x_in + DRAW_IN))
         fig.text(lx, fy(B), head, ha=ha, va="top", fontsize=7.6, color=NET_INK)
@@ -675,16 +679,100 @@ def draw_networks(out_dir: Path) -> None:
     left = DRAW_IN + ((W - 2 * DRAW_IN) - row) / 2
     mid = DRAW_IN / 2
     ih = icon                                       # square icons
+    icons = []
     for k, mv in enumerate(phases):
-        _draw_phase(fig.add_axes([fx(left + k * pitch), fy(mid - ih / 2 - 0.16), fx(icon), fy(ih)]), mv,
-                    BLUE if k == 1 else GREY)
+        icons.append(fig.add_axes([fx(left + k * pitch), fy(mid - ih / 2 - 0.16), fx(icon), fy(ih)]))
+        _draw_phase(icons[-1], mv, BLUE if k == 1 else GREY)
     cx = fx(W / 2)
-    fig.text(cx, fy(mid - ih / 2 - 0.27), t_["note_right"], ha="center", va="center", fontsize=6.6,
-             color=NET_INK2)
+    # Round 3 (C): the note in two lines centred under the icons; the first line stands where round 2's one line
+    # stood (its top found from that line, measured at 300 dpi), the second follows at the panel's line pitch.
+    note_y = fy(mid - ih / 2 - 0.27)
+    note_style = {"ha": "center", "fontsize": 6.6, "color": NET_INK2}
+    note_top = _top_of_line(fig, cx, note_y, t_["note_right_1"], note_style)
+    note = fig.text(cx, note_top, f"{t_['note_right_1']}\n{t_['note_right_2']}", va="top", multialignment="center",
+                    linespacing=1.3, **note_style)
     fig.text(cx, fy(mid + ih / 2 + 0.52), t_["title_single"], ha="center", va="top", fontsize=8.6, color=NET_INK)
     fig.text(cx, fy(mid + ih / 2 + 0.30), t_["single_line"], ha="center", va="top", fontsize=6.6,
              color=NET_INK2, linespacing=1.3)
+    gaps = _note_gaps(fig, note, {"hz4x4": [drawings["hz4x4"]], "single": [drawings["single"]], "icons": icons})
+    if min(g["in"] for g in gaps.values()) <= 0:
+        raise ValueError(f"Fig. networks: the note touches a drawing: {gaps}")
     _save(fig, out_dir, "fig_networks", tight=True)
+    return {"dpi": MEASURE_DPI, "lines": [t_["note_right_1"], t_["note_right_2"]],
+            **{f"gap_to_{key}_{unit}": g[unit] for key, g in gaps.items() for unit in ("in", "px")},
+            "method": ("the smallest distance between the note's text extent and the extent of every patch, line and "
+                       "text drawn in each set of axes (the drawing of Hangzhou 4x4, the drawing of the single "
+                       "intersection, the eight phase icons), each clipped to its axes and padded by half its line "
+                       "width, at 300 dpi before saving; px are pixels of the 300-dpi PNG (the crop moves, never "
+                       "scales); a gap of zero or less stops the build")}
+
+
+MEASURE_DPI = 300
+
+
+def _at_dpi(fig: plt.Figure, dpi: float) -> Any:
+    """A renderer for ``fig`` at ``dpi``; the caller restores the figure's own dpi before saving."""
+    fig.set_dpi(dpi)
+    return fig.canvas.get_renderer()
+
+
+def _top_of_line(fig: plt.Figure, x: float, y: float, line: str, style: dict) -> float:
+    """The top, in figure coordinates, of one line of text set with ``va="center"`` at (x, y): where round 2's note
+    stood. Measured on a probe text that is removed again."""
+    own = fig.dpi
+    probe = fig.text(x, y, line, va="center", **style)
+    renderer = _at_dpi(fig, MEASURE_DPI)
+    top = probe.get_window_extent(renderer).y1
+    probe.remove()
+    fig_top = fig.transFigure.inverted().transform((0.0, top))[1]
+    fig.set_dpi(own)
+    return float(fig_top)
+
+
+def _drawn_extents(ax: Any, renderer: Any, dpi: float) -> list[Any]:
+    """Every patch, line and text drawn in ``ax`` (axis lines are off): its display extent, clipped to the axes and
+    padded by half its line width, so a gap measured to it is never overstated."""
+    from matplotlib.transforms import Bbox
+
+    frame = ax.get_window_extent(renderer)
+    boxes = []
+    for artist in list(ax.patches) + list(ax.lines) + list(ax.texts) + list(ax.collections):
+        if not artist.get_visible():
+            continue
+        extent = artist.get_window_extent(renderer)
+        clipped = Bbox.intersection(extent, frame)
+        if clipped is None:
+            continue
+        lw = artist.get_linewidth() if hasattr(artist, "get_linewidth") else 0.0
+        lw = float(max(lw)) if hasattr(lw, "__len__") else float(lw or 0.0)
+        pad = lw / 72.0 * dpi / 2.0
+        boxes.append(Bbox.from_extents(clipped.x0 - pad, clipped.y0 - pad, clipped.x1 + pad, clipped.y1 + pad))
+    return boxes
+
+
+def _box_gap(a: Any, b: Any) -> float:
+    """The distance between two boxes; zero or less where they touch or overlap (minus the smaller overlap)."""
+    dx = max(b.x0 - a.x1, a.x0 - b.x1)
+    dy = max(b.y0 - a.y1, a.y0 - b.y1)
+    if dx > 0 and dy > 0:
+        return math.hypot(dx, dy)
+    return max(dx, dy)
+
+
+def _note_gaps(fig: plt.Figure, note: Any, groups: dict[str, list[Any]]) -> dict[str, dict[str, float]]:
+    """The smallest gap from the note to the drawn content of each group of axes, at 300 dpi, in inches and px."""
+    own = fig.dpi
+    renderer = _at_dpi(fig, MEASURE_DPI)
+    text = note.get_window_extent(renderer)
+    out = {}
+    for key, axes in groups.items():
+        boxes = [b for ax in axes for b in _drawn_extents(ax, renderer, MEASURE_DPI)]
+        if not boxes:
+            raise ValueError(f"no drawn content found in {key}")
+        gap_in = round(min(_box_gap(text, b) for b in boxes) / MEASURE_DPI, 4)
+        out[key] = {"in": gap_in, "px": round(gap_in * MEASURE_DPI, 1)}
+    fig.set_dpi(own)
+    return out
 
 
 # ---- Fig. context (as r17_context.py, sketch v1) ---------------------------------------------------------------
@@ -750,11 +838,14 @@ def draw_context(out_dir: Path) -> None:
     _save(fig, out_dir, "fig_context")
 
 
-def draw_all(out_dir: Path) -> None:
+def draw_all(out_dir: Path) -> dict[str, Any]:
+    """The three figures; returns what the measurement records of their layout (round 3: Fig. networks' note)."""
     draw_overview(out_dir)
-    draw_networks(out_dir)
+    note = draw_networks(out_dir)
     draw_context(out_dir)
-    print(f"figures: 3 PDF and 3 PNG in {out_dir / 'figures'}")
+    print(f"figures: 3 PDF and 3 PNG in {out_dir / 'figures'}; Fig. networks' note: "
+          f"{note['gap_to_hz4x4_in']} in ({note['gap_to_hz4x4_px']} px) from the Hangzhou 4x4 drawing")
+    return {"fig_networks_note": note}
 
 
 # ---- previews: each table and figure float as it sets on a 6.5 in text width -------------------------------------
@@ -814,7 +905,43 @@ OBJECTS = (("fig_overview", "figures/fig_overview"), ("fig_networks", "figures/f
 PT_PER_IN = 72.27
 
 
-def measure(out_dir: Path) -> None:
+MARKS = ("s0", "s1", "t1")   # round 3 (A.5): caption start, end of the sentence, caption end
+SENTENCE_LINE_LIMIT = 2
+
+
+def _caption_span(tex: str) -> tuple[int, int]:
+    """Start and end (exclusive) of the argument of a float's one ``\\caption{...}``, by brace matching."""
+    if tex.count("\\caption{") != 1:
+        raise ValueError("a float must hold exactly one \\caption")
+    start = tex.index("\\caption{") + len("\\caption{")
+    depth, i = 1, start
+    while depth:
+        depth += {"{": 1, "}": -1}.get(tex[i], 0) if tex[i - 1] != "\\" else 0
+        i += 1
+    return start, i - 1
+
+
+def _marked(tex: str, name: str, sentence_tex: str) -> str:
+    """A main object's float with the three position marks in its caption (round 3, A.5); nothing else changes."""
+    start, end = _caption_span(tex)
+    caption = tex[start:end]
+    if not caption.startswith(sentence_tex + " "):
+        raise ValueError(f"{name}: the caption does not open with its sentence")
+    mark = {m: f"\\mfourmark{{{name}.{m}}}" for m in MARKS}
+    body = mark["s0"] + sentence_tex + mark["s1"] + caption[len(sentence_tex):] + mark["t1"]
+    return tex[:start] + body + tex[end:]
+
+
+def _lines(y_first: float, y_last: float, baselineskip: float, what: str) -> int:
+    """Lines from the first mark's baseline down to the last's, both counted; the drop must be whole baselines."""
+    steps = (y_first - y_last) / baselineskip
+    if abs(steps - round(steps)) > 0.05 or steps < -0.05:
+        raise ValueError(f"{what}: the marks are {y_first - y_last:.3f} pt apart, not a whole number of "
+                         f"baselines of {baselineskip} pt")
+    return int(round(steps)) + 1
+
+
+def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
     style_dir = os.environ.get("TMLR_STYLE_DIR")
     if not style_dir:
         raise SystemExit("--measure needs TMLR_STYLE_DIR (the TMLR style checkout)")
@@ -822,6 +949,7 @@ def measure(out_dir: Path) -> None:
     sty_sha = hashlib.sha256((style / "tmlr.sty").read_bytes()).hexdigest()
     commit = subprocess.run(["git", "-C", str(style), "rev-parse", "HEAD"], check=True, capture_output=True,
                             text=True).stdout.strip()
+    sentences = _load(out_dir / "data" / "conclusions.json")["sentences"]
     env = _tex_env()
     env["TEXINPUTS"] = f".:{style}//:"
     with tempfile.TemporaryDirectory(prefix="m4-measure-") as tmp:
@@ -830,26 +958,43 @@ def measure(out_dir: Path) -> None:
         shutil.copyfile(out_dir / "numbers.tex", work / "numbers.tex")
         for sub in ("tables", "figures"):
             (work / sub).mkdir()
+            (work / "marked" / sub).mkdir(parents=True)
             for f in (out_dir / sub).iterdir():
                 if f.suffix in (".tex", ".pdf"):
                     shutil.copyfile(f, work / sub / f.name)
+        for name, rel in OBJECTS:
+            tex = (out_dir / f"{rel}.tex").read_text(encoding="utf-8")
+            (work / "marked" / f"{rel}.tex").write_text(_marked(tex, name, sentences[name]["tex"]), encoding="utf-8")
         _pdflatex(work, "main", env)
         log = (work / "main.log").read_text(encoding="latin-1")
         (out_dir / "measure").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / "main.pdf", out_dir / "measure" / "main.pdf")
     found = dict(re.findall(r"^M4DIM (\S+) ([0-9.]+)pt$", log, flags=re.M))
+    marks = re.findall(r"^M4POS (\S+) (-?\d+)$", log, flags=re.M)
+    positions = {key: int(sp) / 65536.0 for key, sp in marks}
+    if len(marks) != len(positions) or set(positions) != {f"{n}.{m}" for n, _ in OBJECTS for m in MARKS}:
+        raise ValueError(f"each position mark must be written exactly once: {sorted(k for k, _ in marks)}")
     sep = float(found["floatsep"])
+    baselineskip = float(found["smallbaselineskip"])
     objects: dict[str, dict[str, Any]] = {}
     for name, _ in OBJECTS:
         box, body = float(found[f"height.{name}"]), float(found[f"body.{name}"])
+        if float(found[f"marked.{name}"]) != box:
+            raise ValueError(f"{name}: the marked copy is {found[f'marked.{name}']} pt high, the object {box} pt")
         entry: dict[str, Any] = {"box_in": round(box / PT_PER_IN, 3), "body_in": round(body / PT_PER_IN, 3),
                                  "caption_in": round((box - body) / PT_PER_IN, 3),
                                  "height_in": round((box + sep) / PT_PER_IN, 3)}
         if f"width.{name}" in found:
             natural = float(found[f"width.{name}"]) / PT_PER_IN
             entry["natural_width_in"] = round(natural, 3)
+            entry["natural_height_in"] = round(float(found[f"naturalheight.{name}"]) / PT_PER_IN, 3)
             entry["scale_to_text_width"] = round(float(found["textwidth"]) / PT_PER_IN / natural, 3)
+        y = {m: positions[f"{name}.{m}"] for m in MARKS}
+        entry["sentence_lines"] = _lines(y["s0"], y["s1"], baselineskip, f"{name}, sentence")
+        entry["technical_lines"] = _lines(y["s1"], y["t1"], baselineskip, f"{name}, technical part")
+        entry["caption_lines"] = _lines(y["s0"], y["t1"], baselineskip, f"{name}, caption")
         objects[name] = entry
+    too_long = {n: o["sentence_lines"] for n, o in objects.items() if o["sentence_lines"] > SENTENCE_LINE_LIMIT}
     text_height = round(float(found["textheight"]) / PT_PER_IN, 3)
     total = round(sum(o["height_in"] for o in objects.values()), 3)
     heights = {
@@ -857,15 +1002,27 @@ def measure(out_dir: Path) -> None:
         "what": ("the height of each of the seven objects set in the TMLR template at the text width: the box height "
                  "plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is "
                  "the object set without its caption and caption_in the difference (the caption with its skip); "
-                 "figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width)"),
+                 "figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; "
+                 "natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, "
+                 "technical_lines (counting the line the sentence ends on) and caption_lines are counted on the "
+                 "pages of main.pdf from position marks in each caption, with \\small's baselineskip "
+                 "(caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, "
+                 "measured in the figure layer"),
         "tmlr_commit": commit,
         "tmlr_sty_sha256": sty_sha,
         "text_height_in": text_height,
         "text_width_in": round(float(found["textwidth"]) / PT_PER_IN, 3),
         "float_separation_in": round(sep / PT_PER_IN, 3),
+        "caption_baselineskip_pt": baselineskip,
         "objects": objects,
         "total_in": total,
         "total_pages": round(total / text_height, 3),
     }
+    if layout and "fig_networks_note" in layout:
+        heights["fig_networks_note"] = layout["fig_networks_note"]
     (out_dir / "measure" / "heights.json").write_text(json.dumps(heights, indent=1) + "\n", encoding="utf-8")
-    print(f"measurement: {total} in = {heights['total_pages']} pages of {text_height} in")
+    print(f"measurement: {total} in = {heights['total_pages']} pages of {text_height} in; sentence lines "
+          f"{ {n: o['sentence_lines'] for n, o in objects.items()} }")
+    if too_long:
+        raise SystemExit(f"a conclusion sentence takes more than {SENTENCE_LINE_LIMIT} lines: {too_long} "
+                         "(round 3, A.5: stop and report; no sentence is changed to fit)")

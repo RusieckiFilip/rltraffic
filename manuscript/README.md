@@ -7,9 +7,11 @@ briefs allow: three reductions (the means of Fig. context, the seed spread of Ta
 2, the plain mean of an arm's rows after its self-check, `generated/data/appendix_self_check.json`) and the seven
 exploratory leader differences of Tab. results (`objects/m4_separation.py`, the p8_1 method unchanged, written to
 `generated/data/leader_separation_exploratory.json` and labelled "exploratory, added after the results, changing no
-registered verdict"). Each caption opens with a two-line placeholder for its conclusion sentence, which the paper
-master writes with the author, followed by a short technical part (at most 50 words in the seven main captions;
-`generated/data/captions.json` counts them).
+registered verdict"). Each of the seven main captions opens with its conclusion sentence as the author accepted it on
+2026-12-18 (round 3; `inputs/conclusions.json`: the sentence, the same with a slot for each counted number, and each
+slot's element and rule), followed by a short technical part (at most 50 words; Tab. results 56). Each appendix
+caption still opens with a two-line placeholder for its sentence. `generated/data/captions.json` counts the words,
+and `generated/data/conclusions.json` records each printed sentence and the checks of its claims on the records.
 
 The seven objects: Fig. overview, Fig. networks, Tab. status, Tab. results, Fig. context, Tab. spatial attention and
 Tab. transfer. The appendix drafts (`appendix_*`) sit outside the page measurement.
@@ -18,13 +20,13 @@ Tab. transfer. The appendix drafts (`appendix_*`) sit outside the page measureme
 
 | Path | What it holds |
 |---|---|
-| `inputs/` | Transcriptions from the paper master's files (`status_table.json`, `names.json`, `hz4x4_crossings.json`, `register_anchors.json`), each with its source's sha256 and version or title line; `osm/` holds a byte copy of the OpenStreetMap extract with its licence notice (`osm/NOTICE.md`: ODbL, not this repository's licence). |
+| `inputs/` | Transcriptions from the paper master's files (`status_table.json`, `names.json`, `hz4x4_crossings.json`, `register_anchors.json`), each with its source's sha256 and version or title line; `conclusions.json` (round 3), the author's accepted sentences, which transcribe no file; `osm/` holds a byte copy of the OpenStreetMap extract with its licence notice (`osm/NOTICE.md`: ODbL, not this repository's licence). |
 | `objects/make_objects.py` | The one command (below). |
 | `objects/m4_data.py`, `m4_numbers.py`, `m4_appendix.py` | The data layer: every shown number as an element with its rule, the tables' LaTeX, the figures' strings, `numbers.tex`. Standard library and numpy only. |
 | `objects/m4_separation.py` | The round-2 driver: the leader separation of the seven rows of Tab. results without a final interval in p8_1. Imports `offline/final_statistic.py` (and through it torch); imported only inside `build_all`. |
 | `objects/m4_figures.py` | The figure layer (matplotlib), the previews (`pdflatex`, `pdftoppm`) and the page measurement (the TMLR style). |
 | `objects/check_numbers.py` | Sorts every printed number against the register (below). |
-| `measure/main.tex` | The measurement document: the seven objects in the TMLR template, no prose. |
+| `measure/main.tex` | The measurement document: the seven objects in the TMLR template, no prose; since round 3 it also counts each caption's lines from position marks in marked copies of the seven objects. |
 | `generated/` | Everything the command writes; committed, never edited by hand. |
 
 There is no `__init__.py` anywhere under `manuscript/`: it is not a package and is not shipped.
@@ -67,17 +69,19 @@ into one of three classes:
    second reversal, is class 3 and recorded the same way in the report's `reversals`);
 2. **disagrees**: the command exits non-zero, and the disagreement is reported, never resolved by choosing a side;
 3. **not stated by the register**: the number comes from a record that the register's Evidence column names for one of
-   the number's rows, or it is a design number or a scenario fact taken from a committed file; these are listed for
-   the paper master.
+   the number's rows, or it is a design number or a scenario fact taken from a committed file, or (round 3) a count
+   for a conclusion sentence by the rule `inputs/conclusions.json` names; these are listed for the paper master.
 
-It also checks every transcription in `inputs/` against its source (sha256, version line, quotes). The result, with
-the register's sha256 and version line, is `generated/numbers_check.json`.
+It also checks every transcription in `inputs/` against its source (sha256, version line, quotes); `conclusions.json`
+is not a transcription. The result, with the register's sha256 and version line, is `generated/numbers_check.json`.
 
 ## The tests
 
-`tests/test_m4_generated.py`, `tests/test_m4_objects.py` and `tests/test_m4_round2.py` read only committed files: no
-simulator, no corpus, no `output/`, no `paper/`, no matplotlib and no TeX, so they run in CI as they are and none
-skips. `test_m4_round2.py` imports the driver (and through it torch, a declared dependency) for its reproduction test.
+`tests/test_m4_generated.py`, `tests/test_m4_objects.py`, `tests/test_m4_round2.py` and `tests/test_m4_round3.py`
+read only committed files: no simulator, no corpus, no `output/`, no `paper/`, no matplotlib and no TeX, so they run
+in CI as they are and none skips. `test_m4_round2.py` imports the driver (and through it torch, a declared dependency)
+for its reproduction test. `test_m4_round3.py` holds the seven accepted sentences itself and checks each counted number
+and each claim check by its own route.
 
 ## Names and markers
 

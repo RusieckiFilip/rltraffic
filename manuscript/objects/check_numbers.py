@@ -24,11 +24,14 @@ falls into one class:
 3. **not stated by the register** -- no anchor, and the element comes from a record that the register's Evidence
    column names for one of the element's rows, or it is a design number or a scenario fact (the objects ``design``,
    ``fig_overview``, ``fig_networks`` and the macros without a register row), whose source is a committed file named
-   in ``sources.json``. Listed for the paper master. A reversed element of this class keeps sign ``reversed``.
+   in ``sources.json``, or (round 3) a count for a conclusion sentence (the object ``conclusions``) by the rule
+   ``inputs/conclusions.json`` names. Listed for the paper master, with record and pointer or rule. A reversed element
+   of this class keeps sign ``reversed``.
 
 An element that fits none of these is **unclassified** and the check exits non-zero. Axis tick labels are not numbers
 of a record; they are listed apart (``scale_labels``). Each transcription in ``inputs/`` is verified against its
-source (sha256, version or title line, and every quoted text); a mismatch exits non-zero.
+source (sha256, version or title line, and every quoted text); a mismatch exits non-zero. ``inputs/conclusions.json``
+(round 3) holds the author's accepted sentences and transcribes no source, so it is not a transcription.
 
 Alignment convention: an element's value is the one ``sources.json`` records (the data layer's, resolved again by the
 tests); this check compares, it computes nothing. Elements marked ``printed: false`` (kept in the data for the
@@ -55,6 +58,9 @@ VERSION_PREFIX = "**Version 2.26"
 MINUS = "−"
 NUMBER = re.compile(r"[−+-]?\d[\d,]*(?:\.\d+)?")
 DESIGN_OBJECTS = {"design", "fig_overview", "fig_networks"}
+# Round 3: the counts of the conclusion sentences, and the one input that is no transcription.
+CONCLUSIONS_OBJECT = "conclusions"
+NOT_A_TRANSCRIPTION = ("conclusions.json",)
 REVERSALS = ("k20_minus_k1", "k20_minus_k2")
 CLASSES = ("agrees", "disagrees", "not stated by the register", "unclassified")
 
@@ -170,6 +176,10 @@ def classify(eid: str, obj: str, element: dict, anchor: dict | None, rows: dict[
             obj, "a design number")
         entry.update({"class": "not stated by the register", "why": kind})
         return entry
+    if obj == CONCLUSIONS_OBJECT:
+        entry.update({"class": "not stated by the register",
+                      "why": "a count for a conclusion sentence by the rule conclusions.json names"})
+        return entry
     named = [(r, f) for r in reg_rows if r in rows for f in files if named_in_evidence(f, rows[r]["evidence"])]
     if named and all(any(f == g for _, g in named) for f in files):
         entry.update({"class": "not stated by the register",
@@ -184,6 +194,8 @@ def verify_transcriptions(paper: Path, register_text: str, rows: dict[int, dict]
     """Each transcription against its source: sha256, version or title line, and every quoted text."""
     out = []
     for path in sorted(INPUTS.glob("*.json")):
+        if path.name in NOT_A_TRANSCRIPTION:
+            continue
         doc = json.loads(path.read_text(encoding="utf-8"))
         src = doc["source"]
         source_path = paper / src["file"]
