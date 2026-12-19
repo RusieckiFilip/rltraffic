@@ -22,7 +22,9 @@ by hand and nothing is computed beyond the reductions the briefs allow (the mean
 spatial attention, and since round 2 the plain mean of an arm's rows after its self-check) and the seven exploratory
 differences of the driver (the p8_1 method unchanged). Every element is printed by an object or marked
 ``printed: false`` with the reason, never both (``Elements.check_printed``). The output is deterministic: running
-twice gives the same bytes.
+twice gives the same bytes. For the figures, previews and measurement this holds only with the font files
+``inputs/fonts.json`` pins and with Liberation Sans installed, and the figure layer stops otherwise (round 5; before
+it, Fig. networks' face came from matplotlib's font cache).
 
 Round 3: the seven main captions open with the author's accepted sentences (``inputs/conclusions.json``);
 ``data/captions.json`` records each caption's opening, sentence and technical part, and ``data/conclusions.json`` each

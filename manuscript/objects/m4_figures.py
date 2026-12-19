@@ -14,11 +14,15 @@ bands); the map places each street label as ``street_labels`` says, "Xueyuan Rd"
 box is measured against the map's frame before saving (``_street_label_gaps``), and a label crossing the frame stops
 the build. The revised round-4 brief: pdflatex runs twice on the measurement document and on each preview
 (``LATEX_PASSES``), so a reference between objects of one document shows its number; ``measure`` records every
-reference of the seven objects with what it shows (``_references``).
+reference of the seven objects with what it shows (``_references``). Round 5 (the decisions of 2026-12-19): Fig.
+networks draws with the two Latin Modern files ``inputs/fonts.json`` pins by path and sha256, checked before drawing
+and selected by file whatever matplotlib's font cache holds (``_latin_modern``); after each figure's PDF is saved, the
+faces it embeds must be exactly that figure's set in ``fonts.json`` (``_check_faces``), or the build stops.
 
 Alignment convention: a figure draws exactly the elements its data file names, at the values ``sources.json`` holds,
 so the figure, the caption and the number check read one store. Output is deterministic: the PDF and PNG metadata carry
-no date and no tool version.
+no date and no tool version. Since round 5 the faces are fixed too, by the pinned files and the check; before it, Fig.
+networks' face came from matplotlib's font cache, and its bytes reproduced only with one old cache.
 """
 
 from __future__ import annotations
@@ -38,7 +42,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib import font_manager  # noqa: E402
+from matplotlib import font_manager, ft2font  # noqa: E402
 from matplotlib.patches import Arc, Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle  # noqa: E402
 from matplotlib.path import Path as MPath  # noqa: E402
 
@@ -47,7 +51,9 @@ INPUTS = ROOT / "manuscript" / "inputs"
 MEASURE_TEX = ROOT / "manuscript" / "measure" / "main.tex"
 SINGLE_ROADNET = ROOT / "scenarios" / "hangzhou_1x1_bc-tyc_18041610_1h" / "roadnet.json"
 HZ4X4_ROADNET = ROOT / "scenarios" / "hangzhou_4x4_gudang_18041610_1h" / "roadnet_4X4.json"
-LM_DIR = Path("/usr/share/texmf/fonts/opentype/public/lm")
+FONTS = INPUTS / "fonts.json"   # round 5: the pinned font files and each figure's embedded faces
+BASEFONT = re.compile(rb"/BaseFont\s*/([^\s/\[\]<>(){}%]+)")
+SUBSET_TAG = re.compile(r"^[A-Z]{6}\+")
 
 PNG_META = {"Software": None}
 PDF_META = {"Creator": None, "Producer": None, "CreationDate": None}
@@ -84,6 +90,24 @@ def _save(fig: plt.Figure, out_dir: Path, name: str, tight: bool = False) -> Non
     fig.savefig(target / f"{name}.png", dpi=300, facecolor=SURFACE, metadata=PNG_META, **crop)
     fig.savefig(target / f"{name}.pdf", facecolor=SURFACE, metadata=PDF_META, **crop)
     plt.close(fig)
+    _check_faces(target / f"{name}.pdf", name)
+
+
+def _embedded_faces(pdf: Path) -> list[str]:
+    """The faces a PDF embeds: its fonts' ``/BaseFont`` names, read from the bytes, the six-letter subset tag removed
+    (a composite font names its face twice, so the names form a set)."""
+    names = {m.group(1).decode("ascii") for m in BASEFONT.finditer(pdf.read_bytes())}
+    return sorted({SUBSET_TAG.sub("", n) for n in names})
+
+
+def _check_faces(pdf: Path, name: str) -> None:
+    """Round 5 (A.3c): the faces a saved figure's PDF embeds must be exactly that figure's set in ``fonts.json``; any
+    other face (another Latin Modern size, or DejaVu Sans in place of Liberation Sans) stops the build."""
+    expected = sorted(_load(FONTS)["figures"][name]["faces"])
+    found = _embedded_faces(pdf)
+    if found != expected:
+        raise SystemExit(f"{name}: the PDF embeds the faces {found}, but inputs/fonts.json lists {expected}; the "
+                         "build stops (round 5, A.3c)")
 
 
 def _sans() -> None:
@@ -92,12 +116,50 @@ def _sans() -> None:
                          "svg.hashsalt": "m4"})
 
 
+def _pinned_fonts(fonts: dict[str, Any]) -> list[dict[str, Any]]:
+    """Round 5 (A.3a): the files ``fonts.json`` pins, each checked before drawing: it must exist and have its sha256
+    and its PostScript name; a missing file or a different sum stops the build."""
+    for entry in fonts["pinned"]:
+        path = Path(entry["path"])
+        if not path.is_file():
+            raise SystemExit(f"the pinned {entry['role']} font file {path} is missing (inputs/fonts.json)")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != entry["sha256"]:
+            raise SystemExit(f"the pinned {entry['role']} font file {path} has sha256 {digest}; inputs/fonts.json "
+                             f"pins {entry['sha256']}")
+        postscript = ft2font.FT2Font(str(path)).postscript_name
+        if postscript != entry["postscript_name"]:
+            raise SystemExit(f"the pinned {entry['role']} font file {path} is {postscript}; inputs/fonts.json says "
+                             f"{entry['postscript_name']}")
+    return fonts["pinned"]
+
+
 def _latin_modern() -> None:
-    """As the mockups' r3_common.py: Latin Modern Roman from the TeX tree, Computer Modern mathtext."""
+    """Fig. networks' text in the two Latin Modern files ``inputs/fonts.json`` pins (round 5). Before round 5 this
+    added the ``lmroman10`` files and asked for the family by name, as the mockups' r3_common.py did; every Latin Modern
+    design size carries that name, so the face came from the order of matplotlib's font list. Now every entry of the
+    font list that carries the family's name is removed, whatever cache it came from, and only the two pinned files are
+    added; the family must then resolve to the pinned regular file at its weight and to the pinned bold file at its,
+    or the build stops. Computer Modern mathtext, as before."""
     plt.rcdefaults()
-    for f in ("lmroman10-regular.otf", "lmroman10-bold.otf", "lmroman10-italic.otf"):
-        font_manager.fontManager.addfont(str(LM_DIR / f))
-    plt.rcParams.update({"font.family": "Latin Modern Roman", "mathtext.fontset": "cm", "axes.linewidth": 0.6})
+    fonts = _load(FONTS)
+    family = fonts["family"]
+    pinned = _pinned_fonts(fonts)
+    manager = font_manager.fontManager
+    manager.ttflist = [entry for entry in manager.ttflist if entry.name.lower() != family.lower()]
+    for entry in pinned:
+        manager.addfont(entry["path"])
+    named = sorted({entry.fname for entry in manager.ttflist if entry.name.lower() == family.lower()})
+    if named != sorted(e["path"] for e in pinned):
+        raise SystemExit(f"the family {family} names other files than the pinned ones: {named}")
+    for entry in pinned:
+        found = manager.findfont(font_manager.FontProperties(family=family, style="normal", weight=entry["weight"]),
+                                 fallback_to_default=False)
+        if found != entry["path"]:
+            raise SystemExit(f"the family {family} at weight {entry['weight']} resolves to {found}, not to the pinned "
+                             f"{entry['role']} file {entry['path']}")
+    print(f"fonts: Fig. networks draws with {', '.join(e['path'] for e in pinned)} (sha256 checked)")
+    plt.rcParams.update({"font.family": family, "mathtext.fontset": "cm", "axes.linewidth": 0.6})
 
 
 # ---- Fig. overview (as r16_overview.py, v10) ----------------------------------------------------------------------

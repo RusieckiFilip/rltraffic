@@ -386,11 +386,12 @@ def test_map_copy_and_its_notice():
 def test_transcriptions_name_their_source_hash_and_version_line():
     files = sorted(INPUTS.glob("*.json"))
     # Round 3 (A.2): conclusions.json holds the author's accepted sentences; it transcribes no file, so it is no
-    # transcription and carries no source block.
+    # transcription and carries no source block. Round 5 (B.1): fonts.json, the two pinned font files and the faces
+    # each figure embeds, read by the figure layer only, transcribes no file either.
     assert {p.name for p in files} == {"status_table.json", "names.json", "hz4x4_crossings.json",
-                                       "register_anchors.json", "conclusions.json"}
+                                       "register_anchors.json", "conclusions.json", "fonts.json"}
     for path in files:
-        if path.name == "conclusions.json":
+        if path.name in ("conclusions.json", "fonts.json"):
             assert "source" not in _load(path)
             continue
         source = _load(path)["source"]

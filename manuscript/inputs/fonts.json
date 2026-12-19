@@ -1,0 +1,42 @@
+{
+ "format_version": "m4-fonts/1.0",
+ "what": "the fonts of the three figures, read by the figure layer only (round 5, 2026-12-19). Fig. networks draws its text with the two Latin Modern files pinned here by path and sha256: before drawing, each file must exist with its sha256 and PostScript name, and the family below resolves to these two files alone, whatever matplotlib's font cache holds. After a figure's PDF is saved, the faces it embeds (PostScript names, subset tag removed) must be exactly the set listed for that figure; otherwise the build stops. The sets are the faces the committed PDFs embedded at 5b0cc55. This file transcribes no file of the paper, and no text output depends on it.",
+ "decided": "2026-12-19, the author and the paper master (variant A): the pair Fig. networks was drawn with is pinned by file, so the approved look and the measurement stay; the final typeface comes with the TMLR font decision",
+ "family": "Latin Modern Roman",
+ "pinned": [
+  {
+   "role": "regular",
+   "path": "/usr/share/texmf/fonts/opentype/public/lm/lmroman6-regular.otf",
+   "sha256": "501396c437f76c260b8724265b8495f318a640ee5a4674852ecbb20daf256696",
+   "postscript_name": "LMRoman6-Regular",
+   "weight": 400
+  },
+  {
+   "role": "bold",
+   "path": "/usr/share/texmf/fonts/opentype/public/lm/lmroman5-bold.otf",
+   "sha256": "6326fb955d07bedcc8f73684e6b6bfa76706d38f3a85bd89c0659504ace366a1",
+   "postscript_name": "LMRoman5-Bold",
+   "weight": 700
+  }
+ ],
+ "figures": {
+  "fig_overview": {
+   "faces": [
+    "LiberationSans",
+    "LiberationSans-Bold"
+   ]
+  },
+  "fig_networks": {
+   "faces": [
+    "LMRoman5-Bold",
+    "LMRoman6-Regular"
+   ]
+  },
+  "fig_context": {
+   "faces": [
+    "LiberationSans",
+    "LiberationSans-Bold"
+   ]
+  }
+ }
+}

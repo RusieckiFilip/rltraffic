@@ -31,7 +31,8 @@ falls into one class:
 An element that fits none of these is **unclassified** and the check exits non-zero. Axis tick labels are not numbers
 of a record; they are listed apart (``scale_labels``). Each transcription in ``inputs/`` is verified against its
 source (sha256, version or title line, and every quoted text); a mismatch exits non-zero. ``inputs/conclusions.json``
-(round 3) holds the author's accepted sentences and transcribes no source, so it is not a transcription.
+(round 3) holds the author's accepted sentences and transcribes no source, so it is not a transcription; nor is
+``inputs/fonts.json`` (round 5), the pinned font files the figure layer reads.
 
 Alignment convention: an element's value is the one ``sources.json`` records (the data layer's, resolved again by the
 tests); this check compares, it computes nothing. Elements marked ``printed: false`` (kept in the data for the
@@ -58,9 +59,9 @@ VERSION_PREFIX = "**Version 2.26"
 MINUS = "−"
 NUMBER = re.compile(r"[−+-]?\d[\d,]*(?:\.\d+)?")
 DESIGN_OBJECTS = {"design", "fig_overview", "fig_networks"}
-# Round 3: the counts of the conclusion sentences, and the one input that is no transcription.
+# Round 3: the counts of the conclusion sentences, and the inputs that are no transcription (round 5: fonts.json).
 CONCLUSIONS_OBJECT = "conclusions"
-NOT_A_TRANSCRIPTION = ("conclusions.json",)
+NOT_A_TRANSCRIPTION = ("conclusions.json", "fonts.json")
 REVERSALS = ("k20_minus_k1", "k20_minus_k2")
 CLASSES = ("agrees", "disagrees", "not stated by the register", "unclassified")
 
