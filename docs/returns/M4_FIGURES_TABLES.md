@@ -2497,3 +2497,218 @@ Both runs gave what the rulings expected. Since y changes no code, the seven run
   against `manuscript/generated`. On the author's machine it gives every committed file byte for byte.
 - `manuscript/figure_environment.txt` records the figure environment those bytes came from.
 - `manuscript/generated/` is still `5b0cc55`'s, byte for byte.
+
+# The merge (2026-12-19)
+
+**Date:** 2026-12-19 · **Mode:** Claude Code · **Brief:** "PAPER MODULE 4: ROUND 5 AND THE MERGE STEP, IN ONE SESSION",
+its merge part, with the "RULINGS ON THE STOP AT w (2026-12-19)"; after rounds 5 and 6 (the sections above).
+
+**Status:** this commit is the one `main` fast-forwards to, once CI is green here and the paper master has checked the
+figures. The author fast-forwards `main`; the session pushed, tagged and merged nothing.
+
+## Merge: the first attempt
+
+- **CI of `5b0cc55`:** run `50505526641` (#623), a success on all three jobs: suite-and-guards on ubuntu-22.04 and on
+  ubuntu-24.04, and libc-matrix. Both legs reported `OK pytest-gate: passed=4619 skipped=511 failed=0 errors=0, skip
+  ceiling 511 (0 to spare)`. The previous session read it on 2026-12-19; this session did not read it again, as the
+  brief says.
+- **The first `/review`, at `5b0cc55`: VERDICT: FAIL,** with one blocking finding. Fig. networks' typeface came from
+  the order of matplotlib's font cache, not from the code (R5 "The first review"). The previous session stopped there
+  and made no commit.
+- **The decision of 2026-12-19:** the author and the paper master chose variant A, round 5 and the merge in one session
+  (R5 "The decisions of 2026-12-19"). Round 5 is commits u `bb0a178`, v `077ced1` and w `68a848e`.
+
+## Merge: the second `/review`, at `68a848e`
+
+- **Reviewer:** the `contract-reviewer` subagent, through `/review`, model `claude-opus-5-5`, with a fresh context. Its
+  findings file, `/home/filip/m4-review/round5/FINDINGS.md`, is filed verbatim as
+  `docs/reviews/M4_FIGURES_TABLES/review_2_FINDINGS.md`.
+- **Verdict: PASS-WITH-NOTES,** with 0 blocking and 7 non-blocking findings. It names four tests load-bearing (round
+  5's three new tests and its changed test) and no round-5 test theatre; the first review's lists stand as recorded.
+- **The review file:** `docs/reviews/M4_FIGURES_TABLES.md`, with both reports verbatim and both findings files beside
+  it.
+- **The session's recommendation:** "fix first" at `68a848e`, because findings 1 and 2, which the session confirmed,
+  showed round 5's corrections to be wrong or incomplete; "merge" after round 6.
+- **The non-blocking findings,** each by its first line:
+  1. The README's figure command stops when matplotlib's default font cache is stale, which is the case on the
+     author's machine.
+  2. Round 5's correction "a choice, not a need" (README :68-69, plan R5.7) does not hold for the bytes.
+  3. README :81-82 overstates byte identity.
+  4. The face check runs after the files are written (`m4_figures.py:90-93`).
+  5. The font test reads the PDFs with the same `/BaseFont` regex as the code (`tests/test_m4_round5.py:45-46` =
+     `m4_figures.py:55-56`), so it is not an independent parser.
+  6. Limits of the M2 test (:137-162).
+  7. Small documentation items:
+
+  This step fixes none of them. Round 6 carried out findings 1–3 in documentation, by the rulings; findings 4–7 are
+  recorded (R6 "The second review").
+
+## Merge: round 6
+
+- **Commit y,** `f6d5317018da9ce151ada052d8907878df1916e4`, documentation only, was made after the second review, by
+  the rulings of 2026-12-19; there was no third review. Its four files: `manuscript/README.md`,
+  `manuscript/figure_environment.txt` (new), the plan and this packet. The section "Round 6" above records what it
+  changed and its proof.
+- **The gates at y,** before the commit:
+  - the English gate (`LC_ALL=C.UTF-8`) on its four files: exit 0;
+  - the frozen-files guard: exit 0;
+  - `python -m offline.evidence_inventory check`: 0 problems;
+  - no test file changed, so `check_test_hygiene.sh` had nothing to check.
+- **The checks at y:**
+  - `tests/test_m4_*.py` in the worktree: `66 passed in 15.95s`, none skipped;
+  - the same in a shallow clone of y (one commit, `/tmp/claude-1000/m4r6-aty.R4EUGg`), with `RLTRAFFIC_PAPER_DIR`,
+    `RLTRAFFIC_OUTPUT_ROOT` and the corpus variables unset: `66 passed in 16.33s`, none skipped;
+  - the whole suite, collection only: `5133 tests collected in 12.00s`;
+  - `git diff --name-status 8fd7bb1..HEAD`: 89 additions (81 under `manuscript/`, 6 test files, the plan and the
+    packet) and nothing else, in 24 commits on `8fd7bb1`.
+- **CI of `68a848e` (w),** which the author pushed: run `50538415977` (#624), was still in progress when this commit was
+  made: both suite-and-guards legs had been running since 20:53 UTC. The rulings did not ask for it, and the session's
+  report gives how it ended.
+
+## Merge: gate R4 and the author's decisions
+
+`paper/REVIEWS.md` is a document of the paper project, not a file on this machine. The brief gives its facts, and this
+section restates them.
+- **Gate R4 is closed:** on 2026-12-18, at `d584363`. Its reviewer was a fresh Claude session, read only. Tests R4.1,
+  R4.2 and R4.3 passed; the reviewer made six minor remarks, none of them blocking.
+- **The author's decisions after the gate,** carried out in round 4 (`0855c67` to `5b0cc55`):
+  - **Remark 1:** the bold rule stays (the author's rule of 2026-12-01, register row 23, decision 12). Tab. results'
+    sentence says what the rule checks, "the fastest simpler method", and "hardly" replaces "barely".
+  - **Remark 2:** the register's word "not computed" stays, and the cell gains "reported in Tab. N" (A20(e)).
+  - **Remark 3:** accepted. The trend's weights are elements, and the axis names its quantity.
+  - **Remark 6:** "Xueyuan Rd" is inside the map's frame. The "(Tab. ??)" in Tab. results' caption resolves when the
+    paper is assembled (paper module 10).
+  - **Remarks 4 and 5:** no change now; they belong to paper modules 5 and 6.
+- **After the gate's reviewer read round 4's report (2026-12-19):**
+  - the two `pdflatex` passes and "clearly slower" were done in commits q–t;
+  - pinning the font files had been deferred to "before the figures' final versions", and the decision of 2026-12-19
+    moved it into round 5.
+- **"Xueyuan Rd" stays where round 4 put it** (the author, 2026-12-19).
+
+## Merge: round 4's open questions, answered
+
+1. **The register's prose as anchors of the weights: no.** The paper master and gate R4's reviewer answered on
+   2026-12-19 that the weights are compared directly with their record and a test holds them, so they stay third
+   class.
+2. **"Xueyuan Rd" above crossing 4: it stays** (the author, 2026-12-19).
+
+The third question, the two `pdflatex` passes, was answered earlier, by round 4's revised brief (R4's fixes).
+
+## Merge: the tools
+
+As in the Decisions-Log row of 2026-12-19 (`docs/PROJECT_PLAN.md` section 8), agreed by the author on 2026-12-17:
+1. **matplotlib.** matplotlib 3.11.0 is already pinned, by the optional `viz` extra in `pyproject.toml` and in
+   `requirements-frozen.txt` (`7aee68f`), and module 4 changes neither file. The figure layer runs in a separate
+   environment, `/home/filip/venv-m4`, whose package set `manuscript/figure_environment.txt` records. The project's
+   `.venv` also has matplotlib 3.11.0, but with its other packages (fontTools among them) two figure PDFs and the
+   measurement come out with different bytes, so the separate environment is needed for byte identity.
+2. **`pdflatex`, `pdftoppm` and the TMLR style file** make the previews, the measurement and the images.
+   - The style is read from `TMLR_STYLE_DIR` and never copied into the repository.
+   - Its commit and the `.sty`'s sha256 are recorded in `manuscript/generated/measure/heights.json`.
+   - For now the style serves only to measure.
+3. **Two passes.** `pdflatex` runs twice on the measurement document and on each preview, so that references inside a
+   document resolve. This holds since round 4's revised brief of 2026-12-19.
+4. **torch.** The data layer (`make_objects.py --data-only`) imports `offline/final_statistic.py` and, through it,
+   torch, which is already a dependency. So it runs with the project's `.venv`.
+5. **The fonts.** Fig. networks draws its text with two Latin Modern files pinned by file: `lmroman6-regular` and
+   `lmroman5-bold` from the TeX tree, with their sha256 in `manuscript/inputs/fonts.json`. The build stops if a pinned
+   file is missing or differs, or if a figure's PDF embeds any face other than its listed ones. The final typeface
+   comes with the TMLR font decision.
+6. **CI** reads none of these tools. The tests read only committed files and none skips. One test reads the faces
+   embedded in the committed figure PDFs from their bytes.
+
+## Merge: out of scope, recorded
+
+- **Dependabot's alerts on `main`** (85, shown by GitHub at the push of `5b0cc55`). They concern pinned dependencies,
+  not this branch. Handle them separately, at the latest at the code release (paper module 12).
+- **The final typeface,** which comes with the TMLR font decision.
+
+## Merge: commit x, its gates and tests
+
+| | Hash | Subject (start) | Files |
+|---|---|---|---|
+| x | (this commit) | M4 merge, x (docs): the merge record | 5: `docs/reviews/M4_FIGURES_TABLES.md` (new), `docs/reviews/M4_FIGURES_TABLES/review_1_FINDINGS.md` (new), `docs/reviews/M4_FIGURES_TABLES/review_2_FINDINGS.md` (new), this file, `docs/PROJECT_PLAN.md` |
+
+- **`docs/PROJECT_PLAN.md`:**
+  - the version line reads 3.58, last updated 2026-12-19;
+  - section 6 gains the ticked item M4_FIGURES_TABLES under Phase P10, directly after EVIDENCE_INVENTORY;
+  - section 8 gains the row of 2026-12-19 at the top.
+- **The review file and the findings files.** Both reports are copied from the subagent's own text, and both findings
+  files byte for byte from their folders, and each copy was compared with its source.
+- **Commit hygiene.** x is staged by name and made with `git -c gc.auto=0 -c maintenance.auto=false commit`. It
+  carries no `Co-Authored-By` or `Claude-Session` line; R5 "Commits" records once that the harness asks for one.
+
+**The gates before this commit,** on its five files:
+- the English gate (`LC_ALL=C.UTF-8`): exit 0, the two findings files included;
+- the frozen-files guard: exit 0;
+- `python -m offline.evidence_inventory check`: 0 problems;
+- the test files that read `docs/returns/` at run time, found by grep under `tests/` (none reads `docs/PROJECT_PLAN.md`
+  or `docs/reviews/`), run with `RLTRAFFIC_OUTPUT_ROOT` unset as at w:
+  - `test_compute_table.py`, `test_tier_statements.py` and `test_p8_4b_remeasure_result.py`:
+    `268 passed, 42 skipped in 43.52s`, the same counts as at `5b0cc55` and at w;
+  - `test_p8_4b_remeasure.py`: `46 passed in 2.16s`;
+- the three unchanged test files (`test_packaging.py`, `test_outside_reader_docs.py` and `test_evidence_inventory.py`,
+  which also reads packets): `138 passed in 98.02s`, none skipped. The sandbox again refused `pip wheel`'s calls to
+  pypi.org in `test_packaging.py`, as in earlier rounds, and the tests passed.
+
+No test file changes in x, so the hygiene script has nothing to check.
+
+**Expected CI counts here** (an expectation, not a CI run). Neither y nor x changes a test, so the counts are round
+5's: 5,133 collected, 4,622 passed and 511 skipped, skip ceiling "511 (0 to spare)".
+
+The checks at x run after this commit, and the session's report holds their results:
+- `tests/test_m4_*.py` in the worktree and in a shallow clone of x;
+- the collected count;
+- the two diff checks;
+- the messages of this session's commits.
+
+## Merge: AI-assistance record
+
+1. **Tool and version:** Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-19. Both reviews were run by
+   the `contract-reviewer` subagent, model `claude-opus-5-5`.
+2. **Authorship per file:**
+   - The two review reports and the two findings files were written by the `contract-reviewer` subagent and are filed
+     verbatim: the reports in `docs/reviews/M4_FIGURES_TABLES.md`, the findings files in
+     `docs/reviews/M4_FIGURES_TABLES/`.
+   - Everything else in this commit was written by the session (Claude Code):
+     - the review file's heading, paragraph, note, recommendation and summaries of the two reviews;
+     - this section;
+     - the version line, the section-6 item and the Decisions-Log row in `docs/PROJECT_PLAN.md`.
+3. **Human verification performed:**
+   - **The author's decisions of 2026-12-19:** variant A, the pinned pair, and "Xueyuan Rd" staying where it is. The
+     author and the paper master also accepted the rulings on the stop at w, which made round 6.
+   - **The paper master (an AI chat)** verified round 4 on GitHub on 2026-12-19.
+   - **The experiments master (an AI chat)** checked `5b0cc55` on GitHub on 2026-12-19, in its own environment:
+     - 86 files, all new and in the allowed places; round 4's 8 commits linear, with no trailer;
+     - the data layer regenerated 39 of 39 text files byte for byte;
+     - `check_numbers.py` with its own copy of the register: 318 agree, 0 disagree, 792 not stated, 0 transcription
+       problems, and `numbers_check.json` identical;
+     - 63 M4 tests passed in a fresh shallow clone, with the paper, output and corpus variables unset, and 138 passed
+       in the three unchanged test files;
+     - the data layer and both test runs used a stand-in for torch that only lets the import succeed, so torch
+       computed nothing;
+     - `check` gave "0 problems".
+   - **The experiments master (an AI chat) also rebuilt Fig. networks with fresh font caches.**
+     - With 6 hash seeds it got 6 different pairs of faces, none of them the committed pair.
+     - With only `lmroman6-regular` and `lmroman5-bold` left among the Latin Modern faces, it got the committed pair
+       with 3 of 3 seeds, at the same size and with identical bytes between the seeds.
+     - It ran matplotlib 3.11.2, so it made no comparison with the committed bytes.
+4. **Who made the decisions:**
+   - the paper master's merge request and the decisions of 2026-12-19, which the author accepted;
+   - the rulings of 2026-12-19 on the stop at w, the experiments master's (an AI chat), which the author and the paper
+     master accepted;
+   - the author's decisions after gate R4;
+   - the tools, agreed by the author on 2026-12-17 (the paper master's answer 4 of that day);
+   - the merge procedure, the experiments master's (an AI chat).
+
+## Merge: what the next task will assume
+
+- **`main` at this commit,** after the author's fast-forward.
+- **The records of this merge** go into the next repository task's packet, as for the earlier merges: CI here, the
+  paper master's check, the fast-forward, and CI on `main`.
+
+## Merge: push command (not run)
+
+```
+git push origin task/m4-figures-tables
+```
