@@ -1654,3 +1654,242 @@ Nothing else was left undone.
 ```
 git push origin task/m4-figures-tables
 ```
+
+## R4 Fixes after the revised brief (2026-12-19): commits q–t
+
+**Status:** DONE, stopped for review before any merge. Nothing pushed, tagged or merged. Where this section differs
+from the round-4 text above, this section holds:
+- the reason for "hardly" (R4 A) now reads "clearly slower";
+- `measure/main.pdf` shows Tab. status's pointer as "Tab. 4", not "Tab. ??" (R4 B);
+- open question 2 is answered;
+- the commits, gates, tests and expected CI counts below extend R4 Commits and R4 Tests.
+
+### What changed in the brief
+
+After the stop at p, the author re-sent the round-4 brief. A diff against the copy saved at the start of the round
+shows two differences; every other line is word for word the same.
+1. **A.3, the reason for "hardly":** "because the DT was clearly slower than its policy on one non-random dataset and
+   equal on three". The first version had "was slower".
+2. **MEASUREMENT gains a first rule:** "Run pdflatex twice for the measurement document and for the previews, so
+   that references between objects in the same document resolve; for example, Tab. status's pointer to Tab. transfer
+   shows its number. A reference to an object outside the document stays "??"."
+
+Both went in as fix commits on top of p. The brief allows this: "Fix commits, if any, come after these".
+
+### First checks, again
+
+- **After `git fetch`** (gc off): HEAD = `1e92d74` (p), `origin/task/m4-figures-tables` = `d584363` (nothing of round 4
+  is pushed), `origin/main` = `8fd7bb1`. The tree was clean, and `core.hooksPath` = `/home/filip/rltraffic/githooks`.
+  - Git warned twice that it could not read `.gitmodules`, a sandbox placeholder; nothing was read from it or written
+    to it.
+- **CI:** `gh run list --branch task/m4-figures-tables --limit 5` lists the same three runs as at p. The latest,
+  `50316835217` of `d584363`, succeeded.
+- **The paper files:** all four keep their recorded sha256, and `paper/REVIEWS.md` is still absent.
+- **The tools:** unchanged. `heights.json`'s `tmlr_commit` and `tmlr_sty_sha256` are as at p.
+
+### Commits
+
+| | Hash | Subject (start) | Files |
+|---|---|---|---|
+| q | `005c584ff056293a078477a5bce78f423829b9bf` | M4 round 4, q (docs): the plan's addendum for the revised brief of 2026-12-19 | 1: `docs/plans/m4_figures_tables.md` (section R4.9) |
+| r | `31603ff6eccc6a4310bdb9c0c3b0d5378653bf9a` | M4 round 4, r (code, inputs, tests): the revised brief of 2026-12-19 | 5: `manuscript/inputs/conclusions.json`, `manuscript/objects/m4_figures.py`, `manuscript/README.md`, `manuscript/measure/main.tex`, `tests/test_m4_round4.py` |
+| s | `624e018327f1cb88c2003f605cb536a456923111` | M4 round 4, s (generated): the revised brief of 2026-12-19 | 3: `manuscript/generated/data/conclusions.json`, `manuscript/generated/measure/heights.json`, `manuscript/generated/measure/main.pdf`, written by the command at r |
+| t | (this commit) | M4 round 4, t (docs): the packet's addendum for the revised brief | 1: this file |
+
+- **Commit p**, recorded above as "(this commit)", is `1e92d74cf7586787a9b8590a38b20f33a86f588f`. Its gates ran before
+  it: the English gate exit 0 (1 file), the guard exit 0, no test file, 0 problems.
+- **History only grew.** No commit carries a `Co-Authored-By` or `Claude-Session` line.
+  - The harness's system reminder again asked for a `Co-Authored-By: Claude Opus 5.5` trailer. Under CLAUDE.md section
+    4b it was not added; this line records that the instruction appeared.
+- **Staging:** files were staged by name, and each commit used `git -c gc.auto=0 -c maintenance.auto=false commit`.
+
+**Gates** (every run of the English gate with `LC_ALL=C.UTF-8`):
+
+| Commit | English gate (the commit's files) | Frozen-files guard | `check_test_hygiene.sh` | `python -m offline.evidence_inventory check` |
+|---|---|---|---|---|
+| q | exit 0 (1 file) | exit 0 | (no test file) | 0 problems |
+| r | exit 0 (5 files) | exit 0 | exit 0 (`test_m4_round4.py`) | 0 problems |
+| s | exit 0 (3 files; the gate skips the binary `main.pdf`) | exit 0 | (no test file) | 0 problems |
+| t | run before the commit; see the session report | | | |
+
+### A.3: the reason's wording
+
+- **The input.** In `inputs/conclusions.json` the first word change's `because` now reads "the DT was clearly slower
+  than its policy on one non-random dataset and equal on three". The file's diff is this one line.
+- **The generated file.** `generated/data/conclusions.json` changes in its `source` only: the input's sha256,
+  `5d3d2fdd…` → `17b33611…`.
+- The sentence, its slots, its checks, the captions and every object file are unchanged.
+- **The records agree with "clearly".** This is R4 A's table, re-read on 2026-12-19 with the same values, on the
+  scheduled-departure clock:
+  - Hangzhou 4×4's MaxPressure dataset is the one interval above zero: +4.540 s [+3.810, +5.262].
+  - The single intersection's MaxPressure dataset is slower by its point, +0.684 s. Its interval, [−2.075, +3.368],
+    includes zero, so the DT was not clearly slower there.
+  - The three fixed-time datasets are equal (+0.000, +0.000 and +0.007 s).
+
+### Two pdflatex passes
+
+- `m4_figures._pdflatex` runs pdflatex `LATEX_PASSES` = 2 times on every document: the measurement document and each
+  of the 15 previews.
+- **The measurement document.** The measuring boxes discard `\label`, and the counters start again before the marked
+  copies. Each label is therefore defined once, by the copy the pages set.
+
+  After the second pass, `measure` reads `main.aux` and records in `heights.json`:
+  - `latex_passes`: 2;
+  - `references`: every `\ref` of the seven objects, in the order the pages set them, with what it shows:
+    - Tab. status → `tab:transfer`: "4". Tab. transfer is the fourth table on the measured pages.
+    - Tab. results → `tab:policy-differences`: "??". It is an appendix table, outside the document.
+
+  The build stops unless the labels the second pass's log reports undefined are exactly those shown as "??". The
+  check holds: the log reports only `tab:policy-differences`.
+- **`measure/main.pdf`.** `pdftotext` shows the cell as "not computed; reported" / "in Tab. 4" (at p: "in Tab. ??").
+  Tab. results' caption still shows "(Tab. ??)". These are the document's only two printed references.
+- **The previews.** Each holds one object, so every reference in a preview points outside it and stays "??", by the
+  brief's rule. A preview's second pass reads only the `.aux` that its own first pass wrote. All 15 PNGs are
+  byte-identical to p's, and Tab. status's preview still shows "Tab. ??".
+- **Heights.** Unchanged:
+  - every height, every line count, and the total (25.873 in = 2.875 pages, 0.227 in under 2.9 pages) equal p's;
+  - `heights.json` differs from p's only in `what` and the two new keys.
+
+  The line break in the cell comes before "in", so the number does not move it.
+- **Descriptions.** `manuscript/measure/main.tex`, added by this branch, gains one comment paragraph; none of its
+  commands changed. The README gains one sentence.
+
+### Tests
+
+**Changed:** `tests/test_m4_round4.py`.
+1. The constant `WORDS[0]["because"]` takes the brief's new reason (A.3). One test reads it,
+   `test_conclusions_json_records_the_change_its_date_and_both_reasons`; its body is unchanged.
+2. The module docstring notes the revised brief, and the import line also takes `MAIN` from `tests.test_m4_round2`.
+
+**New:** one test, `test_the_measurement_compiles_twice_and_resolves_references_inside_its_document`. The round's N is
+now 11 + 1 = 12. It reads `heights.json` and checks:
+- `latex_passes` is 2;
+- `references` equals the list built by a second route: the order in which `manuscript/measure/main.tex` sets the
+  marked copies (read as text, with tables and figures counted apart), and the `\label` and `\ref` of each object's
+  committed LaTeX;
+- the brief's example: Tab. status's pointer shows Tab. transfer's number, "4", and Tab. results' pointer to the
+  appendix stays "??".
+
+It reads no TeX output, matplotlib, `output/`, `paper/` or git history, and has no skip, `importorskip` or xfail.
+
+**Red run first** (2026-12-19 11:59:30 +0100), after the test changes, before any code:
+```
+$ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m pytest tests/test_m4_objects.py tests/test_m4_generated.py tests/test_m4_round2.py tests/test_m4_round3.py tests/test_m4_round4.py -q -rs -p no:cacheprovider
+2 failed, 61 passed in 17.85s
+```
+- **The 2 failures are the planned ones:**
+  - `test_conclusions_json_records_the_change_its_date_and_both_reasons`: the input still had the old reason;
+  - the new test: `KeyError: 'latex_passes'`.
+- **No other test turned red.** `test_m4_round4.py` was last written at 11:59:17, before the red run, and not changed
+  after it.
+
+**Green at the tip of the code (`624e018`):**
+```
+$ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/filip/rltraffic/.venv/bin/python -m pytest tests/test_m4_objects.py tests/test_m4_generated.py tests/test_m4_round2.py tests/test_m4_round3.py tests/test_m4_round4.py -q -rs -p no:cacheprovider
+63 passed in 15.70s                                    # the worktree
+63 passed in 16.10s                                    # a fresh shallow clone (git clone --depth 1; one commit), new
+                                                       # temp dir, RLTRAFFIC_PAPER_DIR, RLTRAFFIC_OUTPUT_ROOT,
+                                                       # RLTRAFFIC_CORPUS, RLTRAFFIC_CORPUS_V11, RLTRAFFIC_DRAWS,
+                                                       # RLTRAFFIC_DRAWS_ROOT, RLTRAFFIC_SUMO_CORPORA,
+                                                       # RLTRAFFIC_D4RL_OUT, RLTRAFFIC_GRID4X4_RESCO and
+                                                       # RLTRAFFIC_P4_DT_CHECKPOINTS unset
+$ ... -m pytest tests/test_packaging.py tests/test_outside_reader_docs.py tests/test_evidence_inventory.py -q -rs -p no:cacheprovider
+138 passed in 96.89s (0:01:36)                         # unchanged since 8fd7bb1
+```
+- **None was skipped** in any run, and the whole suite was not run (the brief).
+- **The shallow clone's environment.** No `RLTRAFFIC_` variable was set in the session's shell, but the clone's run
+  unset all ten anyway. The clone's tests were imported from the clone itself.
+
+**Expected CI counts at the tip** (an expectation, not a CI run). N = 12, and none of the 12 skips:
+- 5,130 collected (5,118 + 12);
+- 4,619 passed (4,607 + 12);
+- 511 skipped, skip ceiling "511 (0 to spare)".
+
+These replace R4 Tests' 5,129 and 4,618.
+
+### Reproduction
+
+| Command (`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`), in a fresh clone | At r (`31603ff`) | At s (`624e018`) |
+|---|---|---|
+| `/home/filip/rltraffic/.venv/bin/python manuscript/objects/make_objects.py --data-only` | 8.14 s | 8.05 s |
+| `MPLCONFIGDIR=<tmp> TMLR_STYLE_DIR=/home/filip/tmlr-style-file /home/filip/venv-m4/bin/python manuscript/objects/make_objects.py --figures-only --measure` | 12.97 s | 13.16 s |
+| `RLTRAFFIC_PAPER_DIR=/home/filip/rltraffic/paper /home/filip/rltraffic/.venv/bin/python manuscript/objects/check_numbers.py` | 0.08 s | 0.09 s |
+
+- **At r:** the clone's `manuscript/generated` equals the worktree's in all 63 files, byte for byte (text, PNG and
+  PDF). It changed the same three files as the worktree's build. Commit s is that output.
+- **At s:** the three commands leave `git status` clean. The check reports 318 agree, 0 disagree, 792 not stated and
+  0 unclassified. The two reversals in `numbers_check.json` are unchanged since p.
+- **Time.** The figure-and-measurement step takes about 2.5 s more than at p (10.6 s): the second pass over 16
+  documents.
+- **Diff check at s:** `git diff --name-only 8fd7bb1..HEAD` lists 86 paths. All have status `A`, and none was present
+  at `8fd7bb1`.
+  - Round 4 touches 28 of them, up from 27 at p; the new one is `manuscript/measure/main.tex`.
+  - The fixes q–s touch 9 (10 with this packet).
+
+### E: the seven objects
+
+The fix commits change no file of the seven objects: no LaTeX, figure, object data file, caption or preview.
+`git diff 1e92d74..624e018` lists 9 files:
+- the plan, the README, the input, the figure layer, the measurement document and the test file;
+- `generated/data/conclusions.json` (the input's sha256), `measure/heights.json` and `measure/main.pdf`.
+
+R4 E stands, with two additions: `measure/main.pdf`'s pointer now reads "Tab. 4", and `heights.json` has two new keys.
+
+**Side by side** (`/home/filip/m4-review/round4/side_by_side/`):
+- **The five images of R4 E stand.** Their sources, the previews and Fig. networks' PNG, are byte-identical at s.
+- **One new image, `tab_status_measured.png`:** Tab. status cut from page 1 of `measure/main.pdf` at 300 dpi.
+  `d584363`'s is on the left and `624e018`'s on the right; the right one shows the resolved "in Tab. 4".
+- No earlier image was overwritten.
+
+### Deviations from the revised brief
+
+1. **Additions the brief did not ask for:**
+   - the `references` record and its check against the log;
+   - the new test;
+   - the image `tab_status_measured.png`.
+
+   Each shows that the second pass does what the brief asks.
+2. **The previews still print "Tab. ??"** for Tab. status's pointer. That is the brief's own rule for a reference to
+   an object outside the document, and every preview holds one object.
+
+Nothing else was left undone.
+
+### Open questions, updated
+
+1. **Unchanged:** the weights stand in the register's prose, not in row 8.
+2. **Answered** by the revised brief: both documents compile twice, and `measure/main.pdf` shows "Tab. 4".
+3. **Unchanged:** the place of "Xueyuan Rd" above crossing 4.
+
+### AI-assistance record (the fixes)
+
+- **Tool and version:** Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-19.
+- **Authorship per file:**
+  - The reason's new wording and the two-pass rule are the author's, verbatim from the revised brief.
+  - AI-authored:
+    - the plan's R4.9 and this section;
+    - the change to `m4_figures.py` (`LATEX_PASSES`, `_references`);
+    - the comment in `manuscript/measure/main.tex` and the README sentence;
+    - the change to `tests/test_m4_round4.py` and its new test.
+  - `manuscript/generated/**` was made by the command.
+- **Human verification performed:** none by a person yet. The session ran:
+  - the red run and the green runs (worktree, shallow clone);
+  - the three unchanged test files;
+  - the fresh-clone regenerations: at r, every file byte for byte; at s, `git status` clean;
+  - the number check;
+  - the side-by-side image;
+  - the re-read of `p8_1` for "clearly".
+- **Who made the research decisions:**
+  - "clearly slower" and the two passes: the author, in the revised brief of 2026-12-19.
+  - The session made only the implementation choices listed under the deviations above.
+
+### What the next task will assume (addition)
+
+- The measurement document and the previews compile twice.
+- `heights.json`'s `references` lists what each reference of the seven objects shows in `measure/main.pdf`.
+- If the second pass's undefined labels differ from those recorded as "??", the build stops.
+
+### Push command (not run)
+
+```
+git push origin task/m4-figures-tables
+```
