@@ -1,6 +1,6 @@
 {
  "format_version": "m4-measure/1.0",
- "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, technical_lines (counting the line the sentence ends on) and caption_lines are counted on the pages of main.pdf from position marks in each caption, with \\small's baselineskip (caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, measured in the figure layer. Round 4: fig_networks_street_labels, each street label's drawn box against the map's frame, and fig_context_bands, Fig. context's bands and height, both measured in the figure layer",
+ "what": "the height of each of the seven objects set in the TMLR template at the text width: the box height plus depth (caption included) plus the float separation \\textfloatsep (natural length); body_in is the object set without its caption and caption_in the difference (the caption with its skip); figures at the text width, so a figure wider than the text is scaled down (scale_to_text_width; natural_width_in and natural_height_in: the figure file's own size). Round 3: sentence_lines, technical_lines (counting the line the sentence ends on) and caption_lines are counted on the pages of main.pdf from position marks in each caption, with \\small's baselineskip (caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, measured in the figure layer. Round 4: fig_networks_street_labels, each street label's drawn box against the map's frame, and fig_context_bands, Fig. context's bands and height, both measured in the figure layer; latex_passes, the pdflatex passes over the measurement document and over each preview, and references, every reference in the seven objects with what it shows in main.pdf (a number inside the document, \"??\" outside it)",
  "tmlr_commit": "7bf90efe3a0debbba703c05c43f3ff7e4d4a2992",
  "tmlr_sty_sha256": "816214ff5919aa457b6b443bee52b15d9561421417b7f8a50cc84651519f0002",
  "text_height_in": 9.0,
@@ -83,6 +83,19 @@
  },
  "total_in": 25.873,
  "total_pages": 2.875,
+ "latex_passes": 2,
+ "references": [
+  {
+   "object": "tab_status",
+   "label": "tab:transfer",
+   "shows": "4"
+  },
+  {
+   "object": "tab_results",
+   "label": "tab:policy-differences",
+   "shows": "??"
+  }
+ ],
  "fig_networks_note": {
   "dpi": 300,
   "lines": [

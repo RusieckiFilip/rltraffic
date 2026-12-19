@@ -4,7 +4,7 @@
  "what": "each main caption's sentence as printed (its slots filled from their elements), and every check of the round-3 brief's A.4 with what it read from the records",
  "source": {
   "file": "manuscript/inputs/conclusions.json",
-  "sha256": "5d3d2fddbaab5d0199eca245bef08c59ae252e3391af9c6967355e9f451b777e"
+  "sha256": "17b33611e1624380f97cab35727b933aa10d7e360b17fb0a8278799d34e0debd"
  },
  "accepted": "2026-12-18",
  "sentences": {
