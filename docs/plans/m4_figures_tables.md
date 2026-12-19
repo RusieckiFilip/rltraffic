@@ -835,3 +835,186 @@ Tab. status as `main.pdf` sets it, with round 3 on the left and round 4 on the r
 **Commits:** (q) this section; (r) the changed and new tests, run red, then the input, the figure layer and the README;
 (s) `manuscript/generated/` written by the command, compared with a fresh clone's output; (t) the packet's addendum.
 The gates and the tip checks are as for m–p.
+
+## Round 5 (2026-12-19): the fonts pinned by file, the review's tests M1 and M2, and the corrections
+
+**Brief:** "PAPER MODULE 4: ROUND 5 AND THE MERGE STEP, IN ONE SESSION" (the decisions of 2026-12-19, variant A, which
+the author accepted). **Tip before the round:** `5b0cc55`. **Status of this section:** the plan, committed before any
+code (commit u). Everything rounds 1–4 required stays in force unless the round-5 brief changes it. The sections above
+stay as written and still hold where this one is silent; R5.7 corrects R2.9's reason without changing R2.9.
+
+**Why.** The merge step of 2026-12-19 stopped at `/review`. At `5b0cc55` the contract-reviewer gave VERDICT: FAIL with
+one blocking finding (its findings file: `/home/filip/m4-review/merge/FINDINGS.md`, items 25–25d): Fig. networks'
+typeface came from the order of matplotlib's font list, not from the code.
+- `_latin_modern()` added the three `lmroman10` files and asked for the family "Latin Modern Roman". All eight Latin
+  Modern design sizes (5, 6, 7, 8, 9, 10, 12, 17) carry that name, and matplotlib takes the first entry that matches,
+  in a list whose order follows the hash seed when the cache is built.
+- The committed figure embeds `LMRoman6-Regular` and `LMRoman5-Bold`. Its bytes, and those of its preview and of the
+  measurement, reproduce only with the font cache created on 2026-12-17 at 18:34:44 in the session's scratchpad,
+  which every build of rounds 1–4 used.
+
+**State checks** (all passed):
+- HEAD = origin/task/m4-figures-tables = `5b0cc55` and origin/main = `8fd7bb1`, after a fetch with gc and
+  maintenance off.
+- The tree is clean, and `core.hooksPath` = `/home/filip/rltraffic/githooks`.
+- The whole suite collects 5,130 tests (collection only).
+
+### R5.1 A.1 — the two files
+
+- **The old cache still exists:** `/tmp/claude-1000/s/045177993155/scratchpad/mplcfg/fontlist-v3.11.0.json`, read
+  only. It has 108,322 bytes, sha256 `1e52167e…a919` and 259 entries, and was last modified on 2026-12-17 at
+  18:34:44. Its first entry of the family "Latin Modern Roman" at weight 400 (index 79) and at weight 700 (index 81)
+  are the two faces the committed figure embeds:
+  - regular: `/usr/share/texmf/fonts/opentype/public/lm/lmroman6-regular.otf`, sha256 `501396c4…6696`, PostScript
+    name `LMRoman6-Regular`;
+  - bold: `/usr/share/texmf/fonts/opentype/public/lm/lmroman5-bold.otf`, sha256 `6326fb95…66a1`, PostScript name
+    `LMRoman5-Bold`.
+
+  The full sums go into `fonts.json`.
+- **One copy of each.** A search of the root file system finds each file once, and `fc-list` lists the same two
+  paths. So A.1's case of two copies that differ does not arise.
+- **The committed PDFs at `5b0cc55`**, read with `pdffonts` and from the `/BaseFont` names in their bytes, subset
+  prefixes removed:
+  - Fig. overview and Fig. context embed `LiberationSans` and `LiberationSans-Bold`;
+  - Fig. networks embeds `LMRoman6-Regular` and `LMRoman5-Bold`.
+
+### R5.2 A.2–A.3 — `fonts.json` and the figure layer
+
+- **New `manuscript/inputs/fonts.json`** (`m4-fonts/1.0`), read by the figure layer only. It holds:
+  - the family Fig. networks asks for, "Latin Modern Roman";
+  - the two pinned files, each with its absolute path, sha256, PostScript name and role (regular, bold) in Fig.
+    networks;
+  - per figure, the exact set of faces its PDF embeds at `5b0cc55`.
+
+  It transcribes no file of `paper/`. `sources.json` does not record it, and no text-layer output changes.
+- **The figure layer** (`m4_figures.py`):
+  1. Before Fig. networks is drawn, each pinned file must exist and have its sha256 and its PostScript name. A missing
+     file or a different sum stops the build.
+  2. `_latin_modern()` removes every entry of matplotlib's font list whose family name is "Latin Modern Roman",
+     whatever cache it came from, and adds only the two pinned files. It then requires that the family resolves to
+     the pinned regular file at weight 400 and to the pinned bold file at weight 700, and stops otherwise. The
+     `lmroman10` files are no longer added, and `LM_DIR` goes: the paths come from `fonts.json`.
+  3. `_save()`, after writing a figure's PDF, reads the faces the PDF embeds: the `/BaseFont` names in its bytes, with
+     the subset prefix removed. If the set differs from that figure's set in `fonts.json`, the build stops. This also
+     catches Liberation Sans silently replaced by DejaVu Sans in Fig. overview or Fig. context.
+
+  Nothing else changes: no size, position, colour, text or file name, and no generated file.
+- **`check_numbers.py`:** `fonts.json` joins `NOT_A_TRANSCRIPTION`, beside `conclusions.json`. Without that, the check
+  would stop on the file's missing source block. Its output does not change, because the files it skips are not
+  listed.
+
+### R5.3 A.4 — the check, red
+
+In a `git archive` copy, in a new temporary directory, of the round's staged tree:
+- `_latin_modern()` and `LM_DIR` are put back as they were at `5b0cc55` (the family-name selection);
+- the one command runs with a new empty `MPLCONFIGDIR`.
+
+The build must stop at Fig. networks with the check's message, which is kept for the packet.
+
+### R5.4 A.5 — reproduction, the round's acceptance
+
+The one command runs seven times, each into a new directory given as an absolute `--out`: `--data-only` with the
+project's interpreter, then `--figures-only --measure` with venv-m4 and `TMLR_STYLE_DIR=/home/filip/tmlr-style-file`.
+After each, `check_numbers.py --generated <that directory>` writes `numbers_check.json`, so all 63 files `5b0cc55` has
+under `manuscript/generated` are compared.
+- **Run 1** is in the worktree's normal environment: no `MPLCONFIGDIR` and no `PYTHONHASHSEED`. In this session's
+  sandbox, matplotlib then builds its font list afresh in a temporary directory, as its warning says.
+- **Runs 2–7** are in a fresh clone of v, with `MPLCONFIGDIR` a new empty directory and `PYTHONHASHSEED` set to 1, 2,
+  3, 4, 5 and 6.
+
+In all seven runs, each of the 63 files must equal `5b0cc55`'s byte for byte, and each figure PDF must embed exactly
+its faces from `fonts.json`.
+- **If any byte differs,** the round stops. The old and the new images go side by side in
+  `/home/filip/m4-review/round5/side_by_side/`, both PDFs' faces are listed, and nothing of the generated layer is
+  committed.
+- **If nothing differs,** no generated file changes in this round, and there is no generated commit.
+
+### R5.5 B — the tests (changed first, new written first; each run red first)
+
+**Changed:** `test_m4_generated.py::test_transcriptions_name_their_source_hash_and_version_line`. The set of JSON files
+in `inputs/` gains `fonts.json`, which, like `conclusions.json`, transcribes no file and has no source block. Red until
+`fonts.json` exists.
+
+**New:** `tests/test_m4_round5.py`, 3 tests (no skip, no `importorskip`, no xfail; nothing from `output/`, `paper/`,
+matplotlib, TeX, CityFlow, the corpus or git history):
+1. **Fonts.** Each committed figure PDF embeds exactly the faces `fonts.json` lists for it, read from the PDF's
+   bytes. `fonts.json` names the two pinned files, each with an absolute path, a sha256 of 64 hex digits, a PostScript
+   name and a role, and Fig. networks' faces are their PostScript names.
+   - Red first on the reviewer's swap: in a `git archive` copy, the committed `fig_networks.pdf` is replaced by one
+     drawn in another face. That file is the first review's run A output (`LMRoman5-Regular`, `LMRoman6-Bold`).
+2. **M1.** In `generated/tables/tab_results.tex`, every cell stands under the right header. The test parses the header
+   row. For each of the 13 rows and each column, the cell's number (both numbers on Hangzhou 4×4), its bold and its
+   dagger are those `generated/data/tab_results.json` gives for the method the header names, matched by name and not
+   by position.
+   - Red first on the reviewer's mutant M1, in a copy only: `results_tex` writes the cells in the order DT, BC, IQL,
+     %BC under the unchanged header, and the one command runs.
+3. **M2.** `generated/numbers_check.json` agrees with `generated/sources.json`. The ids are the same (the printed
+   elements). For each id, the object, the rows, the shown string and the value are the same. Where the entry names
+   them (every entry without a register anchor), the record and the pointer are the same, rebuilt from `sources.json`
+   by the test's own route.
+   - Red first on the reviewer's mutant M2, in a copy only: `Elements.terms` redirects one element's pointer
+     (`tab_transfer.grid4x4_transferred.fixedtime.registered.point`, `/quantities/113/final/point` →
+     `/quantities/113/final/ci95/0`), the one command runs, and `numbers_check.json` stays as committed.
+
+A red run on a mutant comes after A.2 has created `fonts.json`, which the brief allows. It runs in a copy made with
+`git archive` of the staged tree.
+
+**Expected CI at the round's tip** (an expectation): N = 3, so 5,133 collected, 4,622 passed, 511 skipped, ceiling
+"511 (0 to spare)".
+
+### R5.6 C — the corrections
+
+- **`manuscript/README.md`:**
+  - matplotlib 3.11.0 is already pinned, by the optional viz extra in `pyproject.toml` and in `requirements-frozen.txt`
+    (since `7aee68f`), and module 4 changes neither file. The figures are drawn with it from venv-m4. The project's
+    `.venv` has it too, so the two invocations are a choice.
+  - The figures, previews and measurement reproduce byte for byte only with the pinned font files (`fonts.json`: paths
+    and sha256) and with Liberation Sans installed, and the build stops otherwise. Before round 5 they reproduced only
+    with one old font cache.
+  - Every other sentence on these two points is corrected: the interpreters' paragraph, the determinism paragraph, the
+    layout table's `inputs/` row, the number check's note on what is no transcription, and the tests' paragraph.
+- **This plan:** R5.7 below.
+- **The packet:** a round-5 section in commit w, with the first review, the old font cache, the decisions of
+  2026-12-19, the round's work and checks, and the AI-assistance record.
+
+### R5.7 A correction of R2.9's reason
+
+R2.9 calls the two invocations "a difference from round 1, forced by the tools", because "the project interpreter has
+torch and no matplotlib". That premise is false.
+- The project's `.venv` (`/home/filip/rltraffic/.venv`) has matplotlib 3.11.0. Checked on 2026-12-19: `import
+  matplotlib` gives 3.11.0, and its `dist-info` is dated 2026-07-09.
+- The repository already pins it: the optional viz extra in `pyproject.toml` and `requirements-frozen.txt`, since
+  `7aee68f` (2026-08-17).
+
+The tools therefore did not force the two invocations. They stay as built, by choice: `--data-only` with the
+project's interpreter, which it needs for torch, and `--figures-only` with venv-m4. R2.9's description of the two
+invocations stays true; only its reason was wrong. R2.9 stays as written.
+
+### R5.8 Files
+
+- **Changed** (all added by this branch since `8fd7bb1`): `manuscript/objects/m4_figures.py`,
+  `manuscript/objects/check_numbers.py`, `manuscript/README.md`, `tests/test_m4_generated.py`, this plan and the
+  packet.
+- **New:** `manuscript/inputs/fonts.json`, `tests/test_m4_round5.py`.
+- **Unchanged:** every file under `manuscript/generated/`.
+- **Outside the repository:** `/home/filip/m4-review/round5/` (the second review's findings file, and side-by-side
+  images only if a byte differs) and new temporary directories.
+
+### R5.9 Order and commits
+
+- (u) this section;
+- (v) the changed and new tests, run red; then `fonts.json`, the figure layer, `check_numbers.py`'s skip and the
+  README; a rebuild into a new directory, compared with `5b0cc55`'s files; the tests green; A.4's red check and the
+  mutants' red runs, in `git archive` copies;
+- A.5's seven runs, from a fresh clone of v;
+- (w) the packet's round-5 section.
+
+As in round 4:
+- Subjects begin "M4 round 5"; files are staged by name; no trailer; each commit uses
+  `git -c gc.auto=0 -c maintenance.auto=false commit`; the gates run at every commit.
+- Nothing is deleted, nothing is reset, amended or rebased; a fix is a new commit on top, and only for a failure of
+  this round's own checks.
+
+Then the brief's merge part: the checks at w, a second `/review` at w (the contract-reviewer, its findings file
+`/home/filip/m4-review/round5/FINDINGS.md`), and the merge record, commit x, only if that review passes. Nothing is
+pushed, tagged or merged.
