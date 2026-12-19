@@ -1,0 +1,41 @@
+M4 figures and tables: the figure environment on the author's machine
+
+Read on 2026-12-19 (round 6), on the machine that built every committed figure, preview and measurement. The figure
+step (make_objects.py --figures-only --measure; see manuscript/README.md, "The command") runs in this environment.
+With it, with the fonts and the TMLR style named below, the figures, the previews and the measurement come out byte
+for byte. On another machine the build still checks the faces each figure embeds, and no number depends on anything
+here, but the bytes may differ. This file is a record: no code reads it and no test checks it.
+
+Python: /home/filip/venv-m4/bin/python
+  sys.version: 3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]
+
+Packages in /home/filip/venv-m4, all of them (read with importlib.metadata; "pip freeze --all" lists the same 12)
+  contourpy        1.4.0
+  cycler           0.12.1
+  fonttools        4.69.1
+  kiwisolver       1.5.1
+  matplotlib       3.11.0
+  numpy            2.5.1
+  packaging        26.4
+  pillow           13.0.0
+  pip              25.0.1
+  pyparsing        3.3.4
+  python-dateutil  4.0.0
+  tzdata           2026.6
+
+TeX and poppler (the previews and the measurement)
+  pdflatex: /usr/bin/pdflatex, "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)", kpathsea version 6.4.1
+  pdftoppm: /usr/bin/pdftoppm, "pdftoppm version 26.01.0" (poppler 26.01.0)
+
+TMLR style (the measurement)
+  Its commit and the .sty's sha256 are recorded in manuscript/generated/measure/heights.json.
+
+Fonts
+  Latin Modern (Fig. networks): the two pinned files, with their paths and sha256, are in manuscript/inputs/fonts.json.
+  Liberation Sans (Fig. overview, Fig. context): the Debian package fonts-liberation 1:2.1.5-3build1. With a font
+  cache built afresh, matplotlib resolves the two weights to these files (recorded here only; the build checks the
+  faces each PDF embeds, not these files):
+    400  /usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf
+         sha256 075e71be4c58beda172ecb574a799308f04c3d054c6a5b7434954d3b0f1b28d8
+    700  /usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf
+         sha256 b72c65e551d653b54217ffad0d1454ce0657e4e8d4a28bcc79e0acd2598f4bf3

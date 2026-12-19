@@ -2234,3 +2234,266 @@ Nothing else was left undone in round 5.
 ```
 git push origin task/m4-figures-tables
 ```
+
+# Round 6 (2026-12-19): documentation only, after the second `/review`
+
+**Date:** 2026-12-19 · **Mode:** Claude Code · **Contracts:** v1 · **Rulings:** "RULINGS ON THE STOP AT w
+(2026-12-19)", from the experiments master, accepted by the author and the paper master · **Plan:**
+`docs/plans/m4_figures_tables.md`, section "Round 6".
+
+**Status:** round 6 is commit y, documentation only: no code, test or generated file changed. The merge record (commit
+x) follows it. The author pushed u–w; the session pushed, tagged and merged nothing. The sections above stay as
+recorded; where round 6 changes a fact, this section holds.
+
+## R6 The second review (2026-12-19, at `68a848e`)
+
+- **Reviewer:** the contract-reviewer subagent, through `/review`, model `claude-opus-5-5`. Its findings file,
+  `/home/filip/m4-review/round5/FINDINGS.md` (43,503 bytes, sha256
+  `96d2d94f1b552445726afdad52d932cfe894e4b15534969fd59632c3c317290e`, 24 of 24 items ticked), passes the English gate.
+- **Verdict: PASS-WITH-NOTES,** with no blocking finding.
+- **The first review's blocking finding is resolved on this machine.** The reviewer rebuilt everything in copies:
+  - the README's exact form;
+  - six fresh font caches (hash seeds 0, 3, 7, 42, 4294967295 and a random one);
+  - a crafted cache with three fake Latin Modern entries first;
+  - a copy of the old scratchpad cache.
+
+  All gave 63 of 63 files identical, the committed faces and subset tags, and 25.873 in = 2.875 pages. Putting back
+  the old family-name selection stops the build, and so does one changed hex digit of a sha256 in `fonts.json`.
+- **Its own test run:** `66 passed in 15.78s` in the worktree, none skipped. It found the font test and M1's and M2's
+  tests load-bearing, and no round-5 test theatre.
+- **The non-blocking findings**, each by its first line as the reviewer wrote it, and what round 6 did:
+
+| # | First line | Round 6 |
+|---|---|---|
+| 1 | The README's figure command stops when matplotlib's default font cache is stale, which is the case on the author's machine. | **Done in documentation (y).** The README's figure command sets `MPLCONFIGDIR` to a new empty folder, and the README says why and how to read the stop. |
+| 2 | Round 5's correction "a choice, not a need" (README :68-69, plan R5.7) does not hold for the bytes. | **Done in documentation (y).** The README states the facts, the plan's R6.2 corrects R5.7, and `figure_environment.txt` records venv-m4's package set. The merge record's Decisions-Log row says it in point (1), as ruling 2d words it. |
+| 3 | README :81-82 overstates byte identity. | **Done in documentation (y).** The README lists the five conditions on the author's machine, and says that elsewhere the bytes may differ. |
+| 4 | The face check runs after the files are written (`m4_figures.py:90-93`). | **Recorded.** The README now says that a stopped build leaves its files in `--out`, and that a check builds into a new folder. The code stays. |
+| 5 | The font test reads the PDFs with the same `/BaseFont` regex as the code (`tests/test_m4_round5.py:45-46` = `m4_figures.py:55-56`), so it is not an independent parser. | Recorded only. |
+| 6 | Limits of the M2 test (:137-162). | Recorded only. |
+| 7 | Small documentation items: | **Partly done.** README :119-121 is corrected in y: `heights.json` does not record the font checks. The plan's R5.8 file list and the packet's `git diff --stat` are recorded only. |
+
+- **The session's confirmation, at w.** It read files only, plus one build into a new temporary folder.
+  - **Finding 1:** `~/.cache/matplotlib/fontlist-v3.11.0.json` is dated 2026-06-24 and has 70 entries, none of them
+    Liberation Sans. `fonts-liberation` 2.1.5 was installed on 2026-12-17 at 14:42.
+  - **Finding 2:** the figure step, run with the project's `.venv` into `/tmp/claude-1000/m4x-venvcheck.HjUukM`, exits
+    0 with the same faces, subset tags and measurement (2.875 pages). But 3 of the 63 files differ:
+
+    | File | `.venv` | Committed |
+    |---|---|---|
+    | `fig_overview.pdf` | 31,509 bytes | 32,654 bytes |
+    | `fig_context.pdf` | 29,149 bytes | 30,230 bytes |
+    | `measure/main.pdf` | 308,127 bytes | 310,355 bytes |
+- **The session's recommendation at w: fix first.** Findings 1 and 2 showed round 5's corrections to be wrong or
+  incomplete, and the merge record would have repeated "a choice" in the Decisions Log. The session stopped and made no
+  merge record.
+
+## R6 The rulings of 2026-12-19
+
+The experiments master ruled on the stop at w, and the author and the paper master accepted the rulings:
+1. **Fix now, in documentation only:** one docs commit y on w, before the merge record x. No code, test or generated
+   file changes, and there is no third `/review`; x records this.
+2. **The two environments (finding 2).**
+   - A new `manuscript/figure_environment.txt` records the figure environment on the author's machine.
+   - The README's sentence on "a choice, not a need" gives way to the facts.
+   - The plan gets a round-6 section that corrects R5.7, which stays as written.
+   - Point (1) of the Decisions-Log row is worded as the rulings give it.
+3. **The stale font cache (finding 1).**
+   - The README's figure command sets `MPLCONFIGDIR` to a new empty directory, and the README says why and how to read
+     the stop.
+   - The README also says that a stopped build leaves its files in `--out`, whose default is `manuscript/generated`, so
+     a check builds into a new directory.
+   - The code and its stop message stay, and `~/.cache/matplotlib` is not touched.
+4. **The conditions for byte identity (finding 3).** The README lists all five, as the conditions on the author's
+   machine, and says that elsewhere the build still checks the faces and no number depends on them, but the bytes may
+   differ. README :119-121 say that the font checks are not recorded in `heights.json` (finding 7).
+5. **Findings 4–7** are otherwise recorded only, here and in the review file.
+6. **Proof for y:** the README's new figure command, exactly as written, once into a new directory, and the same
+   command with `MPLCONFIGDIR` at a copy of the author's stale cache.
+7. **Commit y** touches only the README, `figure_environment.txt`, the plan and this packet, and passes the gates.
+   At y, the M4 tests pass twice, the suite collects 5,133, and the diff against `8fd7bb1` lists only additions.
+8. **Then the merge,** as the round-5 brief's steps 7–10:
+   - x builds on y, and the packet's merge section and the Decisions-Log row also name round 6;
+   - both reports and both findings files are filed verbatim;
+   - CI is expected at 5,133 collected, 4,622 passed and 511 skipped.
+9. **Part 2** is unchanged.
+
+## R6 First checks
+
+- **After the fetch** (`git -c gc.auto=0 -c maintenance.auto=false fetch origin`, exit 0):
+  - HEAD = `origin/task/m4-figures-tables` = `68a848e`: the author had pushed u–w;
+  - `origin/main` = `8fd7bb1`;
+  - the tracked tree was clean (the only untracked entries were the sandbox's placeholders);
+  - `core.hooksPath` = `/home/filip/rltraffic/githooks`.
+- **CI of `68a848e`:** run `50538415977` (#624) was in progress when this section was written: both suite-and-guards
+  legs were running. The rulings did not ask for it, and the merge section records how it ended.
+
+## R6 What y changed
+
+- **`manuscript/figure_environment.txt` (new).** It holds the figure environment on the author's machine, read on
+  2026-12-19:
+
+  | What | As read |
+  |---|---|
+  | Python | `/home/filip/venv-m4/bin/python`, `3.12.13 (main, May  6 2026, 18:46:41) [GCC 15.2.0]` |
+  | venv-m4's 12 packages | contourpy 1.4.0, cycler 0.12.1, fonttools 4.69.1, kiwisolver 1.5.1, matplotlib 3.11.0, numpy 2.5.1, packaging 26.4, pillow 13.0.0, pip 25.0.1, pyparsing 3.3.4, python-dateutil 4.0.0, tzdata 2026.6 |
+  | How they were read | `importlib.metadata`; `pip freeze --all`, with the index off, lists the same 12 |
+  | pdfTeX | `pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)`, kpathsea version 6.4.1 |
+  | poppler | `pdftoppm version 26.01.0` |
+  | Pointers | `generated/measure/heights.json` for the TMLR commit and the `.sty`'s sha256; `inputs/fonts.json` for the Latin Modern files |
+  | Liberation Sans | `fonts-liberation 1:2.1.5-3build1`; `LiberationSans-Regular.ttf` (sha256 `075e71be…28d8`) at weight 400 and `LiberationSans-Bold.ttf` (sha256 `b72c65e5…4bf3`) at weight 700, as matplotlib resolves them with a fresh cache; recorded only |
+
+  - **For comparison,** the project's `.venv` has: contourpy 1.3.3, cycler 0.12.1, fonttools 4.63.0, kiwisolver 1.5.0,
+    matplotlib 3.11.0, numpy 2.5.1, packaging 26.2, pillow 12.3.0, pyparsing 3.3.2 and python-dateutil 2.9.0.post0.
+    These are the versions `requirements-frozen.txt` pins. Its pip is 26.1.2, and it has no tzdata.
+  - **So the environments differ** in fontTools, Pillow, contourpy, kiwisolver, pyparsing, packaging and
+    python-dateutil (and pip and tzdata).
+- **`manuscript/README.md`:**
+  - **A note on round 6**, and a layout row for `figure_environment.txt`.
+  - **The command block.** All three commands now write into a new folder, `OUT="$(mktemp -d)"`, through `--out "$OUT"`
+    and `--generated "$OUT"`, and the block ends with `diff -r manuscript/generated "$OUT"`. The figure command reads:
+    ```bash
+    MPLCONFIGDIR="$(mktemp -d)" \
+    TMLR_STYLE_DIR=/home/filip/tmlr-style-file \
+    /home/filip/venv-m4/bin/python \
+        manuscript/objects/make_objects.py --figures-only --measure --out "$OUT"
+    ```
+    The paths are now the author's, where they were placeholders before, so that the block runs as written.
+  - **The two environments** (in place of "a choice, not a need"): "The project's `.venv` also has matplotlib 3.11.0.
+    Drawn there, `fig_overview.pdf`, `fig_context.pdf` and `measure/main.pdf` come out with other bytes, while the
+    faces, the PNGs, the previews and `heights.json` stay the same. The two environments differ in fontTools (4.63.0 in
+    the `.venv`, 4.69.1 in venv-m4), which matplotlib uses to subset the PDFs' Type 42 fonts, and also in Pillow,
+    contourpy, kiwisolver, pyparsing, packaging and python-dateutil (the `.venv` has the versions
+    `requirements-frozen.txt` pins). So the figure step runs in venv-m4, whose package set `figure_environment.txt`
+    records (round 6)."
+  - **The output folder:** "A build that stops leaves the files it has already written in its output folder: each
+    figure's PNG and PDF are written before its faces are checked. So a check builds into a new folder given with
+    `--out`, as above, never into `manuscript/generated`."
+  - **matplotlib's font cache:** why the figure step gets a new, empty `MPLCONFIGDIR`, the author's stale cache (dated
+    2026-06-24; `fonts-liberation` installed on 2026-12-17), the `findfont` warnings, the stop message verbatim, and how
+    to read it.
+  - **The conditions:** "The figures, the previews and the measurement come out byte for byte under these conditions,
+    all of them those of the author's machine", namely:
+    - the pinned Latin Modern files (`fonts.json`);
+    - Liberation Sans 2.1.5, known to matplotlib's font cache;
+    - venv-m4's package set and pdfTeX and poppler (`figure_environment.txt`);
+    - the TMLR commit and the `.sty` (`heights.json`).
+
+    Then: "On another machine the build still checks the faces, and no number depends on any of these conditions, but
+    the bytes may differ."
+  - **The tests' paragraph:** "The font checks also run at build time, but `heights.json` does not record them;
+    `test_m4_round5.py` reads the faces from the committed PDFs instead."
+- **The plan:** the round-6 section, whose R6.2 corrects R5.7.
+- **This packet:** this section.
+
+## R6 The proof
+
+Both runs used the proof folder `/tmp/claude-1000/m4r6-proof.pXkVxm`. In it, `clone/` is a shallow clone of the branch
+at `68a848e` (w), whose code y does not change. A clone has no `.venv`, so `clone/.venv` links to
+`/home/filip/rltraffic/.venv`. The README's command block was taken from the edited README by a script, not retyped:
+`readme_block.sh`, sha256 `3403b20fcbdaa7246a692d9fc95e0c55b6c09ca124d6c43811e2b70bf965f653`. It ran from the clone's
+root with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`, and `TMPDIR` pointed into the run's own folder.
+
+**Run 1: the block, exactly as written** (2026-12-19 22:04:54 +0100, 24.3 s, exit 0).
+- **The figure step's font cache.** Its `MPLCONFIGDIR` (`tmp1/tmp.5j8o65oFx0`) started empty, and matplotlib wrote a
+  new `fontlist-v3.11.0.json` there.
+- **The output, from the block's own lines:**
+  - 39 text outputs;
+  - the font line `Fig. networks draws with .../lmroman6-regular.otf, .../lmroman5-bold.otf (sha256 checked)`;
+  - every street label 0.0249 in from the frame;
+  - `measurement: 25.873 in = 2.875 pages of 9.0 in`;
+  - the number check: 318 agree, 0 disagree, 792 not stated, 0 unclassified, 0 transcription problems.
+- **The block's last line** (`diff -r manuscript/generated "$OUT"`) printed nothing and exited 0.
+- **An independent check,** against the 63 files of `git archive 68a848e manuscript/generated`: 63 of 63 identical by
+  sha256, none missing, none extra.
+- **The faces (`pdffonts`),** the committed faces with the committed subset tags:
+  - Fig. overview: `QJEEGS+LiberationSans-Bold`, `DTGJUZ+LiberationSans`;
+  - Fig. networks: `HJAZCM+LMRoman5-Bold`, `BCAIXT+LMRoman6-Regular` (Type 3);
+  - Fig. context: `EWYIJX+LiberationSans-Bold`, `FREYKW+LiberationSans`.
+
+**Run 2: the same figure command with the author's stale cache** (22:05:45, 9.1 s).
+- **The cache copy.** The author's cache, `~/.cache/matplotlib/fontlist-v3.11.0.json` (35,569 bytes, modified
+  2026-06-24 12:46:43 +0200, sha256 `fb48d83be106b2077ea4c69e79163bb686b0ef5d670fef1149450d7a8a9ea44d`), was copied
+  into the new folder `run2/mplcfg`. The copy has version 3.11.0 and 70 entries: no Liberation Sans, 6 of DejaVu Sans.
+- **The script** was the same block, with one change and one cut:
+  - `MPLCONFIGDIR="$(mktemp -d)"` was replaced by `MPLCONFIGDIR="/tmp/claude-1000/m4r6-proof.pXkVxm/run2/mplcfg"`;
+  - the block was cut after the figure command, because the number check and the diff have nothing to check after a
+    stop.
+- **The run:**
+  - the data step wrote its 39 files;
+  - matplotlib then warned 254 times `findfont: Font family 'Liberation Sans' not found.`;
+  - the figure step stopped with exit 1, at the first figure, with the README's message:
+    ```
+    fig_overview: the PDF embeds the faces ['DejaVuSans', 'DejaVuSans-Bold'], but inputs/fonts.json lists ['LiberationSans', 'LiberationSans-Bold']; the build stops (round 5, A.3c)
+    ```
+- **What the stop left behind.** The output folder holds 41 files: the 39 text outputs, plus `figures/fig_overview.png`
+  and `figures/fig_overview.pdf`. That PDF embeds `GIQACZ+DejaVuSans-Bold`, `CSWEVR+DejaVuSans-Bold`,
+  `DTGJUZ+DejaVuSans` and `CXEJLU+DejaVuSans`, as finding 4 and the README say.
+- **Afterwards:** the copy's sha256 is unchanged. The original's sha256, size and modification time are unchanged too;
+  it was read only, to make the copy.
+
+Both runs gave what the rulings expected. Since y changes no code, the seven runs of A.5 were not repeated.
+
+## R6 Commit y
+
+| | Hash | Subject (start) | Files |
+|---|---|---|---|
+| y | (this commit) | M4 round 6, y (docs): documentation only, after the second /review | 4: `manuscript/README.md`, `manuscript/figure_environment.txt` (new), `docs/plans/m4_figures_tables.md`, this file |
+
+- **Commit hygiene.** y is staged by name and made with `git -c gc.auto=0 -c maintenance.auto=false commit`. It
+  carries no `Co-Authored-By` or `Claude-Session` line; R5 "Commits" records once that the harness asks for one.
+- **Its gates** (the English gate, the frozen-files guard and the inventory check; no test file changes, so the
+  hygiene script has nothing to check) run before the commit. The checks at y run after it:
+  - the M4 tests twice;
+  - the collected count;
+  - the diff against `8fd7bb1`.
+
+  The merge section records both.
+- **Expected CI at y** (an expectation, not a CI run): y changes no test, so the counts are round 5's. That is 5,133
+  collected, 4,622 passed and 511 skipped, skip ceiling "511 (0 to spare)".
+
+## R6 Deviations from the rulings
+
+1. **The README names two more packages.** The ruling listed Pillow, contourpy, kiwisolver and pyparsing beside
+   fontTools. packaging (26.2 against 26.4) and python-dateutil (2.9.0.post0 against 4.0.0), both matplotlib
+   dependencies, differ too, so the README names them as well.
+2. **`figure_environment.txt` holds more than the ruling listed.** It also records the Liberation Sans package and the
+   two files matplotlib resolves, with their sha256, marked as recorded only.
+3. **The whole command block changed, not only the figure command.** All three commands write into a new folder and
+   the block ends with a `diff -r`. Its paths are the author's, not placeholders, so that it runs exactly as written.
+4. **The README mentions matplotlib's `findfont` warnings** as a sign of the stop. They were seen in run 2.
+5. **Where the proof ran.** It ran in a fresh clone of w with a `.venv` link, because the worktree has no `.venv`. It
+   ran before y was committed, because this section, which records it, is part of y. The plan's round-6 section was
+   written after the proof, and the plan says so.
+6. **CI of w was read** (`gh run view`, read only) though the rulings did not ask for it.
+
+## R6 AI-assistance record
+
+1. **Tool and version:** Claude Code, model Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-19.
+2. **Authorship per file:** AI-authored:
+   - `manuscript/figure_environment.txt`, its values read from the machine;
+   - this round's changes to `manuscript/README.md`;
+   - the plan's round-6 section;
+   - this section.
+
+   No code, test or generated file changed.
+3. **Human verification performed:** none by a person yet.
+   - The second `/review` (an AI subagent) raised findings 1–3, and the session confirmed findings 1 and 2 itself.
+   - The session ran the two proof runs, the gates and the checks at y.
+   - The paper master's check of the figures' bytes and faces follows, before `main` moves.
+4. **Who made the decisions:** the rulings of 2026-12-19, by the experiments master (an AI chat), which the author and
+   the paper master accepted. They decided:
+   - documentation only;
+   - the README's content (rulings 2b, 3 and 4);
+   - `figure_environment.txt`;
+   - the Decisions-Log wording (2d);
+   - no third review.
+
+   The session made only the choices this section lists as deviations.
+
+## R6 What the next task will assume
+
+- The README's command block builds into a new folder, with a font cache built afresh, and ends with a `diff -r`
+  against `manuscript/generated`. On the author's machine it gives every committed file byte for byte.
+- `manuscript/figure_environment.txt` records the figure environment those bytes came from.
+- `manuscript/generated/` is still `5b0cc55`'s, byte for byte.

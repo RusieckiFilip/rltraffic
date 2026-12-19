@@ -1018,3 +1018,114 @@ As in round 4:
 Then the brief's merge part: the checks at w, a second `/review` at w (the contract-reviewer, its findings file
 `/home/filip/m4-review/round5/FINDINGS.md`), and the merge record, commit x, only if that review passes. Nothing is
 pushed, tagged or merged.
+
+## Round 6 (2026-12-19): documentation only, after the second `/review`
+
+**Rulings:** "RULINGS ON THE STOP AT w (2026-12-19)", from the experiments master, accepted by the author and the paper
+master. All rules of the round-5 brief stay in force; the rulings change only what they name. **Tip before the round:**
+`68a848e` (w), which the author pushed. **Status of this section:** the plan of commit y, committed with it. The
+rulings make round 6 one docs commit with no code change, so this section was written with y, after the proof (R6.3)
+ran. The sections above stay as written; R6.2 corrects R5.7 without changing it.
+
+**Why.** At w the second `/review` gave VERDICT: PASS-WITH-NOTES, with no blocking finding (its findings file:
+`/home/filip/m4-review/round5/FINDINGS.md`). The session recommended "fix first", because two of its non-blocking
+findings, both confirmed by the session, showed round 5's corrections to be wrong or incomplete:
+- finding 2: round 5's "a choice, not a need" (the README, R5.7) does not hold for the bytes. Drawn with the project's
+  `.venv`, `fig_overview.pdf`, `fig_context.pdf` and `measure/main.pdf` differ from the committed files;
+- finding 1: the README's figure command stops on the author's machine, whose default matplotlib font cache predates
+  Liberation Sans.
+
+Finding 3 adds that the README's conditions for byte identity are necessary, not sufficient. The rulings: fix these
+three now, in documentation only, in one commit y on w and before the merge record x. There is no third `/review`, and
+x records this.
+
+**State checks** (all passed): after the fetch with gc and maintenance off, HEAD = origin/task/m4-figures-tables =
+`68a848e` and origin/main = `8fd7bb1`; the tracked tree is clean; `core.hooksPath` = `/home/filip/rltraffic/githooks`.
+
+### R6.1 What y changes
+
+- **New `manuscript/figure_environment.txt`** (ruling 2a), read by no code. It records the figure environment on the
+  author's machine as read on 2026-12-19:
+  - the Python version, and every package of `/home/filip/venv-m4` with its version, read with `importlib.metadata`
+    (nothing installed);
+  - the pdfTeX and poppler versions;
+  - pointers to `generated/measure/heights.json` (the TMLR commit and the `.sty`'s sha256) and to `inputs/fonts.json`
+    (the Latin Modern files);
+  - the date.
+
+  It also records, as read only, the Liberation Sans package and the two files matplotlib resolves, with their sha256.
+- **`manuscript/README.md`:**
+  - **Ruling 2b.** The sentence "The project's `.venv` has matplotlib 3.11.0 too, so the two invocations are a choice,
+    not a need; round 5 corrected the reason round 2 gave." gives way to the facts:
+    - the `.venv` also has matplotlib 3.11.0;
+    - drawn there, two figure PDFs and `main.pdf` come out with other bytes, while the faces, the PNGs, the previews and
+      `heights.json` stay the same;
+    - the environments differ in fontTools (4.63.0, 4.69.1) and in other packages;
+    - so the figure step runs in venv-m4, whose package set `figure_environment.txt` records.
+  - **Ruling 3.** The documented figure command sets `MPLCONFIGDIR` to a new empty directory. The README says why (a
+    stale cache: the author's of 2026-06-24, with `fonts-liberation` installed on 2026-12-17) and how to read the stop.
+    It also says that a stopped build leaves its files in `--out`, whose default is `manuscript/generated`, so that a
+    check builds into a new directory. The documented commands therefore write into a new folder (`--out "$OUT"`,
+    `--generated "$OUT"`) and end with a `diff -r` against `manuscript/generated`. The code and its stop message stay
+    as they are.
+  - **Ruling 4.** The README lists the five conditions for byte identity on the author's machine. On another machine
+    the build still checks the faces and no number depends on them, but the bytes may differ. The tests' paragraph now
+    says that `heights.json` does not record the font checks (finding 7).
+  - A short note on round 6, and a row for `figure_environment.txt` in the layout table.
+- **This plan:** this section. **The packet:** a round-6 section.
+
+No code, test or generated file changes.
+
+### R6.2 A correction of R5.7
+
+R5.7 concluded that the tools did not force the two invocations, which "stay as built, by choice"; R5.6 and the README
+said "a choice". That holds for the interpreters, not for the bytes.
+- The project's `.venv` imports matplotlib 3.11.0. Drawn there, the figures embed the same faces, and the PNGs, the
+  previews and `heights.json` come out the same.
+- But `fig_overview.pdf`, `fig_context.pdf` and `measure/main.pdf` come out with other bytes. The two environments
+  differ in fontTools (4.63.0 in the `.venv`, as `requirements-frozen.txt` pins it; 4.69.1 in venv-m4), which
+  matplotlib uses to subset the PDFs' Type 42 fonts. They also differ in Pillow, contourpy, kiwisolver, pyparsing,
+  packaging and python-dateutil.
+
+So the figure step needs venv-m4 for byte identity, and `manuscript/figure_environment.txt` records its package set.
+The data step still runs with the project's interpreter, which it needs for torch. R5.7 stays as written; where it says
+"by choice", this section holds.
+
+### R6.3 The proof
+
+No code changes, so A.5's seven runs are not repeated (ruling 6). Two checks run, each into a new directory:
+1. **The README's new command block, exactly as written, once.**
+   - The block is taken from the edited README by a script, not retyped, and run with `bash` from the root of a fresh
+     clone of w, which carries the same code as y.
+   - A clone has no `.venv`, so the clone's `.venv` is a link to the project's `/home/filip/rltraffic/.venv`.
+   - `TMPDIR` points into the run's own new folder, so `mktemp -d` makes the output folder and the `MPLCONFIGDIR` there.
+
+   Expected: 63 of 63 files identical to w's, with the faces as in `fonts.json`.
+2. **The same figure command, with `MPLCONFIGDIR` pointing at a copy of the author's stale cache.** The cache is
+   copied into a new directory first, and the original is never pointed at. Expected: the build stops as the README
+   says. The copy and the original are compared before and after.
+
+### R6.4 Files
+
+- **Changed** (all added by this branch since `8fd7bb1`): `manuscript/README.md`, this plan and the packet.
+- **New:** `manuscript/figure_environment.txt`.
+- **Unchanged:** every code file, every test and every file under `manuscript/generated/`.
+- **Outside the repository:** new temporary directories only. `~/.cache/matplotlib` is only read, to copy its cache.
+
+### R6.5 Order and commits
+
+- **(y):** the four files, after the proof.
+  - The gates run as at every commit: the English gate, the frozen-files guard, `check_test_hygiene.sh` on the changed
+    test files (there are none) and the inventory check.
+  - The subject begins "M4 round 6, y (docs):". Files are staged by name, there is no trailer, and the commit uses
+    `git -c gc.auto=0 -c maintenance.auto=false commit`.
+- **At y:** `tests/test_m4_*.py` run twice with none skipped (in the worktree, and in a shallow clone of y with the
+  variables unset). The collected count must be 5,133, and `git diff --name-status 8fd7bb1..HEAD` must list additions
+  only.
+- **Then the merge record x,** as the round-5 brief's steps 7–10 with the rulings' changes (ruling 8):
+  - x builds on y;
+  - the review file also files the first review's report verbatim;
+  - both findings files are filed verbatim, with one sentence on the file name the first one quotes;
+  - point (1) of the Decisions-Log row reads as ruling 2d gives it.
+
+  Nothing is pushed, tagged or merged.
