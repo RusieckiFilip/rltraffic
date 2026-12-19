@@ -786,3 +786,52 @@ As in round 3:
   `git -c gc.auto=0 -c maintenance.auto=false commit`; the gates run at every commit.
 - Nothing is deleted, nothing is reset, amended or rebased; a fix is a new commit on top.
 - Nothing is pushed, tagged or merged.
+
+### R4.9 The revised brief (2026-12-19): two fixes on top of p
+
+The author re-sent the round-4 brief after the stop at p (`1e92d74`). A diff against the copy saved at the start of the
+round shows two differences; every other line is word for word the same:
+1. A.3: the reason for "hardly" is now "because the DT was **clearly** slower than its policy on one non-random dataset
+   and equal on three".
+2. MEASUREMENT gains a rule: run pdflatex twice for the measurement document and for the previews, so that references
+   between objects in the same document resolve (Tab. status's pointer to Tab. transfer shows its number). A reference
+   to an object outside the document stays "??". This answers the packet's round-4 open question 2.
+
+Both go in as fix commits on top of p (the brief: "Fix commits, if any, come after these"; history only grows). The
+first checks were run again: HEAD = `1e92d74`, `origin/task/m4-figures-tables` = `d584363`, `origin/main` = `8fd7bb1`,
+the tree clean, the hook path set, the paper files unchanged, d584363's CI still the latest run.
+
+**A.3.** In `inputs/conclusions.json`, the `because` of the first word change takes the brief's new wording; nothing
+else in the input changes. The sentence, its slots and its checks are untouched. For the packet only (no code, no
+statistic): in p8_1 part 1 the one slower dataset, Hangzhou 4×4's MaxPressure dataset (+4.540 s [+3.810, +5.262]), has
+an interval excluding zero; the single intersection's MaxPressure dataset (+0.684 s [−2.075, +3.368]) does not.
+
+**Two passes.**
+- `_pdflatex` runs pdflatex `LATEX_PASSES = 2` times on every document it compiles: the measurement document and each
+  preview.
+- **In `main.tex`** each label is defined once: the measuring boxes discard `\label`, and the counters are reset
+  before the marked copies that the pages set. So the second pass resolves a reference to any of the seven objects.
+- **What the measurement records.** After the second pass, `measure` reads `main.aux`. It records in `heights.json`
+  `latex_passes` and `references`: every `\ref` in the seven main objects, with what it shows in `main.pdf`. That is
+  the label's number when an object of the document defines it, otherwise "??". Expected:
+  - Tab. status → `tab:transfer`: "4" (the tables in `main.tex`'s order: Tab. status 1, Tab. results 2, Tab. spatial
+    attention 3, Tab. transfer 4);
+  - Tab. results → `tab:policy-differences`: "??" (an appendix table, outside the document).
+- **The previews.** Each holds one object, so its references point outside it and stay "??". Its second pass reads
+  only its own `.aux`. Their PNGs are expected to be unchanged.
+- **Heights** are expected to be unchanged: the reference stands on the cell's second line.
+
+**Tests** (red first):
+- Changed: in `test_m4_round4.py`, the constant `WORDS` takes the new reason. Its test is red until the input changes.
+- New (N = 12 for the round): `heights.json` records two passes and the references. Each reference is found again in
+  the committed LaTeX of the seven objects. Its expected number comes from the order in which `main.tex` sets the
+  marked copies, read as text (a second route; no TeX runs in CI). Red until the measurement writes the record.
+
+**Expected CI at the tip:** 5,130 collected, 4,619 passed, 511 skipped (N = 12), ceiling "511 (0 to spare)".
+
+**Side by side:** the four images stand if the previews are unchanged. One new image, `tab_status_measured.png`, shows
+Tab. status as `main.pdf` sets it, with round 3 on the left and round 4 on the right.
+
+**Commits:** (q) this section; (r) the changed and new tests, run red, then the input, the figure layer and the README;
+(s) `manuscript/generated/` written by the command, compared with a fresh clone's output; (t) the packet's addendum.
+The gates and the tip checks are as for m–p.
