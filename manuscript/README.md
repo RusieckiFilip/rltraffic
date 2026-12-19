@@ -63,7 +63,10 @@ with matplotlib 3.11.0 in a separate environment without torch, and nothing abou
 `requirements-frozen.txt`. `--figures-only` draws from the text outputs already in the output folder, after checking
 that every committed file `sources.json` names still has the sha256 recorded there. Without either flag both layers
 run in one interpreter that has both. The previews and the measurement need `pdflatex` and `pdftoppm`; the TMLR style
-is read from `TMLR_STYLE_DIR` and never copied here. `--out DIR` writes somewhere else.
+is read from `TMLR_STYLE_DIR` and never copied here. Since round 4 each document is compiled twice, so a reference
+between objects of one document shows its number (in `measure/main.pdf`, Tab. status's pointer to Tab. transfer); a
+reference to an object outside the document, as in every preview, stays "??". `generated/measure/heights.json`
+records each reference with what it shows. `--out DIR` writes somewhere else.
 
 The output is deterministic: a second run writes the same bytes (the PDF and PNG metadata carry no date and no tool
 version). `tests/test_m4_generated.py` runs `--data-only` into a temporary folder and requires every committed text

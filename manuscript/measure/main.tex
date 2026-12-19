@@ -15,6 +15,11 @@
 % sentence's lines and the caption's lines are counted with \small's baselineskip (the caption font). Each marked copy
 % is also measured in a box ("marked"), which must equal the unmarked height: the marks change no layout. The figures'
 % natural heights are recorded beside their natural widths.
+%
+% Round 4 (the revised brief): the document is compiled twice. The measuring boxes discard \label and the counters
+% start again before the marked copies, so each label is defined once, by the copy the pages set, and the second pass
+% shows every reference between the seven objects as a number; a reference to an object outside the document stays
+% "??". m4_figures.measure records each reference from main.aux and checks it against the log.
 \documentclass[10pt]{article}
 \usepackage{tmlr}
 \usepackage{graphicx}

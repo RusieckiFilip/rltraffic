@@ -12,7 +12,9 @@ is measured before saving (``_note_gaps``); the measurement counts each main cap
 D): Fig. context's trend label has a second line, its weights, in bands grown to fit it (``draw_context`` returns the
 bands); the map places each street label as ``street_labels`` says, "Xueyuan Rd" at the right edge. Each label's drawn
 box is measured against the map's frame before saving (``_street_label_gaps``), and a label crossing the frame stops
-the build.
+the build. The revised round-4 brief: pdflatex runs twice on the measurement document and on each preview
+(``LATEX_PASSES``), so a reference between objects of one document shows its number; ``measure`` records every
+reference of the seven objects with what it shows (``_references``).
 
 Alignment convention: a figure draws exactly the elements its data file names, at the values ``sources.json`` holds,
 so the figure, the caption and the number check read one store. Output is deterministic: the PDF and PNG metadata carry
@@ -989,9 +991,16 @@ def _tex_env() -> dict[str, str]:
     return env
 
 
+LATEX_PASSES = 2   # round 4, the revised brief (MEASUREMENT): a second pass resolves references within one document
+
+
 def _pdflatex(cwd: Path, name: str, env: dict[str, str]) -> None:
-    subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"], cwd=cwd, env=env,
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    """pdflatex on one document, ``LATEX_PASSES`` times: the second pass reads the labels the first wrote, so a
+    reference between objects of the same document shows its number, and a reference to an object outside it stays
+    "??" (round 4, the revised brief). A preview's second pass reads only its own .aux, written by its first."""
+    for _ in range(LATEX_PASSES):
+        subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"], cwd=cwd, env=env,
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def previews(out_dir: Path) -> None:
@@ -1048,6 +1057,23 @@ def _marked(tex: str, name: str, sentence_tex: str) -> str:
     return tex[:start] + body + tex[end:]
 
 
+def _references(out_dir: Path, aux: str, log: str) -> list[dict[str, str]]:
+    """Round 4, the revised brief: every \\ref in the seven main objects, in the order the measured pages set them, and
+    what it shows in main.pdf after the second pass: the label's number when an object of the document defines it
+    (read from main.aux), otherwise "??". The labels the second pass's log reports undefined must be exactly those
+    shown as "??", or the build stops."""
+    labels = dict(re.findall(r"^\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux, flags=re.M))
+    out = []
+    for name, rel in OBJECTS:
+        tex = (out_dir / f"{rel}.tex").read_text(encoding="utf-8")
+        for label in re.findall(r"\\ref\{([^}]*)\}", tex):
+            out.append({"object": name, "label": label, "shows": labels.get(label, "??")})
+    undefined = set(re.findall(r"Reference `([^']*)' on page", log.replace("\n", "")))
+    if undefined != {r["label"] for r in out if r["shows"] == "??"}:
+        raise ValueError(f"the measurement's references and its log disagree: {out}; undefined: {sorted(undefined)}")
+    return out
+
+
 def _lines(y_first: float, y_last: float, baselineskip: float, what: str) -> int:
     """Lines from the first mark's baseline down to the last's, both counted; the drop must be whole baselines."""
     steps = (y_first - y_last) / baselineskip
@@ -1083,8 +1109,10 @@ def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
             (work / "marked" / f"{rel}.tex").write_text(_marked(tex, name, sentences[name]["tex"]), encoding="utf-8")
         _pdflatex(work, "main", env)
         log = (work / "main.log").read_text(encoding="latin-1")
+        aux = (work / "main.aux").read_text(encoding="latin-1")
         (out_dir / "measure").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(work / "main.pdf", out_dir / "measure" / "main.pdf")
+    references = _references(out_dir, aux, log)
     found = dict(re.findall(r"^M4DIM (\S+) ([0-9.]+)pt$", log, flags=re.M))
     marks = re.findall(r"^M4POS (\S+) (-?\d+)$", log, flags=re.M)
     positions = {key: int(sp) / 65536.0 for key, sp in marks}
@@ -1125,7 +1153,9 @@ def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
                  "(caption_baselineskip_pt); fig_networks_note: the note's smallest gaps to the drawn content, "
                  "measured in the figure layer. Round 4: fig_networks_street_labels, each street label's drawn box "
                  "against the map's frame, and fig_context_bands, Fig. context's bands and height, both measured in "
-                 "the figure layer"),
+                 "the figure layer; latex_passes, the pdflatex passes over the measurement document and over each "
+                 "preview, and references, every reference in the seven objects with what it shows in main.pdf (a "
+                 "number inside the document, \"??\" outside it)"),
         "tmlr_commit": commit,
         "tmlr_sty_sha256": sty_sha,
         "text_height_in": text_height,
@@ -1135,6 +1165,8 @@ def measure(out_dir: Path, layout: dict[str, Any] | None = None) -> None:
         "objects": objects,
         "total_in": total,
         "total_pages": round(total / text_height, 3),
+        "latex_passes": LATEX_PASSES,
+        "references": references,
     }
     for key in ("fig_networks_note", "fig_networks_street_labels", "fig_context_bands"):
         if layout and key in layout:

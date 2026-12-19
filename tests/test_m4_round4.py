@@ -12,6 +12,11 @@ Alignment convention: a difference is left minus right, counted from the schedul
 ``att_engine``); Fig. context's trend is the record's contrast over K = 1, 2, 5, 10, 20 (positive: slower with a longer
 context), its weights the coefficients of the record's five K arms in the order of K. The sentences are held here as
 the author accepted them on 2026-12-18, character for character.
+
+The revised brief of 2026-12-19: the reason for "hardly" reads "clearly slower" (A.3), and the measurement document
+and the previews are compiled twice, so a reference between objects of one document shows its number; the last test
+reads what the measurement records of that, and finds each reference again in the committed LaTeX (``main.tex`` is
+read as text: no TeX runs here).
 """
 
 from __future__ import annotations
@@ -24,12 +29,13 @@ from pathlib import Path
 import numpy as np
 
 from tests.test_m4_generated import _all_elements, _fmt, _resolve
-from tests.test_m4_round2 import _caption, _plain
+from tests.test_m4_round2 import MAIN, _caption, _plain
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN = ROOT / "manuscript" / "generated"
 DATA = ROOT / "docs" / "data"
 INPUTS = ROOT / "manuscript" / "inputs"
+MEASURE_TEX = ROOT / "manuscript" / "measure" / "main.tex"
 
 OLD = ("The DT was barely faster than its non-random behaviour policies, and it clearly beat the simpler methods on "
        "only 2 of the 13 datasets.")
@@ -49,7 +55,7 @@ CHECKS = [
 ]
 WORDS = [
     {"was": "barely", "now": "hardly", "when": "after round 3's stop",
-     "because": "the DT was slower than its policy on one non-random dataset and equal on three"},
+     "because": "the DT was clearly slower than its policy on one non-random dataset and equal on three"},
     {"was": "the simpler methods", "now": "the fastest simpler method", "when": "after gate R4's remark 1",
      "because": "the bold rule separates the leader from the runner-up only"},
 ]
@@ -304,3 +310,27 @@ def test_the_weights_take_the_third_class_with_their_record_and_pointer():
     assert sorted(r["kind"] for r in check["reversals"]) == ["k20_minus_k1", "k20_minus_k2"]
     assert check["summary"]["disagrees"] == 0 and check["summary"]["unclassified"] == 0
     assert check["summary"]["agrees"] + check["summary"]["not stated by the register"] == len(check["entries"])
+
+
+# ---- the revised brief of 2026-12-19: two pdflatex passes --------------------------------------------------------
+
+def test_the_measurement_compiles_twice_and_resolves_references_inside_its_document():
+    heights = _load(GEN / "measure" / "heights.json")
+    assert heights["latex_passes"] == 2
+    # Second route: the number each object takes on the measured pages, from the order in which main.tex sets the
+    # marked copies (figures and tables counted apart), and the labels each object's committed LaTeX defines.
+    order = re.findall(r"^\\input\{marked/(tables|figures)/(\w+)\}", MEASURE_TEX.read_text(encoding="utf-8"), re.M)
+    assert sorted(name for _, name in order) == sorted(MAIN)
+    number = {}
+    for kind in ("tables", "figures"):
+        for i, name in enumerate([n for k, n in order if k == kind], start=1):
+            number[name] = str(i)
+    tex = {name: (GEN / rel).read_text(encoding="utf-8") for name, rel in MAIN.items()}
+    defined = {label: name for name, t in tex.items() for label in re.findall(r"\\label\{([^}]*)\}", t)}
+    expected = [{"object": name, "label": label, "shows": number[defined[label]] if label in defined else "??"}
+                for _, name in order for label in re.findall(r"\\ref\{([^}]*)\}", tex[name])]
+    assert heights["references"] == expected
+    shows = {(r["object"], r["label"]): r["shows"] for r in heights["references"]}
+    # The brief's example: Tab. status's pointer shows Tab. transfer's number; a table outside the document stays "??".
+    assert shows[("tab_status", "tab:transfer")] == number["tab_transfer"] == "4"
+    assert shows[("tab_results", "tab:policy-differences")] == "??"
